@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Andrey Fradkin与Martin Casado谈模型公司如何建立持久优势（a16z全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=375528e00cc9"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=375528e00cc9" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-01<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>Andrey Fradkin与Martin Casado谈模型公司如何建立持久优势（a16z全文精翻）</h2>
+<div class="metaline">a16z · The a16z Show · Andrey Fradkin，Martin Casado · 49分50秒 · 2026-11-30 · <a href="https://www.youtube.com/watch?v=F-mPAkW9QoE" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：前沿实验室；应用层护城河；分发渠道；融资估值；a16z；OpenAI；Anthropic</p>
+<h2>Andrey Fradkin与Martin Casado谈模型公司如何建立持久优势（a16z全文精翻）</h2>
+<p><strong>Source</strong>: a16z · The a16z Show · Andrey Fradkin，Martin Casado · 49分50秒 <strong>Published</strong>: 2026-11-30 <strong>URL</strong>: https://www.youtube.com/watch?v=F-mPAkW9QoE <strong>Tag</strong>: 回报与泡沫 <strong>Format</strong>: 精翻 <strong>Keywords</strong>: 前沿实验室；应用层护城河；分发渠道；融资估值；a16z；OpenAI；Anthropic</p>
+<ul><li>Fradkin从用户给其他用户带来的价值出发，讨论网络效应的强度、拥堵、用户能否离开和规模优势能否转化为定价权。</li><li>两人用AWS、Meta、Google搜索和模型公司拆解差异化、平台、反馈循环与长期竞争，谈到用静态市场框架判断早期公司会漏掉什么。</li></ul>
+<h3>00:00｜片头</h3>
+<p><strong>Fradkin：</strong> 创始人容易犯的一个错，是认定到了规模，网络效应就会神奇地出现，于是花一大笔钱获客。用户通常可以走。如果他们不会一直待在你的网络上，网络效应就不会出现。</p>
+<p><strong>Casado：</strong> 考虑一家公司能否守住优势，有哪些最基本的因素？</p>
+<p><strong>Fradkin：</strong> 想想差异化来自哪里。比如Workday到底把什么做得比对手好得多，才赢得了这个市场？有什么会阻止竞争对手做同样的事？</p>
+<p><strong>Casado：</strong> 我们因为担心竞争优势守不住，错过了好多很棒的公司。</p>
+<p><strong>Fradkin：</strong> 我有个做风投的朋友，当时特别激烈地反对投Anthropic。他说，他们死定了。</p>
+<p><strong>Casado：</strong> 这里面有多少依赖后来走过的路径，有多少只看初始条件就能推断？</p>
+<h3>00:53｜经济学家和创始人怎样谈竞争优势</h3>
+<p><strong>Casado：</strong> Andrey，谢谢你来。大家叫你Fradkin教授吗？</p>
+<p><strong>Fradkin：</strong> 可以。叫我Dr. Dre也行。</p>
+<p><strong>Casado：</strong> 老手啊。那我们开始。今天谈的是怎么守住竞争优势。我们想给创业公司和企业里的人找一套好用的共同说法。这是个大任务，经济学家经常讨论这个问题，创业公司也经常讨论，双方很少认真对照各自的说法。我们就想做这件事。先从你的经历谈起吧，可以讲详细一点。</p>
+<p><strong>Fradkin：</strong> 我受的是经济学训练，在斯坦福拿了博士，此后一直在学界，在波士顿大学商学院任教，现在在斯坦福访学。学术工作之外，我也和Airbnb、Amazon、Meta等公司合作过，有研究项目，也做过其他事。我还做了一档播客《Justified Posteriors》。</p>
+<p><strong>Casado：</strong> 那档节目确实不错。</p>
+<p><strong>Fradkin：</strong> 谢谢。我的研究兴趣包括AI经济学，也包括平台经济、网络效应。</p>
+<p><strong>Casado：</strong> 你的实际工作里，有多少涉及竞争优势能不能维持？</p>
+<p><strong>Fradkin：</strong> 这很重要。不少同行从事这项工作的动力，是帮助决策者和监管部门制定好的反垄断政策和其他规则，他们自己未必创业。要做到这一点，就得弄懂一家公司为什么做得这么好。它是否拥有并滥用了市场势力，还是做出了创新？实践中怎么衡量，又怎么把证据带到政策讨论里？</p>
+<p><strong>Casado：</strong> 我们坐在这里，是因为此前在推特，现在的X上，聊过网络效应。那件事其实是今天讨论的一个缩影。我抱怨说，网络效应这个词根本没有公认的定义。你很正确地指出，经济学里有正式定义。我接着抱怨，正式定义可能有，可实际没人那样用。于是就有了今天。先说你的定义吧。什么是网络效应？</p>
+<h3>03:04｜网络人数、参与者构成与规模效应</h3>
+<p><strong>Fradkin：</strong> 我给的定义是，产品或服务的价值会随着使用者的数量和类别改变。Facebook是个经典例子。如果上面只有你一个人，那几乎没有用。所有朋友都在上面，它就很有用。即时通讯软件也一样，交易平台上也有这种现象。这些都是典型的网络效应型业务。</p>
+<p><strong>Casado：</strong> 往回看看这个词的历史，因为我很想回到能实际用的定义。据我所知，它来自电信业。20世纪初就有人谈过，真正受到重视是20世纪70年代，由贝尔实验室的经济学家提出用来描述网络节点之间的互动。节点可以是用户、高速公路连接的城市，也可以是铁路线上的站点。这里有很具体的互动，而且网络里两两配对的数量，相对于节点数是超线性增长的。这样就容易趋向自然垄断。我的网络比你大，价值也比你的网络涨得快。你刚才的定义宽得多。电信业最初说的这个，算网络效应吗，还是只算它的一种？</p>
+<p><strong>Fradkin：</strong> 算一种。经济学的定义包括正面也包括负面网络效应。最典型的负面效应就是拥堵。路上人太多，这条路就没那么好用了。大多数我们能想到的网络也可能拥堵。两种效应谁更大，得看具体场景。</p>
+<p><strong>Casado：</strong> 我们可以一起拆一拆。假设一个创始人走进来，说自己有网络效应，可能只有三分之一的人用的是你这样广义的定义。我第一个疑问是，你说的好像跟网络本身都还没有关系，这名字起得不好。</p>
+<p><strong>Fradkin：</strong> 是外部性。</p>
+<p><strong>Casado：</strong> 对。说的基本是价值怎样随规模变化，对吧？</p>
+<p><strong>Fradkin：</strong> 还取决于平台上有谁。“随规模变化”可以只有这么一层意思，企业做大了，价值就增加。比如门店更多，消费者用着更方便，这种便利本身还不能算网络效应。</p>
+<p><strong>Casado：</strong> 客户在这里也算用户吗？假如客户多了，我就有办法跟供应商谈，把销售成本压低。这也算吗？</p>
+<p><strong>Fradkin：</strong> 客户算用户。压低成本一般是供给侧的规模效应。</p>
+<p><strong>Casado：</strong> 即便客户越多，谈判优势越大？</p>
+<p><strong>Fradkin：</strong> 对。你的效用没有直接取决于那些客户。企业的经营规模上去了，才更容易谈到好条件。</p>
+<p><strong>Casado：</strong> 再想一个例子。我确实想把它弄明白，因为以前没机会当面问你。每来一个新用户就发现一个软件缺陷，我把缺陷修好。这显然提高了产品价值，算网络效应吗？</p>
+<p><strong>Fradkin：</strong> 广义地说算。我会自然想到，重要的缺陷会不会迟早被找完？</p>
+<p><strong>Casado：</strong> 软件里可找不完。</p>
+<p><strong>Fradkin：</strong> 至少眼下还没有。我也总在想网络效应会不会递减。发现最大的五个缺陷可能收益很大，但到了第一百万个用户，他找出的缺陷可能已经小到不会影响其他人的选择。</p>
+<p><strong>Casado：</strong> 我等会儿也想谈效应增强和减弱。在那之前再追问一下。用户之间的互动改变了产品价值，和仅仅多了一个用户，前一种该怎么叫？比如GitHub上的社交互动确实能带来网络效应。可是这个词已经被用了，我们有没有别的叫法？</p>
+<p><strong>Fradkin：</strong> 可以区分互动带来的网络效应和成员身份带来的网络效应。加入网络这件事本身会带给你收益，实际用得越多还可能有额外收益，后者主要来自互动。你的划分是有道理的，这两种也都算网络效应。</p>
+<p><strong>Casado：</strong> 我不在意叫法，主要是弄清楚哪些概念是听众明天就能用的。我自己的经验是，区分用户互动能否超线性扩张非常重要。对经济学家来说，这也是一个重要区别吧？</p>
+<p><strong>Fradkin：</strong> 对，不过有一点。你说超线性，是在说连接数以超线性的速度增加。</p>
+<p><strong>Casado：</strong> 是，我做网络出身，确实是这么想的。</p>
+<p><strong>Fradkin：</strong> 经济学家会再加一个效用函数。效用取决于连接数，但边际效用可能大幅下降。一个平台有市场势力或成为自然垄断，并不要求效用随规模超线性增长。即便相对第二好的网络只保有一个稳定的优势，它也可能收取高得多的价格。</p>
+<h3>10:32｜多重均衡、获客和Clubhouse</h3>
+<p><strong>Casado：</strong> 听众里有企业管理者，也有创始人。暂且放下“网络效应”这个词，这一组概念里，哪些是他们分析竞争优势、定价权和经营影响的基础？</p>
+<p><strong>Fradkin：</strong> 你问的是竞争优势一般从哪来，还是只问与互动效应有关的？</p>
+<p><strong>Casado：</strong> 实践中人们用网络效应，是因为它暗示企业有一定保护，有一定定价权。所以我在问这类竞争优势。叫网络效应还是别的都可以，创始人应该考虑哪些事？下一问我会接着问，这些事能不能在实际做之前推出来。</p>
+<p><strong>Fradkin：</strong> 网络效应之所以有意思，一个原因是会有我们所谓的多重均衡。回到过去，你是Mark Zuckerberg，建了Facebook。如果上面没有人，它就没用。到了某个规模，它突然变得很有用。关键是要多大规模才会出现这个结果。创业者要想，这对自己准备做的生意意味着什么，到了多大规模才会出现那个变化。</p>
+<p>我常见的错误是，创始人认定规模一到，网络效应就会神奇地出现，于是砸很多钱获客。等真正把用户都拉进来，效应却没有那么强，用户通常可以走。如果他们不会持续留在你的网络里，网络效应也不会显现。Clubhouse就是个好例子，可能还是一笔挺有意思的投资。</p>
+<p><strong>Casado：</strong> 请讲。</p>
+<p><strong>Fradkin：</strong> 疫情时没在推特上花过太多时间的人可能不记得。Clubhouse是语音群聊网络。用户可以开频道，一群人围绕某个主题语音聊天。疫情时突然有很多人用，此后慢慢淡了。乍看它像WhatsApp一类的通讯应用。我们知道这些产品有网络效应。</p>
+<p><strong>Casado：</strong> 按我对网络的定义，通讯网上的人在互动，所以有网络效应。照你的定义，Clubhouse也有，可能是负面的。</p>
+<p><strong>Fradkin：</strong> 对，这正是我要说的。它的形式是多人语音谈话。假设这个房间有100个人，大家想聊护城河。接下来让谁说？谁该轮到发言？如果有些人在乱讲，讲的东西其他人根本不感兴趣，那其他人就走了。这就是负面网络效应开始压过正面效应的例子。结果这个网络没能自然聚成一个非常重要的东西。</p>
+<h3>14:47｜能否在成立公司前推断竞争优势</h3>
+<p><strong>Casado：</strong> 我感觉很多讨论都会走到这个方向，事情过后做一番取证，再补上解释，再把“网络效应”之类的词套上去。回到原问题，判断竞争优势时，到底有哪些基本元素？这是必须靠实测的问题，还是能在构思公司时就推理？是不是一定要把公司开起来测量，才知道有没有所谓的网络效应？</p>
+<p><strong>Fradkin：</strong> 可以事先推理，推得不会完美。创业的妙处就在这里，一百万人试着开公司，经过一个类似达尔文式的筛选，有的成功，有的失败。推理仍然有帮助。比如，以前所谓共享经济炒得很热。</p>
+<p><strong>Casado：</strong> 我记得。</p>
+<p><strong>Fradkin：</strong> Airbnb和Uber是最典型的例子，其他人也试了不少想法。我教学常用一个例子，名字我忘了，是要共享大家车库里的工具，比如电动工具。</p>
+<p><strong>Casado：</strong> 听起来挺酷。</p>
+<p><strong>Fradkin：</strong> 听着确实不错。推理和Airbnb很像，你有闲置资产，有些人想用。网络做得够大，就可能有很多需求。车库里那些电动工具很少用，何必人人都自己买一套？</p>
+<p><strong>Fradkin（接上）：</strong> 可在这些公司还没成立之前想一遍，你很快会看见有另一股相反的力量。用户要在平台上开账户，提供工具的人平均也挣不到太多钱，借工具的人还得上别人家取。摩擦很多，东西本身的价值又没有那么高。真喜欢用电动工具的人通常自己就买了，它们没那么贵。你可以说我是临时找理由，不过我很确信，在听说这些公司之前我就这么想。确实有些事能推出来。</p>
+<p><strong>Casado：</strong> 所以你确实相信，可以用一个关于公司的模型，先判断它是否有竞争优势，做法是否可行。</p>
+<p><strong>Fradkin：</strong> 对。比如交易平台，是我比较熟悉的领域。听说OpenRouter时，我觉得特别有道理，很看好它，还写了第一篇关于OpenRouter的论文。它的一些经济机制和其他交易平台很像。有很多不同的推理服务商，消费者如果把它们全筛一遍，过程很麻烦，也不知道每一家会做得多好，就需要一个中间人帮忙判断选哪个供应商、用哪个模型。OpenRouter也可以被看作在建立一个声誉系统。我们好像还没谈太多数据。</p>
+<p><strong>Casado：</strong> 等一下就谈。</p>
+<h3>18:32｜双边平台、通讯产品和普通SaaS</h3>
+<p><strong>Casado：</strong> 你刚才说的和我在一线的经验吻合。在我看来，最有把握形成持久优势的是双边市场。我只是个干实务的风投人，不是经济学家，用的也是够用的定义。我的意思是，供给和需求在某个地方相遇，彼此增强。Google也可能这样理解，我认识做搜索优化的人，他们会根据广告商的需求调整。OpenRouter可以这么看，Airbnb大概也可以。可是我做的是企业基础设施，这里没有多少这样的市场。</p>
+<p>放下双边市场，随便挑一家SaaS公司、一家模型公司，还有什么好用的概念能解释它的竞争优势？还是说最终看执行力、路径依赖和市场增长？</p>
+<p><strong>Fradkin：</strong> 这些都重要。身为持证经济学家，我得说，得看情况。一方面是这样，另一方面也可以那样。SaaS很有意思，比如Slack。</p>
+<p><strong>Casado：</strong> 那是个通讯网络啊。市面上有不少类似Slack的工具，像GitHub这样的却没那么多。Discord也是这类例子。你继续。</p>
+<p><strong>Fradkin：</strong> 我想说的是，Slack里确实有一部分是网络。它能成功的一个原因，是小团队内部用起来就有效，邀请外部的人进来也很自然。</p>
+<p><strong>Casado：</strong> 这就可以纳入模型来想。通讯网络显然有这一点。你给的例子很好，我们是GitHub的大投资人，那里的沟通以及用户给彼此带来的价值，一看就很清楚。可现在谈到各种各样的公司退出，大家都随手用这个词，往往和这些事情一点关系也没有。我的经验是，很多议论白费力气，最后都没说到竞争优势。通讯网络和交易平台之外，还有什么值得推理？</p>
+<p><strong>Fradkin：</strong> 那我把问题还给你。举几个你认为比较纯的SaaS公司。</p>
+<p><strong>Casado：</strong> Workday。还有Salesforce、Tibco、SAP，或许Oracle。</p>
+<p><strong>Fradkin：</strong> 老实说，我到现在也没完全搞明白Salesforce到底做什么。先谈Workday吧。我不知道它创办时的细节，感觉它的网络效应可能不多。高效的市场拓展和销售很重要，产品卖进去以后能嵌进公司的工作，变得很有用，换起来也贵。也许是它太有用，也许是迁移起来太痛苦。</p>
+<p><strong>Casado：</strong> 经济学家关于交易平台、通讯网络的模型，在实践里确实都很好用。还存在第三个有用的概念吗？你说的市场拓展、执行、产品，正是我吃饭的本事，我懂。我们一般并不会用同样的方式谈这些东西能否守住优势。我想知道还有没有别的模型。</p>
+<p><strong>Fradkin：</strong> 经济学家习惯从差异化的来源出发。Workday到底有什么做得比对手好很多，才能赢得市场？有什么会阻止竞争对手做同样的事？我对那个市场了解得还不够深。</p>
+<p><strong>Casado：</strong> 明白。我想避免把讨论变成同义反复。你说这家公司能赢是因为它价值更大，当然。可这没有给我们一个能用来优化的系统。“有差异化”听起来已经把结果放进描述里了。</p>
+<p><strong>Fradkin：</strong> 沿这个框架继续想，博弈论有些东西可以用。比如你有多大的市场势力，所收价格和成本之间差多少，这要了解产品的需求。你可能会说这很明显，但现代经济学做的许多事恰恰是测量。需求弹性是2还是10，会显著影响你能收多少钱、该怎样做生意。</p>
+<p><strong>Casado：</strong> 我很希望以后能请你整理出三四件真正值得考虑和测量的事。董事会里的实际讨论乱成一团。大家随口用各种词，很多经济模型也许太完整了，反而难以落地。双边市场模型很简单，通讯网络模型也简单，我想不出另一个像这样经常被用的模型。把这些提供成工具会很好。</p>
+<p>把问题推到极端，我甚至不确定人能不能推理清楚。我们在说一个会自适应的反馈控制系统，还涉及均衡，写下来恐怕像根本解不动的复杂微分方程。怎么指望董事会里九个人坐着把它想透？</p>
+<p><strong>Fradkin：</strong> 我跟公司合作的经验是，你说得很对。就连定价，很少有公司用严格科学的方法做，遑论用类似办法确定广告花多少。类似决策还有很多。这件事很复杂，想得到足以作出好决策的理想数据很难，而且环境一直变。知道下周的正确决策，对一年后已经变化的世界没多少帮助。</p>
+<p>所以最后人们会用你在董事会里常见的经验判断。经济学家也不敢说自己手里有这些题的答案。我们喜欢市场，正因为很多分散的组织会作出不同决策，有好有坏，市场反馈会让一部分企业壮大，另一部分停下。如果机制运转得好，长大的是效率更高、给用户创造更多价值的企业。</p>
+<h3>26:51｜增长中的市场怎样改变竞争</h3>
+<p><strong>Casado：</strong> 这从单个创始人的角度很好地说明了问题。经济学家可以观察这个达尔文式演变的初创企业群体。有数据，就有话可说。但创始人没有这些数据，不知道其他企业做得怎么样，只能尽力。整个系统还会适应，每个决定都会影响产品生态，这确实很难。</p>
+<p>有些力量比一家初创公司或某一个决策更大，也会影响谁能守住优势。我见过最强的一股是所在市场的增长。一家初创公司就算还不知道自己在做什么，也没有经典意义上的竞争壁垒，只要身处一个增长飞快的市场，可能还是能过得不错。新机会不断出现，明明可以开辟各自的新地盘，两家企业硬碰硬就不理性了。市场如果在萎缩，就算你过去的优势再坚固，也常会遇到麻烦。你们的模型里有多少是这种市场好坏的差异，而不只是零和均衡？</p>
+<p><strong>Fradkin：</strong> 我想——</p>
+<p><strong>Casado：</strong> 你们一定什么都有模型。</p>
+<p><strong>Fradkin：</strong> 对，我们什么都有模型。随口想想，我不完全认同大家就一定不会互相竞争。比如面向客户服务的代理，市场在增长，竞争同样激烈。真有很好的团队当然重要。刚才你讲到这点，其实我们还没谈人才。我的第一反应是想跟你争一下。a16z可以投资世界上最好的创业者，可据我所知，还有上千家公司试图做同一件事。实证上看，大家没有都挑不同的地盘。</p>
+<p><strong>Casado：</strong> 这完全有道理。</p>
+<p><strong>Fradkin：</strong> 那就问稀缺资源是什么。应该有某种稀缺的东西，让这一家比其他家做得好。很多时候是创始人的能力和人脉，再加上……</p>
+<p><strong>Casado：</strong> 资本也是。</p>
+<p><strong>Fradkin：</strong> 加上资本，它跟前面那些条件高度相关。这样，这家公司就能从扩张的市场中划出一块。现实中大家并没有以最理想的方式各自分散、互不竞争。</p>
+<p><strong>Casado：</strong> 说得对。我的出发点是，许多讨论都假定市场稳定，因此只要业务重叠就会激烈竞争，实际并不总这样。举些例子。人们会问，为什么AWS没有杀死这些基础设施公司？为什么Anthropic没把那些公司杀死？你能不能想出一家被AWS弄倒闭的公司？我做基础设施十年，从没遇见过。</p>
+<p>AWS显然有规模效应，按你的定义也有网络效应，它在各种市场都和人竞争。不过市场又大又在长，大家找到了做出差异的办法。我也发现，这纯粹是我的经验，我们投的公司经常以为它们彼此竞争，而且当成很大的问题。实际后来真的撞在一起的情况很少，因为我们倾向于投增长市场，公司最后会各自找到方向。所以你说的没问题。我的补充是，投的是增长市场时，人们往往高估那里实际会发生的竞争。</p>
+<h3>31:16｜AWS为什么成了平台</h3>
+<p><strong>Fradkin：</strong> 很可能。AWS这个例子我很喜欢。它还有平台这一层，这可能是它没有消灭那些公司的一个原因。</p>
+<p><strong>Casado：</strong> 好，这又是一个可以用的概念。接着说。</p>
+<p><strong>Fradkin：</strong> AWS在某一时点决定托管那些提供差异化服务的优秀公司，让客户更容易使用这些东西。这是个经典的企业边界问题。亚马逊没法自己包办一切。有组织和实际的约束，很难把每个产品都抄一遍并做得好，也没有现成的客户关系。建一个平台，让Snowflake或别的公司在上面做自己的事，对亚马逊也很有价值，就形成了一个能让各方分享价值的生态。</p>
+<p><strong>Casado：</strong> 很高兴你说到这个。我们已经找到了几个我觉得实际有用的概念，双边市场、通讯网络效应，还有平台效应。对基础设施公司的创始人来说，从平台角度想竞争优势和经营，非常有用。有公认的入门文章吗？</p>
+<p><strong>Fradkin：</strong> 我的同事Andrei Hagiu在《哈佛商业评论》写过不少相关文章，不过可能并不专门讲AWS那种情况。</p>
+<p><strong>Casado：</strong> 平台的想法是，经营到一定阶段后，可以从别人使用平台中受益。你会努力让它得到更多使用，使用者也必须成功，双边的利益因此变得一致。</p>
+<p><strong>Fradkin：</strong> 微软也许是最经典的平台。</p>
+<p><strong>Casado：</strong> 对，这是另一个经典例子。</p>
+<p><strong>Casado（接上）：</strong> SAP也是一个经典例子。好，能聊聊数据吗？</p>
+<h3>33:23｜数据反馈和“飞轮”分别在说什么</h3>
+<p><strong>Fradkin：</strong> 好。</p>
+<p><strong>Casado：</strong> 听过“数据网络效应”这个词吧？你觉得它真的存在吗？</p>
+<p><strong>Fradkin：</strong> 在窄义上存在，但我从未见过它真正成为差异化的来源。</p>
+<p><strong>Casado：</strong> 有种说法，也许正好到了我们困惑的核心。假设每来一个新用户，就带来一些你原来没有的数据，让产品更好、对下一个用户更有用。我想大家用“数据网络效应”指的就是这个。</p>
+<p><strong>Fradkin：</strong> 在窄一点的意义上可以这么说。可按你这个说法，定义又宽到世界上几乎所有公司都算。怎么会……</p>
+<p><strong>Casado：</strong> 你的定义也包括这种东西吗？我这是在向你致敬。</p>
+<p><strong>Fradkin：</strong> 好吧。有道理。我会想数据在实际中怎么用，比如广告。你收集很多关于某个用户的数据，就能向他投放更有针对性的广告。可以说这是Meta赚钱的诀窍，我不会贬低这个商业模式。不过我同意，多数人用这个词的时候，讲的并不是那么清楚的一件事。</p>
+<p><strong>Casado：</strong> 即使这个例子，真正影响生意的是收集数据让定向更准，还是你有一个用户和广告商构成的双边市场？</p>
+<p><strong>Fradkin：</strong> 我认为Meta的广告定向算法变得更好，对业务有巨大的影响。</p>
+<p><strong>Casado：</strong> 要我说，竞争壁垒来自你已经有广告商和用户。定向优化可能改善单位经济，我也可能想错了。</p>
+<p><strong>Fradkin：</strong> 我会把获得用户放在第一位，我们谈过的许多例子都一样。用户习惯先到你这儿来，你就可以在这个基础上做很多事。我也认为广告质量和使用行为之间有一个正反馈。如果广告很烂，用户感觉得到，也不喜欢，留在平台的时间就会变短。这等于给网络效应征了一笔很重的税。</p>
+<p>现在想想Instagram，人们经常说上面的广告特别对胃口。他们有时真的愿意看那些广告，虽然也不想满屏都是广告。这时广告不再碍着网络效应，甚至可能略微增强它。</p>
+<p><strong>Casado：</strong> 很多人会把反馈循环和网络效应当成一回事。这个例子里确实有反馈循环。但数据的边际回报可能很小，我认为通常如此。只知道有反馈，还得看它相对其他因素能不能真正影响这门生意。</p>
+<p><strong>Fradkin：</strong> 有篇很好的论文研究Bing和Google各自的搜索竞争。两家搜索结果的质量差距非常小。Google规模更大，数据更好，这些的确带来一些益处，可用户感受到的差距很小。那Google为什么优势这么大？用户也很少有理由换成Bing。换过去，体验也不会差多少，他们还是不会换。所以Google只需要留着一点优势就够了。一个原因是用户免费用。在那些也能打价格战的市场，这样小的产品差距也可能引出很激烈的竞争。</p>
+<p><strong>Casado：</strong> 再谈个大家随口就用的词。经济学家怎么看“飞轮”，有没有定义？</p>
+<p><strong>Fradkin：</strong> 这个词……经济学家不太用。</p>
+<p><strong>Casado：</strong> 真没这回事吗？我一直在想这词哪来的，原来不是经济学家的叫法。也许就当作网络效应。</p>
+<p><strong>Casado：</strong> 我说说我的理解。词也没有唯一正确的定义，我只关心大家实际在说什么。一半时候，一个人说飞轮，只是说有个反馈循环，画成一个圆圈。另一半倒有个有意思的概念。如果同时有多个反馈循环，需要一种办法表述这些循环汇在一起产生的惯性。可以想成一个独立的飞轮，本身有惯性，被多个循环一起推动，概括了它们带来的动量。</p>
+<p><strong>Fradkin：</strong> 也许有点像在谈系统的动态变化。</p>
+<p><strong>Casado：</strong> 对。几件事彼此影响，全都抽象成同一个在转的飞轮，就有个直观印象。它像是若干网络效应的合计结果。所以跟经济学家没关系？我本来以为这个词是你们的问题。</p>
+<p><strong>Fradkin：</strong> 这个得赖别人。</p>
+<p><strong>Casado：</strong> 好，别再说飞轮了。</p>
+<h3>39:06｜World Labs、OpenAI和Anthropic为什么会领先</h3>
+<p><strong>Fradkin：</strong> 我很好奇，你们投了World Labs。你当时觉得它有哪些能守住的优势？</p>
+<p><strong>Casado：</strong> World Labs是做基础模型的。这回到我之前说的，技术很新，市场增长极快。做在前面的公司有点像靠资本和用户形成了一个飞轮。先有顶尖人才，也就是你说的全世界懂这件事的人。又有一个增长的市场，你能把产品做出来。因为效果非常神奇，很快有人用，进而吸引更多资本，让你把下一代产品做出来。</p>
+<p>World Labs的模态很新。ElevenLabs也发生过类似的事，OpenAI当然也有，OpenAI和Anthropic两家都能做起来，市场大到容得下。面对新模态，先发企业容易积累许多资本和用户，因为AI在某种意义上解决了需求问题。</p>
+<p>基础模型其实可以用来反问我们关于竞争优势的整场讨论。回头看，OpenAI到底有什么能守住的东西？这个话题有时反倒会害人。我们因为担心公司守不住优势，错过了许多很棒的项目。想想那些新云、前沿模型公司、新实验室。大家总在担忧这些事。在增长市场里太早想这些问题，也很危险。</p>
+<p><strong>Fradkin：</strong> 没错。我有个做风投的朋友，前几年非常激烈地反对投Anthropic，说这家公司死定了。</p>
+<p><strong>Casado：</strong> 说它没有壁垒。CoreWeave也一样，大家的反应都是，GPU能有多少花样？我做的是颠覆性技术投资，这大概是我们看事情和经济学家有一点区别的地方。碰到真正新的颠覆性技术，技术一定先于商业模式。当年我们连互联网怎么赚钱都不知道。新技术经常自己创造市场。一开始能评估的也许只有技术本身，这还不是经济学问题。</p>
+<p><strong>Fradkin：</strong> 大概是。我们对长期也许有点直觉，中间会发生什么很难说。基础模型公司最后可能会经历一次洗牌，现在已经有人这样说。历史上许多行业都经历过。比如汽车业，曾经有几百家。</p>
+<p><strong>Casado：</strong> 可这不也是同义反复吗？</p>
+<p><strong>Fradkin：</strong> 有的产业容得下很多参与者，有的容不下。汽车业确实整合了。基础模型行业接下来也可能出现更多整合。你看，World Labs被英伟达收购了，对吧？</p>
+<p><strong>Casado：</strong> AMD。</p>
+<p><strong>Fradkin：</strong> 哦，抱歉，是Intel。对，抱歉。</p>
+<p>*译注：AMD于11月16日公告已完成对World Labs的收购。* <a href="https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs" target="_blank" rel="noopener noreferrer">AMD公告</a></p>
+<p><strong>Fradkin：</strong> 过三年我们再谈，可能会发现，现在表现不错的许多基础模型公司，到时候已经失去领先地位。</p>
+<h3>42:46｜早期投资可以用经济模型判断到哪一步</h3>
+<p><strong>Casado：</strong> 你是受过专业训练的经济学家，日常使用这些模型。后来走的路径有多重要？光看初始条件可以推断出多少？我的问题清楚吗？</p>
+<p><strong>Fradkin：</strong> 清楚。我有做专业投资的朋友，我自己不是专业投资人。我有时也考虑投一些公司，觉得真的很难。我没什么独特本领可以预测谁会成功。经济学家要是觉得模型能告诉他该投哪家公司，我觉得他太傻了。</p>
+<p><strong>Casado：</strong> 这就很重要。很多人以为，这套讨论意味着你可以坐在那里看一家企业，得出它的结局。按你的意思，它能帮你梳理不同因素、可能的路径、哪条路概率更高、怎样调整。经典意义的预测，还做不到。过去十年里我投过几百笔，看过的最大错误，就是提出一些基本模型，就觉得自己能预测未来。尤其在颠覆性技术领域，技术铺开的过程中，感觉连物理定律都会改。</p>
+<p><strong>Fradkin：</strong> 大多数模型的预测都不完美。你们挑公司，效果总应该好过随机选吧？那可能还是有些信号。我也相信，你们错过了不少好公司。</p>
+<p><strong>Casado：</strong> 对。我想说，想做得比随机好，恰恰得先把那些模型放一边。我们犯过的错误，是把从成熟市场竞争里抽出来的模型用得太早。市场已经成形、运转活跃时，这些模型很有道理。技术却会改变市场，还会创造市场。商业模式也会随时间演变。看着一家特别早期的公司，想直接推导出有用模型，模式本身都还没出现。</p>
+<p>我们投资圈容易犯过这样的错，我自己也犯过很多次。看着早期CoreWeave这样的公司，觉得它守不住优势。拉到足够长的极限，也许真是那样。可从今天到那时候，它能创造的价值那么多，一开始只盯这个判断就挺荒唐。</p>
+<p><strong>Fradkin：</strong> 我同意。尤其遇到新的通用技术，我们根本不知道最后的商业模式会是什么。</p>
+<p><strong>Casado：</strong> 你一般在公司发展到什么阶段参与？他们什么时候会说，我需要找个经济学家来帮忙融资？</p>
+<p><strong>Fradkin：</strong> 有意思的是，很多公司不找经济学家。说不定你们应该多找找我们。</p>
+<p><strong>Casado：</strong> 我当然希望你来帮我们推理这些事。我想知道，什么时候找最合适？</p>
+<p><strong>Fradkin：</strong> 我的想法是，等你有了相当多的用户数据，而且商业模式比较复杂，超出生产一种标准商品的程度。比如你做某种平台或交易市场，有经济学家一起工作，在相当早的时候就能带来价值。</p>
+<p>很多公司找经济学家，实际是为做公关。这让我挺沮丧。许多首席经济学家同时还扮演政治角色，这对公司确实有价值。和研究怎么把生意做得更好，是很不一样的职责。</p>
+<p><strong>Casado：</strong> 最后快速谈一件事。我觉得你我之间，也就是一线实际发生的事和经济学家的视角之间，确实存在差距，很值得弥合。经济学家可以提供很多价值。我想知道，经济学界在多大程度上讨论如何在企业早期弥合这个差距。商学院可能有，我在传统经济学家那儿见得不多。</p>
+<p><strong>Fradkin：</strong> 我正好在商学院。经济学家的兴趣差别很大。传统经济系里的经济学家，很希望做深入的研究，大幅推进我们对经济的理解，可以是宏观经济，也可以是政策。他们很少有机会给企业提建议。多数经济学家不会花很多时间想创业，不过确实有一群经济学家会做。</p>
+<p><strong>Casado：</strong> 希望我能拉你一起做点东西，把你们那些很复杂的思考，提炼成简单得近乎不好意思的东西，让创始人拿去用。它确实有用。谢谢你过来。</p>
+<p><strong>Fradkin：</strong> 谢谢，聊得很开心。</p>
+<p><strong>Casado：</strong> 我们好像还剩几分钟，你还有什么想谈的吗？我觉得聊得很好。</p>
+<p><strong>Fradkin：</strong> 挺好玩的。</p>
+<p><strong>Casado：</strong> 顺便说，如果我们真回去开个Word文档，总结四五个概念，大家一定会经常用。我们的平台规模很大，大家也很想知道这些。</p>
+<p><strong>Fradkin：</strong> 那就做吧。我也好奇。假设我以经济学家的身份进来，什么帮助最有用？</p>
+<p><strong>Casado：</strong> 有两件事。其一是给大家一些能拿来讨论的基本概念，那不必以经济学家的身份来做。以经济学家的身份来的话，还有另一件事。我们接触到一些世界顶尖公司，每家都有非常关键的、主要需要实测的问题。为了作决策，我该测什么？</p>
+<p>其实人人都有这个问题。公司已经很大，团队也很聪明。你要愿意坐下来，告诉他们测这三件事来回答这些问题，用务实的实证方法去做，会非常有价值。如果你哪天感兴趣，我们很愿意合作。</p>
+<p><strong>Fradkin：</strong> 我很愿意试试，也好奇会怎样开展。</p>
+<p><strong>Casado：</strong> 好。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
