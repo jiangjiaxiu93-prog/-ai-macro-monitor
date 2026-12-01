@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Jason Calacanis与Lon Harris拆解Leopold来信：黄金、住房与英伟达的价值（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=8eae306b8bd8"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=8eae306b8bd8" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-01<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>Jason Calacanis与Lon Harris拆解Leopold来信：黄金、住房与英伟达的价值（全文精翻）</h2>
+<div class="metaline">This Week in Startups · Jason Calacanis、Lon Harris · 65分50秒 · 2026-11-30 · <a href="https://www.youtube.com/watch?v=ihzY9ADZF2A" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：前沿实验室；AI资本开支；应用层护城河；融资估值；Jason Calacanis；Leopold Aschenbrenner；英伟达</p>
+<h2>Jason Calacanis与Lon Harris拆解Leopold来信：黄金、住房与英伟达的价值（全文精翻）</h2>
+<p><strong>Source</strong>: This Week in Startups · Jason Calacanis、Lon Harris · 65分50秒 <strong>Published</strong>: 2026-11-30 <strong>URL</strong>: https://www.youtube.com/watch?v=ihzY9ADZF2A <strong>Tag</strong>: 回报与泡沫 <strong>Format</strong>: 精翻 <strong>Keywords</strong>: 前沿实验室；AI资本开支；应用层护城河；融资估值；Jason Calacanis；Leopold Aschenbrenner；英伟达</p>
+<ul><li>Calacanis与Harris逐项质疑黄金、住房与芯片被迅速重新定价的假设，重点追问实物工程、土地供给、融资和竞争给时间表设下的限制。</li><li>两人结合Anthropic持仓与Gemini用量，讨论模型利润会不会集中到少数公司，以及英伟达和微软还握有哪些平台和渠道优势。</li></ul>
+<p>录制日为美东2026年11月30日，新加坡时间12月1日上线。下文按官方视频讨论顺序译出，广告口播从略。</p>
+<h3>00:00｜LAUNCH怎样让创始人与投资人见面</h3>
+<p><strong>Jason Calacanis：</strong> 今天是2026年11月30日，星期一。我和家人在纽约待了一周，还会再待一周。Lon，LAUNCH加速器第37期在纽约走访。我每年投资100家公司。《This Week in Startups》先有节目，后来我才开始投资。这回大概有八到十家公司参加。我们不办让一堆人来围观的演示日，选出十三到十五家纽约风投。我团队里三个人随行，带创业者去这些专注早期的机构，在投资人办公室见面。</p>
+<p>Y Combinator很棒，无意贬低，不过你是两百到两百五十家公司之一，大家在大型演示日角力，各使手段让天使投资人投钱。这多少是个人为造出来的市场。</p>
+<p><strong>Lon Harris：</strong> 过去可能会说像个任人挑选的肉市。</p>
+<p><strong>Calacanis：</strong> 我说得直接一点，对他们来说有用。我喜欢做得更具体一些。我是唯一的普通合伙人，意思是最终决策由我做。团队小，所以可以给每家更定制的体验。这批公司在旧金山去过十五家，在纽约还要见十三家。十二周里每周会见五到十五位投资人，总数超过一百，线下两趟又见约三十位。见了这么多人仍融不到钱，我大概这样看。5%的可能是想法太超前别人还不懂。20%的可能是你自己选择不拿钱。剩下75%，你也许需要调整方向。</p>
+<p><strong>Harris：</strong> 这已经是很扎实的反馈，是个警示信号。</p>
+<p><strong>Calacanis：</strong> 有时就是你的公司、团队、产品和客户，没有打败那位投资人看到的其他机会。我跟创始人打比方，说你晚上出去吃饭，心里已有最爱的意大利菜、寿司和泰国菜，还有三四家新店想尝，七个选项。对那个人，你可能排第九、第十、第十一，他最后就不会去你那家店。风投也有很短的名单，你没有挤进去，就得更努力，或者该转方向、关掉重来了。还未做完产品的可以先看Founder University，想更快做产品、认识投资人。快做完的可以考虑加速器，我们会在入营时就投资。</p>
+<h3>05:15｜Grokbot更新、Claude的长处和SHIP大会实验</h3>
+<p><strong>Harris：</strong> Grokbot假日期间发了一批功能。Ben Lang加入了团队，他发的新功能帖子有逾120万浏览。现在可直接在对话里订航班、酒店和租车。计划功能的使用额度增加约11%，例行任务最多增加50%。几周前很多人在抱怨限流、机器人能做的事变少，现在他们在回应。还有Google Ads、Google Analytics和QuickBooks的连接器，以及更聪明的Slack机器人。</p>
+<p>同时有两组类似Grokbot的团队在去中心化AI网络Bittensor上推出产品。一家叫Bitts，每个代理都配自己的计算机，用户可以直接使用。另一家DeBot也基于Bittensor，主打私有、去中心化和低成本，目前无等待名单。Jason，你觉得Grokbot很容易受到挑战吗？是不是每家公司都会做一个自己的版本，最后挤成红海？它真的有先发优势吗？</p>
+<p><strong>Calacanis：</strong> 已有十几家在做。我们用过Hermes，也用过OpenClaw，都没Grokbot好用。我们整个公司从Claude转到Grokbot，但还保留Claude账户。我在看使用数据，走势开始指向少用一点Claude、多用一点Grokbot。</p>
+<p>说说我自己。Claude的写作和组织能力还是强。我写文章会自己写，只让它做提纲和初稿，之后重写。Claude整理结构的本事强得多。所以现在我把写作和组织信息特别多的任务给Claude，其他都转到Grokbot。使用习惯也在成形，怎么用这些东西很重要。我们接下来几个月和Grokbot合作，我想直接给大家看我在做什么。</p>
+<p>我一直想办一个新AI大会。我办过All-In Summit，创建Liquidity之后卖给All-In，它现在办得很大。我从前还办Launch Festival，更早与Mike Arrington做TechCrunch 40、50，后来各走各的，他去做Disrupt。新大会我想用Grokbot做每一个环节，这是第一次公开，叫SHIP。网页是我描述想法之后让它出几种设计，挑了开发者风格的那一版。</p>
+<p><strong>Harris：</strong> 有Hackaday的味道。</p>
+<p><strong>Calacanis：</strong> 对，我们当年创办过Hackaday，卖过两次（笑）。大会给做产品的人办，也由做产品的人办。我们做实践型通讯很开心，所以会有四个舞台，一个主舞台，另外三个分开发者、媒体和商业。地方可能在奥斯汀，也可能在拉斯维加斯，我认识威尼斯人酒店里的人。想做一个周日到周二、适合大家来待三天的会。网站由我口述，Grokbot搭出来。我用的是从1996年办第一场活动起就在用的方法，整整三十年。当时叫Meet the Alley，《纽约时报》有报道，请了AOL的Ted Leonsis主讲。我现在很清楚自己要什么。</p>
+<p>这是我的Grokbot。有合作伙伴机器人，也有建网站的，刚检查了登记表能不能正常提交。还开了个群聊。办会得先有地方，我让它找奥斯汀能容纳三千人的场地。它给了JW Marriott、Fairmont和Palmer活动中心。前两个我去过，Palmer我没办过活动。我问西南偏南用哪个，它说JW Marriott。我还让它找费用和平面图。这些工作原本得交给团队同事，每件大概要一周才把材料整理回来，现在几分钟就有了。</p>
+<p>它说，如果用Fairmont，光餐饮可能每天约50万美元，两天就是100万美元。我不想在会场包吃，想让来的人去奥斯汀当地餐馆。它建议Palmer，那个地方就像一张白纸，可以找餐车。然后我让它给会议策划机器人编个名字，它取了Remy Lane，可能是《料理鼠王》里的Remy。它会跟场馆发邮件、谈条件。我还想做一个邀请机器人和一个合作伙伴机器人。我把赞助分档、跟踪名单和找联系人都开始交给它。原来我会把这些工作交给销售人员。现在也许能用虚拟销售，并且明确告诉别人自己是代理。</p>
+<p>我给自己的目标，是做一个收入1,000万美元的会议。三千张票，大致设想一千张100美元、一千张500美元、一千张2,000美元。确实在做东西的人可以拿100美元那档，收一点钱避免有人报名不来。低价的一千张之后再卖500美元。报名者要填自己使用的不同产品，然后我能给赞助方看，一千个已报名的开发者里多少用Claude、Grokbot和Lovable。67%、82%、43%这类数字是我说的示例。给系统三千位开发者、各档赞助的总目标，再看我能不能一个人把现场前的环节做起来。没有Grokbot我不会办，因为即使用我已有的方法也得雇三个人，一般人可能要十个。</p>
+<p><strong>Harris：</strong> 如果让Grokbot自己规划，距离开会多久你会介入、审核它作的决定？你会一直检查，还是前两周再看？</p>
+<p><strong>Calacanis：</strong> 第一届我会一直在环。下一届才会把自己减少到一半参与。反复出现的工作，我会先给反馈，帮它建立上下文。我想给公开开发产品的人送票，先在X给它五个样本，让它找五十个。或者先让它找十个、编号，我打开每个人的资料再标谁符合。比如第六和第九是律师，不是我要送票的开发者。若有人在Replit工作，公司可以是赞助商，我想送票的是用Replit真在建产品的人。然后我能去找Replit的CEO聊合作。</p>
+<p>我会给Remy一个Quo号码，也就是原来叫OpenPhone的产品，代理打电话时会说自己是给Jason筹备活动的机器人、在什么日期给哪个邮箱发过邮件、请对方回复。目标还是一个人把会议做到1,000万美元收入，利润率50%，挣500万美元。可能得用每月400美元的Ultra，也会放一两名Athena助理做人工复核和打电话。</p>
+<p><strong>Harris：</strong> 我觉得秘诀是上下文。你先提供足够多的背景，头一轮再给反馈，只要肯持续做，它很快能把事情做得聪明。我让Grokbot每周给创业者通讯找使用技巧，列清单，觉得特别好就标星。每周我告诉它实际用了哪些，哪些最有帮助。另一只机器人更新帖子的流量和表现，它就知道哪类内容带来最大影响。现在我能让它按某个主题找最近最好的五条，它早已理解什么叫合格的实用技巧。我也整理了硬性清单、不采用的标准和表现排行榜，省掉开始时逐条筛选的时间。</p>
+<p><strong>Calacanis：</strong> 产品的确超出预期。我们在他们还不是广告主和合作伙伴时就一直谈它，谢谢他们现在支持节目。</p>
+<h3>18:40｜Leopold的投资者来信：小行星采金与轨道数据中心</h3>
+<p><strong>Harris：</strong> 来谈Leopold的信吧。它是泄露的还是主动发的？X上大家说是泄露。信是Situational Awareness给投资人的第三季度信。Leopold Aschenbrenner原来是OpenAI研究员，2024年写过同名文章，预测通往AGI的速度会很快。这封信有更多大胆预测。房价暴跌、黄金不值钱，还有AI机器人去小行星采矿。Gavin Baker发的帖子传播很广。他认为信写得好，最重要的假设是AI自我改进会催生由少数前沿实验室组成的寡头，它们有真的定价权。Elon Musk也说，Leopold关于超级智能和机器人远超人类活动的判断是对的。投资决策的具体时间却非常重要。我们做了几页幻灯片，逐条看最不可思议的预测。</p>
+<p>第一条，AI加快技术进步，人类就能开采小行星。黄金变得多到用不完，价格会崩。你怎么看？</p>
+<p><strong>Calacanis：</strong> 都按他说的时间线评估。小行星上有无限黄金，于是金价归零，这个想法在他给的时间框架内太离谱了。他说2030年，马上就到2027年了。也就是大概三十七个月。三十七个月以后黄金多到让价格崩盘，有两个问题。据我所知，还没有人做到在小行星上对接并带回开采的材料。有一家上过节目的初创公司，想用一种磁技术，取下一块再把有价值部分分离出来。还在理论阶段，我想明年才试。</p>
+<p><strong>Harris：</strong> 得降落、采矿，收集的还得是黄金，不能是什么材料都行。</p>
+<p><strong>Calacanis：</strong> 还得先找到那颗小行星并靠上去。没有人类登上过小行星。机器人探测器大约从二十五年前就有短暂停靠，可取样已经非常难。NASA有一项去贝努小行星的任务，几秒钟触地就走，装样品的舱2023年在犹他州落地。采样是发生过的，但没有真正做采矿，那是另一回事。小行星采矿工作量大得多。这是信里我觉得最荒谬的一条。</p>
+<p><strong>Harris：</strong> 得先把Bruce Willis和他的队友训练成宇航员才行。经典电影。</p>
+<p><strong>Calacanis：</strong> 对。历史上只做过非常短时间的接触，没采过矿，更没运回能影响价格的数量。究竟要多少吨黄金？我前些天在拉斯维加斯跟探索频道《淘金热》节目里的人打牌，我忘了他的名字，人很好。节目拍了十七八年，他们是在地球上挖黄金。要让小行星大到把地球能采的黄金全比下去，我认为2030年不会发生。如果你说2040年、十三年以后，或者十年后的2037年，小行星采金会影响金价，我觉得有可能。眼下这个时间表我判不成立。</p>
+<p><strong>Harris：</strong> 我也觉得时间对不上。最后也许会有，像《银翼杀手》那样派复制人上去采。不过三四年很难。轨道数据中心这周也在发生类似争论。今天做不到，不代表解决不了。</p>
+<p><strong>Calacanis：</strong> Hillary对此不高兴。</p>
+<p><strong>Harris：</strong> Hillary Clinton和Yann LeCun都说不会做成。我觉得断言永远不会发生也太绝对，问题是什么时候能办到。</p>
+<p><strong>Calacanis：</strong> 当Elon说Starlink要做五千、一万、两万颗卫星，大家都说不可能。现在Starlink好用极了，我只愿意坐United和ZIPAIR。ZIPAIR是去日本的廉航，有六架新的长途飞机，商务舱约2,500美元，航班少不好订。我头一次坐，为此还会先从Tahoe到洛杉矶，在机场附近住一晚。原因就是有Starlink。我在飞机上能工作十一小时，甚至能录播客。照这样看，三年内有太空数据中心很自然。最近都已经发了一万、两万颗卫星。</p>
+<p>Clinton上了那个播客，又在批评大科技和创新，这让我觉得离谱。你记得《世界史》里那个太空段子吗？我要做一部《太空里的Karen》，悬赏420个X平台计价单位，逗个乐。</p>
+<p><strong>Harris：</strong> 先说清楚，420，不是420美元。</p>
+<h3>26:56｜房屋的重置成本会降，城市的区位仍有价值</h3>
+<p><strong>Harris：</strong> 信的下一条是，房地产中属于建筑物的那部分会失去大半价值。机器人建造会把建筑重置成本打下来。工业也可更灵活地选址，沙漠、海上，也许最终到地球之外，不再需要围绕集中在城市里的人工作。这里有两个主张，机器人让新建或维修太容易，楼本身就不值钱。人也不需要为了工作集中在城市，热门房地产市场会消失。房产作为价值来源会衰退。</p>
+<p><strong>Calacanis：</strong> 如果把时间说清楚，我觉得部分有道理。图做得也好，把Situational Awareness大楼画在金门大桥和恶魔岛之间，快把桥挡住了（笑）。我投过Jason Ballard的ICON，它确实在做机器人3D打印住宅。我通过天使投资平台组织过投资，后期阶段和家族办公室有合作。给你看这台巨大的打印机，能打印出这样的漂亮房子。</p>
+<p><strong>Harris：</strong> 挺好看。你本来以为3D打印的房子会很丑，或很普通、毫无特点，结果它们很特别。</p>
+<p><strong>Calacanis：</strong> 它用机器人打印，很快就能把结构立起来。它还拿到军方的大合同，那也是我们投资的原因。技术卖给建筑公司后，单幢房屋的成本可以大幅压低。看这些打印墙，外观很有特点，也可以加好看的木料。灯还得有人装，这部分现阶段不靠打印机器人。接下来也许可用Optimus或Figure补上。</p>
+<p>因此，部分地方房价会跌，这个方向他有道理。不过湾区已有的房子、城市里反对在自家后院动工的力量，不会跟着消失。纽约、洛杉矶、湾区的瓶颈在法规和人为限制。你我搬去奥斯汀就体会过。</p>
+<p><strong>Harris：</strong> 我从Silver Lake一个像杂物间的小单间，搬进了奥斯汀有两间卧室的房子。</p>
+<p><strong>Calacanis：</strong> 你现在租，也能买，攒得出首付。可以问你的老板Jason，或者我会让你从此周日也得上班（笑）。</p>
+<p><strong>Harris：</strong> 我们都知道开口借钱会怎么样。</p>
+<p><strong>Calacanis：</strong> 所以我判他对一半。现在已经能预见一些地区会有更多低价住宅。不过Atherton和旧金山的价格不会暴跌，我还觉得会上涨。他第一条错在时间，这条错在把高价城市也算进去。他漏了自动驾驶、因此可能提高的限速，以及垂直起降飞行器。我做年底预测时可能会谈这个。自动驾驶可以在有适当间距的地方左道开到每小时90英里，也可以像现在一样在右道开65英里，你在车里工作。只要不晕车，一小时通勤不再感觉像一小时，甚至可以看尼克斯，或者上下班各看半部电影。</p>
+<p><strong>Harris：</strong> 机器人让造房更便宜，房价会受影响，这很说得通。我不认为不用去大城市工作，人就不会想住那里。大家还是会因为喜欢那里的生活、天气、朋友和家人，聚在城市和某些社区。</p>
+<p><strong>Calacanis：</strong> 我还真没想到这一点。我现在住纽约西边Hudson Yards附近，离麦迪逊广场花园一个半街区。走过去看了三场尼克斯，我都想搬来纽约了。</p>
+<p><strong>Harris：</strong> 即使可以在任何地方工作，也还是会有人为了纽约本身想住纽约。</p>
+<p><strong>Calacanis：</strong> 我的预测会是，第二套房对更多美国人变得可行，也更有价值。收入在前10%的白领，可以在Hill Country买二十五万、十五万美元的写作小屋，或者十万美元的单间或一居室。有些人还会做共同居住的安排，把闲置时段投到Airbnb。我觉得这才是更大的趋势。Leopold这些惊人的判断很适合做节目，我很想邀请他来当面对谈。</p>
+<p><strong>Harris：</strong> 我们会联系他。</p>
+<h3>33:46｜Anthropic持仓、单价和一万亿美元收入</h3>
+<p><strong>Harris：</strong> 你选的下一条是，一年一万亿美元收入只需要五万人。一万亿除以人均两千万。你把它选进前四条。</p>
+<p><strong>Calacanis：</strong> 我认为他说的特别是Anthropic，那是他的大仓位。据我理解，公开市场交易亏得很厉害，但Anthropic赚得多到整只基金仍大幅盈利。</p>
+<p><strong>Harris：</strong> 当初报道基金其他交易有亏损时，说他持有的Anthropic股票价值约50亿美元。</p>
+<p><strong>Calacanis：</strong> 所以读这封信一定要看到他的持仓。信有一百五十页，据传是泄露的，我觉得是发送出去的。这一段说的是Anthropic。听他自己说，有些月份花200万美元做分析，一年可能2,000万美元，公开市场还是被打得很惨。我在一个严肃的投资人群里，有人把他形容成聪明得不得了、却不懂交易。他对几个方向也许看得对，却把时点看得太简单。入场价太高会伤得很重，看对第六年也抵不了前五年亏到撑不住。投资者一张嘴，要先想想他手里拿了什么。</p>
+<p>五万人各在Anthropic花2,000万美元，太夸张。我能相信有五千个机构每家肯花这个数，因为它模型做得好。但你看今天Gemini。在OpenRouter，用户昨天花在谷歌模型的钱超过Anthropic，是2026年第一次。许多人说Gemini 4 Neon很强，回归的Sergey Brin在推动能竞争的前沿模型。</p>
+<p><strong>Harris：</strong> 听说很不错，我还没机会认真试。</p>
+<p><strong>Calacanis：</strong> OpenRouter让你把工作路由到不同模型。它和Stripe有收购关系。正因如此，我判这一条不成立。开源模型和其他供应商会降价。也许三年后有些人会使用按今天价格值2,000万美元的数量，但如果token便宜90%，就只需200万美元。再降一轮，可能变成40万美元量级。这是他现场举出的量级，并非精确复利计算。五万人或五万家各花40万美元，我倒可以相信。随着投入增加，边际回报也会下降。</p>
+<p><strong>Harris：</strong> 工作流的架构在变成熟。不用最强的模型包办每一步，可以让前沿模型做编排、捕捉错误和难的工作，剩下交给更小、更便宜的，有的甚至可以在本地的高速Mac Studio上跑。这样切换越来越容易，大家不必在Fable和Mythos这一档模型上花掉过去想象的金额。还会有Thinking Machines、Poolside等的模型。</p>
+<p><strong>Calacanis：</strong> 如果是攻克数学、物理或药物研发难题，可能不是五万人都要花这么多，而是五百个人在解决世界上最难的问题。大多数人只是做幻灯片，或者筹备我的SHIP大会。做产品的人已经不关心背后是什么模型。Grokbot会自动路由，我根本不知道做网站或买域名的是开源模型还是Fable，只要能完成。原本我想把会叫Begin或Builders。我让机器人列出关于做东西、把作品交付出去的一组词。它说你刚刚就讲出了答案，叫SHIP。然后我注册了域名。</p>
+<p><strong>Harris：</strong> 是个好名字。</p>
+<h3>41:15｜创业公司、马斯克、药企与《蒙娜丽莎》</h3>
+<p><strong>Harris：</strong> 下一条，初创公司的终值归零。他说多数硅谷创业公司是按团队估值，人力资本很快失去价值。如果没赶上正在关上的退出窗口，这家公司的终值就没了。他也对Elon本人提出了类似判断，Tesla、SpaceX的估值里有很多是在给Elon的能力定价。如果每家公司都有一个至少和Elon一样强的AI首席执行官，这部分价值就会减少。你怎么看？</p>
+<p><strong>Calacanis：</strong> 再回到为了自己的持仓说话。他为什么会说创业公司没价值，特别是Elon的公司没价值？</p>
+<p><strong>Harris：</strong> 如果你把他当成把一切都押在Anthropic上的投资人，这也就是最极端的Anthropic愿景，它会接手所有知识工作。Dario有没有说过Anthropic会成为唯一的私企，外面还有争议。</p>
+<p><strong>Calacanis：</strong> 读他的信，要像在Uber巅峰时期读一封我的信。我最大的两个赢家是Uber和Robinhood，别人自然会用这副眼镜看我说的每句话。他的大赢家是Anthropic，所以他的每个判断都指向Anthropic会成为最后一家公司。无论Elon、创业公司，还是五万人每年买两千万美元软件，都是如此。</p>
+<p>如果五万人真能每年花两千万美元，十年就是两个亿。他们可以自建数据中心，跑自己定制的大模型，雇一百或五百名开发者为自己做模型。只有把自己放在Anthropic的立场上，这套说法才讲得通。我认为这两条都太夸张。怎么会突然之间Tesla、SpaceX、Starlink、Neuralink和The Boring Company全都没价值？NBA和Elon的公司可能会是最后受到冲击的，因为它们的业务植根于现实世界。</p>
+<p><strong>Harris：</strong> 你是觉得他故意写得让大家上播客讨论？</p>
+<p><strong>Calacanis：</strong> 也许吧。我们现在真坐这儿一条条聊，他得逞了。</p>
+<p><strong>Harris：</strong> 下一条，今天的药都会过时。Leopold说礼来这类药企会保持专利，但AI大幅加快研发，带来更好、更便宜的疗法。最后，大制药公司手里的东西都会被新药淘汰。</p>
+<p><strong>Calacanis：</strong> Lon，你把这些判断排在这样的顺序，安排得很好。如果你相信Anthropic有举世无双的技术，客户愿意花两千万美元，也很难被开源模型、Sergey、Zuck、Amazon的新模型和黄仁勋回归的英伟达冲击，怎么到了礼来，能保护的知识产权却忽然护不住？两套判断很难同时成立。</p>
+<p><strong>Harris：</strong> 我并不反感黄仁勋复职。</p>
+<p><strong>Calacanis：</strong> 这种技术当然会压低成本。专利恰恰是为市场中的这种冲击设计的，保护会持续一段时间。治疗手段会变多，药企会像当初用机器人和其他工具那样用新东西做好药。药物很复杂，要过FDA，要投数十亿美元。效果与承诺不符还得承担责任。记得fen-phen吗？</p>
+<p><strong>Harris：</strong> 记得，那种减肥药让很多人的身体出了问题。</p>
+<p><strong>Calacanis：</strong> 一些心脏方面的问题。继续下一条吧。</p>
+<p><strong>Harris：</strong> 礼来和辉瑞看到AI公司开始开发自己的疗法，怎么可能坐着坚持老方法？它们肯定会整合那些技术。好，下一条，《蒙娜丽莎》是唯一的安全资产。信的意思是，以前买入持有有些东西可以指望升值，现在想保证增值就很难。还能保持特别价值的可能是有历史的实物。即使AI能复制、重画，甚至画一幅更好的肖像，《蒙娜丽莎》仍因它是什么、何时创作而独一无二。</p>
+<p><strong>Calacanis：</strong> 这是吸引点击的说法。如果《蒙娜丽莎》安全，其他绘画、艺术品、电影海报和经典车也有类似价值。独一无二、手工做出来的艺术与物件，我确实相信会升值。真有很充裕的供给、很多富人，他们还会为下一件这样的东西争相出价。所以我不接受“唯一”这回事。</p>
+<p><strong>Harris：</strong> 我读文化研究时要读Walter Benjamin的《机械复制时代的艺术作品》，其实在争同一个问题。印刷机出现后，人人都读得到亚瑟王传说，不用像修道士一样抄许多遍。但十四世纪修道士抄的原本依然值钱。书里文字到处可买，没有版权障碍，原本仍有意义。AI可以复制任何东西，拥有原物还是有意义。</p>
+<p><strong>Calacanis：</strong> 我给两个现实例子，可能会放进2027年预测。有人在做经典Mustang Fastback的现代版，也有人做两种风格的Ford Bronco。既有拿老车装现代装备的修复改装，也有新造但受Bronco启发的车。刚公布的六十年代风格Mustang Fastback要三十万、四十万、五十万美元。财富创造很多，有人愿意花这笔钱买经典东西的再造版。所以两头都会有市场。可以买两万美元的双座电动车或Slate皮卡，也可以买三四十万美元的Bronco。</p>
+<p>旧金山还有公司做限量版书，大概三百本就卖光。我不确定每本是一万还是五千美元，我想是五千。有人用老式印刷机做这些东西。你看Kurt Vonnegut的《五号屠场》，做得很漂亮。</p>
+<p><strong>Harris：</strong> 是，挺有意思。</p>
+<h3>50:48｜英伟达、苹果与微软的护城河</h3>
+<p><strong>Harris：</strong> 下一条，英伟达的护城河会消失，几年后将无法以现在的形态生存。AI会令芯片工程师和架构知识产权失去价值，实验室会比英伟达更敢出价抢内存、逻辑芯片等零部件。他把同样的看法延伸到其他芯片公司。</p>
+<p><strong>Calacanis：</strong> 一半有道理。今天芯片的独特功能，别人或许能做出来。但CUDA这套软件环境、平台和网络效应，不是造出一块芯片就能重建的。这像Uber、Airbnb、DoorDash，所有人在平台上做东西，还有大家熟悉的标准和分发渠道。竞争可能压低英伟达芯片的利润。这比说它会消失、活不下去准确得多。</p>
+<p>很多芯片公司会拥有相近的技术能力，能持久投入、把业务扩上去、拥有分发和销售渠道就会更重要。一家公司像英伟达这样做大，竞争者当然涌进来。OpenAI有Jalapeño，谷歌做TPU，亚马逊也有自研芯片。会出现更多竞争者，英伟达仍可能站在最前面。</p>
+<p><strong>Harris：</strong> “活不过几年”和“唯一的安全资产”是一类说法，像刻意写成会被转发的推文。接下来是苹果。他认为AI会跨过iPhone的软硬件设计，绕开App Store，把用户引到别的选择，苹果就收不到它宝贵的分成。</p>
+<p><strong>Calacanis：</strong> 苹果把照片、iMessage、应用都绑得很紧。要让我搬走，需要更好、更可信、又不会把我锁进另一个地方的方案。苹果已经伸进我生活的太多部分，迁移很难。你确实能看到DHH做自己的Linux系统Omarchy。将来有人会做新手机系统，可能一开机就是一个代理。出现更多系统说得通，撼动苹果难得多。分叉Android做得更便宜、更快，我还能相信，不过现在的Android已很便宜、很快。</p>
+<p><strong>Harris：</strong> 很多预测依赖我们还没看见的一次飞跃，AI突然变得更有想象力，想出比iPhone还好的iPhone设计。也许会，我看到才信。Claude现在能做出不错的设计，但大致是专业设计师本来就能做的。它还没做到比人一口气强十倍。有人说它会做出比Steve Jobs更好的手机，我倒想看看。</p>
+<p><strong>Calacanis：</strong> 我喜欢以代理为中心的设备。如果出Grokbot手机我肯定会买来试。不过我不确定能不能放掉iPhone，它给我的价值还没找到替代。我新买了Pixel，因为喜欢同时留一部Android。Gemini在系统前台，Wispr Flow像浮动工具一样，在Android上有时比iOS优雅。开放平台确实可以让代理优先的手机体验更好。</p>
+<p>苹果显然也在做。John Ternus会把Siri放到中心。他可以收购Perplexity或别的公司，也许和Elon的Grokbot合作，这是我的设想。他们至少要让Siri和其他代理一样好用，可以叫Uber、点DoorDash、在Amazon下单。这条也像为吸引点击写的。</p>
+<p><strong>Harris：</strong> 微软那条类似。Windows和Office会输给AI替代品，代理替你完成迁移，不再因为全公司都用Office就换不了。Azure的高利润率也会失去价值。图上Claude还放了个UFO，不知道为什么。</p>
+<p><strong>Calacanis：</strong> 我让它画五年内收入归零，想看看这件事有多可笑。真会这样吗？我想不会。又得回头看他的Anthropic持仓。Anthropic想挑战微软，这是我对它目标的理解。微软需要尽快有自己的前沿模型与Claude竞争。打开Office应该有类似Claude的体验。你看Claude里已有Duet和Meetings的测试版，Dispatch还是测试版，还有Artifacts和设计工具。</p>
+<p><strong>Harris：</strong> 也加了电子表格。Google、微软办公套件的大部分形式它都开始有了。</p>
+<p><strong>Calacanis：</strong> 所以Office面临竞争，这点他说得对。微软坐着不动就离谱。它会做一套AI优先的体验。年纪大些的人照原来的方式打开Office做事，年轻人打开Copilot，用代理描述要做什么，再产出标准Office文件。你甚至不用开Excel或Word，结果在聊天或代理界面里做出来。</p>
+<p>要把微软从企业里拆出来，得面对权限和多处业务绑定。Office 365每用户一年几百美元，或每月三十、四十、五十美元，已经很便宜。为什么要拆？</p>
+<p><strong>Harris：</strong> 找到了，这里显示每月32美元。</p>
+<p><strong>Calacanis：</strong> 一个白领员工全年成本七万五到十五万美元，这点钱在里面很小。你得提供足够强的方案，让企业把旧系统拆掉。一美元一天的iPhone、一天一美元的企业Office，没那么容易被换掉。公司会有逆风，其他人都能做也意味着微软能做Claude能做的东西，Google Workspace也可以做。Meta如果愿意也能进，不过它做过Slack竞品，大家不相信它会持续投入。苹果同样能做。</p>
+<p>要成立需要两个条件：用户真的把原系统撤掉，你还得在成本上赢。还有现有公司不作反应。Azure、Office、苹果不会任它发生。Satya Nadella、Sundar、John Ternus、Zuckerberg、Elon都不会。连HubSpot也把创始人请回来了。他们会做东西，会用开源，也会建自己的前沿模型。我不接受他下结论的力度。</p>
+<h3>60:45｜自动化、标普500与节目结尾</h3>
+<p><strong>Harris：</strong> 最后两条一起讲。他说当前标普500里四百多家公司最后几乎不值钱，包括眼下的AI赢家。再就是用不了多少年，整个经济就会完全自动化。大家都没工作了，那就是普遍基本收入的版本了吧。</p>
+<p><strong>Calacanis：</strong> 我同意很多事情会自动化。意味着他刚说会关门的公司，也能选择停止增员。团队规模持平，是我们在节目里连续讲了三年的趋势。在这一点上，我想我和Leo是一致的，自动化让需要的人变少。</p>
+<p>今天开头我说会试办SHIP，我还要找日期和地点，打算一个人做从零到一百。可能独自做到八十五，最后15%需要人到现场。二十个人的公司也可以继续加新产品，每次不用加三、四、五个人，只加一人打磨并确认能运转。这样的公司在标普500里甚至可能更值钱。Leo，欢迎来节目，我很愿意和你辩一辩，不过我猜对他未必有利（笑）。</p>
+<p><strong>Harris：</strong> 也许它主要就是为了尖锐、让大家想一想，不是让每条预言都精确命中。</p>
+<p><strong>Calacanis：</strong> 那就给我看他做空那四百家。认为Elon的公司会归零，就该做空Tesla和SpaceX。他这么做了吗？四百家太多也行，给我标普500里他认为受影响最大的10%，让我看看空了哪五十家。</p>
+<p><strong>Harris：</strong> 看新版《星球大战》预告了吗？</p>
+<p><strong>Calacanis：</strong> 没看，我想节目里第一次看，来放吧。</p>
+<p><strong>Harris：</strong> 这是Ryan Gosling主演的《Star Wars: Starfighter》，由《失控玩家》的Shawn Levy执导，他也制作了《怪奇物语》。官方梗概是，一位愤世嫉俗的游侠被神秘往事追上，卷入一场横跨银河的危险冒险。故事独立、角色全新，不属于天行者系列，背景大约在续集之后五年。我们第一次真正看到后续集时期的星战宇宙。</p>
+<p><strong>Calacanis：</strong> 我喜欢。有点Han Solo的味道，对吧？</p>
+<p><strong>Harris：</strong> 有《安多》和Han Solo的感觉。也有Amy Adams、Flynn Gray、Matt Smith、Mia Goth，阵容不小。年初D23放过一点画面，这是真正第一次看。2027年5月28日上映，有IMAX 70毫米版，我会选那个。</p>
+<p><strong>Calacanis：</strong> 有机器人，也有像贾瓦人的可爱小动物。还有跳桥，看得出向经典星战致敬，有人用光剑打斗。它看来更偏动作冒险，没有《安多》或《侠盗一号》那么沉思。太空战、光剑，我买账。我也喜欢几位演员和Amy Adams，对之前的续集则不喜欢。</p>
+<p><strong>Harris：</strong> 像你说的，它不太走宏大的神话奇幻路线，是直接的动作冒险。主创似乎觉得这就是观众想要的。《曼达洛人和古古》也在尝试做轻快的冒险。</p>
+<p><strong>Calacanis：</strong> 那就是今天的《This Week in Startups》，2026年11月30日，星期一。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI实验室为何主动踩刹车？Deirdre Bosa对话Jeff Richards、Databricks与Tomasz Tunguz（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=8eae306b8bd8"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=8eae306b8bd8" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-01<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>AI实验室为何主动踩刹车？Deirdre Bosa对话Jeff Richards、Databricks与Tomasz Tunguz（全文精翻）</h2>
+<div class="metaline">Yahoo Finance · Deirdre Bosa Live · Jeff Richards、Ernie Tedeschi、Arsalan Tavakoli-Shiraji、Tomasz Tunguz · 59分51秒 · 2026-11-30 · <a href="https://www.youtube.com/watch?v=A2z9dwvzLDw" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：企业采用；AI资本开支；算力采购；推理成本；Databricks；Anthropic；Tomasz Tunguz</p>
+<h2>AI实验室为何主动踩刹车？Deirdre Bosa对话Jeff Richards、Databricks与Tomasz Tunguz（全文精翻）</h2>
+<p><strong>Source</strong>: Yahoo Finance · Deirdre Bosa Live · Jeff Richards、Ernie Tedeschi、Arsalan Tavakoli-Shiraji、Tomasz Tunguz · 59分51秒 <strong>Published</strong>: 2026-11-30 <strong>URL</strong>: https://www.youtube.com/watch?v=A2z9dwvzLDw <strong>Tag</strong>: 回报与泡沫 <strong>Format</strong>: 精翻 <strong>Keywords</strong>: 企业采用；AI资本开支；算力采购；推理成本；Databricks；Anthropic；Tomasz Tunguz</p>
+<ul><li>Richards认为，市场的怀疑部分来自资本开支从经营现金流走向举债。他看好云需求，也披露持有Alphabet，所在机构投资了Anthropic和Databricks。</li><li>Databricks称开放模型约占其平台token用量三成，企业离规模化部署仍有距离。Tunguz用每GPU小时产出解释GPU租价和token价格为何会分化。</li></ul>
+<h3>00:00｜OpenAI与Anthropic为何同时呼吁放慢开发</h3>
+<p><strong>Deirdre Bosa：</strong> 今天是11月30日，星期一，欢迎收看《Deirdre Bosa Live》。Anthropic今天股价飙升，尽管它呼吁立即放慢开发速度。我们来谈OpenAI为什么也赞同。Situational Awareness又加码了它对AI的看涨判断，这场辩论在旧金山与其他地方听起来截然不同。稍后也会谈量子安全加密是否面临风险。有报道称，Anthropic即将发布消息。</p>
+<p>先看市场。股票收绿，AI交易重新活跃起来。芯片股经历糟糕的一周后反弹，英伟达仍落后于同行。Tesla也有不错的反弹，两家公司可能合并的消息让它和SpaceX又近了一步。今天请到了Databricks的联合创始人、Stripe首席经济学家，Jeff Richards也来到演播室。</p>
+<p>OpenAI和Anthropic今早都发表公开信，要求限制人工智能发展的速度。Sam Altman和Greg Brockman透露，OpenAI在九月暂停了能力最强的一批模型的训练与评估，集中做安全和防护工作。他们承认，这给公司带来了真实的竞争代价。Anthropic上市还不到两周，Dario Amodei就宣布，下一代模型训练至少延后六周，从十一月推至一月。</p>
+<p>硅谷CEO一提超级智能，华尔街的第一反应通常是翻白眼。但这一次，Amodei和Altman正身处激烈竞争，还真的决定付出延后开发的代价。投资者过去几周一直担心AI发展停滞，或者投资已变成泡沫。真正造模型的人说的恰恰相反，模型能力提升的速度，甚至超过了他们处理问题的能力。</p>
+<p>看看他们实际做了什么。Anthropic暂停发布部分新模型，以改进防止滥用的筛查机制。还将从核心能力团队再调一百多名工程师做安全工作。Brockman上周也告诉我，OpenAI在做类似的事。</p>
+<p><strong>Greg Brockman（上期访谈录音）：</strong> 我们在做第二轮安全冲刺。第一轮，我们让25%的生产工程师把手上的项目都停下来，专做防御。我们用前沿模型检查了自身系统，找到了许多漏洞，几周内让内部安全状况有了很大改善。</p>
+<p><strong>Bosa：</strong> Anthropic还对新的前沿模型设了十四天等待期，模型不能立刻用于构建下一代。Dario称，Anthropic用自己的AI在内部系统发现并修复了逾1.8万处安全问题。OpenAI则警告模型越来越难监控，并公开了内部用来衡量模型智能的指标，推动同行采用共同的安全门槛。</p>
+<p>这些跟两封信之外的消息也吻合。上周我们谈到OpenAI首席科学家Jacob Pachocki的一张图，内部模型在网络安全任务上已经拉开了与专家的差距，还谈到一道千禧年数学难题。今天，《卫报》和路透报道称，Anthropic准备宣布，它曾用AI突破一种领先的下一代加密标准。这项标准有美国政府支持，设计目的是抵御未来量子计算机。研究人员强调，现有银行账户没有即时风险，不过科技巨头和国家安全机构可能需要重估长期防护安排。这是录制时主持人转述的报道，最终结论有待发行方披露。</p>
+<p>你可以从Anthropic今天的股价看出这种张力。宣布训练延后六周后，股价仍涨逾10%，纳入MSCI带来的指数基金买入提供了部分支持。华尔街还没有恐慌，也可能它正在琢磨，怎么给一场推进太快也会产生风险的技术竞赛定价。技术加速，AI交易却还在寻找立足点。投资者和创始人该怎样过下一关？</p>
+<h3>04:00｜Jeff Richards：融资、估值与企业的更新速度</h3>
+<p><strong>Bosa：</strong> 我的第一位客人是Notable Capital管理合伙人Jeff Richards，他投资AI和企业软件。Jeff，欢迎。你算是最早支持这档节目的人之一吧？</p>
+<p><strong>Jeff Richards：</strong> 恭喜开播，很高兴看到它走到今天。</p>
+<p><strong>Bosa：</strong> AI的一切似乎都在加速，华尔街却越来越怀疑企业能不能获得合适的投资回报，以及公司该给到多高的估值。你怎么看现在这个时点？</p>
+<p><strong>Richards：</strong> 我们开播前聊过。这是一个很有意思、两边回报不对称的时期。英伟达，甚至最近没有什么争议的谷歌，远期市盈率都低于各自的十年均值。市场怀疑科技七巨头和其他AI公司的远期盈利预测。如果公司兑现盈利，看多者会赚很多钱，怀疑的人就在交易另一边。接下来很有意思。</p>
+<p>我当然认为AI是一项变革性技术，我们还在第一局或第二局。许多人看过Anthropic的S-1后对数字印象很深，也要看它上市后头几个季度做得怎么样。技术周期还早，却已出现很多让人不安的争议。政府介入网络安全是应该的，那是个大问题。</p>
+<p><strong>Bosa：</strong> 好几位嘉宾说，明年的主题是网络安全，要系好安全带。Dario和Sam Altman今天的信也在强调人要能控制这些系统。Notable是Anthropic早期投资人。它成为上市公司后还说自己需要放慢，怎么理解？公开市场一直要求你尽快行动，拿出营收增长。</p>
+<p><strong>Richards：</strong> Anthropic一直说自己以负责任地开发AI为定位。这正是Dario和团队离开OpenAI、创办Anthropic的原因。愿意放慢可能说明他们对前景有相当强的信心，对兑现公司给出的财务预测有把握。我们还没看到分析师的预测，报告可能在十二月出，一般是IPO后一个月左右。</p>
+<p>技术本身惊人。OpenAI和Anthropic正在用的东西，公众可能六到十二个月以后才能看到。硅谷很少明说、华尔街也未必意识到的最大变化，恐怕是竞赛节奏变了。有些大上市公司挣扎，就是因为跟不上。我们前面聊到Michael Dell的帖子。今天的护城河与合同或知识产权的关系变小，更取决于一家公司能不能迅速行动。两家实验室都跑得很快。</p>
+<p><strong>Bosa：</strong> 进步这么快，同时也产生了限制发布的担忧。周末Leopold旗下Situational Awareness那封信，以极大的尺度讨论这些变化。旧金山以外的人怎么看AI？这有助于华尔街理解，还是会让它更难相信？</p>
+<p><strong>Richards：</strong> 华尔街紧张未必是因为不相信技术能兑现，更多是因为我们已进入靠金融工具推动的阶段，公司较少依靠经营现金流、更多举债来支付增长和资本开支。我今早在X发过，微软、谷歌和亚马逊三家超大规模云厂商，上季按逾4,500亿美元的年化规模增长54%。1995年我就在硅谷了，这么大的体量还能这么快增长，从未见过。怀疑这么深，增长却如此强，两件事同时发生。</p>
+<p><strong>Bosa：</strong> 云厂商先不说。你能看到私募市场，知道华尔街还看不到的AI原生公司成长多快，有些速度还更快。</p>
+<p><strong>Richards：</strong> 硅谷的人都等不及看这些公司上市。Stripe、Databricks、Anduril是大家认识的优秀公司，也有另一批公司直接受益于AI建设，包括Vercel、Fireworks、Baseten。这样的优质私企可能有五家、十家、十五家，很多已有Fidelity、T. Rowe Price、Coatue或Altimeter这类公募或跨市场投资者。如果它们能在2027年上市，更多人就能看到经营指标和分析。我想大家会明白，我们在Anthropic提交S-1前就说过，AI建设的规模远大于Anthropic和OpenAI两家。它们周围已经形成很大的生态。</p>
+<p>真正的企业采用还很早。想想大型企业从什么时候认真谈AI。大概是一季度Claude Cowork和Claude Code出来时。正常采购周期六到九个月，现在大约过去十个月，企业才开始签单。Anthropic在S-1说有1.1万家客户每年支出超过10万美元。这还只是露出水面的一点，在其他私企也看得到。</p>
+<p><strong>Bosa：</strong> 你提到Michael Dell说，最终的竞争优势可能取决于企业自我重塑能不能跑赢现有优势折旧的速度。你多年前就上节目谈SaaS。现在有这么多变化，不少可能破坏现有格局的私企还没上市。你觉得谁在成功重塑自己，谁处于危险中？</p>
+<p><strong>Richards：</strong> 最显眼的是SpaceX和Tesla。Elon整个职业生涯都在这样做，这也解释了投资者为何给他的公司那么高的估值。奇怪的是更多上市公司没这么做。我认为是因为它们的创始人不像他拥有那样的控制力。我们非常看重创始人掌舵的企业。他放弃Cybertruck和Model S，后者是辆很棒的车，我买过好几辆。公司把筹码押在人形机器人上。用你会喜欢的冰球比喻说，他在往冰球将要去的位置滑。</p>
+<p>传统软件靠一些知识产权，也很依赖合同锁定。AI改变软件用户界面后，合同锁定会弱化。Michael Dell已经做得像任何人一样好。Vercel的Guillermo Rauch也爱说，速度是护城河。这是硅谷现在信奉的东西，上市公司刚刚开始接受。</p>
+<p><strong>Bosa：</strong> 怎么区分赶速度和真正颠覆？今早制作团队说，Amazon也推出办公工具套件，我们笑它晚了几个月，甚至几年。Anthropic做这类事会带动整个市场；Amazon做，市场笑一笑就过去了。Amazon当然是很强的零售商和云厂商。你为什么更相信Elon停掉Cybertruck和Model S所下注的方向？</p>
+<p><strong>Richards：</strong> Elon只有一个，是样本量为一的例子。大上市公司想转向，但没有能带它到那里的团队。于是你看到有的公司花巨资引进团队。Zuckerberg为引入Scale团队付出大笔资金，就是想让公司在AI上换方向。其他大公司也许得承认，自己内部缺团队，想要的人正跑去Anthropic、OpenAI和其他公司。哪怕标的只有少量收入，也可能得花100亿、150亿或200亿美元，把公司带向另一个方向。</p>
+<p>上市公司很难押这样的注。你自己的股价只相当于五、六、七、八倍远期营收，却要按几百倍营收给标的出价。不过，敢下手、也聪明的CEO在做。Nikesh Arora最近为一个年轻团队付钱，正是看重他们有把公司带到新方向的人才。原字幕对标的名称与成立年限的识别存在不确定。</p>
+<p><strong>Bosa：</strong> 他做了很多收购，股票给了他支付手段，或许确实要靠合适的团队建护城河。Zuckerberg是创始人，又拥有控制权。那黄仁勋呢？他没有相同控制权，现在复任了。经过这几周，在业务和华盛顿两边都受审视，他还能像英伟达需要的那样保持领先吗？</p>
+<p><strong>Richards：</strong> 我不知道。你要知道的话告诉我。这倒解释了投资者为什么那么想让他回来。他有判断市场会走向哪里的直觉，也敢在产品创新上拍板。交给典型的上市公司管理团队，它很可能不会像他过去五年那样下赌注，把公司带到今天的位置。事态会怎么发展我不知道，这一周会很有意思。硅谷、Brad及其他投资人那么支持他回来，从股东利益看我认为回任是正确决定。道德和其他问题可以争论。</p>
+<p>私募市场也有这样的创始人，比如Sierra的Bret Taylor、Vercel的Guillermo。他们是精力旺盛的技术创始人，直觉上知道市场去哪，拿到很多钱追新市场。很多投资者押的是创始人判断冰球将滑向何处的能力，眼前这套商业模式只是其中一小部分。</p>
+<p><strong>Bosa：</strong> Arora是职业经理人，也能像创始人一样争取股东支持。最后问谷歌。我一直用Neon，今天用完了额度，头一次在常规计划之外买了更多点数。这算东山再起了吗？AI里的反转可能很短暂，而且谷歌不是创始人掌舵。</p>
+<p><strong>Richards：</strong> 谷歌创始人仍参与得很深，团队做得很好。股价已经从“解放日”附近的低点反弹，但估值仍低于过去十年的水平。这说明投资者至少现在不信它能兑现未来所说的事。我个人持有Alphabet多头，认为如果你相信AI的方向，谷歌、微软和亚马逊都是很好的股票，它们提供底层基础设施，这点被低估了。Amazon的零售业务很优秀，今天持有它一个很大的理由是相信AWS的前景。</p>
+<p>上市公司CEO一再说没有看到需求短缺，硅谷私企现在还是很难拿到算力。纽约做对冲基金的人给我打电话说听说算力价格在跌，我告诉他们，我们完全没看到。以后可能跌，眼下算力仍然短缺。我相信三家超大云商未来合同锁定的需求总共约1.5万亿美元，市场打了折扣。你若相信这些合约和它们未来的需求，股价看着偏低。你若不信，就会觉得股票太贵。</p>
+<p><strong>Bosa：</strong> 有没有第三条路？可以相信技术，但时间可能算错，而时间错了就可能是整个AI交易的软肋。</p>
+<p><strong>Richards：</strong> 这就是投资者和交易员的区别。我是投资者，持有的东西几乎都拿几年以上。对交易员，今年有很多从波动中赚钱的机会。以前大家觉得散户是笨钱，这几周他们稳定买入QQQ和持有大量AI公司的科技ETF，因为相信技术长期方向。</p>
+<p><strong>Bosa：</strong> Anthropic上市才十一天。按当时的盘面，它收在大约105、106美元。</p>
+<p><strong>Richards：</strong> 我们有立场，是Anthropic大股东，很高兴早期进了。现在大家把Anthropic当AI风向标。此前能看到芯片层、超大规模云厂商层，终于能直接看到需求层。Vercel、Fireworks、Baseten如果能在2027或2028年上市，投资人会有更多标的。眼下Anthropic是最直接的一个。</p>
+<p><strong>Bosa：</strong> 今天后面还请到了Databricks，也是一家好公司。</p>
+<p><strong>Richards：</strong> 我们也很幸运是它的股东。</p>
+<p><strong>Bosa：</strong> 多谢来节目，欢迎常来。</p>
+<p><strong>Richards：</strong> 谢谢，再次恭喜。</p>
+<h3>18:07｜Ernie Tedeschi：黑色星期五给代理购物的第一批数据</h3>
+<p><strong>Bosa：</strong> 今天也是网络星期一，网上在争代理式AI到底对商业有多大影响。Stripe新数据表明，黑五代理交易金额比前一周接近翻倍。Shopify说，经AI代理成交的销售额增加230%。但比的是哪个基数？这是第一年真的有购物代理。现在是趋势开始，还是采用依旧很少、很慢？Stripe首席经济学家Ernie Tedeschi来了。Ernie，能给些绝对量吗？我不太喜欢这种同比比较，去年其实没有代理购物。什么能说明人们在实际使用？</p>
+<p><strong>Ernie Tedeschi：</strong> 去年确实还没有这一块。过去一周金额翻了一倍，正如你说的。但按绝对规模，它在Stripe整体交易里还比较小。有两点让我们感到乐观。一个是近期增长非常快，过去一周就翻倍。另一个是用户会回来。第一次用代理购物的人里，56%又回来用它买第二单。对商家来说，这是很高的回头率。我们面向消费者的产品Link，代理业务基本才三个月，还很早。不过，增速和留存加起来，我们对接下来有信心。</p>
+<p><strong>Bosa：</strong> 我用了好几种个人代理，却还没有把钱包或银行账户接上。我猜给更多访问权限要先用一阵子才会放心。黑五这些购物来自已经绑好钱包、银行账户的人，还是活动说服别人去绑了？你们能看出来吗？</p>
+<p><strong>Tedeschi：</strong> 周五到周日的客户里，五人有两人，也就是40%，此前从没用过代理买东西。所以它既让人回来，也在引入新消费者。感恩节当天尤其有意思。平时电商会过一个普通工作日，然后才轮到黑五。对代理购物来说，那天是个正常周四，电子产品购物特别好，比往常更活跃。</p>
+<p>我猜那天大家围桌吃饭，已经设好代理的人在给家人演示。电子产品零售商在感恩节当天也给了一些折扣，数据里已经有这方面的迹象。</p>
+<p><strong>Bosa：</strong> 所以有社交影响？大家坐着说，看看Instinct或Muse替我买了什么。</p>
+<p><strong>Tedeschi：</strong> 有可能。我们以为感恩节的代理购物会较淡，结果，在真正进入黑五增长前，它就已经很强了。这只是我个人的猜测，部分原因是大家互相展示自己的代理。</p>
+<p><strong>Bosa：</strong> 我家餐桌上确实也有这种对话（笑）。再谈谈品牌。越来越多公司在研究代理购物，Sierra之前来节目时说在为黑五和网络星期一准备。购物的性质都变了，品牌需要做什么？如果你让代理去买东西，它通常会选最低价吗？它对你的喜好够了解，能为你在两个品牌之间选择吗？</p>
+<p><strong>Tedeschi：</strong> 这就是现在最难回答的问题。回到感恩节的例子，代理集中去那些黑五前就打折的电子产品店，初步暗示它们在寻找低价和最佳折扣。但代理也在进化，会越来越能兼顾低价与用户的具体偏好。这个过程会随产品演进。</p>
+<p>企业确实得弄懂如何与代理打交道。归根结底，它打通了消费者买到想买东西的一道障碍。增长快、复用率高，消费者似乎又喜欢这种体验，我觉得会有越来越多企业愿意纳入代理购物。</p>
+<p><strong>Bosa：</strong> 那些想抵制它的公司，最后会不会输？你说有黏性，代理买完还会再回来。企业应该早点接入吗？你听过最有力的反对理由是什么？</p>
+<p><strong>Tedeschi：</strong> 消费者还在一点点建立信任。就像你开头说的，要花时间才愿意把付款信息交给代理。九十年代电子商务刚出来时，人们第一次在网上买东西，也是慢慢适应的。他们要知道可以退货，知道数据不会被偷，知道这种付款方式安全。我们今天和代理可能走到了相似的位置。</p>
+<p>增速很快，客户也愿意让代理重复办同一类事。比如你用代理买过一次机票，下次也很可能再找它买机票。很多企业最终得想办法接住想用这种技术的消费者。</p>
+<p><strong>Bosa：</strong> 把信息给代理和给网站一样吗？网络攻击、代理乱做事、各种环节出错的风险，现在讨论得很多，我们也看到了一些例子。人们应该按早期网上购物的方式理解，还是得考虑AI自己可以行动这一点？</p>
+<p><strong>Tedeschi：</strong> 所有新技术都要在消费者与产品之间培养一定的信任，需要时间，这和以前一样。通常，你可以让代理提出一个购买就逐笔批准，也可以先设预算，由代理自己买，只要留在预算内。早期数据显示，消费者压倒性地选择逐笔批准提议的商品。这说明信任仍在建立。</p>
+<p><strong>Bosa：</strong> 在你走之前，有没有预测？很多人是这周头一次用，到圣诞节前几周会怎样？</p>
+<p><strong>Tedeschi：</strong> 这些都没有先例，误差范围很宽。我最想看的是明天的旅行星期二。今天网络星期一应该也不错。假期前，代理支出最大的类别是机票，原因很清楚，这是代理擅长优化的购买。最近零售已经变成第一。我很好奇旅行星期二以后，构成会不会回到机票居前的常态。</p>
+<p><strong>Bosa：</strong> 明天以后再问你。谢谢Stripe首席经济学家Ernie Tedeschi。稍作休息，回来请Databricks联合创始人。</p>
+<h3>32:08｜Mark Zandi的回报测算与企业采用</h3>
+<p><strong>Bosa：</strong> 欢迎回来。我常谈那个“不确定性锥”，像预测飓风，预测期越远，锥体就越宽。华尔街现在想弄清楚AI落在哪个位置。穆迪首席经济学家Mark Zandi的一项预测最近引起注意。他估算，到2030年，AI行业每年要产生近7,800亿美元营收，才能覆盖基建成本并给到投资者预期的回报。他估的实际营收却只有6,600亿美元，每年差1,200亿美元。</p>
+<p>Zandi给出几个原因。企业需要时间把AI整合进去，我们刚跟Jeff谈过。竞争压低价格。公司今天花数十亿美元买的芯片，也可能很快过时或价值缩水，于是又得花钱更新。在债务方面，他预计用于AI基建的债务到2030年会增至三倍以上，超过1万亿美元。</p>
+<p>Zandi也不见得看空AI。他预计十年后行业年营收能到1.4万亿美元。押技术和押正在建设它的公司，关键区别在时间。二十五年前互联网热潮就有过。</p>
+<p>商业模式还有另一个风险。前沿实验室今天谈放慢建新模型的速度，而Databricks的AI指数发现企业经常按成本和性能换模型。如果实验室暂缓发布，很难说客户会不会等。现在请到联合创始人Arsalan Tavakoli-Shiraji，谢谢你来。</p>
+<p><strong>Arsalan Tavakoli-Shiraji：</strong> 谢谢邀请，很高兴再次见面。</p>
+<p><strong>Bosa：</strong> 我看到指数显示，开源模型表现强。它们效率高，能力也快够用了。你的主要发现是什么？</p>
+<p><strong>Tavakoli-Shiraji：</strong> 我们很幸运，现在客户超过2万家，能从它们对AI的使用看到很多趋势。你已经提到了大的几个。首先，基本没有对模型的忠诚度，客户不断更换。原先有段时间很多人用Anthropic，OpenAI新的GPT-6模型出来又换过去，Opus 5.5出来又换了一次。我们看到大多数人已同时用多个模型和多套执行框架。只用一种的组织占比远低于30%，还在往下走。</p>
+<p>第二，开放模型在加速采用。此前在我们观察的token流量里占比不到7%，现在已达30%，还在增长。以前大家问怎样拿到最聪明、最强的模型，现在很多人还在想怎样让AI在实际工作里跑通。成本是大问题。写一封邮件不必每次用最先进的模型，大家会为当时的任务选效率最高的那个。</p>
+<p><strong>Bosa：</strong> 消费者代理崛起后，用户甚至不知道背后用了什么模型，还得由企业把整个流程跑起来。高效率模型确实合理。我们最近一直谈Gemini，尤其是Neon的反弹，OpenAI也给出了一些好数据。你们看到Gemini新模型的采用有外界说的那么强吗？</p>
+<p><strong>Tavakoli-Shiraji：</strong> Gemini有很强的模型，现在Neon和Carbon都出来了，但还很早。大家看到领先指标会兴奋，放到广大企业客户上看，他们不会一夜之间换新模型。我们听到一些不错的反馈，内部也试过。现在有许多能力强的前沿实验室，客户要的是能接入它们。这就是他们想用Unity Gateway的原因。他们不想研究每个模型怎么接、哪个才对，只问企业员工能不能都用上。</p>
+<p><strong>Bosa：</strong> 开发者尤其喜欢Neon，企业真的在意当下最热门的是谁？还是更相信你们或其他第三方替它们按任务选？</p>
+<p><strong>Tavakoli-Shiraji：</strong> 我们也在湾区。我开玩笑说，如果只看X，感觉人人都被AI说服，组织都改好了，全部靠代理在运行。一去和企业聊，他们离真正用起来还远得多。</p>
+<p>企业关心几个问题。第一，AI能不能理解企业自己的世界和上下文。企业使用与消费者不一样，得问结果是否准确，能不能把工作做好。第二，成本。CFO会问，token用量不断抬高、账单越来越大，我究竟买到了什么？这个问题已进了财报讨论。第三，是信任背后的控制。企业听过数据泄露，听过代理对自己做了什么说不实话。它们怎样能看清代理会不会做对，而不必全信模型供应商？最后，客户要有选择，不想被迫选定一位赢家。这些才是让AI进入生产的条件，也解释了为什么大多数公司仍处于采用的早期。</p>
+<p><strong>Bosa：</strong> 在硅谷常听到需求永无止境、会一直往上走。Databricks有很多硅谷外的客户，我想知道过去几周或几个月的采用情况。Dario和OpenAI今天的公开信都谈放慢前沿速度，因为模型越来越强，或许正在接近递归自我改进。企业会担心这事，会改变采用决策吗？</p>
+<p><strong>Tavakoli-Shiraji：</strong> 坦白讲，这离多数企业当前的关注太远。我跟企业聊天，提到递归自我改进的次数一只手能数完。去掉数字原生企业，一次也想不起来。这个问题本身当然重要，但他们眼前问的是怎么用起来。</p>
+<p>如果把AI采用分成五级。第一级基本没真正用，拿ChatGPT起草邮件也算不上。第二级是到处有人试，百花齐放，却没有多少价值。到第三级，公司着手改变现有流程。第四级，从零用AI构建新东西。第五级，解锁过去没有的能力。按这套五级量表，我聊过的企业里99%在前两级。对他们来说要紧的是怎么把AI跑起来。技术只是一部分，还有流程、人和组织转型，后面这些花的时间很长，难度也更高。大家问怎么落地，怎么产生价值，怎样保护企业自己的知识、避免它流到别处。</p>
+<p><strong>Bosa：</strong> 我觉得今天最大的事是这两封信，刚才却问起了Leopold的预测。科技圈以外的企业确实不关心递归自我改进。我换个问法。</p>
+<p><strong>Tavakoli-Shiraji：</strong> 我们关心那些乏味的事情。</p>
+<p><strong>Bosa：</strong> 你和Ali总是把话拉回现实。我想问的不只是效率和利润。AI开始给硅谷外的企业带来营收了吗？走出草拟邮件这一步之后，有没有更实质的采用，速度是在变快吗？</p>
+<p><strong>Tavakoli-Shiraji：</strong> 我认为有，但得直接解决真正的商业问题。比如组织让更多人用数据做判断。过去要找数据分析师做一个看板，现在能不能把这个能力给每个人？很多人知道Ozempic。诺和诺德把我们的Genie工具给员工，让他们即时检索临床数据。新员工可以直接问，哪些地方做出了结果，有哪些临床试验可参考。他们能迅速赶上工作进度，也有助于药物发现。</p>
+<p>还有公司做新应用，把AI能力提供给别人。比如Fox Sports，你看体育时可能想即时比较球员、了解场上形势，或查历史数据。以前要很多人才能提供这些功能。它用我们提供的新数据库Lakebase来驱动。好处确实存在。重点是找准要实现的商业结果，备好正确的数据，再给应用加护栏。这些实际用途已经有了很多。</p>
+<p><strong>Bosa：</strong> 客户没有对某个模型的忠诚度，模型开始变成同质商品，开放模型的采用又爆发式增长。前沿实验室的护城河在哪里？</p>
+<p><strong>Tavakoli-Shiraji：</strong> 你想让我惹麻烦了（笑）。前沿实验室做得很好，它们造的模型持续会很重要。不过，看生态就像看机器学习的经验，模型本身很重要，围绕它的所有东西也决定了能否成功，这一直是我们投资的地方。同时会出现越来越复杂的用途，其中有些会很看重模型的选择。我们今天在解决这些用途最先遇到的问题，底层基础设施要追上模型能力。</p>
+<p><strong>Bosa：</strong> 也就是先让那些足够好的模型派上用场。再问一个你大概不喜欢的问题。Anthropic和SpaceX都上市了。你们融到M轮了吗？有生之年能看到Databricks IPO吗？</p>
+<p><strong>Tavakoli-Shiraji：</strong> 当然会看到。坦率说……</p>
+<p><strong>Bosa：</strong> 我知道。每次都想也许哪天你会给不一样的答案。</p>
+<p><strong>Tavakoli-Shiraji：</strong> 不是今天（笑）。我们会上市，现在不急。世界变化太快，我们主要想的是怎样跟上速度，给客户创造价值。这仍然是当前重点。</p>
+<p><strong>Bosa：</strong> 这个答案早准备好了，我接受。下次再问你。你们对企业怎么用AI有独特的观察视角，感谢来节目。</p>
+<p><strong>Tavakoli-Shiraji：</strong> 谢谢邀请。</p>
+<h3>46:46｜Tomasz Tunguz：GPU租价与token价格为何背离</h3>
+<p><strong>Bosa：</strong> 继续看AI公司运行模型的成本、与客户愿意为模型付费的价格之间不断扩大的缺口。今天这张图由Silicon Data赞助。Axios用Ramp和Silicon Data的数据画了今年AI价格的变化。蓝线、紫线是前沿模型token价格，分别跌逾40%和50%。与此同时，GPU租赁成本一路上涨。</p>
+<p>跟踪这些数字的投资人Tomasz Tunguz最近问，AI会不会变成越来越便宜的商品，还是会继续复合增长？Tomasz，谢谢你。我今年特别喜欢聊GPU期货，有些人都听够了（笑）。本来以为是折旧资产，价格却在涨。眼下发生了什么？这其中也有争议，对吗？</p>
+<p><strong>Tomasz Tunguz：</strong> 有很多争议。最初我们担心GPU老化后表现不好。</p>
+<p><strong>Bosa：</strong> Tomasz，检查一下静音？</p>
+<p><strong>Tunguz：</strong> 我这边没静音，听得到吗？</p>
+<p><strong>Bosa：</strong> 是我这边。现在听到了，请继续。</p>
+<p><strong>Tunguz：</strong> 最初看谷歌和其他公司把GPU按五年折旧，考虑到每年约15%的GPU故障，我们以为旧卡以后拿不到好价钱。结果供需严重失衡，所有这些GPU都有需求，租价就一路涨。周末听到不少传闻，说某些出口禁令终于落实后，价格开始降了。至于今年的走势，我看租价是往上的，可以用Anthropic披露的数字作为一个参照。这两个数字分别是每GPU小时约5美元和约13美元，后者已不止翻倍。节目没有在此交代这两笔报价的芯片和合同口径。</p>
+<p><strong>Bosa：</strong> Anthropic为什么愿意按现货价买？OpenAI过去尽可能多拿算力，Anthropic比较保守。Dario在IPO当天，或此前几天跟Jamie Dimon一起时，说他们愿意在现货市场买。如果价格一直涨，他看到什么是我们没看到的？还是认为以后会跌？什么会让它跌？</p>
+<p><strong>Tunguz：</strong> 市场波动很大。退一步说，为什么我不事先买下很多GPU？一个理由是，价格可能会跌。任何达到一定规模、资本密集的建设，都可能走向供应过剩，没人能预测是哪天。保留弹性是合理的。第二个理由是算法和硬件进步。每瓦能提供的智能翻倍，Blackwell每GPU小时能出两倍token。Microsoft说自己能做到每GPU小时多出90% token。硬件和软件都有贡献。</p>
+<p>第三个理由是华尔街。你得向市场讲一个有说服力的财务故事，也不想背上大量负债。看看谷歌与亚马逊对资本开支不同的融资方式，还有微软。有些公司将建设控制在经营现金流能承担的范围内，谷歌等则为继续建数据中心而举债。</p>
+<p><strong>Bosa：</strong> 在旧金山的AI交易里，过剩几乎成了禁词。有人相信供给永远受限、需求一直飙升。如果真出现过剩，对AI交易算利空吗？</p>
+<p><strong>Tunguz：</strong> 我倒担心美国在2028到2029年间没有足够的GPU。</p>
+<p><strong>Bosa：</strong> 那价钱为何可能跌？可以预见的未来，我们不都会把每块GPU的能力榨干吗？</p>
+<p><strong>Tunguz：</strong> 大家确实会尽用GPU。Satya在Ignite也说本地GPU会很重要。我觉得需求很强，美国又没有建够有机会建设的数据中心。2027年，我希望出现一个很好的消费者应用，也许是新闻产品，也许是Instinct，让更多人看到AI的影响。我们现在看到的主要是企业采用，刚才也听到了企业还很早。消费者就更早了。等人人每天都用AI，觉得离开它不行，到时世界上的算力不够用。</p>
+<p><strong>Bosa：</strong> 你现在怎么看竞争？英伟达保有份额，也有新的参与者进来。Anthropic同时用亚马逊Trainium和谷歌TPU。对这项交易、对我们跟踪的GPU价格有什么影响？</p>
+<p><strong>Tunguz：</strong> 我的估算是，英伟达占2026年GPU销量或销售额口径上的约67%，原话没有细分。新架构可能使这个比例在2027年降到50%到55%。亚马逊Trainium有意思，它们专做推理的芯片因为效率高，可能更值得关注。我们看到谷歌芯片的效率高约40%到80%，OpenAI与Broadcom推出的芯片也在这一区间。如果你是数据中心运营方，同一资产能多带来40%到80%的收入，可能会积极转向。英伟达长期做图形芯片，新进来的是定制推理芯片。现在是双方相互赶超的阶段。</p>
+<p><strong>Bosa：</strong> 最后很快问一句。你读了周末那封Situational Awareness的信吗？你信不信英伟达和其他芯片商会遇到很大压力，因为AI会自己解决过去依赖它们的一部分工作？</p>
+<p><strong>Tunguz：</strong> 看了。Anthropic在申报材料里论证、或者至少列出一个数据点，说三天内重建了部分CUDA相关能力，减弱了原有优势。</p>
+<p><strong>Bosa：</strong> 对，三天。</p>
+<p><strong>Tunguz：</strong> 这确实会削弱护城河，我认为它仍然重要，但也更容易看到竞争会增加。我不接受信里那个最终只剩一家公司主导的看法。2027年最重要的趋势很可能是企业想控制自己使用的AI，安全AI和维护这些系统所消耗的token也是重要方向。现实中，每家大型企业都希望向多个供应商采购。</p>
+<p><strong>Bosa：</strong> 谢谢Tomasz，希望很快再请你来。</p>
+<p><strong>Tunguz：</strong> 我的荣幸，谢谢。</p>
+<p><strong>Bosa：</strong> 也谢谢各位收看。我们明天回来继续。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
