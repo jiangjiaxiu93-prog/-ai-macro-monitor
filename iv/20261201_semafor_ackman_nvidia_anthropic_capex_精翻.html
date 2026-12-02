@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bill Ackman谈英伟达董事会、Anthropic估值与长期资本（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=42340cd8bdda"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=42340cd8bdda" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-02<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Bill Ackman谈英伟达董事会、Anthropic估值与长期资本（全文精翻）</h2>
+<div class="metaline">Semafor · Compound Interest · Bill Ackman，Pershing Square创始人；Liz Hoffman、Rohan Goswami主持 · 50分38秒 · 2026-12-01 · <a href="https://www.youtube.com/watch?v=p_HCDzpxzUI" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Bill Ackman；Pershing Square；英伟达；公司治理；Anthropic；AI资本开支；Alphabet；Meta；Howard Hughes</p>
+<ul><li>Ackman说英伟达董事会的能力需要随公司成长。他以Alphabet和Meta为例，说明如何把AI资本开支放到潜在市场和现有盈利里衡量。</li><li>他认为Anthropic可能因掌握客户工作上下文而具有黏性，但公司的估值、竞争格局与创始人控制权仍难评估。他也谈了把Howard Hughes做成长期持有平台的设想。</li></ul>
+<h3>开场：Ackman最赚钱的几笔交易</h3>
+<p><strong>主持人：</strong> 你想过竞选公职吗？你发帖的样子挺像有意竞选的人。</p>
+<p><strong>Bill Ackman：</strong> 我发帖并不是想参选，不过人生里我会给自己保留所有选择。</p>
+<p><strong>Liz Hoffman：</strong> 欢迎回到Semafor Business的《Compound Interest》。我是Semafor商业与金融编辑Liz Hoffman，和我搭档的还是同事Rohan Goswami。你好，Rohan。</p>
+<p><strong>Rohan Goswami：</strong> 你好，Liz。我们到了硅谷，换地方了，挺兴奋的。</p>
+<p><strong>Hoffman：</strong> 换了地方，也换了时区。我们在硅谷中心一栋改造过的平房里。</p>
+<p><strong>Goswami：</strong> 这个房间发生过不少事。</p>
+<p><strong>Hoffman：</strong> 今天的客人是个华尔街人，倒也很合适。</p>
+<p><strong>Goswami：</strong> 一个典型的华尔街人。</p>
+<p><strong>Hoffman：</strong> 今天请来Bill Ackman，金融界很有个性的人物。他的职业生涯很长，早年做积极主义投资，常跟董事会较劲。到中年以后，我觉得他多少温和了一点。</p>
+<p><strong>Goswami：</strong> 我可想不出什么时候能用“温和”形容Bill Ackman。</p>
+<p><strong>Hoffman：</strong> 至少他后来开始在X上发泄，成了爱发帖的活跃用户。在网上看这两个圈子的文化碰到一起挺有意思，他们一度在政治立场上也有交集，至少上上个星期二之前还有。同时，你能看见他怎么通过Pershing Square重新琢磨投资这门生意。原本只是相当常见的一家对冲基金，他现在有很多想法，想重做募资和投资的方式。</p>
+<p><strong>Goswami：</strong> 我们俩跟踪Bill的时间和原因不同。我主要因为他过去做股东积极主义，他常会告诉你自己已经不干了。你比较喜欢金融圈这些疯狂的人物和纽约人。我刚来Semafor时，你有句话说Bill，我一直觉得特别好笑。你跟大家说说。</p>
+<p><strong>Hoffman：</strong> 大意是，他最聪明的点子，往往是他最糟的投资。他当然很聪明，有时候会聪明过头。他设计了一整套挺复杂的SPAC方案，没做成。还想用维旺迪和环球音乐做一笔大交易，把业务拆开，也没成。</p>
+<p><strong>Goswami：</strong> 他总有这些复杂的计划。</p>
+<p><strong>Hoffman：</strong> 他出了名会选股，但过去几笔最大的收益，来自特别简单的判断。2007年，他说信用市场有问题，找到了最脆弱的一环，也就是Ambac这样的单线债券保险商，大赚了一笔。2020年，他又说情况非常糟，做空一篮子很普通的债券，大赚一笔。</p>
+<p><strong>Goswami：</strong> 我替你的出版社提一句。这些事写在你的书《Crash Landing》里。</p>
+<p><strong>Hoffman：</strong> 他是书里反复出现的人物。疫情开始和结束时，他两个方向都看对了。疫情之初，他判断事情会很糟。疫情快结束时，他做了学过基础经济学的人会想到的一件事，判断通胀就要来了，对利率下注，又大赚了一笔。</p>
+<p><strong>Goswami：</strong> 你讲得好像很容易，同时踩准顶部和底部其实很少见。</p>
+<p><strong>Hoffman：</strong> 这应该写成《哈佛商业评论》的案例。得问他现在和哈佛握手言和了没有，他当时和哈佛有过一场大的争执。</p>
+<p><strong>Goswami：</strong> 他从股东积极主义者变成特别活跃的政治活动人士。10月7日之后，一些大学发生了那些事，他对哈佛展开了猛烈批评。他做过好投资，也很关心地方政治。他是纽约人，我们俩也是。他大力资助了反对Mamdani的竞选活动，一直公开批评市长。我倒觉得这位市长目前干得还可以。</p>
+<p><strong>Hoffman：</strong> 我也这么觉得。即使是Mamdani的批评者，我是说Bill和不少金融界的人对他很警惕，大概也会说他干得不错。主要是他没做太多竞选时说的事。他在开公共杂货店，其他动作不太多，并且把垃圾清运做好了。听听Bill怎么看，我也很期待。</p>
+<p><strong>Goswami：</strong> 他的新研究机构在纽约下了很大的注，我们也会和他聊到。进入正题吧。</p>
+<h3>黄仁勋、股东权利和英伟达董事会</h3>
+<p><strong>主持人：</strong> Bill，谢谢你来。</p>
+<p><strong>Ackman：</strong> 当然。</p>
+<p><strong>主持人：</strong> 我们现在在硅谷。本周的大新闻显然是黄仁勋和英伟达的事。你是最早出来为他辩护的人之一，为什么？</p>
+<p><strong>Ackman：</strong> 我喜欢他。我也很坚持在被证明有罪前，应当推定无罪。媒体有时事实还没弄清就先定罪了。他也帮助过我和我的孩子，对这样的人得关照。他为这个国家、AI和经济做了很了不起的事。</p>
+<p><strong>主持人：</strong> 媒体有时的确仓促下判断，但这件事里，他自己承认了一段婚外情。</p>
+<p><strong>Ackman：</strong> 是，我也肯定他承认这件事。他面对这件事很坦率，直截了当地承担责任。</p>
+<p><strong>主持人：</strong> 你过去做股东积极主义，现在不做了。假如一家公司的管理层，有人和员工发生过关系，至少我们知道一位，还被指和一位据称与中国情报部门有关系的客户发生过关系。换你作为投资人遇到，难道不会要求严肃追究？</p>
+<p><strong>Ackman：</strong> 我会在弄清所有事实之后才下结论。现在还有很多事实不知道。David Sacks在这场会议上讲得挺好，他的意思是先把事实搞清楚。如果事实是一段婚外情，和管理层或黄仁勋曾试图绕开正常渠道把GPU卖到中国，是两回事。我觉得后一个说法不太可信。</p>
+<p>这家公司产品特别紧俏，美国需求极大。黄仁勋自己也说他是爱国者。GPU腾出来，在美国卖，毛利率很高，运输成本还更低。既然有这样的需求，为什么还要找不合法的中国销路？如果产品没什么人买，非得到中国找销路，那还有可能。这里说不通。</p>
+<p><strong>主持人：</strong> 往大一点说，很多支持他的人呼吁让股东直接行使更多权力。现在我们的公司治理更像代议制，股东选出替他们作决定的人。投资人对日常经营的直接控制够不够？你从业以来，这条界线怎么变过？</p>
+<p><strong>Ackman：</strong> 以前不论首席执行官持股多少，公司都是他控制。他挑董事，董事是他的朋友，安于现状。很多薄弱的董事会，带来了一段表现欠佳的时期。后来Michael Milken来了，他让创业者用高收益债融资，把表现差的公司买下来，股东重新有了权力。然后Marty Lipton发明了毒丸计划，这项防御又把权力交还给安于现状的首席执行官。此后股东积极主义重新建立了平衡，我看这个平衡能长久，现在也运行得不错。董事会应当治理公司，不必事事听命于股东非常短期的要求，但如果工作没做好，股东应能在每年的投票中把董事换掉。这个制度我觉得挺好。</p>
+<p><strong>主持人：</strong> 你讲的是弱董事会和差业绩。英伟达的董事会客观来看挺弱，业绩却非常出色。三个人从公司1993年创立就在董事会，没有在任的大公司首席执行官。你怎么看这样一个董事会？</p>
+<p><strong>另一位主持人：</strong> 也没有独立董事长，董事换得也少。</p>
+<p><strong>Ackman：</strong> 有些首席执行官想要一个弱董事会，以为这对自己有利。我觉得恰恰是个错误，这次的事就是个好例子。危机来了，你需要一个有经验、有能力、能决断的董事会。眼下这个董事会像被车灯照住，站在那里不知道怎么办。我不认识这些人，但看起来，这个董事会跟这么大规模的公司不匹配。公司长大了，董事会没跟着长大。</p>
+<h3>他为什么在X上发帖</h3>
+<p><strong>主持人：</strong> 你为什么那么爱发帖？</p>
+<p><strong>Ackman：</strong> 我发的帖比较引人注意。没发那么多。</p>
+<p><strong>主持人：</strong> 引人注意。你发帖是为了满足什么？</p>
+<p><strong>Ackman：</strong> 我不知道。表达自由吧。回头翻高中毕业纪念册，一位好朋友给我的留言是，“嘴巴闭着，就不会把自己的脚塞进去。”我一直爱表达自己的看法。他的意思大概是，我偶尔会说错话、自讨没趣，少讲一点也许有好处。现在看来这个习惯一直跟着我。我还得过一个“最能说”的称号。</p>
+<p><strong>主持人：</strong> “最能说”？</p>
+<p><strong>Ackman：</strong> 对。我母亲的年鉴写的是“以她安静的方式”。后来她成了活动人士。真事。她发起一场运动，组织基层团体，把它做了起来。</p>
+<p><strong>主持人：</strong> 你做的是一种积极主义，但她做的是实打实的政治行动。</p>
+<p><strong>Ackman：</strong> 对。她争取到七亿美元拨款，重修通往家乡的铁路系统。</p>
+<p><strong>主持人：</strong> 在哪儿？</p>
+<p><strong>Ackman：</strong> 纽约州查帕夸。母亲参与的是上哈莱姆线通勤者委员会。</p>
+<p><strong>主持人：</strong> 现在大家还在受益。</p>
+<p><strong>Ackman：</strong> 的确。</p>
+<p><strong>主持人：</strong> 有一种看法，我得说这是我的看法。</p>
+<p><strong>Ackman：</strong> 有意思，有一种看法，而这个人就是你。</p>
+<p><strong>主持人：</strong> 我是想说清楚归属。特别是亿万富翁在推特上可能形成一个回音室。比如中期选举出了这样的结果，他们非常惊讶，才发现有些自己相信的事，并在网上一片附和里说服自己很多人也相信，其实并不受欢迎。</p>
+<p><strong>Ackman：</strong> 我的上网环境可没有那么多附和。</p>
+<p><strong>主持人：</strong> 网上很多人骂你。</p>
+<p><strong>Ackman：</strong> 对。我发一条，有人同意，有人不同意。我用X，现在该叫X了，来了解其他观点。会用X的人，也会去关注跟自己意见不同的人。</p>
+<p><strong>主持人：</strong> 你会专门找他们吗？</p>
+<p><strong>Ackman：</strong> 当然。</p>
+<p><strong>主持人：</strong> X有没有改变过你对哪件事的看法？</p>
+<p><strong>Ackman：</strong> 我会找和我意见不同、我又觉得他们聪明的人，可能这样已经排除了一大批人。</p>
+<p><strong>主持人：</strong> 听起来你心里有具体的人，谁？</p>
+<p><strong>Ackman：</strong> 不是某几个特定的人，很多不同议题我都喜欢看反方意见。我向Elon提过一个主意，也许不该只在推特上说，下次可以直接跟他说。平台应该有一个按钮，按一下，就能看到针对你刚读完那条观点的最好反驳，表达最清楚、最受认可的反驳。</p>
+<p><strong>主持人：</strong> 那你该多看看Semafor。我们有个栏目叫《Room for Disagreement》，专门找和我们意见不同的人。</p>
+<p><strong>Ackman：</strong> 挺好。这场会也办得挺好，我也许会发条帖。其实已经发了。</p>
+<p><strong>主持人：</strong> 你发了？</p>
+<p><strong>Ackman：</strong> 你们看过我发的那个吗？走在附近，路面上写着“Jensen”。其实看着像是施工留下的。还有个箭头，写着“400 m USA”。我也不知道到底什么意思。</p>
+<p><strong>主持人：</strong> 我看像在标燃气管线，但上面写着“Jensen US”，我们会把它弄清楚。你有那么多关注者，会有人看懂，告诉我们什么意思。</p>
+<p><strong>Ackman：</strong> 挺酷的，我当时觉得真是赶巧。推特还真有用。</p>
+<p><strong>主持人：</strong> 确实。中期选举结果让你意外吗？</p>
+<p><strong>Ackman：</strong> 我没想到赢那么多。结果本身倒没有让我震惊。</p>
+<p><strong>主持人：</strong> Alex Karp几天前受访，说自己一直是民主党人。你朋友Anthony Scaramucci前几天跟我说，这些人都会开始给民主党开支票，你想不到他们会转得多快。你同意吗？</p>
+<p><strong>Ackman：</strong> 我不能替Alex说话，我喜欢他。有些人支持政客纯粹是为了扩大自己的商业利益，也许会出现你说的事。但我觉得Alex Karp很有原则，我不知道他会不会去支持一个自己并不认同的人。</p>
+<p><strong>主持人：</strong> 你的政治立场似乎在10月7日发生过很明确的变化。你在X上把观点公开得很清楚。我好奇，这对你管理的Pershing Square业务有利、有害，还是别的结果？</p>
+<p><strong>Ackman：</strong> Pershing业绩很好。一定要说的话，我愿意就重要议题分享观点，对公司还有帮助。我觉得挺有用。</p>
+<p><strong>主持人：</strong> 在你还没这么经常上推特发声时，你觉得从有限合伙人那里募资难吗？我一直觉得你很擅长募资。</p>
+<p><strong>Ackman：</strong> 我是很擅长，不过差不多十年前我们就不再一直募资了。我们采用有点像现代版伯克希尔的方式，资本留在公开上市的实体里。我们有个叫Pershing Square USA的上市公司。投资者直接买股票，资本留在公司。设立它当然得先募一笔钱。设立之后，你就有了可以持续增长的永久资本。</p>
+<h3>Alphabet、微软与Meta的AI投资</h3>
+<p><strong>主持人：</strong> 聊聊AI交易。我们就在硅谷。按公开披露，你管理的资产约有10%在Meta。你去年又减持了很大一笔谷歌。为什么？</p>
+<p><strong>Ackman：</strong> 我很尊重谷歌和它的管理层。当初OpenAI发布ChatGPT，谷歌自己那款产品推出得不顺，外界觉得谷歌落后很多，股价跌到约15倍市盈率。我们的判断是，它可能和OpenAI差不多，甚至可能还领先，所以这个买点比较容易判断。</p>
+<p>过了三年半，按当时股价，我们估算向前看的回报降到了略高于10%的水平，大概10%、11%、12%。我们可以买微软，按我们算的，未来回报在25%左右。于是卖出谷歌，换成微软。</p>
+<p><strong>主持人：</strong> 你刚提到伯克希尔。你卖谷歌的时候，他们在买。</p>
+<p><strong>Ackman：</strong> 我们先卖的。后来他们买，付的价格基本就是我们卖出的价格。</p>
+<p><strong>主持人：</strong> 在你之后，也可能买了你们卖的部分。你那么推崇伯克希尔，看到他们买，你会紧张吗？</p>
+<p><strong>Ackman：</strong> 不会。一个聪明的人做了相反的事，我不会因此紧张。当然，要是他们在做空我们持有的东西，那听起来是另一回事。大家的看法和目标不同，这很正常。你得把自己的功课做足。</p>
+<p><strong>主持人：</strong> Meta在AI竞赛里有些不一样。微软和谷歌有庞大的第三方云业务支持这些开支，Meta没有。它能靠AI把广告卖得更好，也完全可以和Salesforce一样做大型模型实验室的客户。为什么它自己有机会赢？</p>
+<p><strong>Ackman：</strong> 大概有15亿人用Meta的产品，现在可能更多。它的分发渠道很好。推出Muse，一下子就有1000万用户，用的时间非常短。它大概有全球最好的分发平台之一。它也擅长发明和设计产品。AI还有一个可以验证的内部用途。除了给第三方卖算力这门生意，Meta可以自己用，获得很高回报。下行风险是买了过多的算力。不过在我看来，算力需求还没到无限，但在往那个方向走。</p>
+<p><strong>主持人：</strong> 我用Muse，也很喜欢。但他们推出Threads的时候，首日大约也有一百万人注册，后来也没变成一门生意。我怀疑谷歌也会推自己的Muse，而且和现有产品的衔接可能好得多。</p>
+<p><strong>Ackman：</strong> 按我们当初买Meta的价格，这些机会都是白送的。事情如果成了，就是没花钱拿到的额外选择权。</p>
+<p><strong>主持人：</strong> 现在看到这么大的AI资本开支，Meta或者投资组合里任何一家AI公司，有没有一个数字，大到会让你觉得管理层已经失去分寸，你得退出？</p>
+<p><strong>Ackman：</strong> 跟潜在的生意机会比，我觉得这些数字很小。想想今天有多少公司在实质性地用AI，又有多少公司把相当一部分费用或收入支出在AI上。这样做的公司很少，除了部分新成立的基础模型公司和初创企业。总体上，标普500成分股还没有在AI上投入过有分量的金额。</p>
+<p><strong>主持人：</strong> 是。</p>
+<p><strong>Ackman：</strong> 他们会投。就说我们这么一家小公司，我在会计团队那里待了会儿，问他们AI怎么用。他们给我演示了。他们很喜欢Claude，觉得它提高了生产率、工作体验和准确性。那只是个很小的会计组。法务团队在用Legora。大家才开始了解AI能带来多少生产率提升和其他好处。现在还非常早，但算力需求已经这么大了，接下来还会增长。</p>
+<p><strong>主持人：</strong> 最近出现了一批目标很明确的收购机构。优秀的运营者或者投资人，把遇困的公司买下来，Bumble等公司所在的一些新交易受到关注〔另有公司名在字幕中不清〕。这些机构承诺或试图用AI改造停滞的企业，你怎么看？有可能自己做吗？</p>
+<p><strong>Ackman：</strong> 我觉得说得通，可能是个很好的机会。原来的公司如果不是围绕AI建立的，用AI重新设计业务要更难。懂AI的人来做会容易些。所以这里可能有价差，市场是按照这家公司业务可能走下坡路来估值的，改造后可能不同。Bending Spoons的人在买一些历史很久的企业，据我看，他们砍掉了大部分成本，再优化业务。你能看到Josh Kushner也在相当大的规模上做这类事。</p>
+<p><strong>主持人：</strong> Bending Spoons这种模式有点冷酷，就是让业务贡献现金。</p>
+<p><strong>Ackman：</strong> 也像是在做一场长期经营。我觉得创始人很了不起。我们没投，是因为有些例子让我们担心。他们大幅降了成本，这本身没问题，但产品没见到实质改善，价格却涨了很多。我对这一点有些担心，也不清楚他们投资组合里有多少公司是这样。不过团队很出色，那位创始人给我留下很深的印象。只对这个人下注的话，我会买股票。</p>
+<p><strong>主持人：</strong> 你自己有可能通过Pershing Square做这种事吗？</p>
+<p><strong>Ackman：</strong> 有可能。我们喜欢让擅长的人去做具体的工作，这样我们的能力才有杠杆。有人提出这样一个方案，我们可能会投资。</p>
+<p><strong>主持人：</strong> 但你说过一条投资原则，对二十年后无法估值的生意要避开。现在还有哪门生意能估到二十年后吗？</p>
+<p><strong>Ackman：</strong> 有一些。其实理解第二十年没理解第一到第五年那么重要，但你得对它十年、二十年后的样子有点判断。假如你觉得它会消失，别人却在按一个倍数买它。当你付到20倍，如果二十年后它就不在了，就很难持有。除非它会增长非常多，而且你能在它归零前拿出大量现金。</p>
+<h3>Meta的表决权与Anthropic的投资门槛</h3>
+<p><strong>主持人：</strong> 我们节目里其实坐着三个公司治理迷，这阵容有点特别。Liz前几天拿了个好独家，说Meta要发行一类新的无投票权股票。过去几年AI把事情搅乱了，积极主义投资人也安静了些。可我想，这种事十年前一定会让你受不了。</p>
+<p><strong>Ackman：</strong> 不会。Meta现在实质上是受控公司。Mark只是在说，他不想放弃控制权。他留下来符合公司的最佳利益。我觉得他做得不错。公司业绩差的时候，你不希望有个控制股东。但公司长期业绩出色，只要主要创始人退下来时控制权随之消失，我就放心多了。要是下一代没有业绩记录就接过控制权，我会担心。</p>
+<p><strong>主持人：</strong> 和你十年、十二年前还活跃时比，我觉得有个区别。以前你能看到公司慢慢走下坡路，看到指标和接下来会发生的事。你这类投资人会说，把表面拨开看，实情没那么好。现在一下子就能逆转，一个季度、一份数据，真能决定企业成败。</p>
+<p><strong>Ackman：</strong> 我不确定单个季度能决定成败。AI带来的冲击规模前所未有，但市场对一个季度业绩的反应，的确比过去激烈得多、波动大得多。我觉得原因在于市场结构变了。流通盘越来越多被指数基金持有，交易则越来越多由做单日期权的散户或者量化策略推动。市场因此大幅波动，也给长期投资者创造机会。股价跌本身说明不了那么多。微软就有过很大的变动，Netflix下跌过60%。我们有可能看对，也有可能看错。我觉得自己看对了，之后就知道了。</p>
+<p><strong>主持人：</strong> 你们持有Netflix的时间没那么久。</p>
+<p><strong>Ackman：</strong> 对，我们做过一笔非常短的交易。</p>
+<p><strong>主持人：</strong> 你们马上就出来了。</p>
+<p><strong>Ackman：</strong> 亏了钱，实实在在亏了。后来又有机会在它比高点低50%到60%的地方买回来。</p>
+<p><strong>主持人：</strong> 道理我明白。我们也经常说，市场反应太激烈了。更大一点说，眼下Meta一切都好，Mark的决定也出色。可大概五年前做Reality Labs时，有一段时间大家可不觉得他在做好决定。</p>
+<p><strong>Ackman：</strong> Reality Labs砸了很多钱。我看了新眼镜的演示，非常厉害。</p>
+<p><strong>主持人：</strong> 确实很厉害。但那时人们也会问，他到底在干什么？TCI还有其他一些人进来了，我都不确定是否每件事都公开过。那时确实有积极主义投资人公开写信，也有人私下写信，推动Mark换个做法。他后来也改了。今天似乎不光是Meta，整个标普500的股东权利都在系统性被削弱。你同意吗？担心吗？</p>
+<p><strong>Ackman：</strong> 这值得担心。公司由巴菲特控制，你就不担心。我对Greg Abel本人没有意见，但在他证明自己之前，你不会把巴菲特那种控制权也给他。我也不希望股东事实上没有投票权。要是出现几次大事故，控制股东把事情弄糟，其他股东因为无法左右他的决定而无计可施，就会有反弹。</p>
+<p><strong>主持人：</strong> 考虑到Anthropic也是一家受控制的公司，你愿意在IPO时买入吗？</p>
+<p><strong>Ackman：</strong> Pershing的团队研究过它，但对我们来说很难。我不想显得老派。我觉得它大概能做成，上市后股价可能会表现不错。但今天就说，我们放心把10%的资本投进Anthropic吗？这事太难了。我们在跟踪它，我觉得它目前占上风。</p>
+<p>你去问我的会计团队，就像我刚才讲的，他们喜欢和Claude一起工作，因为Claude现在已经了解他们了。他们形容，这像有一个已经很了解你的初级会计，不断在替你做事。这种锁定效应可能对Anthropic有利。</p>
+<p><strong>主持人：</strong> 回到创始人控制权。据我理解，七位联合创始人都在一个有限责任公司里，这个实体持有一股黄金股。一旦业务开始出问题，我想不出普通股东怎么才能让声音被听见。七个人共同就这一股投票，真要遇上业务失控，会很麻烦。</p>
+<p><strong>Ackman：</strong> 也许由七个人而不是一个人来控制，对你更好。七个人集体行动的结果也许更好，我不知道。至少能降低一部分控制风险。只有一个人，而这个人变得极不理性，就麻烦了。这里有好几个人。</p>
+<p><strong>主持人：</strong> 但人也很多。</p>
+<p><strong>Ackman：</strong> 他们得把事情商量出来，制度迫使他们这么做。要投资这家公司，这项安排肯定要先弄懂。</p>
+<h3>什么样的AI分歧值得发起股东行动</h3>
+<p><strong>主持人：</strong> 你又把积极主义投资人的帽子戴上了。</p>
+<p><strong>Ackman：</strong> 我摘下来过。</p>
+<p><strong>主持人：</strong> 随时还能戴回去。有没有可能认认真真再做一笔？什么会把你推回去？</p>
+<p><strong>Ackman：</strong> 我们一直会和持股公司积极沟通。过去我们得打电话给《华尔街日报》，也就是你以前那帮同事，去把主张讲出来，有时还得租个会场。现在也许是我年纪大了，和大多数CEO年纪差不多。我认识他们，他们也认识我或Pershing。我们不用上会议台专门演讲。有很强的意见，会坐下来直接和管理层谈，但我想不必再发起代理权争夺了。我觉得再也用不上。</p>
+<p><strong>主持人：</strong> 现在做这事的人也不多了，这个领域少了很多剑拔弩张。</p>
+<p><strong>Ackman：</strong> 和解更多了。代理权争夺让管理层、董事会、积极主义投资者都付出很大代价，也会分散注意力。能私下解决，自然好得多。</p>
+<p><strong>主持人：</strong> 积极主义投资人的工作，是给公司带来一个比现任管理层更好的想法，或者他们没想到的想法。</p>
+<p><strong>Ackman：</strong> 如果真有比管理层更好的主意，应该分享。管理层不愿做，就把它交给股东表决。我觉得这是一套挺好的程序，有民主成分。</p>
+<p><strong>主持人：</strong> 公司的战略方向有更多人参加，结果也许会更好。我们今天说的每家公司，上方都悬着AI这个大问题。我还没见过有哪次股东活动是以“我认为你们该这么用AI、它能这样改变公司”为主轴的。</p>
+<p><strong>Ackman：</strong> 这个说法太宽泛，拿给股东表决也不够具体。坦率说，每个CEO和每家公司都想弄清AI怎么改善自己的生意。股东或任何人要是有更好的办法，公司就会听。我不觉得这适合发起代理权争夺。美国每个CEO都在想怎么在生意里用AI。有更好的用法，他们会采用，犯不上因此搞股东运动。</p>
+<p>积极主义投资人处理的是公司治理出了问题，CEO选错了，公司做了或快要做一笔糟糕的收购，或者资本配置要出错。有项新技术、公司没用好，在我看来还不是这类问题。当然，我已经快十年没做这类投资了，你们该请一位现在还在做的人来。</p>
+<p><strong>主持人：</strong> 我们休息一下，马上回来。</p>
+<h3>并购窗口、中期选举和是否参选</h3>
+<p><strong>主持人：</strong> 再聊一下企业眼下所处的环境，然后再谈你手头的其他事。对上市公司CEO来说，从监管角度看，这是段非常好的日子，至少中期选举前是这样。公司可以买卖资产，SEC基本不加干预，监管机构也一直很友善。你觉得这个时代结束了吗？</p>
+<p><strong>Ackman：</strong> 很多事都会回到常态。有段时间，并购基本停了。后来又有一段相对开放的时期，虽然那段时间资本成本明显上升。想做交易的话，现在是个窗口。Elizabeth Warren再度掌权之后会有什么变化？有可能变成对企业不太友好的环境。希望民主党这次赢得席位很多，掌权的是更温和的民主党人，极端派的影响小一些。甚至Alexandria Ocasio-Cortez也在说，第一代“觉醒”政治太离谱。</p>
+<p><strong>主持人：</strong> 这确实很有意思。</p>
+<p><strong>Ackman：</strong> 她在变温和。</p>
+<p><strong>主持人：</strong> 你喜欢这样？有没有可能有一天你会资助或支持她？</p>
+<p><strong>Ackman：</strong> 大概不会。我觉得社会主义是对这个国家实实在在的威胁，我们离那条路还很远。再说，世界其他地方这么做，效果也不好。</p>
+<p><strong>主持人：</strong> 你不是Mamdani市长的拥护者，但你怎么看他日常干得怎么样？</p>
+<p><strong>Ackman：</strong> 有些事情我不理解。比如他要撤掉那个战略反应小组，原本是“9·11”以后为了应对恐怖主义设立的。我觉得做这种事观感很差。假如真的出了事，而我们没有准备，没有队伍保护人，万一有孩子被恐袭夺走生命，而我们当时没有应对能力，他怎么解释？我不理解这种决策。</p>
+<p><strong>主持人：</strong> 最近一轮纽约市长选举，你和不少金融界富裕的纽约人都相当投入。看下一轮全国大选，你觉得自己会出更多钱，或者用自己的平台发挥更大的作用吗？</p>
+<p><strong>Ackman：</strong> 我对一个政客有很强的看法时，一定不会羞于说出来。我写过大概33条理由，说我为什么认为特朗普应该当总统。我也很早就高声说，拜登的精神状态不足以担任总统。我不避讳分享观点，以后也一样。</p>
+<p><strong>主持人：</strong> 那33条理由，到今天还站得住吗？</p>
+<p><strong>Ackman：</strong> 我觉得挺站得住。</p>
+<p><strong>主持人：</strong> 是吗？</p>
+<p><strong>Ackman：</strong> 得一条条过一遍。</p>
+<p><strong>主持人：</strong> 早知道应该打印出来。</p>
+<p><strong>Ackman：</strong> 放到屏幕上，我们逐条过。</p>
+<p><strong>主持人：</strong> 有意思的是，特朗普上任时承诺不发动新战争，那是个很有吸引力的想法。如果伊朗战争真是他所说的两周行动，我想中期选举的结果会很不一样。</p>
+<p><strong>Ackman：</strong> 我觉得，和伊朗开战是总统作过的影响深远的几项决定之一。我认为这场战争有正当性。我们看到有多少人死在街头，四万、六万？更重要的是，伊朗发展弹道导弹，越来越接近这样一种处境，让我们无法摧毁它的核能力。总统决定打这场仗时，知道油价会上涨，知道这会伤到中期选举，也没有任何保证能像在委内瑞拉那次那么快结束。</p>
+<p>但他还是做了。我觉得他考虑的是非常长期的问题。想想伊朗在霍尔木兹海峡对船只做的那些事。要是它有了核武器，能以此威胁全世界呢？对美国而言，这是攸关生存的事。我希望总统愿意作出可能让自己输掉中期选举、却能保护今后几代美国人的决定。这是我的看法。</p>
+<p><strong>主持人：</strong> 你有可能竞选公职吗？发帖风格很像打算竞选的人。</p>
+<p><strong>Ackman：</strong> 我发帖时没想着去参选，不过人生里我会保留所有选择。</p>
+<p><strong>主持人：</strong> 当纽约市长，还是某个全国性的职位？</p>
+<p><strong>Ackman：</strong> 不知道。我现在的工作很有意思，也打算做很长时间。要是还要做其他事，可能会做一点类似的事，但我不确定自己合适，也不确定能选上。</p>
+<p><strong>主持人：</strong> 因为太有钱了？</p>
+<p><strong>Ackman：</strong> 希望我们选公职人员时，财富多少不是标准。我确实喜欢现在的位置。我有资金，有问题时就可能帮忙解决，这很有用。我有几百万关注者，他们大都是真人，有一些能发挥作用的人。我可以提出一种观点，产生一点影响。</p>
+<p>我想要什么？想帮到这个世界。你要过有意义的一生，该怎么做？我的看法是，以尽可能有分量的方式，帮到尽可能多的人。我现在的位置就让我有机会这么做。至于纽约市长，我觉得更好的方式是找个好候选人，帮这个人成功。他们当政客比我合适。“Bill”和“政客”这两个词，我都不知道能不能放到一起。</p>
+<h3>Pershing Square的折价与Howard Hughes</h3>
+<p><strong>主持人：</strong> 聊聊你工作里的其他部分。先说Pershing Square，它的市价比净资产值低不少。</p>
+<p><strong>Ackman：</strong> 有几个Pershing Square。一个是管理公司，有点像黑石和KKR。我认为在另类资产管理公司里，我们的估值首屈一指。管理公司得到了认可。被忽视的是你说的Pershing Square USA，它是一只封闭式投资基金。按历史业绩看，我认为它在过去约23年的权益类基金和共同基金中业绩最好，但目前的股价比净资产值低23%。我觉得原因是知道这只基金存在的人太少。我们没把宣传做好，现在在补上。</p>
+<p><strong>主持人：</strong> 你和Boaz Weinstein在同一个圈子。他是著名的封闭式基金积极主义投资人。你和他聊过这些困难吗？要是经理不是你，这样的折价对他简直太有吸引力了。</p>
+<p><strong>Ackman：</strong> 其实Boaz持有我们在伦敦上市的产品。我不知道他有没有持有Pershing Square USA。他非常懂这一块，他给的建议我愿意听。</p>
+<p><strong>主持人：</strong> 你长期在做的另一件事是Howard Hughes，这是一家历史很长的美国企业。说回伯克希尔，它一直是你想做成伯克希尔式控股公司的尝试。很多人都试过。Leucadia，也就是后来变成Jefferies的公司，试过这么做。也可以说Bending Spoons有点像伯克希尔。这类公司做出来的成绩有好有坏。我和Liz常说传统多元化集团正在消失，今天那套做法行不通了。你认同吗？</p>
+<p><strong>Ackman：</strong> 先说Howard Hughes。它最开始是我们投资General Growth时带出来的一块业务，当时没有要把它改造成伯克希尔的计划。我们把所有不是A级购物中心的资产都放进去，当时真是各种东西一大堆，理了好几年。最后留下一个核心资产组合，是很好的长期地产业务。但这样的业务在公开市场得不到足够认可。土地、房地产开发这些项目的资本成本，比放在这类上市载体里实际能赚到的回报高。</p>
+<p>大概一年半前，我们有了做现代版伯克希尔的想法。我们增持到47%，我担任执行董事长，Pershing的首席投资官也出任该公司的首席投资官。看伯克希尔过去60年，巴菲特是怎么创造这么多价值的？他买了个保险平台，聘请或收购非常好的团队，让他们负责浮存金的一端，也就是资产负债表的负债端，负责承保、收取保费和承担风险。他自己负责管理资产。</p>
+<p>大约6月15日，我们完成了对保险平台Vantage的收购。随后请来Mark Grandisson，他职业生涯早年在Ajit Jain手下工作。这样我们也有了自己的Ajit Jain。</p>
+<p><strong>主持人：</strong> Jain是巴菲特在GEICO保险业务上的得力干将。</p>
+<p><strong>Ackman：</strong> Mark继续给这家规模还小的保险公司聘请顶尖团队。它放在一家市值相对较小的上市公司里。我们则负责管理资产，把浮存金的100%再加上一层缓冲资金投在美国国债上，投资组合大约三分之一投在普通股上。</p>
+<p><strong>Ackman：</strong> 自从我们开始管理保险资金以来，普通股表现相当好。这才刚刚起步。目前我们在造的是一个像伯克希尔那样让资本持续复利增长的载体，还没到搭建多元化集团的时候。我觉得成功需要的条件我们都有。市场最近才开始注意到这家公司。相当短的时间里，股价大概从65美元左右涨到了83美元。这是家挺有意思的公司。</p>
+<p>在一个受AI冲击的世界里，我觉得Howard Hughes的两个核心业务也有意思。我们正在从地产业务里回收大量资本。现在我们拥有手里所有资产100%的权益，这在地产行业不常见。通常做地产是自己放一美元，剩下的钱找别人借。我们的计划是引入合作伙伴，拿出地产业务大约80%的权益，把换来的钱投进保险公司。我想假以时日能建成一家重要的企业。</p>
+<p><strong>主持人：</strong> 伯克希尔成功的原因之一，是公司愿意卖给巴菲特，有时宁愿少拿一点钱。既因为有他的声誉，也因为卖了以后他会放手让它们经营。要让你们的资产端做起来，也需要这种收购优势吗？</p>
+<p><strong>Ackman：</strong> 眼下，我们打算把资本都投进保险业务，它能做到相当可观的规模。这是我们的首要任务。时间长了，有高质量的企业、价格也有吸引力，我们当然愿意买。</p>
+<p>伯克希尔给了卖方一个选择。假如一个家族花了50年建起一家公司，值5亿或者10亿美元，私募股权以外可以卖给的对象很少。我无意挑私募股权的毛病，但有些家族把公司做了这么多年，不愿卖给一家五到七年后就会转卖、还会给公司加很多杠杆的机构。这家公司也许对当地很重要，买家却不会承诺它以后会怎么样。有些卖家已经赚了很多钱，真的在乎企业和员工的未来。巴菲特就在这个特定市场里为人们提供了一个去处。</p>
+<p>今天能买这个规模的公司，同时作出同样长期承诺的人，我想不出一个名字。Howard Hughes的计划就是成为高质量公司的永久所有者，少加杠杆，持有很久，也可以让原来经营它的家族继续经营。我觉得这是块有意思的市场，有一天我们会走到那里。</p>
+<h3>脑研究、AI与慈善资本</h3>
+<p><strong>主持人：</strong> 换个方向。你在一条很动人的帖子里讲到，在孩子遇到严重的健康问题后，你和妻子承诺出资4亿美元建一个脑研究机构。帖子也谈到AI。你们现在在为机构招人，你怎样看AI会给研究和科学带来什么？</p>
+<p><strong>Ackman：</strong> 我们已经投进去接近8亿美元，最后可能会到15亿美元。目标是让机构可持续，先得把地基打稳。和AI有关的一点，脑是一个还没被充分利用的训练数据来源。大语言模型都是用互联网上的数据训练的，对吧？</p>
+<p><strong>主持人：</strong> 听着有点像反乌托邦。</p>
+<p><strong>Ackman：</strong> 头上放个小小的脑电监测器，每秒都能收信号。我女儿在医院重症监护室时，他们就在监测，屏幕上是一条条起伏的线，你们见过那种。我当时想，我想知道这些到底是什么意思。人没法直接读懂连续的数据流，但可以用它训练模型，从中学到东西。</p>
+<p>想象给一个人用高清摄像机和麦克风，记录他做的事，同时记录来自大脑的数据。这个人动胳膊时，你就能学到涉及大脑哪部分，信号是什么样的。要研究脑损伤后的康复、人体表现或长寿，现在是个特别的时点，因为已经有非常强的模型，也快能从大脑各部分获得质量不错的信号了。</p>
+<p>有Neuralink那样的侵入式方式，也有一些很有意思的非侵入式技术。我对后一类更兴奋些。让人做脑部手术植入设备，愿意的人当然要少得多。要是侵入性很低，比如戴个头盔就能采集数据，接受程度会高一些。这里面有几项挺有意思的技术，我们也投了其中一些。</p>
+<p><strong>主持人：</strong> 你刚说这里可能会投15亿美元。Pershing Square基金会已经捐出超过10亿美元。我们又在硅谷，这周还会创造很多财富。这里不少人怀疑传统慈善，有效利他主义运动也有自己的做法。Elon Musk和Jeff Bezos这类人觉得，自己最大的贡献主要来自营利企业。你认为他们想错了吗？</p>
+<p><strong>Ackman：</strong> 我完全同意他们。我大概不会请Elon去管一家非营利组织。资本主义挽救的人命要多得多，做成的事更多，雇用的人更多，也创造了更多财富和就业。它更能激励人，也更便于筹集资本。慈善适合用在一些很特定的地方，也就是资本市场有空缺的地方。</p>
+<p>我没法从零开始把这个研究机构办成一项营利投资。没法站到别人面前说，我要募15亿美元，这是我要做的事，我还能向你保证投资回报。所以慈善是个好的起点。还有一个原因，医疗体系的相当一部分由非营利机构运营，纽约大多数主要医疗系统也是。要和一个想赚钱的组织合作，他们会有顾虑。非营利身份开了这扇门。我们想把全球最好的脑病研究、神经外科和神经科学力量集中起来做这项工作，这样更容易。</p>
+<p>即使是非营利机构，也能采用商业原则和设计激励。给股权就有办法。洛克菲勒大学会把后来成立的公司的一部分股权分给最早提出想法的科学家。那为什么不能在机构里把这种权益分给更多有贡献的人？我们会借鉴其中的一些原则。</p>
+<p><strong>主持人：</strong> 要是你们找到一种价值巨大的疗法，你会担心吗？坦率说，OpenAI以前就遇上过这类问题。最初抱着高尚的想法，后来发现这里有一门极大的生意，最终改成了营利模式。你的想法是不是把成果孵化出来，再拆分出去？</p>
+<p><strong>Ackman：</strong> 会孵化，也会拆分出去。要完成某件事，如果有必要成立一家营利性AI公司，我们就用慈善资本给它种子资金，进入董事会，帮它做成。如果最后公司赚了很多钱，研究机构就能有更多资源继续投入原来的问题。</p>
+<h3>哪里有定价失衡</h3>
+<p><strong>主持人：</strong> 如果你没有别的要补充，我还有一个问题。你靠选股成名，但相当大一部分钱来自几笔宏观交易，都是潜在收益和损失极不对称的押注。2007年是信用保险，2020年疫情之后又押过利率。你暗示过可能再做这类交易。你现在看到哪里把风险定错了？</p>
+<p><strong>Ackman：</strong> 我认为某些由风投支持的非上市公司有风险，估值极高。一些处在非常早期的公司……</p>
+<p><strong>Ackman：</strong> ……A轮投前估值就是50亿美元。说不定下一步会出现50亿美元估值的种子轮。我觉得这里有风险。怎么对冲？除了不投，我想不到其他办法。</p>
+<p><strong>主持人：</strong> 我在想超大规模云厂商的信用违约掉期利差在哪里。你当年在那篮子债券上赚了很多钱。</p>
+<p><strong>Ackman：</strong> 信用违约掉期是很有意思的工具。单一公司名下的合约流动性不是特别好。如果你觉得整个世界都要塌了，它就是个好工具。我们很关注可能出现的下一个黑天鹅。当然，希望我们找不到，也希望它不是AI。</p>
+<p><strong>主持人：</strong> 你觉得会是什么？</p>
+<p><strong>Ackman：</strong> 希望我们只是要进入一段风平浪静的日子，接下来有好事发生。</p>
+<p><strong>主持人：</strong> 已经到马斯洛需求层次的顶端了。</p>
+<p><strong>另一位主持人：</strong> 开始悠闲吃葡萄了。</p>
+<p><strong>Ackman：</strong> 今天最大的风险来自政治，也来自普遍的社会撕裂。还有些很难解决的问题，比如财富不平等，比如有一代孩子受到的教育是社会主义比资本主义更好。这里有高等教育的问题，也有从幼儿园到高中的问题。我们确实在取得一些进展。竞争最激烈的一些大学正在回到择优的原则。最近我甚至听到不少哈佛的好消息。</p>
+<p><strong>主持人：</strong> 你们握手言和了吗？</p>
+<p><strong>Ackman：</strong> 我手上可没拿着斧头。</p>
+<p><strong>主持人：</strong> 只有一个推特账号。</p>
+<p><strong>Ackman：</strong> 我希望哈佛办得好。它在美国和全世界都是重要机构。我有朋友在哈佛任教，听说过去三年学生整体水平明显提高，这很有希望。校园里也更能展开广泛讨论，更开放。他们确实在努力，我认可他们在走到那一步后作出的回应。</p>
+<p><strong>主持人：</strong> 我们就聊到这里吧。非常感谢你来，Bill。</p>
+<p><strong>Ackman：</strong> 谢谢邀请。</p>
+<p><strong>另一位主持人：</strong> 谢谢。</p>
+<h3>主持人回顾</h3>
+<p><strong>主持人：</strong> 从最后聊到的纽约讲起吧。我们俩很自豪、也很高兴自己是纽约人，Bill也是。我有点意外，他一点儿也不肯给市长加分。可能我不该意外。</p>
+<p><strong>另一位主持人：</strong> 你对他这番表现不太认同？</p>
+<p><strong>主持人：</strong> 不太认同。不过，10月7日发生的事确实给了他很强的行动动力。他妻子是以色列人，这是他在核心问题上的立场。有趣的是，我们聊Meta、Netflix和他那些投资时，他反复说除了政治，哪个领域都不想再当积极主义者。我觉得Bill Ackman只要看见一件值得替朋友去争的事，就会说我来牵头。</p>
+<p><strong>另一位主持人：</strong> 这确实是他从一开始就有的性格。我还记得一场很有名的代理权争夺，我想是Target那场。他把股东召集到一起，讲他祖父是从欧洲来的裁缝，讲得眼里有泪。还提到JFK〔这一句的人物关系在字幕中不清〕。</p>
+<p><strong>主持人：</strong> 他经常流泪。</p>
+<p><strong>另一位主持人：</strong> 他把个人感情和真金白银都投进这些行动里，情绪就那样摆在外面。这有时也成了他的弱点，有些行动像打圣战。他自己著名的说法是，对Herbalife追到了天涯海角。还有2020年3月，我坐在公寓里看他上CNBC，说“地狱就要来了”，我永远忘不了。顺带说一句，他说对了。</p>
+<p><strong>主持人：</strong> 完全说对了。说到Meta，你在这家公司身上有不少独家，我很意外，他基本同意让管理层放手去做。</p>
+<p><strong>另一位主持人：</strong> 他的理由有道理，买入时就知道它是受控公司。发行没有投票权的股票，他似乎也不太在意。按我的理解，他的底线是控制权不能像王位一样传给孩子，部分控制权到时候得终止。我猜界限就在这儿。过去一周半给我的一个印象是，以后没有哪家科技公司的CEO或创始人愿意落到黄仁勋那样的位置，即不控制自己的公司。</p>
+<p><strong>主持人：</strong> 看着硅谷一度在纳斯达克、其他交易所或其他规则制定者面前，让出了双重股权结构上一些过分的安排，还有某些繁琐的限制，很有意思。</p>
+<p><strong>另一位主持人：</strong> 然后又重新回来了。</p>
+<p><strong>主持人：</strong> 一下子就回来了。最后一个问题。Ackman要是参选总统，你会投给他吗？</p>
+<p><strong>另一位主持人：</strong> 他听起来像是认真想过参选的人。</p>
+<p><strong>主持人：</strong> 就像Bob Iger那样，这个话题一开就没完没了。</p>
+<p><strong>另一位主持人：</strong> 你知道，有那么个政治光谱的象限，说实话我工作里接触的大部分人都在那里，就只有他们在那里，没有选民。有人想劝Bob Iger参选，想劝Howard Schultz参选。你会觉得，好，行吧，但那里没有选民。Bill在纽约市长初选时好像支持Whitney Tilson，一个财政上比较保守、社会议题上比较自由的中间派。结果我看他几乎没拿到选票。我怀疑Bill心里，大概像Lloyd Blankfein当年说自己对纽约市长的想法，很想当市长，但不太想竞选市长。</p>
+<p><strong>主持人：</strong> 那就说到这里吧。感谢收听Semafor Business本周的《Compound Interest》。本节目由Josh Billinson制作，感谢Anna Pizzino、Adam Baniecki、Ben Smith、Cath和Bill Gore、Claire Einstein、Rachel Oppenheim、Tori Corr、Vilana Wang、Garrett Wiley、Amber Ali、Stephanie Chang和Daniel Haft。音频工程由Bob Malloy负责，主题音乐由Steve Bone创作。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
