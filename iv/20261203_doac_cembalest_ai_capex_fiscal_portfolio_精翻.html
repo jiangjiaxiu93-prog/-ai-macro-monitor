@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Michael Cembalest谈AI资本开支、美国财政与组合配置（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=21fcaffdfb4f"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=21fcaffdfb4f" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-03<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>Michael Cembalest谈AI资本开支、美国财政与组合配置（全文精翻）</h2>
+<div class="metaline">The Diary Of A CEO · Steven Bartlett采访Michael Cembalest，摩根大通资产与财富管理市场和投资策略主席 · 1小时58分18秒 · 2026-12-03 · <a href="https://www.youtube.com/watch?v=H09zz0PMOIQ" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Michael Cembalest；AI资本开支；信用利差；美国国债；就业；投资组合</p>
+<p>本文保留节目实质问答及录制时点口径，省略商业广告和订阅口播。</p>
+<h3>从铁路投资潮到超大规模云厂商发债</h3>
+<p><strong>Bartlett：</strong> 你此前给过12个关于衰退、利率、美元和市场的预测，绝大多数后来应验。这回来谈五个新判断。在具体预测和行动之前，先谈大图景。什么是观众眼下最该注意的？</p>
+<p><strong>Cembalest：</strong> 绕不开AI投资潮。身处其中很难体会规模，这是19世纪80年代铁路以来最大的资本开支热潮。如此多资本涌向一件事，其他行业容易拿不到钱，资本成本会抬升。财政部也得与超大规模云厂商和其他大科技公司争融资。</p>
+<p><strong>Bartlett：</strong> 给个量级。</p>
+<p><strong>Cembalest：</strong> 三年前看GDP报告，资本开支贡献大概只有3%至4%，我们甚至不谈。过去三四个季度，资本开支占增长贡献约三分之一。软硬件开支占GDP比例早已超过1999年的峰值。投入的规模到了过去没见过的地方。</p>
+<p><strong>Bartlett：</strong> 接下来会怎样？</p>
+<p><strong>Cembalest：</strong> 头两三年，大部分乃至全部支出来自云厂商自己的现金流。这里的自由现金流已经扣掉资本开支。看最近几个月，我做了38年，从没见过一个行业从全市场最赚钱、全靠自己出钱，突然改用别人的钱维持原速甚至加速。自由现金流跌到零或负数，就得在债市借。我们一年多前就开始写。人们低估了最大的一批企业改用外部资金后的风险。我觉得这是今年几次波动和调整的重要催化剂。</p>
+<p><strong>Bartlett：</strong> 近40年都没有先例？你是在说不可持续，会调整，甚至衰退？</p>
+<p><strong>Cembalest：</strong> 航空、赌场、有线电视及天然气建设有相似片段，规模远小。借别人的钱会提高经济里的资本成本。谷歌、微软、亚马逊和Meta是企业史上最赚钱的一批公司，和互联网泡沫时Pets.com等亏损企业不同。但借款的动态变了。它们向养老金、保险公司借，用结构化信贷，有些尝试留在表外。债务市场会催生不健康的行为。2008年最可怕的是事后发现，2007年我们不知道的事那么多。比如后来移到集中交易体系的场外衍生品，还有房利美和房地美事实上为次级和Alt-A房贷提供支持，虽然自称没有，最后被接管。我看到的坏事往往都绕到了债务。几个月前我开始紧张，就是这个原因。</p>
+<p><strong>Bartlett：</strong> 现在没那么紧张了吗？你说2027年还有事发生，是有很多公司会破产？</p>
+<p><strong>Cembalest：</strong> 紧张程度要跟价格联动。基本面可能好转或恶化，也可能基本面没变、价格却跌很多，这时要愿意多承担风险。有些标的买点比以前好。即便考虑今早传出的好消息，2027年也还有关键问题。买GPU建数据中心的新型云亏得深，要靠扩张填平，有没有时间做到？开放权重和闭源怎么竞争？Anthropic和OpenAI想扩大护城河，让摩根大通这样的企业更难采用开放权重。还有继续融资后信用利差会上升多少。你打出来的图显示，借得越多，利差越升。</p>
+<p><strong>Bartlett：</strong> 信用利差是什么？</p>
+<p><strong>Cembalest：</strong> 先把美国国债视作无风险。美国债务稍后谈。假设10年期国债收益率5%，Meta同期限6.5%，多出来的1.5个百分点，就是150基点，类似消费者信用卡利率上涨。企业成本升、利润降，其他产业的资金也更贵。</p>
+<p><strong>Bartlett：</strong> 2027年还会再调整？</p>
+<p><strong>Cembalest：</strong> 截至录制前的周五，标普已调整约12%，半导体跌40%，一些新型云跌70%，部分超大规模厂商跌40%。乐观预期已经被挤掉很大一块。明年有些会恢复，有些会继续恶化。</p>
+<h3>先看年轻人和错误代价，再推算AI替代</h3>
+<p><strong>Bartlett：</strong> 模型越来越好，上周还解决了一个极难的数学问题。失业和岗位变化会怎么影响美国经济？</p>
+<p><strong>Cembalest：</strong> 已在发生。我工作的一部分像博物馆策展，判断哪些资料和研究者可靠。MIT的David Autor、Daron Acemoglu，斯坦福的Nicholas Bloom，都在严谨地衡量劳动力影响。几乎都发现，对刚毕业的年轻大学生，眼下比三年前难找工作。</p>
+<p><strong>Bartlett：</strong> 就业数据反映了？</p>
+<p><strong>Cembalest：</strong> 反映在结构上。总失业率上升，你得问哪些年龄组有人招、哪些没有、哪些工资在涨。再看AI暴露程度。部分蓝领、护理类岗位没有受到同样影响，全国平均数会把这种区别遮住。周末Alexandr Wang发了一条复杂的帖。</p>
+<p><strong>Bartlett：</strong> 我周末也跟他聊了。他大意是，推动能力进步的技术和科学问题可能已解决，超级智能正在到来。安全、对齐和防护很急，其他领域也要想清楚怎么往前走。</p>
+<p><strong>Cembalest：</strong> 他比行业一些人更少夸张，而且很慎重，以前没说过这样的话，所以我留意。他可能看到了一些模型内测。Claude的Mythos出来前，我在8月那篇《Patchmageddon》里写过，此前最好的前沿模型对一套32步的企业系统入侵评测大概能完成16步，Mythos一下走到了32步，可以完整执行。这就解释了为什么警报响起，企业也每天在补漏洞。</p>
+<p><strong>Bartlett：</strong> Anthropic发布过一张雷达图，蓝色代表3月时它估计模型可以胜任的办公任务，比如编程、金融、文书、法律；红色是实际用到的，主要在编程和文书。中间的差距就是潜在冲击。你觉得耸动，哪里过了？</p>
+<p><strong>Cembalest：</strong> 出错成本极低时，蓝色区域有道理。空管很难短期交给AI；女性也不能单靠AI解释乳房X光片，医生结合影像仍远胜单独的系统。社会层面的错误代价高，过渡会慢得多。理赔处理、起草法律文本这些可以事后修改的事，会快一些。</p>
+<p><strong>Bartlett：</strong> 假设全国有100人管空中交通，未来还是100人，还是只要两人？</p>
+<p><strong>Cembalest：</strong> 如果错一下损失就呈几何级数增长，门槛很高。纸面画出来容易，社会真正同意实施很难。3月Citrini写代理会完全取代大型软件供应商，软件业被抛售。成交量自2001年以来未见，我们反而加仓，后来确实回升。几个月后，问大企业正在靠自然语言编程淘汰几家供应商，通常是个位数，有时是零。董事会、技术团队和CEO面对的是建了15至20年的系统，连着税务局、证交会和客户，换掉并不容易。有的地方会比预期快，比如航空航天和国防，军方已经在争论要不要允许完全自主武器。其他领域慢得多。</p>
+<p><strong>Bartlett：</strong> 自动驾驶也一样。某个地方一辆无人出租车撞死一个人，就很严重。</p>
+<p><strong>Cembalest：</strong> 想想通用以及当时无人驾驶项目遇到的事。一次事故就足以把项目拖延多年。人对事故的厌恶很强。保险业判断，普及后彼此交互的车都按训练的方式行驶，事故率降，保费也会大降。</p>
+<p><strong>Bartlett：</strong> 每英里的致死风险好像已经低很多，马斯克甚至说欧洲不采用FSD是在让人丧命。Waymo自己的数字是在相同城市、相同里程下，严重伤害事故少95%，约少到二十分之一。</p>
+<p><strong>Cembalest：</strong> 马斯克的数字当然值得查证。有些里程数据来自受控的实验环境，解读需要小心。Waymo的数字我信，也得看营运地点，阳光足、少下雨，通常在白天。</p>
+<p><strong>Bartlett：</strong> 再说就业。失业上去后，政府会发全民基本收入？</p>
+<p><strong>Cembalest：</strong> 这是餐巾纸级的说法，方向可能接近。无论威权还是民主国家，年轻人大量失业对社会文化都有毒。各国很难坐看青年失业飙升，同时财富转移让小撮人靠资本配置快速变富。美国2026年中期选举已经显示，人们对这种未来的容忍度到了转折点。</p>
+<h3>欧洲如何承担能源、监管与增长的取舍</h3>
+<p><strong>Bartlett：</strong> AI前沿主要在美国和中国，中国大概自己留着成果。英国会同样失业，却分不到美国造出领先AI公司带来的就业和收益吗？</p>
+<p><strong>Cembalest：</strong> 这种现象已经存在。前欧洲央行行长Mario Draghi几年前就呼吁欧洲进入新的创业时期，拥抱变化和本土投资。按我引用的估算，欧洲人创立的公司约六成最终迁往美国或亚洲，监管负担低、电便宜，用工、雇佣和解雇成本也低。按人均计，欧洲初创企业比其他地方少。欧洲对中国汽车加20%至40%的关税，进口车仍涌入，德国尤其明显。</p>
+<p><strong>Bartlett：</strong> 这说明什么？</p>
+<p><strong>Cembalest：</strong> 欧洲能源密集型制造持续下滑，原因之一是能源贵。可再生能源占终端消费比重，欧洲领先，为较高成本付了代价。另有碳边境调节。把高能耗、高碳业务外包到土耳其等欧盟以外地区，产品进口还要额外付一笔，以补偿未被欧洲碳税覆盖的排放。合在一起，在欧洲做高能耗事很贵，造车就是。底特律身份就是汽车。我进摩根大通时，克莱斯勒、福特、通用占85%的市场，后来降到百分之二十多。汽车对于德国身份也是如此。国内制造业缩小带来的压力，与欧洲多地政治震荡有关。</p>
+<p><strong>Bartlett：</strong> 哪些看似自保的事，反而伤了自己？</p>
+<p><strong>Cembalest：</strong> 社会在做选择。很多选择有广泛共识。美国食品用了几百种化学物质，我上次查欧洲约四十多种。欧洲食物好吃，只是不耐储存。当地人选了想要的食物和能源。有些地方地下有天然气，不允许水力压裂，担心含水层，也因为人住得密，宁可进口俄气或美国液化天然气。欧洲加快风、光、水电和储能转型，成本高。也想对CEO收入相对工资中位数设限。我很同情这种目标，一些创业者仍会因此把公司搬走。那是为了防止基尼系数像美国、亚洲和一些新兴市场那样上升，但要付代价。</p>
+<p><strong>Bartlett：</strong> 所有这些都是取舍？</p>
+<p><strong>Cembalest：</strong> 是。法国有一阵很动荡，过去数年经济长1%。我没法用数学证明，但经验里一个国家如果长期卡在1%，企业就容易停滞，创业和生育的动力不够。除去两次世界大战，在法国找到类似长期低增速要回到19世纪末。过去25年法国增速下滑，国民阵线的得票份额上升几乎与之对应。</p>
+<p><strong>Bartlett：</strong> 国民阵线是勒庞的右翼党？欧洲似乎到处有右翼兴起、把移民当主要问题和社会动荡的说法。</p>
+<p><strong>Cembalest：</strong> 潜在及实际增速下滑和移民问题没有那么直接，更多关乎国内钱投到哪些项目，花多少鼓励投资、工作和兴办企业。</p>
+<p><strong>Bartlett：</strong> 也许社会项目花太多？</p>
+<p><strong>Cembalest：</strong> 我不想说太多，那是自己选的。担心法国债务不可持续的紧张关头，多数候选人仍认为应再缩短工作周。当地决策方式不一样。市场最终会迫使他们做一些有别于政治承诺的选择，美国2031年也会遇到。</p>
+<p><strong>Bartlett：</strong> 我听下来，追求社会福祉、抑制不平等、依赖共识，有时会做一些短期的决策，影响增长和机会，以后要付代价。</p>
+<p><strong>Cembalest：</strong> 对。毕生为欧洲服务的Draghi在一篇七八十页的报告里就是这么论证的，给了许多处方，大多数如今只是摆在桌上。现在这些处方不容易获得支持。日本福岛事故后，德国次年决定停止现有核电，从此花高价退役设施、进口更昂贵的液化天然气。结果不总按预想发展。我珍惜民主，它给了我在乎的一切。四年一选也会让政客倾向短期。为了增长和机会而削减社会项目、优先让企业扩张，很难拿来竞选。还得让方案看起来公平，让足够多人能从结果中受益。</p>
+<p><strong>Bartlett：</strong> 这种事通常得等危机？欧洲也需要危机？</p>
+<p><strong>Cembalest：</strong> 阿根廷独立以来按节目口径已经违约七次，直到危机再来，新领导人才有共识换一种增长和社会政策的搭配。迄今还好，前路难走。欧洲2012年也要靠危机应对希腊违约及国际收支问题，有时危机让人把分歧放一边，做更艰难的选择。</p>
+<p><strong>Bartlett：</strong> 危机会让他们少花一点GDP，或者把钱换个用途？</p>
+<p><strong>Cembalest：</strong> 可以改投企业区、鼓励商业投资，或投基础设施。意大利的路网很糟，改善后能加快增长、提高生产率。美国二战后的债务约为GDP的100%，与眼下相似。到Eisenhower离任时降到50%至60%。没有大举加税或削开支，州际公路一类生产率投资做了很大贡献。那仅占美国道路的1%，承载25%交通。某些投资能赢得公众支持，有其他社会项目未必有的增长和生产率收益。美国几十年前既设计也制造芯片，所以芯片法案和基础设施法案也得到不少共识。</p>
+<p><strong>Bartlett：</strong> 有没有兼顾增长与照顾国民的国家？</p>
+<p><strong>Cembalest：</strong> 都得做取舍。条件好会容易些。大概是Bismarck说，德国地处糟糕的街区，美国只有墨西哥、加拿大和两片海洋。斯堪的纳维亚有的国家几乎靠成本很低的水力发电，资源确实帮忙。</p>
+<h3>美国财政转折点及最先倒下的一块骨牌</h3>
+<p><strong>Bartlett：</strong> 为什么说2031年美国要做艰难决定？</p>
+<p><strong>Cembalest：</strong> 得喝口水。拿那张有番茄的图，大家都恨它。60年代的美国几乎没有保障网，六十来岁的人约三分之一贫困，和《愤怒的葡萄》的年代比没好多少。后来有了支持Medicare和Medicaid的共识。Reagan录过一张《社会化医疗的危险》唱片，FDR和Truman也因提类似计划被指同情共产主义。到约1970年，项目落地后的福利开支占GDP比重，大致等于非国防可自由裁量支出。前者主要是Medicare、Medicaid、社保，还有退伍军人事务等。简而言之，Medicare面向老人，Medicaid面向低收入者。后者主要包含基建、职业培训、交通、效率和生产率，所以我把它看成投给年轻人和未来的支出。两者最初一比一，医疗支出缺少约束，多次调整也没挡住，今天福利开支已是另一条线的三倍半。</p>
+<p>如果沿现在的趋势，到2030或2031年，所有联邦收入都会被法定福利和债务利息耗尽。国家不可能光付这两样就一切顺利。在此之前税和公共支出总要一次清算。我的情景是，债市得先撞车。第一步是利率开始抬升，原因是境内外买家减少，约束来自融资需求而非通胀。接着评级机构可能威胁降级，给美国六到九个月处理赤字。</p>
+<p><strong>Bartlett：</strong> 再说一遍第一张骨牌。</p>
+<p><strong>Cembalest：</strong> 10年期通常跟增长和通胀变化。衰退时趋降，经济增长、资金竞争增加时趋升，短端则看联储怎样管通胀风险。过去几年已经有预演。赤字达到或超过GDP的5%，而且仍在恶化，经济还处在扩张。扩张本该有税收帮助收窄赤字。现在相反，这是利率缓慢抬升的原因之一。如果增长和通胀照旧，10年期却突然升100至150个基点，这是冲击。股票很容易跌10%至15%。</p>
+<p><strong>Bartlett：</strong> 我试着复述。AI等带动增长，股市上升，但开支不减，债也上升，买家会减少。</p>
+<p><strong>Cembalest：</strong> 对。在三四年后接近税收全被福利和利息占用的交叉点时，市场会紧张，亚洲和中东主权基金会放慢买债。</p>
+<p><strong>Bartlett：</strong> 因为它们对美国信心下降？</p>
+<p><strong>Cembalest：</strong> 是。现在没有迹象，我描述的是一种情景。80、90年代我管过新兴市场资金，感觉会像新兴市场危机，收益率升，买家少，美联储面临债务货币化的压力，也就是印钞买债压低利率。三四年后到那种境地，操作会难些。</p>
+<p><strong>Bartlett：</strong> AI能改变它吗？</p>
+<p><strong>Cembalest：</strong> 理想是释放生产率，让经济自己增长。但生产率有不同类型。最好的像全要素生产率，大家一起变好。我们开录前聊非洲。我去过一个当时因几个国家谈不拢、只能用渡船一辆一辆运卡车的地方，车排了好几英里。后来搭了桥，人人更好。也有一种是人数减少、产出相同。我担心AI带来的生产率增长很大一块属于后者。</p>
+<p><strong>Bartlett：</strong> 那谁受益？会增加不平等？</p>
+<p><strong>Cembalest：</strong> 资本所有人，特别是推动效率提升的资产的所有人，会拿到很多收益。我们已经在这个过程早期。美国GDP有60%至70%靠消费，7.5%的利率不可持续。债务危机和股市暴跌会迫使清算，许多只做一任的政治人物得执行不受欢迎的措施。</p>
+<h3>谁有能力承担税负，以及租金管制的效果</h3>
+<p><strong>Bartlett：</strong> 具体是削减什么？</p>
+<p><strong>Cembalest：</strong> 非国防可自由裁量支出过去15年已削了几次，没多的可削。会是加各类税、降各类强制支出。举个例子，Medicare按经济能力审核。我在摩根大通工作38年，按现在的规则，如果我和职业经历不同的邻居交了差不多的钱，福利一样。改后我可能多付共付额、自付起点更高，一些药或疗程无法报销。富人拿得少一点。我的收入还可以向401(k)税前缴费，其实那个优惠是帮中位收入的人储蓄，我这个收入不该享受。收入高过一定水平，还可能对市政债征联邦税。州、县、市发行的市政债通常免联邦税。可能征5%至7%，Obama以前一个预算也提过。还有工资税中间掏空的设计。举例，头13万美元交，之后到30万或40万免交，但40万以上再开征。顺序可能得先让富人多交，再轮到影响中位收入的人。〔收入区间为举例。〕</p>
+<p><strong>Bartlett：</strong> 美国有不平等问题，对吧？</p>
+<p><strong>Cembalest：</strong> 很难说没有。看基尼系数、财富份额。Tax Foundation会说，交了多少税与拿了多少收入的比例大致一致，够公平。有些人信，有些人不信。</p>
+<p><strong>Bartlett：</strong> 跟增速不那么高的欧洲相比，美国从顶层到底层差距大得多。图上美国最富1%拥有约32%财富，底下一半只有2%。</p>
+<p><strong>Cembalest：</strong> 有个有趣的建议。公开上市、在美国交易有巨大好处。一篇用RAND测算的报告说，上市公司每年按市值拿出一部分存进收入或财富低于门槛的人的账户。</p>
+<p><strong>Bartlett：</strong> 拿30%？</p>
+<p><strong>Cembalest：</strong> 30个基点，0.3%。这样让中低收入家庭在资本主义企业的成功中有更多利益，也要求企业更关心所在社区的人能否过得下去、财富怎样。</p>
+<p><strong>Bartlett：</strong> 你是纽约人，为什么不用Mamdani那一套？</p>
+<p><strong>Cembalest：</strong> 你在打开潘多拉盒子。他是迷人而有本事的政治家，我看数字。纽约2019年给租金涨幅设上限，远低于房东运营成本增幅。假设东六街一套破公寓要花15万美元换厨房和卫生间才宜居，靠涨租收回要23到27年。法案后，纽约楼宇和室内改造、资本支出骤降。正确方案我不知道，结果好像也不是支持者希望的。房东不投，有的楼继续破，政府可能以公共卫生风险为由接管，通过某个结构送给租客。修楼的钱哪儿来，不清楚。我很少见到供需失衡靠补贴需求解决，增加供给往往有效。纽约好的方案会包含更多供给。</p>
+<p>〔节目披露，Cembalest任职的摩根大通资产与财富管理方是节目赞助方。主持人也披露其投资的Lovable为赞助方。〕</p>
+<p><strong>Bartlett：</strong> 社会主义和民主社会主义在美国更受欢迎，中期选举和Mamdani也反映了一些。为什么？</p>
+<p><strong>Cembalest：</strong> 很多人连几百美元的医疗急事都付不起，我跟大家一样读过这些数字。越来越多家庭和维持现状没有共同的经济利益，我理解他们想试别的。</p>
+<p><strong>Bartlett：</strong> 你觉得这些方法糟糕透了吗？</p>
+<p><strong>Cembalest：</strong> 先看实施。Obama的经济顾问委员会总结了二三十年城市商用与住宅租管的证据，结果是缩小住房存量、降低劳动力流动性。原有住户部分受保护，但副作用更大。再举一个，特朗普说可能联合Elizabeth Warren和部分参议院民主党人设信用卡10%利率上限。听起来借钱更多、利息更少。局部试过的地方往往减少可获得的信用。很多银行考虑了违约损失，做不到10%的利率。国家可能还是得做一些实验，其中一些也许有效，看看哪些政策受影响。AI在改变世界，也许正适合试验。</p>
+<p>我身为投资从业者要想办法应对。约60%的美国家庭经固定缴费、固定收益计划或券商账户在股市有敞口。我要判断这些变化怎么影响他们投的钱。中期选举说明变化可以多快。多地数据中心公投希望更多监管、限水、管分区、设兆瓦上限。按我看到的口径，北达科他州是唯一欢迎再建的地方。连俄亥俄这样的州也要更多控制。</p>
+<h3>调整后看哪些AI资产</h3>
+<p><strong>Bartlett：</strong> 来谈第一个预测。</p>
+<p><strong>Cembalest：</strong> 跌了40%至70%后，很多乐观情绪没了，一些AI股票明年应该还行，取得温和回报。标普500里我们大概划出55只AI股，约占成分数一成，比如半导体、光网络设备、给数据中心供电的发电设备。这些股票有的被砸得很重，值得看一看。</p>
+<p><strong>Cembalest：</strong> 若没发生过去两个月这些变化，这篮子股票我原本会建议做空。</p>
+<p><strong>Bartlett：</strong> Claude的公司Anthropic上周上市，意味着什么？OpenAI是不是很难上市了？它上次融资估值1.22万亿美元，Anthropic比它好、现在又便宜。</p>
+<p><strong>Cembalest：</strong> 要看公司愿接受的市值和价格，跟以前私募轮相比怎样。更广泛的风险投资和私募股权行业，目前历年老基金没卖掉的投资比以往都多。原来一只十年风投基金，到期可能已经卖了最初投资的70%。现在还捏着70%。管理人不愿做价格发现，也就是按市场肯付的价格卖。</p>
+<p><strong>Bartlett：</strong> 为什么，是资本全进AI、他们没持有吗？</p>
+<p><strong>Cembalest：</strong> 他们有很多AI。可能是他们不满意能卖的价格，机构LP要求加快分配的压力也不够。再拖一阵估值万一会上去呢？私募股权也一样。</p>
+<p><strong>Bartlett：</strong> Anthropic上市是周期开始还是结束？</p>
+<p><strong>Cembalest：</strong> 摩根大通参与了承销，我有发言限制，没法谈这个。能说的是，做AI设备、模型、机房、天然气轮机的公司，盈利在飙升。拿市场上其他公司按低、中、高AI采用度分组，盈利没有差别。我们已经看到工具生产者得到的好处，暂未在使用者盈利中看出来。时间还早，先把衡量用的工具搭起来，目前证据确实不多。</p>
+<p><strong>Bartlett：</strong> 我自己的公司在混乱的中段，旧系统还付钱，新AI工具也付钱。</p>
+<p><strong>Cembalest：</strong> 原来的成本要过一阵才能去掉。</p>
+<p><strong>Bartlett：</strong> 建代理要用的上下文层很费时间，进步又太快，我们就在不同工具间跳。一周在用Claude，然后ChatGPT发新模型，团队和系统跟过去，接着又来了Grokbot。</p>
+<p><strong>Cembalest：</strong> 你提到重点，两大前沿实验室最好的模型也贵。现在中美都有一些开放权重模型，做某些事相当于60%至70%的能力，成本只有20%。很多大企业在构建系统，把token需求分流。有人只查内部信箱怎么用，为什么要送去OpenAI最高级的产品？发给Kimi、GLM或Nemotron就行。许多企业在搭路由，要看实际采用几成，节省可能很可观。</p>
+<p><strong>Bartlett：</strong> 我觉得一定会这样。马斯克说Grokbot长得最快，我去后台看，它列了所有模型，说自己会选最好的那个。我理解是选这项任务里最便宜的。</p>
+<p><strong>Cembalest：</strong> 不全是成本，不同请求耗token程度不同，聪明的路由会权衡。假如平均的《财富》500强公司贡献token消费的多数，那才是AI业很好的信号。实际它们只用一点。大户是风投资助的私企，它们消费的依据还不是自己挣到多少钱，还在花LP原先给的钱。就像给人一笔钱开播客，他告诉你做得多成功，但看起来成功的一些开销，仍由你当初给的钱付，没靠第三方广告主的钱。我们就在这一步。</p>
+<p><strong>Bartlett：</strong> 很符合经验。我在西南偏南讲AI，一家《财富》500强的CTO对同事说，让公司采用AI像用一支桨给泰坦尼克号调头。传统和系统束缚最少的人，更容易全力干，也没多少可失去的。</p>
+<p><strong>Cembalest：</strong> 对，但看上去很漂亮的token曲线，消费确实存在，很多并非持续经营的企业从自己挣的钱里作决定产生的内生需求。</p>
+<h3>衰退重置行为，铁路类比看的是投入规模</h3>
+<p><strong>Bartlett：</strong> 现实什么时候追上？衰退要来吗？</p>
+<p><strong>Cembalest：</strong> 衰退往往是一次重置。按我的定义，2008年以来就没真正经历过。终归会来。隔太久，没有机构记得赔钱是什么感觉，冒险就会增加。有些观众要扔番茄，说疫情衰退算什么。我指的是高收益公司违约率和贷款利差翻二三倍的传统衰退。疫情期间有各种防止违约的计划，这没发生。接近20年没有那种衰退，会让一些年轻投资者草率冒险。衰退会纠正这种行为。</p>
+<p><strong>Bartlett：</strong> 通常隔多久发生？</p>
+<p><strong>Cembalest：</strong> 没有固定节奏，失衡攒起来才发生。节目里我把19世纪80和90年代铁路开支停摆后的两次长期衰退，拿来和今天的投入规模比。按我举的历史口径，一次十年，另一次好几年。互联网泡沫没那么像，2001年埋好的光纤有95%没有点亮。如今数据中心空置率1%。问题是推进速度、会发生的调整和债务后果，资本本身并未大量闲置。</p>
+<p><strong>Bartlett：</strong> 二战后平均约六年一次，1945年以来12次。</p>
+<p><strong>Cembalest：</strong> 也没有心电图那么规律，80年代初前后两次隔了大约一年。</p>
+<h3>安全与韧性配置，及太空数据中心的约束</h3>
+<p><strong>Bartlett：</strong> 第二个预测呢？</p>
+<p><strong>Cembalest：</strong> 展望2027年准备把资本配哪儿，美国一个共识是重建供应链。航空航天、国防、前沿制造、航运、农业、原料药、电网。我们叫安全和韧性投资。有的几个月前表现好，随后也跟其他股票一起跌了，值得看看。</p>
+<p><strong>Bartlett：</strong> 第一条是AI会恢复，但增量没有从前多。普通人现在要不要投AI？</p>
+<p><strong>Cembalest：</strong> 普通人可能原本只在这么投。我是说，如果敞口有80%，也许该降到近50%，看刚才那类。</p>
+<p><strong>Bartlett：</strong> 比如哪些？SpaceX？</p>
+<p><strong>Cembalest：</strong> 多数券商及ETF公司有篮子，国防、无人机、航空航天。SpaceX业务是混合体。大型IPO要小心解禁期。早年公司上市时，不久就把流通股卖给市场。有些新IPO太庞大，只先放5%至10%。剩下的怕一次抛出，滴灌式释给市场。解禁后内部人士就会持续卖，形成供给压力。制造资本设备的是比较常规的股票。</p>
+<p><strong>Bartlett：</strong> 你看好SpaceX？</p>
+<p><strong>Cembalest：</strong> 业务机会很有意思，比如用卫星搭地面电信网络的替代体系。</p>
+<p><strong>Bartlett：</strong> 太空的数据中心也算？</p>
+<p><strong>Cembalest：</strong> 这个要慢慢拆。马斯克有时把话讲得过于容易，实际上他自己科学家和工程师知道挑战。比如说太空冷，所以机器容易冷却。真空里没有对流和传导，要靠辐射散热。背对地球和太阳，温度还是可能到35至45摄氏度。我没说设备会烧起来，是借太空冰冷来冷却的说法用错了直觉。还有Kessler效应。只有电视里轨道才是空的。物体已经很多，质量、个数过了某个量，就有碰撞连锁风险。SpaceX现在就已经为此调过一些卫星轨道。太空没有地面那么多许可，所以会大规模取代地面机房？有待观察。</p>
+<p><strong>Bartlett：</strong> 你看过Tesla人形机器人吗？马斯克薪酬方案鼓励造出100万台。还有传言它会和SpaceX合并，一家做机器人，一家有AI基础设施。</p>
+<p><strong>Cembalest：</strong> 还没花那么多时间看。我在看轨道机房和无人出租车这些。网上有机器人做饭手忙脚乱、撞墙的搞笑片，我相信一部分进展会非常快。军方希望降低非武器支出，我看过尝试让机器人叠衣服，做砸了很好笑，但一直变好，速度会快。</p>
+<h3>社会承受变化的速度，硬件和智能如何汇合</h3>
+<p><strong>Bartlett：</strong> 我34岁，在YouTube做节目大约六年。前三年没人提AI，现在每天什么都离不开。我不懂那么多历史，想知道这是否真是感觉上那种变革时刻。</p>
+<p><strong>Cembalest：</strong> 人并没有准备好吸收这么快的变化。美国过去有30%至35%的人从事农业，现在约2.5%至3%，但农场通电等变化走了几十年。我担心这次调整的速度。</p>
+<p><strong>Bartlett：</strong> 一名Anthropic员工说，本周解决了人类花150年想解的一道难题。可能也是Alexandr那篇超级智能帖的原因之一。我觉得社会刚开始有一场精神危机。人心里不确定，甚至有点哀伤，还和AI发生奇特的关系，或者上瘾。代理让效率提高，也让人做更多工，像玩出可变奖励的老虎机。</p>
+<p><strong>Cembalest：</strong> 类似情况历史上有过，通常不预示美好，会催生猜忌、不信任和未必成效好的社会实验。我真觉得AI会是2028年选票上的议题，可能最重要。2026年中选已经很大。把在运数据中心计作一单位，在建有两倍，拟建有五倍。很多不会落地。按我看到的计划，几乎80%靠天然气。这还没成为政治议题，因为本届政府对化石燃料有另一种看法。2027年大多数要交付的已经在建，所以现在争论的是2028年以后。</p>
+<p><strong>Bartlett：</strong> 如果前沿实验室兑现丰裕时代、生产率飞升的承诺，有没有一个意想不到的另一端也受益？历史上有时两端一起升。</p>
+<p><strong>Cembalest：</strong> 我说点冷酷的，我不信利他叙事。有人有机会做出创造惊人财富和生产率的工具，然后再套一个对人类有益的说法。我不接受这些事情都是出于建设性的利他。</p>
+<p><strong>Bartlett：</strong> 那为什么做，钱、权力、地位都有？然后传播团队事后把它说成公众能接受的样子？</p>
+<p><strong>Cembalest：</strong> 都有。人只要发现能实现技术跨越，就会做，不问后果。各行都有类似的东西，这一行尤甚。但工具确实正变强。律所已在调整新入职的助理律师规模。模型能起草简易诉状、质询书或简易判决材料，剩少数助理改错。到处都有会改变社会运转的例子。大家都盼其他产业出现，吸收被替代的就业。以前有过，有人老举ATM没消灭银行柜员，确实，可不能未来每次鸡尾酒会都靠这个比喻。</p>
+<p><strong>Bartlett：</strong> 我采访过AI奠基者、做安全的人，自己也摇摆。原先认为跟历史不同，这是智力被替代，机器人热又替代肌肉。我不知道会剩下什么，也许人办活动、人与人的联系，机器人或大模型给不了。</p>
+<p><strong>Cembalest：</strong> 很多施工、管道安装、电工岗位只受一点影响。机器人能修故障电网这类活儿，恐怕还得几十年，那些岗位不太会受影响。</p>
+<p><strong>Bartlett：</strong> 我爸是土木工程师，做很多这类事。另一方面，马斯克过去兑现过很多别人在当时无法想象的东西。我最近去旧金山看联合创始人的加速器，两年前都是软件，怎么现在都是机器人？他说机械臂和物理部件早有，贵的是智能。现在结合起来，看，那边有臂在做早餐，那边一个人醒来后有机器给他做专属香水。机器人创业就会爆发。马斯克还说，现在去学做外科医生不用费劲，将来会有100亿人形机器人。Figure AI让一台机器人在产线与人比较包裹分拣速度，我也看了。</p>
+<p><strong>Cembalest：</strong> 分拣跟另几个例子不同。几年前医学专家说应该关放射科，不需要放射科医生了。现在放射科医生短缺。预测超出或低于结果的例子我都见过，实际大概介于其间。</p>
+<h3>医疗保健的估值，以及模型公司和客户的关系</h3>
+<p><strong>Bartlett：</strong> 第三个预测？</p>
+<p><strong>Cembalest：</strong> 顺便说我有第六条。医疗保健股会继续持有。包括大制药、较小的药物发现公司、一期二期中的生科公司及医疗器械。刚过一年之前，估值落到80年代末、90年代初以来最低。器械、制药坏消息很多，生科一片惨烈。基本面变化没那么大，价格相对表现却偏离得很远。我们继续持有。药价上限有两党支持，现在一些药按OECD价格上限衡量和管理，范围小。药企研发和拿专利回报的激励还在。</p>
+<p><strong>Bartlett：</strong> 前沿实验室开始推出医疗业务了。</p>
+<p><strong>Cembalest：</strong> 有一家被药企指控挖药企科学家的提示内容，借机认识行业、自己研究药物，引出奇怪的激励和信息隔离问题。另一面，很多病还有大量未做的工作。比如耐甲氧西林金黄色葡萄球菌，美国每年约一万人因此死亡。斯坦福一些生物学家用复杂的AI蒙特卡洛方法，开起来几个月，扫数百万级分子，远非人力能做。最后有三四个不寻常的分子组合建议，在小鼠测试，看起来可能有效。药物开发潜力大。已出成果的多数还是受影响人数较少的病。</p>
+<p><strong>Bartlett：</strong> 能解150年的数学难题，也可能更适合解决健康问题？投Anthropic或OpenAI算投医疗股票吗？</p>
+<p><strong>Cembalest：</strong> 分子和遗传相关问题可以。也许最后算，目前很小，未来可能成为垂直业务，网络安全也有机会。过程中与客户关系紧张。有的客户会更愿用开放权重，保证自己的提示不被挖掘。</p>
+<p><strong>Bartlett：</strong> Anthropic上市后每季报告，要证明有新收入和很大的潜在市场。坐在他们位置可能会想，去争那些Eli Lilly投入的资金。亚马逊给你平台，知道你卖什么，后来上自有品牌用低价竞争。</p>
+<p><strong>Cembalest：</strong> 会的。模型推断你正在做的事的能力非常强，即使你没明讲。神经网络能看出一些你未意识到的规律。</p>
+<p><strong>Bartlett：</strong> 以前亚马逊需要雇一队人来跟我的咖啡品牌竞争，如今派代理做研究、申请专利。</p>
+<p><strong>Cembalest：</strong> 也不会无人制约，既有行业会找到防御手段、提出法律问题来保住生意。但这是过程的一部分。</p>
+<p><strong>Bartlett：</strong> 有没有可能价值集中到九、十家完全垂直整合的前沿实验室，从应用层一路拥有到底层物理资产？</p>
+<p><strong>Cembalest：</strong> 有可能，芯片是大头。我们还没谈英伟达。它到2025年末按收入算占85%。在这次管理层风波前，我们查前沿实验室的全部算力采购协议，英伟达只占约30%至35%。其余是AMD、Broadcom、Google、Amazon，还有少量Cerebras等。英伟达利润太高，创造了开发替代方案的动力。过去从英伟达切到别家，哪怕是同样有GPU的AMD，因为软件护城河也难，适配新GPU要六到十二个月。</p>
+<h3>英伟达的护城河、价格和循环融资</h3>
+<p><strong>Cembalest：</strong> 一家前沿实验室最近说，用自己的一个AI模型三天就能改。过去六至十二个月、要人和钱的工程，现在只需三天就能考虑换加速器供应商，无论是GPU还是其他定制芯片。能考虑不等于一定会做。</p>
+<p><strong>Bartlett：</strong> 对市场意味着什么？</p>
+<p><strong>Cembalest：</strong> 份额组合会变。英伟达将与Broadcom、谷歌、亚马逊、AMD等激烈竞争，一般竞争越多大家利润率越低。在管理层事件前我们就在看护城河怎样变化。下一轮Rubin芯片或许能做一段时间金标准。但数字显示，芯片竞争加剧。政府可能加紧限制中国使用放在亚洲的芯片做远程推理和训练，来自亚洲的需求也可能少于原来估计。</p>
+<p><strong>Bartlett：</strong> 我今早来这里路上，刚看到黄仁勋复任的消息。你看多英伟达、会买吗？</p>
+<p><strong>Cembalest：</strong> 得看价格。前一个周五的PEG低得不可思议。观众熟悉市盈率，把价格除以盈利。相同市盈率时，增长快的通常更值得投。把市盈率再除以预估盈利增速就是PEG，越低越便宜。英伟达那天低于亚马逊、Meta、AMD、博通、谷歌、微软、甲骨文等等。很多坏消息已计入。今天涨了一大截，大概20%，得再看。一般市场跌15%时，很多周期里都是个不错的切入点。这次只到12%。</p>
+<p><strong>Bartlett：</strong> 所以还是由价格决定？</p>
+<p><strong>Cembalest：</strong> 一些公司已计入不少负面。还要花时间看他怎么回来的，谁和谁说了什么，对亚洲买家的关系有什么约定。过去三个季度，按我们的口径，英伟达把约60%的营业利润用于给客户放贷和投资等循环融资。还会继续吗，我不知道。</p>
+<p><strong>Cembalest：</strong> AI里现在更有意思的是做控制器、电网设备、发电设备的资本品公司。前一轮也跌了很多，值得研究。</p>
+<h3>体育博彩获利后，社会成本会怎样反作用</h3>
+<p><strong>Bartlett：</strong> 你还有一条？</p>
+<p><strong>Cembalest：</strong> 第五条。体育博彩。我们先切到Polymarket的广告，开玩笑。线上体育博彩让IPO前投资人大赚。FanDuel、DraftKings、Kalshi和Polymarket的早期投资者收益很好。前两者已上市，价格后来回落。Kalshi、Polymarket上市前估值的上升速度和幅度，在过去十年所有私企中都排得很靠前。下注成交量激增，估值也反映这一点。</p>
+<p>规则变了后，社会科学家通常会等几年看影响。这不是麦当劳麦香排换个口味。2018年之前线上体育博彩基本受禁。我的文章周一要发。我们看到偷汽车、破产、投资减少、体重增加、配偶虐待、离婚、抗抑郁药等指标的变化。对许多无法负责任博彩的年轻男性，像现实版《GTA 6》。只占人口很小一部分的行为，理论上全国数据不该显著动。全国数据都动，意味着这个子群体的情况很严重。</p>
+<p><strong>Bartlett：</strong> 怎么知道是博彩造成的？</p>
+<p><strong>Cembalest：</strong> 不知道因果。社会科学会看合法化前的基线，再看随后几个季度的数据。法庭上因果可能很难证明，立法也不靠同样的标准。体育赛事里大约每50秒就有一条这类广告，立法者可能限制怎么投放广告、怎么追踪活动。有人半夜在冷门匈牙利羽毛球赛上大押，可能被放到暂停区，点一下就能退出，期间平台还会推奖金诱导多下注。跟其他嗜好一样，有一部分人能适度参与，相当一批年轻男性似乎不能。我估计会有反弹，其中有些已在酝酿。节目播出时文章应该已经发布。</p>
+<p><strong>Bartlett：</strong> 我们放文章链接。我有看多和看空两张单。预测市场放到看空？</p>
+<p><strong>Cembalest：</strong> 我觉得是。</p>
+<h3>短现金工具、欧洲股票和大宗商品</h3>
+<p><strong>Bartlett：</strong> 还看淡什么？</p>
+<p><strong>Cembalest：</strong> 有可支配储蓄的人得决定现金和债券各放多少。扩张期赤字还在增加，我担心长端。曲线平坦时，买久期更长的证券也没有更高利率补偿，我宁可用现金类工具。</p>
+<p><strong>Bartlett：</strong> 股息股也算？</p>
+<p><strong>Cembalest：</strong> 我说的是货币市场基金、银行存款之类的现金等价物。我觉得风险上偏向现金优于债券，别人可能不认同。</p>
+<p><strong>Bartlett：</strong> 看空AI股票吗？</p>
+<p><strong>Cembalest：</strong> 现在不会。有些已剧烈调整40%至70%。问题是许多观众可能大幅超配，对冲基金也一样。我会从超配部分往安全与韧性和医疗保健等转一些。</p>
+<p><strong>Bartlett：</strong> 空头还有三张牌。</p>
+<p><strong>Cembalest：</strong> 我死后，墓碑上最好写一句，Mike通过低配欧洲为客户挣了很多钱。相对美国低配欧洲从2010年做起，这项资产配置的贡献也许大过其他几乎所有操作。分行业看，科技以外还有医疗、工业、原材料、金融、地产、电信，美国公司ROE和ROA都高于欧洲。欧洲相对美国便宜到近乎侮辱时我才会乐观，现在折价没到那。</p>
+<p><strong>Bartlett：</strong> 还有两项。</p>
+<p><strong>Cembalest：</strong> 我觉得伊朗战争会结束，何时、如何都不知道。对本届政府，其他替代方案更差。尽管总统处于跛脚鸭阶段，各方经济都指向缓和，即使最后伊朗要收通行费。有人传海湾国家已付钱让对方不打，这样只不过把协议正式化。原油、天然气、成品油、甲醇、航煤、石脑油之类，我觉得会回落。</p>
+<p>另一个大问号是住宅和多户住宅。处境艰难、消息都坏，可负担性也低。对持有多年的投资者，有些资产已经相当便宜。</p>
+<p><strong>Bartlett：</strong> 普通人买房算好投资吗？</p>
+<p><strong>Cembalest：</strong> 看价格。利率上去后，房价并没下来。许多城区还远谈不上真便宜。</p>
+<p><strong>Bartlett：</strong> 看多刚才已经提到医疗、安全与韧性，比如航空航天、国防、农业和航运。</p>
+<p><strong>Cembalest：</strong> 美国造船量不到全球1%，商用军用都有很大压力要从几乎没有的规模扩张。</p>
+<p><strong>Bartlett：</strong> AI看多的，是那些做基础设施的资本设备公司。</p>
+<p><strong>Cembalest：</strong> 例如做轮机的GE Vernova、把天然气转成电的固体氧化物燃料电池厂Bloom Energy。还有我看多美元。美元是全球最不受宠的货币，部分因为上述债务可持续性问题。在银行工作可观察金融系统。我们看五六个指标，央行外汇储备的美元比重、美元发债、贸易美元份额、SWIFT银行间付款的美元份额等，大部分很平，因此美元的储备地位看起来还可以。</p>
+<h3>市场常在坏消息停止之前见底</h3>
+<p><strong>Cembalest：</strong> 独栋和多户住宅全是坏消息，对长线投资者反而可以开始看。如果再来一次三月的代理AI恐慌，大软件供应商被抛售，也是个值得看的机会。三月就是。企业实际把前沿模型用到能淘汰既有软件供应商，比市场有时计入的要慢。</p>
+<p>我每次遇到小型抛售都会想。2000至2002年、2008至2009年，九年里有两次40%的股市调整，大萧条以来没发生过，制造了极度恐惧和一门末日论小产业。像Nouriel Roubini，以前没人知道，然后人人都知道。每回市场跌5%、10%或12%，末日论者就像17年一出的蝉冒出来。通常东西真坏了之后才是好时点。2009年3月我们开始加回美国银行股。银行股触底时，当年最终倒闭的银行里仅约10%已经倒闭。大萧条、90年代初储贷危机也这样。股市会先到底，而随后几个月，造成衰退的那个东西依然会不断出坏消息。</p>
+<p>最理想是聪明地在问题发生前预判，很难。我预先布局大概一半做对，一半没做对。真出现问题后，要敢在坏消息仍不断时承担风险。工业生产、住房、就业、信用违约和破产数字都晚些才改善。股市习惯最早触底，管自己的钱要记得这点。</p>
+<h3>一万美元、储蓄率和股票回报的假设</h3>
+<p><strong>Bartlett：</strong> 眼下的经济市场里，普通人有1万美元投在纳指，你怎么说？</p>
+<p><strong>Cembalest：</strong> AI集中组合的时期已经过去。2023到2025年底非同寻常，只买AI便能达到想要的回报。周期已结束，来年的逆风意味着应多元化。长期持有一部分股市风险资产的好处没有大变，波动会更大。也得谈投资以外的事。</p>
+<p>美国公司退休储蓄自动参加的比率常设工资的3%，直接进401(k)。我们用多年的客户数据做过大研究。员工放3%，雇主常按一半配1.5%。如果生活处处不出事，退休也许够用。阿尔茨海默病、离婚、孩子碰到麻烦、车祸，各种事一来，就不够。我们图里，给不确定的未来做准备，要存税前收入的5%至7%。要有纪律，结婚或自己开始生活，就得习惯用收入的93%而不是95%。这会产生区别。</p>
+<p><strong>Bartlett：</strong> 现在是2026年末，2027年标普500会怎样？</p>
+<p><strong>Cembalest：</strong> 分散的标普500投资组合能挤出5%至8%的回报，就算幸运。</p>
+<p><strong>Bartlett：</strong> 有更好的办法？又能画一下2030年前的大致走势吗？</p>
+<p><strong>Cembalest：</strong> 可以更集中配置行业，比如说不碰金融，或者觉得能源跌就不持能源股，会更冒险、更不确定。过去10至15年谁被要求画长期路线，都是找苦吃。如果没有2028年潜在政治变化，我会倾向维持近似轨迹。在AI不受约束的世界，资本所有者享受不成比例的回报。劳资回报分配图里，劳动回报已经在战后最低处。到2028年，无论哪方赢得什么选举，更民粹的政策会令增幅下降。</p>
+<p><strong>Bartlett：</strong> 那到2026年后这里会是什么样？</p>
+<p><strong>Cembalest：</strong> 我不太会画。更有意义的是想到过去几年，疫情下跌后或从2019算，股票年化11%至14%，非同寻常。未来几年轨迹可能慢一半。政治力量不会任由收益以同样速度落到资本所有者手中。投三、五、七、十年的人，包括往401(k)里放钱的人，规划时把年回报估为过去十年大约一半。历史11%至14%，具体取决于起点。Rubio说对股票回购征税，我也不一定理解这个提案。和资本所有者先通过全球化、后通过AI累积巨大收益相比，政治反应总是姗姗来迟。这种动态不会永远持续。政治上的金钱交易等最终也会有约束。</p>
+<h3>供应链韧性与二十岁时想知道的事</h3>
+<p><strong>Bartlett：</strong> 普通观众感觉世界在变，担心自己的工作、该存还是花。又听见美英政府说地缘形势下该囤水囤食物。最后你想对他们说什么？</p>
+<p><strong>Cembalest：</strong> 过去十年，全球化有些荒诞时刻。波音一度有600个零件从57个国家来，很多链条可能中断。半导体还没谈。按我引用的口径，中国约60%至70%的军事资产在台海一带。美国迫切需要重建先进制程，本已有计划把自给率从约5%做到2030年的30%。水、药、船或芯片供应链，搬回以前能生产的地方，这是积极的韧性建设。囤水类说法，是对全球化达到本地人口难以承受程度的反应。我几年前读过论文，美国一些县受中国竞争越深，阿片使用、自杀、酗酒等影响越大。有些重建是在恢复社区承受冲击的能力。</p>
+<p><strong>Bartlett：</strong> 节目收尾的传统是由上位嘉宾留问题给你。你希望自己20岁时知道什么？</p>
+<p><strong>Cembalest：</strong> 当时不懂毫无约束的亢奋和恐惧怎样交替。如今终于更能分辨何时投机荒诞到过头，也能分辨恐惧足够多、应该回去做事的时候。</p>
+<p><strong>Bartlett：</strong> 大家可以找你的《Eye on the Market》，跟着看。</p>
+<p><strong>Cembalest：</strong> 看情况每月出一两次。LinkedIn能找到我。Instagram上主要是钓鱼。</p>
+<p><strong>Bartlett：</strong> 就业被打乱，今天上大学你还念同一科吗？有什么现在学了将来回报会更高？</p>
+<p><strong>Cembalest：</strong> 想做保险、金融、地产等商务服务业的传统白领，要学用AI工具、用自然语言编程。竞争会很激烈，花这些时间值得，才能成为用工具的人。我大学读法国和俄国文学。1987年进摩根大通，人家不谈陀思妥耶夫斯基，都谈利率，什么也听不懂。就拿本子把不懂的全写下来，那一周或那一个月里找人解释，或者自己读。没正式训练，只能手工做我们谈到的这种事。我现在还每周读1500至2000页研究来跟上。年轻人学会工具、Python、分析和恰当的提示方法。我雇人时，这是做其他工作之前就得熟练的基本条件。</p>
+<p><strong>Bartlett：</strong> 感谢你用故事让市场更好懂，既谈过去也谈将来。术语多、新闻多，社交媒体让周期贴得很近，人容易把头埋起来，或者反应过头，把钱全押进博彩应用或全藏进枕头。你在《Eye on the Market》和许多节目提供了一种看清复杂事、把它说清楚的办法。希望你继续做。</p>
+<p><strong>Cembalest：</strong> 非常感谢。</p>
+<p><strong>Bartlett：</strong> 谢谢你，Michael。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
