@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Jeff Currie谈原油多头、黄金流动性与AI资本开支（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4cc87ef5b05d"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4cc87ef5b05d" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-03<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>Jeff Currie谈原油多头、黄金流动性与AI资本开支（全文精翻）</h2>
+<div class="metaline">Thoughtful Money · Jeff Currie，Real Macro首席执行官、高盛前大宗商品研究主管 · Adam Taggart主持 · 66分45秒 · 2026-12-01 · <a href="https://www.youtube.com/watch?v=K66-uVcgiVM" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Jeff Currie；原油；柴油；黄金；美元流动性；美联储；AI资本开支</p>
+<ul><li>Currie以原油库存、近月升水和供应弹性为依据，解释为何重建原油多头。</li><li>他把算力项目回报、通胀与政策利率放在一起，并用美元筹资需求解释金银等资产的阶段性下跌。</li></ul>
+<h3>开场与 Real Macro</h3>
+<p><strong>Jeff Currie（片头）：</strong> 三个角上各站着一个对手。一个是通胀，一个是建设 AI 算力的回报率，另一个是联邦基金利率。它们互相盯着，处境都很微妙，总得有一方先让步。我想最终先让步的是联储。</p>
+<p><strong>Adam Taggart：</strong> 欢迎收听 Thoughtful Money。我是创办人兼主持人 Adam Taggart。今天请到履历很丰富的大宗商品专家 Jeff Currie。Jeff，你现在最新的头衔是 Real Macro 首席执行官，对吗？</p>
+<p><strong>Currie：</strong> 对，Real Macro，你也念对了。名字来自西班牙的八里亚尔银币（real de a ocho），币值相当于八枚一里亚尔银币。按我的理解，那是世界上第一种全球储备货币，西班牙从 1497 年发行，最后一天交易是 1935 年 11 月，一共 437 年。这就是硬资产能做到的事。西班牙国王腓力二世破产过，我记得有两次。这枚钱经历了一次又一次王室破产，因为它背后没有对应负债，可以凭持有人占有而转让。我觉得我们正在进入一个不同的世界。想想看，世界直到 1971 年仍然锚定这种凭持有权转让的资产。1971 年把锚拔掉了，看看五十来年之后走到了哪里。</p>
+<p>想想美元、英镑，那枚银币比它们的历史还长。按我的说法，美元符号也来自这种银币。八字搭上代表比索的 P，两道柱子是直布罗陀海峡的赫拉克勒斯之柱。以前柱子上的意思是“此处之外无路”。我的西语很糟。“Plus Ultra”是“更往前”。西班牙人把表示“无”的词划掉，于是就成了“向更远处去”。那是银币，白银来自玻利维亚，在墨西哥城铸造。他们在墨西哥城、塞维利亚和马尼拉有金库，然后把大量白银送到中国。五百年后，我们又在做什么？把黄金送到中国。半个千年过去，世界有些东西没怎么变。</p>
+<p>我很期待把这个项目做起来。基本上会做我在高盛做过的事，以前写十点，现在以八枚银币为题，写八点。我最近发了些预告，希望年底前运转起来，每周持续和大家沟通。以前偶尔出来谈一次，间隔里别人不知道我的观点。</p>
+<p><strong>Taggart：</strong> 常有人来问我，你现在怎么看这个、怎么看那个。你工作很忙，公开露面有间隔。能有规律地读到你的研究，我会很欢迎，就可以直接让人去看 Real Macro。我们在 Substack 有个 Macro Pass，每周给订阅者一篇付费研究，免费读者能看到一小部分。等你正式推出，我们也想分享你的一篇作品。开录前你还提到可能有一项合作，视频会在明天发，你现在方便讲吗？</p>
+<p><strong>Currie：</strong> 会有的，还在推进。可能会有几项合作。</p>
+<p><strong>Taggart：</strong> 你私下告诉过我其中一项，我觉得会是件大事，等你公开。我想先谈原油，再谈黄金。上次大概是 7 月，你很担心全球战略石油储备。一旦库存掉到临界水平之下，即便没有完全见底，油价也可能大涨。我看那种上涨没有完全出现，但不少储备看起来依旧接近枯竭。风险过去了，还是你现在仍然担心？</p>
+<p><strong>Currie：</strong> 后来焦点转到了成品油。我记得是 7 月 9 日或 10 日左右，所以我们谈这事应该更早一点。当时已经相当清楚，问题会集中在成品油，尤其是柴油。我常说，万物无非泥土和柴油。谷物是泥土和柴油，金属也是柴油从地里挖出来的。柴油涨价，会很深地影响多个市场，也会推动我们后来看到的通胀。</p>
+<h3>成品油、战略储备与重建原油多头</h3>
+<p><strong>Currie：</strong> 这种成本传导得走上几个月，我觉得还没有走完。最新的 CPI 或 PCE 报告中，有一点很奇怪，就是不同市场的变化相关性很高。这意味着有一个共同冲击在传导。是关税还是能源，值得追问。中期选举前一天，我们撤掉大盘方向敞口，建议止盈，也退出了能源。核心原因是海峡的通行已经恢复到一个相当高的水平。你可能听过有说法称回到战前，但我觉得从来没恢复到那么多，大约是 85%。我叫它“薛定谔的海峡”，时通时不通，流量上上下下。让下一桶油运出去的成本很高，但只要还能运出去，油价上行就有了约束，下行也有一定支撑，当时看不出多少上行空间。</p>
+<p>上周情况变了。伊朗袭击的船只更多，流量在下滑，沙特也不断传出胡塞武装袭击带来的风险。我几乎每天都看到沙特有新情况的卫星图。把这些放起来看，我觉得油价有上行风险。还有一点，市场空头很多，因为大家都相信会有石油过剩。预测机构已经这样说了三年，总说再过十二个月会有每天 300 万桶的过剩。Adam，你听过多少次了？大概从 2024 年就开始。三年后，那些十二个月都过去了，过剩在哪里？</p>
+<p>库存确实在 2025 年末、差不多 10 月时增加过。回看美国采取军事行动之前，通常会先尽量把库存建起来，然后有人看着库存说供应过剩。那段时间沙特、阿联酋也全力出货。但就像我在 2000 年代会说的一样，油在地下和能开采、交付出去之间隔着很远。需要钱、需要钻井，也需要地缘政治稳定。眼下这些条件不足，这就是我们看大宗商品超级周期的核心。我从上周开始重新做多原油。</p>
+<p><strong>Taggart：</strong> 你已经做多了。好。</p>
+<p><strong>Currie：</strong> 我认为有上涨空间，下行相对有限。还有一个因素，这些工具的持有收益很好，石油公司也付股息。你愿意持有一家支出超过现金流的超大云厂商，还是一家油企？所以我们做多了。</p>
+<p><strong>Taggart：</strong> 转到黄金之前还有两个问题。我找到经合组织国家石油库存的图，确实不好看。一旦石油供应增加，它们总有一天要补库吧。你认为补库会如何影响价格？这是不是你做多的部分原因？</p>
+<p><strong>Currie：</strong> 我其实不相信它们有能力把库存全补回去。油从哪里来？美国的产量增长已经趋平，巴西、圭亚那等地之前的大增量是上一个超级周期投资的结果，这批项目的增量接下来会衰减。炼厂也不够。我的判断是，旧经济部门多年来缺乏投资，既有可持续方面的原因，也有历史回报差的原因，投资者不喜欢这里。大宗商品在本十年、今年的表现都很好，配置却极低。如果把与 AI 有关的都算上，它们一度超过指数的一半，能源的权重只有大约 3.84%。资金配得太少，所以很多设施迟迟不重建，问题还会加深。</p>
+<p><strong>Taggart：</strong> 一些国家的储油水平已经接近吃紧的程度。你是说接下来根本不补，还是能补回四分之一？又或者先继续消耗，到最后即使有油也很难回补？</p>
+<p><strong>Currie：</strong> 我想强调，所谓大的供应过剩目前主要出现在预测里。2025 年末战前集中补库的时候，库存数据里确实看得到，除此之外很难看到。市场一直有近月升水，现货比远期贵，这通常说明眼下偏紧。要重建库存，得先有剩余供应。</p>
+<p><strong>Taggart：</strong> 那你重新做多，有多大一部分是基于美国和伊朗可能再次在海湾发生军事冲突？一旦发生，供应形势只会更糟。</p>
+<p><strong>Currie：</strong> 我做这笔交易并不需要那条假设，眼下就有冲突。我们 2020 年 10 月做多商品，背后的理由就是去全球化。这种趋势越来越强。有人说我们只是碰巧遇上战争，但世界走向分割，本来就是框架的一部分。我不知道下一个问题会在阿富汗、伊拉克还是别的地方出现。</p>
+<p><strong>Currie：</strong> 世界各地都有可能出事。当商品供应面临这么多风险时，我会很谨慎地做大规模空头，尤其是原油。矿物、化学品和跨海峡运输都在成为政治筹码。俄乌冲突也影响粮食和石油。全球商品供应其实很紧。只是价格一跌，大家就害怕，波动又高，都不想持仓。</p>
+<h3>页岩油周期给 AI 投资的参照</h3>
+<p><strong>Currie：</strong> Adam，你我都经历了 2014、2015 年。2014 年微软简直送都没人要，投资人不喜欢科技，喜欢石油。我记得石油在标普里的权重一度到了 19% 至 20%。那时的页岩油就像现在的 AI。我做这行够久了，很相信 AI 这一轮最终会像页岩油。股东一次又一次拿不到回报。这一次他们为什么想不到同样的结局？当时投资者怎么也买不够页岩，投进去太多钱，新增产能上来，油价暴跌，股东最后落了个空。</p>
+<p>什么时候大家才反过来说科技不错？石油公司支出约占自由现金流的 120%，也可能 115%，准确数字我记不清了，总之很大。微软当时支出约是自由现金流的 15%。科技公司的支出低、自由现金流收益率高，市场却觉得个人电脑见顶，大家继续买油。油价跌到底之后，资金开始流向其他东西。当时 Uber 开始起来，资金去了硅谷。眼下位置反过来了。石油估值低，科技估值高，又把自由现金流都花进去了。</p>
+<p><strong>Taggart：</strong> 很像同一个故事，两边的位置对调。</p>
+<p><strong>Currie：</strong> 再想想 2002、2003 年。大家同样在讲石油过剩。我做过空头，到 2002 年 2 月前后开始转多，当时讲的是旧经济在长期投资不足后反转。市场大概到 2004、2005 年才真正意识到投资不足有多严重。Adam，你头发也灰了，应该记得。</p>
+<p><strong>Taggart：</strong> 我那时候已经在市场里了。</p>
+<p><strong>Currie：</strong> 2002、2003 年，人人说伊拉克的油会出来，原油到处都是。同一套故事，一次次低估需求、高估供给。等实际走到那里，供给掉下去，价格就涨了。不过当时有一个不同点。有人发了一张图，显示石油股票随油价交易，利率的解释力较弱。那一段利率下降、油价上涨，和今天的环境差别很大。这也引到我们接下来要讲的黄金。</p>
+<p>那时候中国推动油价上涨。中国把进口的石油变成塑料制品，从沃尔玛卖回美国。商品价格涨，沃尔玛的终端消费品便宜，有助于压低美国通胀。沙特赚到更多石油美元，又把钱投回美国，美国人能拿到低息贷款。中国带动商品需求，美国买到便宜商品，石油收入又推动低成本信贷，大家像在参加同一场宴会。这一轮超级周期很难有那种愉快的环境。</p>
+<p><strong>Taggart：</strong> 你刚才说能源在 2014 年占标普的比例很大，现在大概只有 3%。你预期这轮超级周期见顶时，商品和硬资产相关公司会重新占到更大的指数权重吗？</p>
+<p><strong>Currie：</strong> 会。AI 正在用商品和设备替代人提供的智能。我看石油以及煤、油、气这些碳能源，觉得它们创造的是“人工肌肉”。英国人造蒸汽机，烧煤来得到这种肌肉，美国人再用石油把它完善。按我的估算，人工肌肉让世界约 20% 的活动实现了自动化。其余 80% 涉及触觉等过去很难触及的工作，AI 现在可以开始做，比如自动驾驶。</p>
+<p><strong>Taggart：</strong> 还有很快就要到来的机器人。</p>
+<p><strong>Currie：</strong> 对，机器人。我认为剩下这 80% 也会被 AI 推动自动化。这就要用到钢和其他金属。我们是在用这些东西替代原本由人完成的工作。</p>
+<p><strong>Currie：</strong> 人可以一代代延续，许多替代这些工作的商品却不可再生。所以从长期需求来看，这一回的规模可能大得多。我昨天看了一下自己的 AI 账单，已经是一笔很可观的钱。我觉得当人们把账算进去，就会重新看到雇人的吸引力。这个过程才刚刚开始。还有人说，开放源代码能够带来更多芯片需求。既然已经开始谈怎么多找一批需求，依我看，有些东西可能已经建多了。</p>
+<p>回到权重，商品的比重有可能上升。我们一直生活在一个由数据驱动的虚拟世界，现在正在把它变成同时需要实物的世界。上次我讲过比特与原子。2000 年代的超级周期由以原子计的实物驱动，2010 年代的科技周期由比特驱动。这回两个叠在一起。最终，在我看来，科技的价格可能下去，实物的价格会升上来。</p>
+<p><strong>Taggart：</strong> 用商品替代人力，这个说法也解释了为什么看好 AI 的人有理由看好商品。无论是改造电网还是造机器人，未来要兑现都少不了实物。Tommy Costa 经常更新一张标普与商品指数的比率图。很长时间里，商品相对股票的价格都在低位，现在开始有点起色。假如超级周期会推动这个比率回归均值，你觉得目前是第几局？刚开始，还是比赛已经打到中段？</p>
+<h3>收入分配、购买量与商品需求</h3>
+<p><strong>Currie：</strong> 第二局。2021、2022 年那一波是第一局，现在是第二局。金融资产之前跑赢商品，有很多因素，我觉得被低估的一个是量化宽松。量化宽松压低利率，这是一方面。人们谈通胀、谈货币购买力下降，想到的通常是 CPI。CPI 衡量消费者付的钱，金融资产也有价格。对着金融资产看，美元当时的购买力已经下去了。低利率促成了这一点。</p>
+<p>另一个影响少有人认真谈，就是现在很严重的收入不平等。我甚至说，这种程度快让法国大革命都显得轻松了。低收入群体把收入里更大一部分花在实物商品上。</p>
+<p><strong>Taggart：</strong> 你说的是整个群体的总量，还是人均？</p>
+<p><strong>Currie：</strong> 我指的是按个人收入的份额，差别很大。他们获得信贷的渠道也少些，给他们钱，基本马上就消费。做商品的人总在说桶、吨、蒲式耳。做金融的人说市值十亿美元、发行规模五亿美元，谈的都是名义金额。区别很重要。</p>
+<p>举个例子，一个富人走进蒂芙尼，买了条一亿美元的项链。真有可能有这种东西。几颗小小的钻石，牵涉的人和材料量对全球经济而言都有限。把一亿美元给收入最低的五分之一呢？在美国大概多少人？</p>
+<p><strong>Taggart：</strong> 六千万人左右吧。</p>
+<p><strong>Currie：</strong> 对，给六千万人分一亿美元。他们会拿去买实物商品。这个区别很重要。这也是我一直说的，2050 净零的某些成本对低收入组影响更大，因为他们的日常需求更依赖碳密集型产品。高收入者可能已经开特斯拉、吃鱼，房子也做了良好保温。低收入者也许开一辆耗油的皮卡，房子保温差，还会买牛肉。</p>
+<p><strong>Taggart：</strong> 这是从美国看。放到全球，新增一点能源对某些家庭的边际好处可能更大。譬如能让全家多一些蛋白质，把茅草屋顶换成铁皮，或者骑上摩托车。</p>
+<p><strong>Currie：</strong> 对。所以从这部分人手里抽走购买力，先影响的是低收入者和商品消费。把钱给已经有很多储蓄、不会额外买太多商品的高收入者，他们拿去买了美股七巨头。</p>
+<p><strong>Currie：</strong> 我坐在纽约公园大道参加会议时，听过有人同情低收入者，说高通胀让他们难受。我想说，高通胀也在打击坐在会议室里的人，因为在这个过程中，财富在向另一端转移。按我的看法，从高收入者向低收入者转移购买力会产生通胀。我觉得一些大通胀都发生在采取再分配政策的政府任内。高通胀压低股市，资金也跟着重新分配。</p>
+<p><strong>Taggart：</strong> 强调一下这个观点。如果金融资产涨得比通胀快，像此前相当长一段时间那样，资产持有人会受益。当通胀严重到你说的程度时，分配才会发生变化。</p>
+<p><strong>Currie：</strong> 还会通过利率传导。利率上升，股市承压。资金回到实物世界，实物价格上涨。所以有人问我油价能涨到多高，或者说绝对涨不到某个水平，我的意思是，我们在谈宏观层面的重新定价。</p>
+<p><strong>Taggart：</strong> 你想的是五年后的情形吗？什么价位会让你觉得并不意外？</p>
+<p><strong>Currie：</strong> 我不知道。有人说绝不会超过 150 美元。看看如今有多少资金在股市，规模前所未有。一旦有数万亿美元从里面撤走，会怎样？一部分财富会被摧毁，也有资金会转去别处。历史上，人们通常并不会有意制造通胀，通胀往往由出乎意料的事件引发，像 2020 年到 2022 年那次。我们也谈不上免疫。上周公布的 PCE 是 3.8%，不同价格分项一起动，背后有相当强的结构性因素。如果柴油、关税都在起作用，联储要把通胀压下去并不容易。</p>
+<p>我想再回到实物量这一点。研究宏观的人用美元看名义金额，无法把所有东西加成桶或吨。研究微观市场的人在数实物。当需求量超过供应量，价格会上涨。我最近有场谈话，有人说通胀全是货币现象。我看 2000 年代的经历，大量投放流动性本身没有同样的效果。疫情时期为什么有通胀？实物需求起来了。拜登政府给大家直接发钱，大概两千美元。如果特朗普真给大家发五千美元支票，那会很有通胀性。富人有储蓄、能借钱；低收入者缺乏这些信贷渠道，已经把工资花得差不多了，拿到钱就会消费，而且买的是实物商品。给高收入者，他们往往会存起来。</p>
+<p><strong>Taggart：</strong> 2008、2009 年之后，我们给了富人很多钱。</p>
+<p><strong>Currie：</strong> 我的看法是，量化宽松让富人受益，拉大了收入差距。这些问题就从那里开始。如今很多地方互相不满，法国有示威，英国局势不稳，美国也一样。回到大宗商品超级周期的三个驱动。第一是去全球化，或者说对自由贸易的反动。它从特朗普第一个任期就受到两党支持，眼下还在加速。</p>
+<p>第二是应对不平等带来的再分配。在 K 形经济里，政府既得照顾上端，也担心另一端失控。我把上端想成“大炮”，即国防，下端是“黄油”，即社会项目。各国在两端都花得越来越多。所以我用货币购买力下降来描述这种再分配带来的影响。</p>
+<p>第三是电气化，我们原来叫脱碳。无论动机是能源安全还是环境，你都可能推进电气化。按我的说法，卡特在 1977 年用“能源转型”一词，讲的是从依赖油气转向本国拥有的可再生能源、核能和煤，动机是安全。去全球化、货币购买力下降和电气化，我喜欢把这三点放在一起。它们实际上来自同一类不满。为什么对自由贸易和全球化不满？因为国内工作岗位流失。你看各地的人为什么生气。比如西班牙昨晚的选举，在我看来，选民的不满让右翼政党受益。</p>
+<p><strong>Currie：</strong> 美国和法国也有同样的不满。制造业岗位外迁，有些人已经很久没有领到那类岗位的工资。政府于是要增加支出，从再分配着手。量化宽松又让不满更深。再看第三点，太阳能、风能还有铀，可以在本地作为能源来源。电力的供给更本地化，燃料分子在全球流动。过去那套经济是靠燃料运行的，英国人的发明是用燃料造出人工肌肉。现在 AI 又把那套人工肌肉的能力往前推。看看俄罗斯和美国等传统能源大国，也要面对这些变化。我觉得我们到了一个需要重新考虑这个问题的关口。</p>
+<h3>AI提高产出之后，工作和收入怎么分</h3>
+<p><strong>Taggart：</strong> 美国和其他许多西方国家都出现了财富分化。一些政策出台时也许有很好的出发点，结果却让本来就持有金融资产的人走得更远。你说的这个 AI 未来，会推高商品成本，近期还可能替代很多工作，从低技能岗位往上都受影响。机器人装上 AI 后，低技能工作尤其容易被替代。你怎么看财富差距，有机会缩小，还是会继续拉大？</p>
+<p><strong>Currie：</strong> 今天早上有人发来一条帖子，说 Anthropic 有人提出，五万人配上 AI，就能创造一万亿美元产出。劳动力里这么小一部分，就能做大家原先需要做的事。我不大信他这个推法，他以 Anthropic 工程师能做的事情推整个世界。可我第一反应是，世界可能会变得非常富裕。</p>
+<p>有人发给我一组数据，从工业革命前的 16、17 世纪开始追踪工资。很长时间里工资几乎是平的。工业革命一来，曲线一下子陡起来。我觉得人会去学新的本事。能造这么多新东西，最终也会有新工作要做。互联网往往替代既有渠道，这次像一次生产率冲击。说到真正改变生活的发明，我想到的是约 1970 年的波音 747，也想到英国大约 1870 年的工业化。我在英国住的房子就是 1870 年建的，而美国到 1970 年前后经济增长有所放慢。为什么 747 会改变生活？一年到头有新鲜水果，还能吃到日本的蓝鳍金枪鱼。</p>
+<p><strong>Taggart：</strong> 距离不再像以前那么重要了。</p>
+<p><strong>Currie：</strong> 对。后来更多是在降低获取同样东西的成本。上网下单，想吃金枪鱼随时让人送到家。</p>
+<p><strong>Taggart：</strong> 现在连加油站都能买到寿司。</p>
+<p><strong>Currie：</strong> 但这对生活的影响和第一次坐上远程喷气客机不在一个量级。现在这些 AI 模型迭代太快，我用起来觉得，这些真的会改变生活。有人说不会再有下一架“747”，我觉得我们会更快地发明过去没想过能实现的东西。所以我预期世界会消费更多商品。至于普通人会怎样，英国在 19 世纪初开始大规模利用碳能源，那种剧变很少发生。但我们手上有数据的那一次，人们最终找到了工作，也变富了。我试着把那组图找给你，工业革命期间世界变富的幅度很惊人。</p>
+<p><strong>Taggart：</strong> 因为产出大幅增长，人均产出也跟上了。人均得到更多热量、更多物资，这很好。我想当场提出一个还没想通的问题。过去一两个月，我用了很多代理式 AI，有些事情以前得花钱请人做，现在我自己用代理就能办到。生活水平可能在很多方面提高，比如治愈癌症，以及其他我们想不到的突破。</p>
+<p>但这一次有可能不同的地方是，技术同时在脑力和体力上超越人，能力更强、价格更低，对公司而言更划算。除非你有非常专门的技能，否则一些岗位可能就过时了。我希望自己的担心不对。你看上去相当乐观，我也愿意相信有出路。</p>
+<p><strong>Currie：</strong> 我也有担心。我的女儿 23 岁，想到她这一代，我就会考虑另一层问题。</p>
+<p><strong>Currie：</strong> 我担心的恰恰是这个年龄组。我们这些年纪大的人，因为已经有人际关系，相对安全。我前几天跟人争，说最关键的是两个端点，一头是地下采出来的商品，一头是人脉关系。两边都能卡住事情。看看美国原来像哑铃的经济，一端生产煤、油、气、谷物、铜，也有许多黄金，另一端做科技和面向客户的接口。中间的生产环节有很多放到了中国。你手里只要有两端的东西，处境就好得多。可 23 岁的人刚进来，找工作已经很困难。</p>
+<p><strong>Taggart：</strong> 我女儿和你女儿差不多年纪，我也有同感。</p>
+<p><strong>Currie：</strong> 年轻人还没有那些关系，而关系是要靠时间累积的。疫情的时候我们还能工作，因为年轻时就积累了人脉。23 岁刚入行的人没有。比如我现在考虑找人做商品供需平衡表，五年前甚至三年前，我肯定会招一位研究员。今天只要有数据科学家，还有人负责接入数据，我可能就不招那一层分析员，也不招那样的程序员。把数据正确连进去的人特别贵。有谁试过招聘，估计都知道。</p>
+<p>最后还是要看数据，你喂给大语言模型的东西主要是两样，能源和数据。干净的数据很值钱。我们都可以给模型下提示，但我们懂得怎么提示，是因为有人脉，知道行业里大家说什么，也知道该问什么。刚入行的人没有这层经验。我猜工业革命时，已经在农业社会做到管理层的中年人反而受到冲击，年轻人进城还能找到机会。我在现场边说边想，这可能就是差别。当时年长的人受损，这次可能是年轻人先被替代。</p>
+<p>不过还有放射科的例子。按我的说法，1998 年起就有人在那里用 AI，因为不需要今天这样的大型数据中心和强芯片。如今还在招更多放射科医生，因为需要有人验证结果。我觉得负责验证的一类岗位会留下，人要学习如何核验。把基础任务交给模型之后，那些只做基础环节的岗位会少掉。我想招一个经济学家时就问，ChatGPT 或 Claude 跑完一个模型，你能验证打印出来的结果吗？对方立刻说，做这件事得非常懂计量统计。最终一定得有人核对。</p>
+<p>我还是觉得，这种程度的发明会给世界带来好处。以前的人工肌肉，也就是石油等碳能源带来的能力，已经让世界变富。最大的变化之一是死亡率大幅下降。所以我觉得总体会有好处。</p>
+<p><strong>Taggart：</strong> 我不想只沿这条线讨论下去，想借用你的乐观。或许我更关注未来十年或二十年的转型之痛，而你看的是一百年后回望时，技术让大家生活水平增长了多少。有些人可能被困在转型中途，未必等得到它完成，我希望跨过去之后的世界确实很好。</p>
+<h3>黄金与流动性危机</h3>
+<p><strong>Taggart：</strong> 我们留点时间谈黄金。你最近说过，黄金主要用于应对偿付能力危机，在流动性危机中未必管用。你觉得偿付能力危机现在走到哪一步了？</p>
+<p><strong>Currie：</strong> 我觉得下次他们再用同样的方式应对流动性危机，就可能到头了。</p>
+<p><strong>Taggart：</strong> 你的意思是，下一次大规模印钞可能就是最后一次。</p>
+<p><strong>Currie：</strong> 对。市场估值等很多东西都已经跑得太远。法定货币这个实验做了五十多年，我们印得太多。以前有些国家，比如日本，不喜欢金本位，部分原因就是它给的限制太多。我们做了五十年以后，一切要靠信心。人们会说沃什无论如何都会加息，尤其通胀在 3.8% 的情况下。是的，他会加。但另一边，CoreWeave 债券收益率是多少，16% 到 17%？这限制了加息能走多远。美国经济当前一个主要驱动力是 AI 资本开支。很多人忘了，美国经济现在比以前更重资产。从前讲的是软件可以在边际成本接近零的情况下扩张，而现在大型云厂商把现金流投进越来越多的实物资产。</p>
+<p><strong>Taggart：</strong> 那就把可能发生的过程讲一遍。假设我们再次大规模扩张货币供给，然后呢？</p>
+<p><strong>Taggart：</strong> 通胀可能失控，货币购买力下滑会更加明显。债券投资者可能要求更高的收益率补偿购买力损失。世界会不会开始寻找某种法定货币之外的东西，从而回到黄金？</p>
+<p><strong>Currie：</strong> 黄金的价格长期还在涨。回到西班牙八里亚尔银币，它经受了王室多次破产，交易了四百多年。没有负债在它背后，凭实际持有就可以转让。未来会不会有代币化黄金、白银或别的资产，我不知道。前几天有人提出一个值得讨论的观点。沙特有很多美国国债，也有很多黄金。流动性危机来临，需要筹集美元时，他的说法是沙特选择卖黄金，美债卖得相对少。卖了多少我不想争，我听来的解释是，美债在现有融资体系里能直接拿去做抵押品。黄金可以租出、赚租借利率，但是这和直接用它融到现金不同。</p>
+<p>我在推测，市场运作里面的细节我还不够了解。假如要找某种资产承担美元体系中一部分功能，它得能够做抵押。美国国债发挥的正是这种作用。流动性危机中为什么会卖黄金？因为眼下要筹钱，就先找能卖出去的资产。</p>
+<p><strong>Taggart：</strong> 卖的是还有价值、必须卖来换现金的东西。</p>
+<p><strong>Currie：</strong> 对。这只是我提出的一种可能性，值得想想，具体情况我没把握。</p>
+<p><strong>Taggart：</strong> 再借你几分钟，快问快答。黄金今年过得不轻松。年初金价泡沫比较大，后来挤掉也正常。最近几周跌势加快，让许多人意外。有人说沙特之类的参与者在卖，也有消息称 Tether 第三季度净卖出黄金，此前几年它和各国央行大体都是净买方。你觉得这只是短期波动，还是趋势反过来了？</p>
+<p><strong>Currie：</strong> 我觉得眼下是流动性危机。推动因素之一是中东的美元循环反转。从向世界提供美元变成从系统里抽美元，净变化按我的估计可能约有 4,000 亿美元。AI 基建也在吸收美元，有人发行澳元债，再换回美元，美元自然强。然后是纳斯达克仓位追加保证金，也需要美元。你就得卖能卖的资产、换现金。比如有人传 Tether 有约 150 亿美元的资金流出，并在卖黄金。这是我和别人聊时听到的数字，可能是这个量级，但我没有核实，请不要把它当成确定数字。沙特也一样，我不了解确切情况，不过我判断它缺美元，中东一些经济体都有类似压力，国防支出也很大。</p>
+<p>纳斯达克或者美股七巨头相关的债务，据我看到的估算约有 2 万亿美元。我刚看过一组美银的数据，提到约 1,000 亿美元的追加保证金需求。再加上 Anthropic 等相关交易，很多人都在争美元。于是卖比特币、卖黄金、卖白银，只要能筹到美元就卖。等系统里流动性恢复，这些资产反转时也会很猛。一个指标是纳指与黄金正相关，一起跌，又一起弹。纳指上升后，抵押品价值回升，可以再次融到更多美元。</p>
+<p><strong>Taggart：</strong> 按你的说法，现在有流动性压力。你在观察什么，才会觉得情形反转了？我知道你看好反转后的黄金、商品和其他硬资产，至少看好名义价格。什么会让我们从当前位置走到商品重新上涨？</p>
+<p><strong>Currie：</strong> 一旦政策制定者改变方向，开始向体系注入流动性。</p>
+<p><strong>Taggart：</strong> 你算进去的是联储转向吗？</p>
+<p><strong>Currie：</strong> 在我看来是。但不少人说，两个月以后联储就会被迫转向。我会问，既然你们都预期两个月后形势很糟、会迫使它转向，为什么市场现在不定价？他们说，沃什得先向外界证明，他愿意坚持当前方向。我其实也觉得他必须这么做。所以时点很难判断。如果黄金跌到以三开头的区间较低处，我认为它的下行风险就变得相对有限。事情真正发生的那天，走势会很不一样。</p>
+<p><strong>Currie：</strong> 我还记得 2020 年 3 月 23 日。疫情刚暴发，各地关停，同样发生了流动性危机。联储一下转向，市场马上往上冲。那是我做得很好的一个判断。转向消息出来，我们已经写好交易建议，五分钟后就发出去，建议马上做多黄金。</p>
+<p><strong>Taggart：</strong> 所以你觉得历史大致会重演，只是说不准时间。</p>
+<p><strong>Currie：</strong> 2008、2009 年发生过，2018 年也发生过，历史上不少见。我大概愿意在转向前持有一些黄金，不过我还没有完全决定。从 2022 年以来，同时做多原油和黄金是相当危险的。此时做多油，我觉得可以；黄金上我谨慎一些。两样都做多需要很大勇气，因为油价一涨，联储如果因此继续紧缩，期间黄金可能很难受。</p>
+<p><strong>Taggart：</strong> 只剩两个问题。昨天有传闻说 AI 破解了 RSA 加密，眼下还有很多澄清。我发帖说，我不知道消息是否属实，非常惊人的说法需要非常扎实的证据。但假如 AI 真的能破解这些加密，我们恐怕谁持有的黄金都嫌少。你同意吗？银行系统和很多其他系统都依靠这样的加密。</p>
+<p><strong>Currie：</strong> 黄金的数量是够的，问题是价格会到哪里。有没有可能出现一个以黄金为底的中央银行，发行凭持有权转让的币？这又回到 Real Macro 的名字。西班牙八里亚尔银币经历过王室破产，能流通 437 年，是因为它凭实际持有即可转让。现代版本或许是代币化的数字权利，底下有金库实物支持，比如存在瑞士阿尔卑斯山的大金库里。你能把这个权利用作抵押品，它就有可能成为新货币。我不确定，但觉得这是一个说得通的结果。</p>
+<p><strong>Taggart：</strong> 这是你目前觉得比较可能走到的路径之一吗？</p>
+<p><strong>Currie：</strong> 世界按这种方式运转的历史，比现行制度要长得多。</p>
+<p><strong>Taggart：</strong> 黄金做货币有几千年的历史。最后一个问题，有什么事你尤其关注，我还没问到？</p>
+<h3>通胀、算力回报与联储，谁先让步</h3>
+<p><strong>Currie：</strong> 我看的是 CoreWeave、油价和联储之间的对峙。油价在这里代表通胀的一部分。一角是通胀，一角是建设 AI 算力项目所要求的回报率，另一角是联邦基金利率。三者互相盯着，局面都很微妙，总得有一边先变。我认为最终会先变的是联储。</p>
+<p><strong>Taggart：</strong> 联储，和我想的一样。到时很多后续变化或许会以一个可预期的顺序发生。你准备好公布 Real Macro 时告诉我，我也会让频道和 Substack 的读者知道。</p>
+<p><strong>Currie：</strong> 再等我几周，准备好就会发布。</p>
+<p><strong>Taggart：</strong> 好。谢谢你今天讲了这么多。希望以后请你随市场发展再来，尤其是你等的联储转向如果真的出现。期待很快再见。</p>
+<p><strong>Currie：</strong> 好。谢谢 Adam，我很高兴来。保重。</p>
+<p><strong>Taggart：</strong> 我也很高兴。也谢谢各位收看。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

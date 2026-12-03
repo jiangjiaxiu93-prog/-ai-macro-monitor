@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ed Zitron谈AI融资、终端需求与折旧风险（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4cc87ef5b05d"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4cc87ef5b05d" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-03<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Ed Zitron谈AI融资、终端需求与折旧风险（全文精翻）</h2>
+<div class="metaline">RiskReversal · On The Tape · Ed Zitron，Better Offline主持人、Where’s Your Ed At作者 · Dan Nathan主持 · 91分57秒 · 2026-12-02 · <a href="https://www.youtube.com/watch?v=4gBGRsR7d48" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Ed Zitron；AI资本开支；终端需求；循环融资；OpenAI；Anthropic；英伟达；折旧；私募信贷</p>
+<ul><li>Zitron从可核实的终端买家、合同金额和经常性需求入手，质疑当前算力投资背后的需求广度。</li><li>他与主持人分别讨论了云厂商的折旧、尚未起租的承诺，以及英伟达承担的回租和担保风险。节目中的非公开数字、预测和个人判断均按发言者保留归属。</li></ul>
+<h3>从公关到研究 AI 公司</h3>
+<p><strong>Ed Zitron（片头）：</strong> 五年花超过 3,000 万美元的客户，我真的找不到多少。我觉得很奇怪。想象一下，全球金融危机期间，除了黑石你几乎找不到谁在买房。你能查到房子卖了，却不知道买家和成交价。即使查到了成交价，也不知道按揭利率。真正重要的数据缺失了。数据这些地方越空白，就越难从中找到令人安心的东西。我认为这里出了问题，迟早会破。</p>
+<p><strong>Dan Nathan：</strong> Ed Zitron，欢迎来节目。我们在电视台的候场室认识。MSNBC 和 CNBC 的候场室很不一样，前者有更多学界和政界人士。</p>
+<p><strong>Zitron：</strong> 还有 Michael Lewis。碰到你的那天，或者前一天，我也在那见到过他。</p>
+<p><strong>Nathan：</strong> 真的吗？难得。你肯定上去打招呼了。他大概是为新书来的。我看他上播客，对很多 AI 发展也持怀疑态度，应该会对你说的感兴趣。今年夏天我等着上 Stephanie Ruhle 的节目时还遇到 Danny McBride，和他聊了几句，很开心。我们第一次见的时候，你正要上去谈 AI。你的通讯写得很多，现在还是在 Substack 吗？</p>
+<p><strong>Zitron：</strong> 在 Ghost，几年前就搬了。我保留了原来的设计，所以很多人看着以为没变。我不喜欢 Substack 处理极端主义内容和大量低质 AI 内容的方式。付费以后，Ghost 的经济账也更好。这就是当时的选择。</p>
+<p><strong>Nathan：</strong> 我们节目也请过 Gary Marcus。你们各有做法，都对 AI 保持怀疑，也拿出材料做论证。你是怎么开始这一行的？</p>
+<p><strong>Zitron：</strong> 大约一年前我还做公关。从 2020 年左右开始，我在业余写博客，写作让我开心一点。当时写过加密货币、远程工作等，写了几十万字，那个时候 AI 泡沫还不是我的主题。到 2023 年 11 月 Sam Altman 被解职，我在 X 上看，老实说那时才开始认真关心 AI。我看到一个记者说，OpenAI 员工得知 Altman 回来时的反应，让他高兴得哭了。我觉得奇怪，于是去查 OpenAI 的公司架构，越看越觉得有问题，开始读各种材料。</p>
+<p>人人都说这会是规模空前的东西，数字会涨得很大，可我找不到一家披露 AI 收入的公司。写谷歌、微软、Meta、亚马逊的投资已经奏效的文章倒是有很多，很少说清它们究竟挣了多少钱。这个数据现在也还缺。我在 2024 年 2 月又和 iHeartRadio 做了 Better Offline。2023 年已经开始零星批评科技业，当时公关仍是主业。到 2024 年 6 月左右开始有起色，《The Information》报道说 OpenAI 当年可能亏 50 亿美元。我去问记者，你们不觉得反常吗？别人说公司亏钱很平常。我当时实在不理解。</p>
+<p>之后每周写免费通讯。到 2025 年初，我对时点的判断完全错了，以为这一轮很快就结束。我最大的错误是以为大家会按理性行事。市场保持非理性的时间，可以比你有偿付能力的时间更长。大概进入 2025 年，我觉得得全力做这个。把公关放到一边，发现自己知道的还不够，就和认识的金融从业者聊，尽可能多读，补金融和经济学。公司本身我了解得不少，可我得弄懂市场受什么驱动、公司如何融资，以及做这门生意的底层经济账。我基本上是在很短时间里补了一遍。</p>
+<p><strong>Nathan：</strong> 学到泡沫了吗？</p>
+<p><strong>Zitron：</strong> 学了，也看了铁路泡沫。互联网泡沫以前知道一些，深挖下去以后，我觉得很多人没意识到眼下的情况在某些方面比它糟糕多少，后面可以讲。2025 年中，我决定全职干，办了付费通讯，现在有几千名付费订户，是我的主要收入。到 2025 年 11 月，突然开始有人同意，循环融资可能有问题，OpenAI 的钱可能有问题，英伟达说要给 OpenAI 的 1,000 亿美元也没有按当时的说法发生。2026 年关注的人多了。</p>
+<p>我的路径基本是自己摸出来的。编辑 Matt Hughes 帮了很多忙，播客制作人也是 Matt〔姓氏听写不清〕。2026 年我终于有了彭博终端，真是个厉害的机器，我很喜欢。过去一年不断学习，懂了推理、融资和债务的一些基础后，很多事情能讲得更细，也更有意思。</p>
+<p><strong>Zitron：</strong> 通讯现在总共有大约 12.2 万订户，都是我自己慢慢做起来的。我想写多长就写多长，通常会写得很长。读者增加的过程中，我没为了讨好某批人改变写法。我觉得这份工作很好，自己很幸运。</p>
+<p><strong>Nathan：</strong> 我在华尔街将近 30 年，见过做得很扎实的策略师、分析师和投资人。在市场的某些阶段，搭上顺风车也能赚钱。公开和私募市场的人，还有不少记者，都希望接近近些年科技界最有意思的事情。你靠自学做了很多功课，光读你的东西，会觉得你已经做了很多年。你很早就公开怀疑，现在无论写作、播客、电视还是社交媒体，都会被归到极端空头。你怎么看这种标签？你说要细分，那些相信 AI 是下一个大技术、也是下一个大的投资机会的人，有没有你能理解的地方？</p>
+<h3>为什么整个行业都押注 AI</h3>
+<p><strong>Zitron：</strong> 感觉很怪。Gary Marcus 可能也有同感。我已不太和网上发帖的人争，但这几年挺长的。人们谈论我名字的方式经常莫名其妙。我一般不理，只是会想，他们没有别的事可做吗？</p>
+<p><strong>Nathan：</strong> 有些媒体人士也会冲着你来。</p>
+<p><strong>Zitron：</strong> 对。我有一个更大的理论，很多人心里知道这是最后一件足够大的事。我在 2024 年就写过所谓的“Rockcom 泡沫”，今天还发了一篇。我觉得这是科技业高速增长接近尾声的症状。我们没有下一代谷歌搜索，也许还能出新 iPhone，但还没出现下一套平台、可出售的新基础设施层，或者下一个 AWS。找不到下一件能产生几千亿甚至数万亿美元的事，AI 就被当成解方。</p>
+<p>回到 2022 年，英伟达和微软相应的财年大概叫 2023 财年。很多公司的营收进入平台期、涨不动甚至下降。大家慌了，ChatGPT 出来之后，就觉得“等的东西终于来了”。我说的泡沫其实更早。加密货币、元宇宙、AR、VR、SPAC 都反映了同一个问题。</p>
+<p><strong>Nathan：</strong> 大量资金没有去处，也没有下一场能下注的产业革命。</p>
+<p><strong>Zitron：</strong> 对。风投缺少新的去处，AI 一出现，初创公司接上一个模型就能被投，理论上以后还能上市。做私募信贷的或银行也有资金需要投，数据中心就变成了“新工厂”，据说需求永远用不完。一堆说法就这样冒出来了。归根到底，每家公司都有一件新的事可以做。</p>
+<p>微软可以接入 Microsoft 365，谷歌可以接入 Workspace。亚马逊可以说这是新版 AWS，还能卖大量 Trainium。博通虽在 2023 年说不做 GPU 公司，但收购 VMware 后增长没被明显拉起来，AI 又给了它新事情。2024 年 6 月我有了这种感觉。AI 的进展超过我的预期，能做的事确实更多，代理也实现了一部分，不过仍有不稳定的地方。它和承诺多年的高度自主智能之间还有很大距离。2024 年已经看得出大家都很想让它成功，今天更明显。媒体也一样。</p>
+<p>这里用不着假定谁组织了什么。2021、2022 年有什么让人兴奋？Clubhouse、加密货币、NFT。《华尔街日报》《纽约时报》也会追着上涨的数字报道，但兴奋得有限。AI 更引人注目。把 AI 拿掉，还有别的事可以做，却难找到一件能用“万亿”描述的。看到自己的担心逐渐得到印证，也很难高兴。想想《大空头》里 Brad Pitt 的角色说，失业率每升一个百分点，有三万人死亡。那一段讲的是真实的痛苦。让我沮丧的是，把这一轮放到这么大，一旦破裂，影响就大得多。原本现金充足、资产很轻的全球大型企业，现在可能背上数千亿美元越来越同质化的芯片。我所看到的付费需求，远不到能让这笔投资划算的水平。这很令人担心。</p>
+<p><strong>Nathan：</strong> 从消费者的角度，你用这些产品有没有感觉很惊艳？我有。投资角度我也怀疑泡沫，可以找出很多证据。用我在市场上的经验看，如果泡沫开始破裂，也许很像互联网股崩盘和金融危机叠加，因为这里已经高度金融化。你的表外研究也很有意思。无论投公开市场还是私募，纳指的表现都没映出私募市场那一整片风险。可作为消费者，我一天会用 AI 大约 25 次。我确实喜欢。有 Instinct、Duet 这样的工具提醒我，有时真的帮我省钱。你能从使用者这边认可它很出色，同时对整个产业的投资账保留疑问吗？</p>
+<p><strong>Nathan：</strong> 谷歌搜索一直免费，Meta、Instagram 也免费，我们理解广告的经济账。过去三十年，消费者已经习惯了广告模式。你看到 AI 在广告之外向消费者挣钱的路径吗？</p>
+<p><strong>Zitron：</strong> 我没看到。要说有一次 ChatGPT 真让我印象深刻，我孩子喜欢《我的世界》，想装一大堆模组。用它能很快装好，还能修掉模组的小问题，省得自己在 Modrinth 或 Curse 上折腾。这确实好用。问题是 OpenAI 想值一万亿美元，Anthropic 想值两万亿美元，又有数千亿美元的数据中心在建设。如果整个行业说的是 300 亿到 1,000 亿美元潜在市场，说的是一种还有不少毛病的软件革命，我会用另一种尺度来看。</p>
+<p>幻觉还存在。我也试过 Instinct、设过提醒。有一次让它查一个人卖了多少股，回来告诉我卖了五万股，实际是卖了五万美元的股票，十分钟后才改过来。</p>
+<p><strong>Nathan：</strong> 我主要是拿它做个人助理，这方面对我很好用。</p>
+<p><strong>Zitron：</strong> 我把刚才的话说完。假如行业谈的是一千亿美元市场，盖几个数据中心，OpenAI 希望成为下一个大约 3,000 亿美元市值的 Salesforce，Anthropic 也不会对外说什么“我们可能破解了加密”，而是把产品当常规软件卖，那也说得通。我没有特别惊艳，原因是从第一天起，他们的承诺太多。把这种软件形容成智能生命，在我看来很荒唐。甚至有人去和教宗谈这些，我也觉得荒唐。把它当普通软件介绍，我会觉得某些东西挺酷。个人代理可以有用。它像带更多功能的搜索，也很适合读长文档。问题是我没看见足以赚钱的经济账。按每百万 token 的成本，你愿意付多少钱？你准备每月付 500 美元吗？如果这个生意有未来，我觉得可能得走到那样的价格。</p>
+<p>有人说开源会更便宜。我认为其中一些开源模型的进步依赖从 OpenAI 和 Anthropic 蒸馏。只要这两家继续容许，就还能做。在我看来两家已经开始限制了，也会少掉不少收入。开源模型本身同样要有可行的经济账，背后的数据中心也得算得过来。到现在我们还没有清楚解释。消费端确实可以有些用途，比如搜索。我用彭博终端里的 ASK B，确实比以前用 BQL 方便很多。可我看不到这能支撑数万亿美元的市场，也支撑不了现在建的那么多容量和融资需求。Instinct 据说估值 300 亿美元，我也对那个数字打问号。</p>
+<p>有些代理是在已经很贵的计算之上再搭设施。要开虚拟机、划出 8GB 内存，内存时间也贵；你还得在 GPU 的底座上加一层系统，而这些用途目前往往没有收入。代理购物似乎也没有多少人用，那又是另一件事。AI 实际做到的已经比我原先预期走得远，但和承诺有距离。有人提到数学上的突破，我会问，既然擅长解题，为什么还没解决如何赚钱的问题？有人说三天能扩到 AMD 芯片，行，那么现在有完整 AMD 技术栈在跑吗？芯片在哪儿跑？多少已经投运？Anthropic，回款何时到账？一问到硬数字，常拿不到答案。能力超过预期与生意达到那些经济承诺，得各自证明。它也没有像有些人威胁的那样大规模替代工作，我当然也不希望发生。最后会留下什么很难说。有一种情形会剩得很少，除非谷歌愿意让用户在搜索中用这个仍然烧钱的功能。我认为未来有可能没有 ChatGPT。</p>
+<h3>OpenAI 的融资还能撑多久</h3>
+<p><strong>Nathan：</strong> 谈谈 OpenAI。前沿模型有两家主要玩家。过去一年半叙事翻转，Anthropic 以那么高的估值上市。假如两年前问公开和私募市场的投资人，我估计 98% 会说 OpenAI 遥遥领先。这个变化很值得看。Anthropic 上市后开始披露数字，我很想听第一场财报电话会，估计会像当初一群人一起收看英伟达财报那样。</p>
+<p>我们周二下午录节目，今天我记得是《The Information》或者《金融时报》提到，OpenAI 想按 1.2 万亿美元估值融资 200 亿美元，却不容易。你觉得它要做到什么，投资者才会接受？已经拿到多少钱，现在在做什么，通向 IPO 的路在哪里？它得能给已经作出的许多承诺筹到钱，这个投资循环才能继续。</p>
+<p><strong>Zitron：</strong> 我觉得 OpenAI 在往下走。我这么想了几年，时点说早了，判断本身我认为没有错。按我掌握的数字，OpenAI 在 2025 年融资约 400 亿美元、可能略多，软银大约给了 300 亿，另有约 110 亿来自一批风投。到 2026 年 3 月又融资 1,220 亿美元，其中亚马逊 500 亿、英伟达 300 亿、软银 300 亿。亚马逊先给了 150 亿，另外 350 亿原先与 IPO 或实现 AGI 挂钩。这两件事都没发生，但据我的了解，钱在 8 月还是打过去了。软银分三批付，英伟达我想也是分批，还有些风投和 Coatue 的钱。这样 OpenAI 的投后估值是 8,650 亿美元，已经很高。</p>
+<p>我记得大约是 2026 年 6 月 15 日，我公布了 OpenAI 经审计的财务数字，《金融时报》和我合作了那次报道。约一周后，《纽约时报》报道 OpenAI 将 IPO 推迟到 2027 年，说顾问告诉公司，很难拿到一万亿美元估值。公司就被卡在这里。接着 Anthropic 上市。10 月还有人说它可能值两万亿美元以上，我记得 Gavin Baker 还提过三万亿，X 上有人喊到五万亿。过了一两个月回到一万亿，又到一万五千亿。我记得最后大概在 1.2 万亿，完全摊薄可能是 1.5 万亿，口径不完全清楚。开始一度跌，后来又涨。还有大批股票解禁，按我的说法，到 2 月 3 日可交易股份大体会增加一倍。这整个发行过程很乱，至少我认为内部人更占便宜。</p>
+<p>OpenAI 处境就更难了。我记得 9 月或 10 月时有报道说，它谈的是 1.4 万亿美元私募估值、融 300 亿美元。约一个月后，《华尔街日报》的报道说只有 110 亿，估值是 1.25 万亿美元，认购意向一般。后来彭博又报说，按那个估值完成了 110 亿，连钱都已经打了。我平时喜欢彭博的报道，但觉得这个措辞挺反常。我做公关时看过几百份融资公告，很少有人专门说“已经汇款”。今天又有消息，它在找家族办公室募资，没有提风险投资人。我的推断是，它基本上已经把风投找遍了。报道的出资者里有 Coatue 和软银，各为几亿美元左右。软银能拿出的资金有限，OpenAI 能找的地方已经不多了。</p>
+<p>我记得今天 George Hammond 在《金融时报》报道，以前从未出现过这样缺少兴趣的一轮。现在纸面估值已经高到难以在公开市场实现，即使回到年初投后的 8,650 亿，乃至一万亿，我也觉得很不现实。按我们听到的情况，OpenAI 的经济账比 Anthropic 更差。我记得《华尔街日报》给的数字是，2026 年第三季度收入 100 亿美元，扣除股权激励前的经营亏损为 109 亿美元。我当时把两项相加得到 209 亿美元，并与 2025 年的金额比较〔这里的相加对应隐含成本口径，节目随后也使用了“亏损”的说法〕。我们也不知道它到底承诺了多少，不过我记得计划到 2030 年投入大约 7,500 亿美元。资金来源不清楚。</p>
+<p>两家公司在做很相近的东西，谁最好也说不定。有人现在看好谷歌，再给三个月又会有人说谷歌不行了，那些跑分越来越难说明生意。总之，OpenAI 现在需要钱，按我的理解还差大约 190 亿，却没有人愿意按这个估值给。于是要么接受估值下调的一轮融资，要么以更低估值上市。两种都不好，尤其对软银。假如按 8,000 亿美元上市，软银之前下了 300 亿，我记得那轮是 8,520 亿美元左右，或投前 7,650 亿美元〔数字为嘉宾现场回忆〕。对软银仍然不利。它已经卖掉很多资产，还剩一部分挂在保证金贷款上的 T-Mobile、约 85% 的 Arm 股份，以及表现很差的愿景基金。</p>
+<p><strong>Nathan：</strong> 他们卖过英伟达，给其中一轮融资筹钱。</p>
+<p><strong>Zitron：</strong> 那已经是第二次。十年前左右他们原本拿着相当可观的一批英伟达股份。关键是 OpenAI 需要的规模，现在很难筹到。假如你真有 300 亿美元要投一家 AI 实验室，为什么不考虑已经上市的 Anthropic？我也没有劝你去买，只是说它公开披露更多，受上市规则约束。OpenAI 怎样才能扭转？光发一个漂亮的新模型，让某个数字上去，做不到这一点。两家公司都需要改变经营方式，OpenAI 更迫切。理论上可以砍掉免费服务，节省一大笔推理费用，具体多少我不知道。但我觉得当前单位经济账说不通。一个最早出发的公司，如今反而像落在了第二梯队。我不清楚它能怎么转身，我看前景很差。</p>
+<p>如果 OpenAI 倒下，甚至只是规模收缩，微软、亚马逊都会很难受。亚马逊的云业务，我记得约 1,380 亿美元。对 Anthropic 也是同样的逻辑。谷歌、微软、亚马逊和甲骨文业务中加速的是云，云里面加速的是 AI。大客户是 Anthropic 和 OpenAI，它们能付钱的前提是继续融资，其中相当一部分款项来自把算力租给它们的同一批公司。还有博通以及一系列其他问题。我不知道 OpenAI 确切会怎么做，但按现在的样子，我不认为能维持。</p>
+<p><strong>Zitron：</strong> 今天市场对这个消息没什么反应，也让我觉得不对劲。以前说 OpenAI 有 700 亿美元年化收入，甲骨文就会涨，我认为那一数字站不住脚。可现在最大的客户融资遇阻，甲骨文为它建 7.1 吉瓦的数据中心，股价只跌约 1%。我担心市场到最后一刻才接受这件事，届时冲击会更大。</p>
+<h3>甲骨文能靠 OpenAI 把新容量填满吗</h3>
+<p><strong>Nathan：</strong> 从公开市场看，今年某个时候微软跌了百分之三十多，Meta 也跌了百分之三十多。微软前两周一度表现不错，现在又跌了约 16%，可能和英伟达的事情也有关。甲骨文是个很好的例子。市场恐怕已经在怀疑 OpenAI 能否为承诺筹到钱，否则甲骨文股票应该好得多。你怎么看它们的关系？对现有云厂商来说，这是 OpenAI 最大的承诺之一。</p>
+<p><strong>Zitron：</strong> 我没有完全同意。市场有点像大学情侣说先分开一下、三个月后再复合。如果市场真认为 OpenAI 不会付钱，甲骨文该是每股 50 美元，债务收益率该到 13%，还能再差很多。我在终端上跟一些投资人聊，很多是来和我争论的，我挺欢迎。他们一般觉得，真出问题，甲骨文可以收缩；而且 OpenAI 那么大，最终总会付钱。我觉得这种相信有点天真。甲骨文去年大概在 350 美元。</p>
+<p><strong>Nathan：</strong> 现在约 100 美元。</p>
+<p><strong>Zitron：</strong> 对，但下行还可能大得多。假如真认为 OpenAI 会失去偿付能力、付不了甲骨文，甲骨文怎么增长？没人能回答。扣除通胀，它的收入在过去 15 年大体没增长。</p>
+<p><strong>Nathan：</strong> 它很大程度靠不断收购，过去若干个十年用这种方式增加收入。</p>
+<p><strong>Zitron：</strong> 例如 2021 年的 Cerner，在我看来是个失败。它把很多公司捆在一起。大规模裁员也让一些地方难以运转。甲骨文内部有人告诉我，有几次现场出现一箱箱设备，Slack 上大家问这是什么，有人说安全起见别碰，还不知道是谁的、送往哪。这是我的消息来源给的例子，不是公开核实的公司结论。我的看法是，它的很多项目在超支，Stargate 在阿比林可能只两栋楼就要 150 亿到 170 亿美元。钱一直往外流。</p>
+<p>正如你说的，甲骨文一直靠把公司并进来。博通早年也是一套收购整合的做法，安华高在 Silver Lake 等支持下买进资产。甲骨文收购其他公司并进自身体系，客户被产品锁定，迁出数据库的代价很高。它真正自己建出来的业务，大概除了 OCI 不多。Larry Ellison 在 AI 之前其实一直不怎么喜欢云。</p>
+<p><strong>Nathan：</strong> 听过他 2008 年那段音频吗？他花了三分钟问“云到底是什么”，很能说明甲骨文之后好多年在多个领域的处境。我们会放到节目说明里。他们进云比较晚，但毕竟有庞大的存量客户，能借上力。</p>
+<p><strong>Zitron：</strong> 奇怪的是，甲骨文进入 GPU 算很早。我记得 2020 年或 2021 年已经在买 A100。Larry 当时确实看到了点东西，开始建。2024 年阿比林项目启动时，马斯克退出，Sam Altman 进来签了。当时的条件意味着阿比林每个 GPU 小时大概只能收三美元，年收入约 100 亿至 110 亿美元。假如投入约 700 亿美元，这个收入在我看来很低。</p>
+<p>Larry 希望尽快增长，也想找一个大锚定客户。微软和亚马逊做这类事，通常有好几家锚定客户，有很大的存量业务。微软、亚马逊和谷歌对 Anthropic、OpenAI 也有类似集中风险，但它们已经有很大的云业务底盘。就算这部分塌下来，也主要伤利润，未必威胁企业生存。甲骨文把资产负债表延伸得太远。有人说有无追索权的特殊目的载体，出了问题可以让它倒。密歇根的项目按我的理解并非如此，新墨西哥我也不认为如此。我知道新墨西哥那份合同有无条件付款条款。它给自己连上了很多潜在负担，能算得过来的条件是 OpenAI 很快成为全球最大的一批公司，至多两年，实际上恐怕得更快。那是一份 3,000 亿美元、期限五年的合同，按节目所说今年开始。钱会从哪里来？我不知道，没人说得清。市场还没有完全接受这个处境。</p>
+<p><strong>Nathan：</strong> 大型云厂商、半导体、存储这些股票，多数一度下跌约三成。按理私募市场也该出现下调估值的融资，目前却还没有。我们在节目和 Fast Money 上说过，很多人都把希望寄托在 Sam Altman 身上。最近有些变了。如果 OpenAI 真做一轮降估值融资，许多人会想到孙正义 2019 年投 WeWork。那会是标志性事件，还是公开市场已经开始计价？</p>
+<p><strong>Zitron：</strong> 我想问负责彭博终端新闻呈现的人，OpenAI 那个我认为不实的 700 亿美元数字上过醒目的红条，融资碰到难题却没有同等醒目的呈现。最终这个局面还是押在 Sam Altman 身上。触发变化的也未必一定是一次正式的降估值融资。</p>
+<p><strong>Zitron：</strong> Altman 一句关于钱的话就可能把人吓住。还有人没意识到这些股票过去涨了多少，微软、谷歌、亚马逊、Meta、美光，过去三年都至少涨了一倍。甲骨文是少数已经接近这一轮初期价位的，那时大概 70 到 80 美元。市场接受 AMD 相对 2023 年值四倍，依据主要是两年、三年甚至五年后的利润。一旦市场不再把那些利润当成很可能兑现的事，估值基础就变了。至于特朗普救英伟达的说法，像在挡着大海的玻璃墙上贴个创可贴。市场眼下还觉得 OpenAI 自会筹到钱，Anthropic 有 9,000 亿美元承诺也总能发高收益债。钱怎么筹？很少有人问。有人说马斯克明年可能占英伟达收入一半、约 2,000 亿到 2,300 亿美元。他又要怎样筹到这笔钱？大家总说容易。即使已经有融资变难、利率高的报道，仍认为总能解决，因为人们太需要它成功。</p>
+<p>我觉得真正吓到人的，很可能是后来有一张支票没兑付。我并没有在暗示自己快要公布谁的财务材料。我觉得事不用非常大。OpenAI 暂时付不起微软、亚马逊或谷歌，对方也许会让它延期。如果甲骨文拿不到 Altman 答应的钱，可能反应就不一样。说不定有一天报道会刊出甲骨文写给 Altman 的愤怒电邮。谁知道呢。总之，我认为市场还活在可以继续圆下去的预期里。</p>
+<h3>政府能救谁，谁可能先违约</h3>
+<p><strong>Nathan：</strong> OpenAI 财务长 Sarah Friar 有次在行业或券商会议上发言，有一点“大到不能倒”的意思，惹了些麻烦。Altman 隔天左右又把话转了回来。说到政府出手，特朗普今天似乎发帖说，在考虑入股英伟达。也许这和黄仁勋回任有关。我原本就意外他回到那个位置时没有涉及持股。想想一年半前政府对英特尔做的事，还有其他参股的例子。甲骨文也在议论范围内，Larry Ellison 跟特朗普关系不错。2025 年 1 月就职三天后，Ellison、孙正义和 Altman 一起宣布 Stargate，说投资半万亿美元。你说了阿比林，其他地方真正投下去的资金有限。</p>
+<p>我能想象政府入股甲骨文，也能想象必要时试图救 OpenAI。对英伟达他们可能觉得是机会。但从公开市场来说，英伟达是尤其需要撑住的那个。</p>
+<p><strong>Zitron：</strong> 我其实相信他们会保住甲骨文。数据库那一块确实不可或缺。办法也许有点像 TikTok 在美国做子公司，把数据库业务分拆出来，其他部分让它自负盈亏。那会给成千上万员工带来痛苦，已经有很多员工的处境不舒服。但政府里有不少系统依赖甲骨文数据库，他们可能会设法保住它。也许是微软需要这些业务，谁知道，真走到那一步还很远。</p>
+<p>我刚才讲“救助”带点讽刺，因为特朗普说让黄仁勋回来，会保护他，还提到政府持股，市场就往上走。我看到 CNBC 的 Carl 也说，似乎有个“特朗普看跌期权”会保护英伟达股价。可其他公司呢？假设 OpenAI 真拿到政府 300 亿美元，先不管民主党能否同意，Anthropic 和 OpenAI 按我的估计仍有逾 1.4 万亿美元承诺。微软、谷歌、亚马逊未来少掉的收入，政府给它们补吗？给 Meta 的 Hyperion 偿债？给 CoreWeave 还债？数千亿美元盖起来但缺客户的数据中心怎么办？英伟达达不到一致预期时又怎么办？这些才是我所说的泡沫。</p>
+<p><strong>Nathan：</strong> 财政部和联储的运作也不同。我们朋友、FedWatch Advisors 的 Ben Evans 今早写了篇国家资本主义的报告，有你说的这个点，联邦财政的资产负债表很难让这种交易一直继续。目前还没到金融危机，联储也看不出有很强的意愿。表外有很多东西看不见，但大型云厂商的资产负债表走弱是可以看到的，对经济增长和股市都很重要。我在这点上与你一致。金融危机时，你是否已经在美国？</p>
+<p><strong>Zitron：</strong> 我 2008 年 9 月 14 日搬到美国。</p>
+<p><strong>Nathan：</strong> 正好碰上。之后没多久，不少银行倒下了。Danny Moses 多次写过，每发一个救助方案，例如 TARP 或其他贷款计划，市场就有一轮逼空，然后大约一周又创新低。也许撑一两次可以，问题积累到一起，就得有人倒下。新型云厂商会是其中之一吗？什么事会最先触发连锁反应，例如一家厂商的非担保垃圾债违约？</p>
+<p><strong>Zitron：</strong> 我觉得新型云厂商是有可能的。我记得 IREN 的债大概在 42 附近交易〔节目没有说明这一数字的单位〕。</p>
+<p><strong>Nathan：</strong> 我问的是，它们会不会像某种意义上的雷曼那样，被当成可以牺牲的一方？</p>
+<p><strong>Zitron：</strong> 有可能，我确实觉得它们可能被放弃。不过我想说得更清楚。大家想的救助是给一些公司钱，可这里首先也是心理上的泡沫。就像假如房市泡沫里的房子是一些储物间，大家只是相信能住进去。</p>
+<p><strong>Zitron：</strong> 当年的住房估值膨胀，但人确实住在房子里。现在我们在建或试图建几千亿美元的数据中心，按我的判断，商业模式还没有成立，预想中的客户群也没有出现。有人会反驳，说容量都被客户订了，列来列去却常是 OpenAI、Anthropic 等少数名字。这个问题没法靠给一家企业一笔钱来解决。</p>
+<p>要找被牺牲的一方，我觉得 CoreWeave 很典型。Michael Intrator 的公司有 Magnetar Capital 支持，Magnetar 在 2008 年的债务抵押证券交易中已经出名。有人会说它就算倒下，其他公司也能安然无事。但 CoreWeave、IREN、Nebius 等是整个数据中心贷款的风向标。这也是为什么没有超大云厂商一起签，贷款就像没有共同借款人的学生贷款一样难办。即使有 Meta 的合同支持，CoreWeave 做到投资级，成本仍约 7.5%。这个环节真出问题，本来已经紧的融资会更难，别人会说专门做这门生意的公司都倒了，我为什么还要投？那就有连锁反应。</p>
+<p>一家大型未上市 AI 公司出事，也可能起到同样作用。很多风投说愿冒风险、愿投未来，实际上大量钱流向后期和同行也在投的项目。一家公司倒下，大家可能同时缩手。为什么会传导？我想起 Ramp 数据，或是 Kazarian 的观察〔姓名与出典听写不够清楚〕。他提到，Anthropic 和 OpenAI 的收入有很大比例、约 80%，来自约 1% 的客户。我认为其中不少是风投支持且还没盈利的公司。假设集中度只有 50%，也已经占到它们收入的一半。终端用户习惯每月付 20 美元、100 美元或 200 美元，却希望得到价值 1,000 美元的算力额度。即使模型供应商给折扣，买这些算力的公司也可能亏钱。</p>
+<p>初创公司需要大笔钱，于是多次融资，每次投资人又希望估值更高。Cognition 800 亿美元，Harvey 155 亿，Lovable 我想也到了两位数的十亿美元规模。我觉得这些估值非常危险。如果此类客户倒下，模型公司会突然失去一大块收入。Anthropic 可能得提交重大事件披露。我一时记不清是 6-K 还是 8-K，总之是需要告诉市场有重大情况发生。这部分收入抽走，其他环节也会被拖进去。</p>
+<p>我还判断数据中心项目会出现三个阶段的失败。第一是计划中的项目筹不到钱，第二是在建项目倒下，第三，也是最值得观察的，是已经建完的项目还会倒下。可以关注北达科他州 Ellendale，Applied Digital 和 CoreWeave 的项目。我记得名字可能叫 Polaris Forge 2〔嘉宾对项目名也有保留〕，建了很久，号称有数百兆瓦，但推进未如所说，我也质疑它拿到了多少实际用电容量。某处已经有问题，只是大家还在假设会过去。人们说 CoreWeave 如果不把钱都花在资本开支上就能赚钱，但这笔钱现在仍在花；也有人说 Anthropic 只要停训练就能靠推理赚大钱，那为什么没有这么做？各种说法共同维持了信心。一个够大的坏消息就可能把它打破，往公司账户转钱也未必能救回信心。</p>
+<h3>SpaceX、xAI和短期算力合同</h3>
+<p><strong>Nathan：</strong> 再说一个可能得到政府支持的人，我觉得未必需要，就是马斯克。SpaceX 和 xAI 可能成为全球规模最大的新型云厂商。上次财报电话会时我正在做 Fast Money，我们插播了马斯克的话，到 2027 年底要有 100 吉瓦。一吉瓦如果要 500 亿美元，钱、电、芯片，样样都不够。它和两个竞争对手 Anthropic、谷歌签了短期合同，马斯克说也可以把那些算力拿回来。你怎么看 xAI？它看上去正从前沿模型转向大型算力出租方，而不少合同期限又短。</p>
+<p><strong>Zitron：</strong> 按我看到的，三季度 33% 的收入来自 Anthropic，合同也短，每月 31 亿美元。先讲一个设想，它会和特斯拉合并。我觉得不应该，那么多反垄断问题，但考虑到特朗普政府，我也不会说这事绝无可能。我以前对 Twitter 的判断完全错了，以为买它会毁了马斯克，结果反而帮了他。现在这些 GPU 在我看来像有魔力，一旦拿到，就想继续买。回到 SpaceX，马斯克从来没有背过这么大的债。项目在特殊目的载体里，各自隔离，我相信有争议时他也会走法律途径。</p>
+<p>我从野村听到的数字，记得是 2027 年末 13 吉瓦，我也觉得很大。我甚至怀疑现在有没有 3 吉瓦。姑且按 13 算，大约需要三万套 Vera Rubin 机架，具体配置是 VR200、NVL144 一类〔字幕型号含混〕。我估是 2,340 亿美元，也可能 2,200 亿，这些设备的成本有不确定性。SpaceX 有大约 800 亿美元现金，还有大笔债务。评级在投资级边缘，打算怎么筹？即使筹到了，芯片装哪、电从哪里来、楼在哪里？大家会给项目起各种名字，但落地的问题还在那里。作个对照，甲骨文在阿比林建的 Stargate 是个巨大的园区，规模 1.2 吉瓦，规划有八栋楼。</p>
+<p><strong>Zitron：</strong> 我记得其中关键负载折下来约 824〔字幕未明确单位〕。拿它比一比，13 吉瓦有多大。</p>
+<p><strong>Nathan：</strong> 阿比林在哪儿？</p>
+<p><strong>Zitron：</strong> 得州。</p>
+<p><strong>Nathan：</strong> 对，还有监管。以前监管环境给建设顺风，现在转成逆风。</p>
+<p><strong>Zitron：</strong> 他还有项目在密西西比，Scott Colom 可能会让他碰到麻烦。除此之外，还有更简单的问题。最大的客户是 Anthropic 和谷歌。谷歌付得起，Anthropic 眼下付得起，但不能假设它一直能付。再假设多建 10 吉瓦，Anthropic 现在到底用一吉瓦还是两吉瓦？没有清楚数据，我也怀疑 SpaceX 有没有三吉瓦。假如 Anthropic 买下那么多新增算力，按相似条件往上推，每月光给 SpaceX 就可能要花 100 亿美元，一年 1,200 亿。假设有 2,000 亿现金，也会很快花掉。这还假定马斯克买得到、付得起这些芯片。</p>
+<p>更大的故事是，马斯克想整合自己的企业，用一批持续折旧的资产借很多债，客户却只有少数几家。我不知道最后会不会失去偿付能力，也不知道 SpaceX、xAI 合起来最终叫什么。Ellison 也不会因此失去亿万富豪身份，但财富可能缩水不少。马斯克也一样，大部分身家靠手里几家公司的股份，合并为一家上市公司反而使他更脆弱。</p>
+<p>整个 AI 泡沫依赖增长势头。监管会让它慢下来，信用收紧也会，施工和供电同样会拖慢。速度下来，坏消息和质疑性的经济研究就有时间出现，最后会有环节停止。特斯拉、SpaceX 或合并后的公司会完全消失吗？我不这么认为，但可能小得多，带着很多债，还要为特殊目的载体打许多官司。Valor Equity Partners 现在是朋友，到时候也可能告。马斯克的万亿富豪地位可能到此为止，事实上已经受到影响，整个集团也可能被拆散些。特斯拉本身已经有一段时间经营不佳。把它绑到新型云、航天和互联网接入业务上，也可能最终再把 Starlink 分拆。</p>
+<p><strong>Nathan：</strong> 把合并后的各项业务拆开估值，无人出租车也是大家关注的一个部分。我觉得从前沿实验室转成新型云并没有给模型业务传出很好的信号。科技界几十年来一直有激烈竞争，但我想不起还有什么时候，有这么多彼此厌恶的人一起声称在建未来。同时，他们竞逐的很多东西可能迅速同质化，模型和硬件都有这个风险。如果情势更难，大家也不肯互相帮忙，会不会加快你说的最差情况？</p>
+<p><strong>Zitron：</strong> 马斯克自己说过，新型云有些公司可能会像小鱼一样一批批死掉。一谈钱生气了，他大概就会公开把责任推给别人。对 Altman，我也有一个猜想。钱快见底时，他可能发帖说，“未来两周你们会听到关于这家公司的很多事，我要先说明一下。”像甲骨文之前发的那种帖子，结尾还主动提到媒体对偿付能力的报道。我觉得很奇怪。这些人届时可能转而攻击彼此。Satya Nadella 偶尔就会说些让人摸不着头脑的话。Sundar Pichai 那次同特朗普在一起，特朗普还说对方“是个怪物”。我也不觉得那有什么帮助。</p>
+<p><strong>Nathan：</strong> 我们做播客六年，第一次听到这么像的特朗普模仿。你学的是《周六夜现场》的演员，还是他本人？</p>
+<p><strong>Zitron：</strong> 本人。我也很喜欢 Defector 的 David Roth，他很懂那种讲法。总是最大、最小、最了不起，模仿起来挺好笑。但我的意思是，到时候这些人会彼此攻击。像 Gavin Baker、Brad Gerstner 这批投资人也可能反目。他们眼下的共同目标是增长。我觉得特朗普自己都说他阻止了崩盘，谁都不想让炸弹在自己手里爆，都想维持下去。到时有人会在 X 上发一些气别人的消息。关于软银有人贷款违约的说法，马斯克已经发过类似的评论。</p>
+<p><strong>Nathan：</strong> 刚才说到 Stargate 发布，他当时发帖说他们根本没有那些钱。我觉得那次他说对了，虽然他自己也常有很雄心勃勃的承诺，未必能在说的期限内实现。我认识 Brad，相信他对其中不少事情是真诚的，有段时间没聊了。最能说明 Altman 态度的是 Brad 的节目。那次 Nadella 也在，Brad 问了一些难答的问题。Altman 望向旁边，说 Brad 你想卖股份的话，我给你找买家。那一刻我印象很深。</p>
+<p><strong>Zitron：</strong> 我记得自己是怎么听到的。10 月 31 日万圣节，我扮成《X 档案》的 Fox Mulder，下车去我女友家，她扮成 Dana Scully。我手头拿着 OpenAI 三年的数字，打开手机，刚好有人发来 Altman 那段话。他说今年能做的比“30”多很多〔字幕记为“30 million”，金额单位有疑〕。我看着拿到的推理数据就想，这公司的数字肯定有地方奇怪，那是另一题。马斯克攻击特定金融机构时，我有时反倒会认真听，他那些冷嘲热讽里偶尔有值得琢磨的东西。</p>
+<p><strong>Zitron：</strong> 他有时是为了打击别人，也会散布一些让我反感的传言。但他说某人没有钱的时候，我会留神，因为他确实和很多金融人士交流。我猜，如果 OpenAI 真碰到偿付能力问题，马斯克会先发帖说他们没钱。</p>
+<p>我对 Brad 的看法与你不同。我认为他是行业的推动者。我对他在 CNBC 的公开表态与我所理解的交易做法、以及他促使黄仁勋回来的方式，都有强烈意见〔这里是嘉宾对个人行为和持仓的指称，节目未提供交易记录〕。我也不觉得这些投资人自己真相信 AI 的所有承诺。我更常听到的是回报和增长。Gavin Baker 说他喜欢 Grokbot，可他也是 SpaceX 投资者。我想听他们说明原先承诺了什么、现在到底做了什么。Anthropic、OpenAI 都有认真做科学的人。放到整个行业，我觉得占上风的还是估值上涨、得到政策上的有利条件和风投的回报。如果摊到二十年里做，也许有机会走通，三年把投入推到这么高，就难了。</p>
+<p>这周有个事让我很有感触。周日左右有人传，Anthropic 已经破解银行用的加密。有 Anthropic 员工说密码审查团队来了，还有篇措辞含糊的博客。后来更准确的说法涉及某种面向未来量子攻击的加密问题，所需量子计算机并不存在，按我看到的说法资源需求甚至超过宇宙中的原子数。很多拥护 AI 的人把最初的传闻当事实讲。我觉得他们太看重数字上涨，没去核对它意味着什么。这样的共识一旦没有了共同的方向，只靠估值增长，并不稳。真有一个共同目标，大家应该想办法让生意可持续。</p>
+<p>如果真相信大语言模型会改变一切，就应该愿意讨论成本。现在的投入太快，要先找到把成本大幅降下来的办法，再向全世界作承诺。眼下我看到的更像是尽快花钱、尽快使估值上去。花了很长时间才做到接近当初承诺的东西。Instinct 至少能出去替你做些事，但我还看不到它是怎样一门可持续的生意。Muse 也是同样的问题。代理可以填表，但涉及个人资料，我不一定愿意把表交给它；可以盯网站看有没有变化，像一个功能强些的 Google Alerts。然后呢？</p>
+<p><strong>Nathan：</strong> 你刚才点了不少人和公司，意见很明确。我有时也很怀疑，不过我想让听众知道，我是怎么听这些观点的。我很喜欢你做的研究。从 90 年代末在对冲基金当投资人，到经历 2000 年至 2003 年初的熊市、金融危机、疫情和几次泡沫破裂，我一直想听每一笔交易的另一边。我觉得面对投资或大判断，这是一种做法。所以今天我是来问你、听你的意见。在一些地方没马上反驳，并不意味着同意每一句。</p>
+<p><strong>Zitron：</strong> 我也没那么理解。</p>
+<h3>芯片二手市场、机架库存和需求</h3>
+<p><strong>Nathan：</strong> 我赞同你讲的不少内容。说回黄仁勋。Crooked Media 昨天通讯有个标题，说“穿上了全套皮夹克”。你录之前说上周本想休息，结果根本做不到。现在围绕英伟达有出口限制执行问题，还有关于黄仁勋关系人的报道和未证实指称。《The Information》《金融时报》都写过，Axios 最近也有跟进。把一部分亚洲市场切断，供给可能转而积在别处。这又回到你说的，原先可能有重复下单，客户知道能分到多少，如果资金不到位，就可能有货卖不出去。</p>
+<p>我记得《The Information》提到，有人想把手里的机架打七折、六折卖掉。这个还得核实。但万一芯片、机架、内存或存储中有某一项转成过剩呢？大家已经相信供给至少紧到 2029 年末。即使只有一点点变化，也值得问后果。和私募降估值类似，我们此前很少看到这些硬件开始降价。</p>
+<p><strong>Zitron：</strong> 一个重要细节是，我们对 AI 的收入知之甚少。能看到 Anthropic、OpenAI 的部分数字，听到很多年化数字，我觉得用处有限，也知道发行了多少债。微软、谷歌、亚马逊和 Meta 都没有单独完整披露 AI 收入。我们知道云在增长，可 Azure、AWS 都有很多 AI 之外的业务。可以实实在在算成 AI 相关销售的，一个最清楚的口径是英伟达卖出去的 GPU。但那也只是有人买了芯片。</p>
+<p>有个我喜欢的作者把英伟达叫“超预期、上调指引的机器”。它一次又一次超过市场预期，然后提高指引。我看到的说法是，明年英伟达要卖 6,700 亿美元 GPU。2026 财年大概到今年 2 月结束，当时是 2,159 亿；今年我记得约 4,000 多亿，也可能更高，我没有记准。整轮投资都取决于英伟达能否做到这件事。这又取决于需求始终不出现空档，或者一遇空档黄仁勋就能找到办法。前几周《华尔街日报》有篇报道，说黄仁勋批评财务长 Colette Kress 不知所措，并提到早在 8 月已经向台积电、晶圆厂和内存供应商作了大量承诺。假如一切顺利，他为什么会这么说？我不知道。也许和他的管理风格或常说公司每天都可能倒下有关。我觉得那句话值得注意。</p>
+<p>另一重假设是，英伟达芯片销量每次都会比上次更大。超微电脑、戴尔、富士康／鸿海、广达等给微软、谷歌、亚马逊组装服务器的供应商，都受它带动。另一边，大家又假设投入运行的算力总能卖掉。现在要开始验证了，因为市场突然多出价值数十亿美元的可租容量。不同人跟我说的也不同。GPU 市场一位朋友说需求蜂拥而来。我问数量有多少，他说还不知道。</p>
+<p>这波新增可租供给，和东南亚一批原来面向中国客户的项目受到出口限制变化有关。按我的说法，这个口子上周收紧，Moonshot 随即取消了一个 1.5 亿美元的订单。数十亿美元的算力突然出来，也许说明中国此前是大客户之一。那么下一批是谁？还是 Anthropic 和 OpenAI？我查过，除了 Cognition、Perplexity 等少数公司，很难找到支出明显超过 1,000 万到 5,000 万美元的客户。我和运营商、投资人谈，有不少人不愿讲，得记住这个限制。愿意谈的人很少能报出超过几百万美元的单子。奇怪的是，大家又都说需求无穷。</p>
+<p>假设现在只是短期的供需错位，上架容量最后都卖掉。一年后怎么办？几个月前我看超大云厂商和新型云厂商的在建工程，按我的估算，可能已有 2,000 亿美元的 GPU 在仓库里，没安装、没通电。Business Insider 的 Eugene Kim 也报道，亚马逊早在能够部署前几个月就接收了价值几十亿美元的芯片。眼下新供给是在未安装库存上再加一层。等投运了，有那么多需求吗？再过一年还有吗？</p>
+<p>我说的需求增加，是每年都必须有大约五倍的需求增长，而且不能有一年断掉。芯片销量或者算力收入，总有一头会出问题。如果出口规则变化让大量已有算力突然找新客户，这可能就是触发点。我花了一年查 OpenAI、Anthropic 之外的算力支出。Meta 算一家，SpaceX 以前也向甲骨文买过一些。Uber 据我听说只算计算资源一项花了几千万，别的费用不清楚。Cognition 我估约 8 亿美元，Perplexity 几亿美元。其他公司，我确实很难找到五年超过 3,000 万美元的支出。这个数据缺口太奇怪。</p>
+<p>好比在全球金融危机中，你能知道房子卖掉了，但除了黑石，很难找到可辨认的买家。我知道黑石实际在危机后大量买房，这里只是个比方。市场有成交，却找不到买家、买价；查到买价，也不知道按揭利率。真正有判别力的数据缺失了。在我看，这通常让人担心。我知道我没有给出一个很确定的时点，但我觉得问题迟早会显现。</p>
+<h3>GPU折旧、抵押品与未上表负担</h3>
+<p><strong>Nathan：</strong> 回到芯片买家。部分数据中心建设已放慢，一些共和党州也出现暂停审批，成了很受关注的政治争议。很多债务由 GPU 作抵押。黄仁勋在纳斯达克和一批金融机构负责人站在一起时，人们讲过半万亿美元的融资和英伟达提供支持。现在看折旧年限，如果拿芯片做抵押的买家还没开始计提折旧，会不会像一辆车刚驶出车行，价值就已经降了一截？渠道中有多少设备积在亚洲，大家也不知道。你怎么看？有人认为这些设备用于推理可以用七到十年，可从 Hopper 升到 Blackwell 再到 Rubin，数据中心也要付出不小的更换成本。</p>
+<p><strong>Zitron：</strong> 关于折旧，我比 Michael Burry 更早写了大约两周。我对他有些复杂的看法，但他也专门谈过。我今天刚算过，假设各家资本开支计划都按现有规模走，到 2030 年，主要云厂商加上甲骨文和 SpaceX，折旧费用可能达到 6,000 亿美元，也许更高。节目这里没有进一步说明是当年还是累计口径。当然，这是非现金费用，买机器时的钱已经作为资本开支花出去了。可正如你说的，现在不少资产还没有开始计提折旧。亚马逊我觉得是目前已经在计提大额折旧的一家。微软和 Meta 的折旧，我记得还在个位数十亿美元级别，尽管按我看的口径，它们合计已经花了超过 1.4 万亿美元。甲骨文的折旧处理也挺奇怪，会变动期限，我不知道 SEC 怎么看。总之，潜在费用规模很大。</p>
+<p>可能有三条路。第一，一切顺利，芯片装好就赚到很多钱。大家现在相信的是这一条。第二，项目投用后开始计提折旧。有的是自己的数据中心、有的是融资租赁，但资产一投运，季度费用就多出几十亿美元，净利润会往下走。与此同时，此前靠持股得到的收益，会随着那些股票下跌开始反噬利润。英伟达也会在投资损益上受影响。第三，资产的使用价值低了，企业一次或分几个季度计提数百亿美元减值。后两种分别是利润缓慢被消耗和集中确认损失。</p>
+<p>对我来说，三种情形都得放在高速增长时代可能结束的背景里理解。大型科技公司还没有下一套增长来源。按我看到的财报，谷歌营收和利润都低于预期，搜索收入未达预期，还提到 AI 搜索压低搜索收入。亚马逊的零售、广告也没达到预期。原有业务承压，仍在增长的是云，而云收入有相当一部分取决于向 Anthropic、OpenAI 卖服务。如果这部分收入掉下来，同时折旧上升、还有减值，至少会有一年很难过，之后要看持续多久。另外还有我估计约 3 万亿到 4 万亿美元的表外承诺，外部不知道具体成本。我记得单是尚未起租的租约就大约有一万亿美元。只有相关业务真正产生异常巨大的收入，这些压力才可能被消化。眼下大家还没很恐慌，因为很多折旧尚未开始。</p>
+<p><strong>Nathan：</strong> 你从 2023 年的销售往后看……</p>
+<p><strong>Zitron：</strong> 我觉得他们连 2025 年买的 GPU 都还没有完全消化，可能有令人担心的大量 Blackwell 容量暂未安装。</p>
+<p><strong>Nathan：</strong> 你说英伟达本身没有折旧问题，但芯片卖给新型云这一类买家，英伟达有时又承诺支持部分未租出的算力，比如说 20%。它自己也不愿让 GPU 留在资产负债表上。从经济上看，这是不是相当于替已经卖出去的芯片承担了一部分折旧风险？纳斯达克那场活动也谈到过融资支持。</p>
+<p><strong>Zitron：</strong> 那个号称 5,000 亿美元的交易，在我看来并没有实际落地。我以为它做的是支持租约，如果软银最终盖成那座尚未开工、价值 1,050 亿美元的数据中心，再提供残值担保。我印象里英伟达承诺回租自家 GPU 的金额约 300 亿美元。即使那也会有损失，它和自己账上有价值 500 亿到 1,000 亿美元的芯片逐步变旧，是不同的风险。尤其在原业务疲弱，云增长又依赖两个亏损的实验室时，账上的资产风险会使压力更大。关键还是这些公司没有新的增长消息。</p>
+<p>英伟达可以单独看，它还有别的业务。我觉得它会活得好好的，只是也许年利润只剩 100 亿美元，这让很多人难以想象。它的增量很集中，来自超大云厂商和马斯克，以及几家签了大单的公司。真正买芯片的是谁？云巨头，CoreWeave、IREN 等。Anthropic 说要建数据中心，OpenAI 也有说法，要看是否真的施工。Lambda、Nscale、Vermis〔最后一家公司名听写不清〕等项目靠谁接走？这就是集中风险。集中在一批资产负债表本来就很弱的买家身上；即使微软、谷歌、Meta 和亚马逊原先的账很强，从 2022 年以来合计新增了我估计超过 8,000 亿美元的物业、厂房与设备。评级机构还没改判断，部分是因为很多义务还没开始付款。</p>
+<p>每季度多付 10 亿美元，就已经有实质影响；几年后每季多付 100 亿美元，会很可怕。微软、亚马逊、Meta、谷歌都有很大的法律部门，可能设法退出部分承诺。但不知道这批付款怎样落下来，本身就是问题。如果 2,500 亿美元摊十年，可能消化得了；摊五年就比较难受，但也能想办法。若是三年 5,000 亿美元，或者五年一万亿美元，那就严重得多，也要看承诺落在哪些公司。</p>
+<p>再问一遍，其中多少是为 Anthropic、OpenAI 明确建设的？大规模买 AI 算力的到底是谁？除了两家实验室，还有小得多的 Cognition，Meta，以及替两家实验室采购的谷歌。谷歌还租 CoreWeave 的算力再提供给 OpenAI。我可能已经提到 Meta，之所以容易漏掉它，是因为我看不出它的计划有多清楚。Alexandr Wang 偶尔会出来谈一些想法，可我仍然很难找到更多大型购买方。</p>
+<p><strong>Zitron：</strong> 再看 Thinking Machines 和 Safe Superintelligence 这样的新实验室，我怀疑它们几年后能否存续，也可能最后推出的产品不多。按我的理解，它们拿了英伟达的钱去租算力，但我不知道租谁的、何时买、具体做什么。英伟达和 Poolside 也有一笔不寻常的许可交易，我记得金额是 660 亿美元〔嘉宾以回忆作答，未给出处〕，还带走其中大部分员工。Poolside 原来希望买不少算力做开放模型，我听说他们曾准备与 CoreWeave 合作、让谷歌做客户，但融资没成。警讯都已经摆在那里。</p>
+<h3>私募融资与下跌的时点</h3>
+<p><strong>Nathan：</strong> 那谈谈时点。6 月 SpaceX 上市后，标普几天内大体摸到了一次高点。然后市场热情又回来，英伟达创新高，带了不少股票。但很多云巨头没跟涨，微软大概是少数。最近一轮高点又和 Anthropic 上市相近。可以把两次上市当作这段行情的两个节点。现在假设 OpenAI 最好的情况是以更低估值融到钱，再坚持一阵，然后其他风险逐步出现。纳指还比历史高点低约 10%。按我的判断，如果 OpenAI 的融资或上市不成，会有一轮有分量的下跌。期间会反复，也有熊市反弹，我们也许就在一次反弹里。你觉得事情会什么时候开始加速往下？</p>
+<p><strong>Zitron：</strong> 我过去判断不准的就是时点。</p>
+<p><strong>Nathan：</strong> 也许这个问题本身就很难公平地回答。</p>
+<p><strong>Zitron：</strong> 我觉得可以问。我认为明年上半年会看到开始瓦解。彻底解开也许要几年，因为钱分散在许多地方，大型云厂商也牵涉其中。</p>
+<p><strong>Nathan：</strong> 这一点很重要。90 年代末风投的规模还小。许多后来成为泡沫、股价跌到零的公司，当时已经上市。雅虎成立大约一年就上市了。现在大不相同，风险不仅在私募股权，也在私募信贷。</p>
+<p><strong>Zitron：</strong> 我还没答完。这一点很重要，你说当年风投小，我很高兴你提到。2012 年《JOBS 法案》在我看来是个严重错误。以前私营公司达到一定规模，就需要像上市公司那样披露，促使它们早一点上市，公开市场投资者也可能分享到增长。现在更像把高估值资产拿去找接盘流动性。公司不上市，风投就能离开基本面不断往上推估值，推到无人肯买，也无法上市。IPO 窗口在我看来从 2022 年开始就基本关着。</p>
+<p>现在已经有约 6,000 亿至 7,000 亿美元 AI 风投注入一批主要为 OpenAI、Anthropic 做应用封装的公司，很多还亏损，难以维持。我认为明年一季度到上半年会开始瓦解，其实已见到一些迹象。有个前 DeepMind 员工的公司，10 月还融了 6,000 万美元，我刚差点说成 600 亿，今天据称已经失去偿付能力。他在 X 上说得很含糊。我们可能会看到更多。这样的客户一旦倒下，Anthropic 和 OpenAI 会受影响。我也想看 Anthropic 的正式财报，看看有多少现金已经流出去。</p>
+<p>我猜先发生的是 AI 初创公司融不到钱，风投说再也摆不下更多同类资产。然后某家新型云厂商出问题。Lambda 本来想上市，Nscale 发消息说它更依赖英伟达，还需要更多、以十亿美元计的资本。过去这些公司通常不说自己需要钱，直接去融。还有一家澳大利亚公司据称没有做成下一轮；Lambda 尝试做杠杆贷款，我怀疑没拿到目标金额；黑石的 QTS 想筹八亿美元，听说只筹到三亿。门已经在关，我猜一季度会关得更紧，除非突然冒出大规模新需求。</p>
+<p>真回落也会拖好多年。初创公司陆续倒下，OpenAI 可能遇到偿付能力问题，Anthropic 可能遇到现金流问题，需要发债。2,000 亿美元听起来多，我觉得现金会流出去得很快。甲骨文和 OpenAI 之间也可能发生付款问题。在你说的那几年里，会有数据中心项目中止、AI 企业倒下、风投募不到钱关门，零星损失先后发生。英伟达也会有一天达不到预期，谁知道什么时候。我认为其中还有明显的财务安排在起作用。</p>
+<p><strong>Nathan：</strong> 那个季度可能还能报出超预期的当期业绩，只是把下一期指引降下来。</p>
+<p><strong>Zitron：</strong> 对，那也会是第一次。</p>
+<p><strong>Nathan：</strong> 影响也不会局限在美国。出口限制正在影响新加坡、马来西亚，韩国、中国台湾的相关产业敞口也很大，可能是全球的事。</p>
+<h3>为什么长期跟踪这门生意</h3>
+<p><strong>Nathan：</strong> 我读你的文章、听节目，也和你聊过。你对今天这一个半小时的话题非常投入，会点名，会讲得很具体，我想这样也会招来很多攻击。为什么一直追着做？</p>
+<p><strong>Zitron：</strong> 我讨厌谎言。我也确实喜欢自己的工作、喜欢写东西。</p>
+<p><strong>Nathan：</strong> 你认为自己是记者吗？</p>
+<p><strong>Zitron：</strong> 可以。记者、报道者、写博客的人，现在这些叫法有很多含义。我真的喜欢做。我没有钱押在市场上。这对我也是创作。我觉得整个行业充斥许多错误说法，想把事情解释给别人听。每天有普通读者和金融从业者来信，说他们看懂了，我很开心。我也喜欢学习，弄明白事情怎么运转。我现在的工作与一年前有实质差别，跟两三年前更不一样，因为不得不继续学。这个过程很有意思。</p>
+<p><strong>Zitron：</strong> 而且总要有人做。对我来说也有公平的问题。以后仍然会有泡沫，但如果有人指出夸大宣传和前后不一致的地方，或许能让它膨胀得慢一些。现在发生的改变没有我希望的快，但得有人把这些事情摆出来。假如你相信自由市场，你也应该关心市场有没有受到误导。在我看来，这个市场受到了非常强的操纵。</p>
+<p>去年 9 月、10 月让我特别生气。英伟达要投 OpenAI 1,000 亿美元，博通要与 OpenAI 做 10 吉瓦，AMD 与 OpenAI 做 6 吉瓦，三星和 SK 海力士要给 OpenAI 每月 90 万片晶圆。按我的说法，这几件事只是谅解备忘录或没有按宣传所说的方式发生，但相关股票都涨了。拿一则误导性的说法去影响股票，是不是违法、是不是操纵？我不知道，我不在 SEC 工作。我主要在讲公开宣布这些计划的公司负责人，并不是说报道这些消息的记者有责任。黄仁勋和 Sam Altman、Greg Brockman 在 Jon Fortt 的节目里，把它说成空前规模的基础设施建设，而《华尔街日报》今年 1 月的报道，我记得说原方案从未通过初步阶段。我认为原来的对外描述严重夸大了进展。</p>
+<p>后来又有 5,000 亿美元基础设施基金的说法。在我看来，根本没有已经成形的基金，也没有那些钱。这两天后就有人报道了。我希望解释给人听，让看到这些事情觉得不对劲的人知道，他们有理由继续追问。更多人理解金融市场，在我看来也是很重要的一股社会力量。金融市场不是铁板一块，术语可能让事情看起来难懂。有些表述或许故意显得晦涩，有些只是历史上沿用下来，但普通人也能弄清楚。也有慷慨的人帮助我。我朋友 Mike 做固定收益，帮我理解了很多债券市场的事情。我觉得人人都有机会弄懂。</p>
+<p>我的文章写得长，但我努力把事情讲明白，让想看的人都能读进去。我确实喜欢做。有人觉得 AI 结束之后我也没事可做。我觉得我们刚才讲的 Rockcom 泡沫还会继续演化，AI 泡沫之后的科技业会非常奇怪，还有很多值得写的东西。</p>
+<p><strong>Nathan：</strong> 你做得很好。可能有些听众说，Dan，你这次在访谈里很少打断人。对最看多 AI 的人，我反而觉得他们应该听到你说什么，无论最后同不同意。你的稿子写得很出色。这也是我喜欢请你上 Fast Money 的原因。要找到对这件事持强烈看空立场、又真的有消息来源的人，并不容易。Ed Zitron，谢谢你来，希望还能再聊。</p>
+<p><strong>Zitron：</strong> 我很乐意。谢谢。</p>
+<p><strong>节目声明：</strong> 本播客供了解信息之用。Dan Nathan、Guy Adami 及其他参与者表达的均为各自观点。请勿将节目观点作为具体投资决策的依据。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
