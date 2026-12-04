@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bosworth、Dye谈Meta Muse与Charm｜代理如何改变设备与界面（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=292fcc0467f9"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=292fcc0467f9" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-04<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Bosworth、Dye谈Meta Muse与Charm｜代理如何改变设备与界面（精翻）</h2>
+<div class="metaline">Bloomberg · Power On with Mark Gurman · Andrew Bosworth（Meta 首席技术官）、Alan Dye（Meta 首席设计官、曾主管苹果用户界面设计） · 2026-12-03 · <a href="https://www.youtube.com/watch?v=OnA_FxfrzrY" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：个人代理；消费级AI；分发渠道；应用层护城河；Meta；Muse；Charm</p>
+<h2>Bosworth、Dye谈Meta Muse与Charm｜代理如何改变设备与界面（精翻）</h2>
+<p><strong>Source</strong>: Bloomberg · Power On with Mark Gurman · Andrew Bosworth（Meta 首席技术官）、Alan Dye（Meta 首席设计官、曾主管苹果用户界面设计） <strong>Published</strong>: 2026-12-03 <strong>URL</strong>: https://www.youtube.com/watch?v=OnA_FxfrzrY <strong>Tag</strong>: 应用层探讨 <strong>Format</strong>: 精翻 <strong>Keywords</strong>: 个人代理；消费级AI；分发渠道；应用层护城河；Meta；Muse；Charm</p>
+<h3>要点</h3>
+<ul><li>Bosworth 将 Muse 视作核心产品，手机、眼镜、Charm 和浏览器都是入口。他认为自有硬件可以让代理利用更多系统服务和传感器。</li><li>Dye 介绍意图驱动的交互设想。用户直接说想做什么，系统选择工具执行。两位高管还讨论了 Charm、VR 眼镜、苹果平台关系及跨设备的取舍。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">从苹果到 Meta</a></li><li><a href="#chapter-2">苹果的 AI 路径与 Meta 的平台押注</a></li><li><a href="#chapter-3">Charm 会变成手机吗？</a></li><li><a href="#chapter-4">角色、界面和自有硬件</a></li><li><a href="#chapter-5">产品组合、定价和设计组织</a></li><li><a href="#chapter-6">与苹果的合作、竞争和隐私</a></li><li><a href="#chapter-7">VR 眼镜和2027年的计划</a></li></ul></details>
+<h4 id="chapter-1">从苹果到 Meta</h4>
+<p><strong>Mark Gurman</strong>　那你们在做手机吗？你没真正回答。能做一台尺寸更大、带屏幕的长方形设备吗？</p>
+<p><strong>Andrew Bosworth</strong>　可以考虑。</p>
+<p><strong>Mark Gurman</strong>　大家好，我是彭博的 Mark Gurman，欢迎来到《Power On》。今天的嘉宾是 Alan Dye 和 Andrew Bosworth。Alan 以前主管苹果的用户界面设计，去年底前后转任 Meta 首席设计官。Andrew 人称 Boz，是 Meta 首席技术官。他们两位在带 Meta 的硬件。我这周早些时候评测了 Muse Charm，今天就聊这台设备、Meta 想不想取代手机、它跟苹果那段精彩的关系、Alan 怎么看推出一年多的 Liquid Glass 以及围绕这种界面的批评。还会谈 Meta 即将推出的 VR 眼镜，以及库比蒂诺和这家社交网络公司做产品有哪些不一样。</p>
+<p>谢谢你们来。我觉得太难得了。Alan，一年前你还在苹果吧？你是去年12月加入 Meta 做首席设计官的吗？</p>
+<p><strong>Alan Dye</strong>　1月15日。</p>
+<p><strong>Mark Gurman</strong>　你被请来做什么，进展怎么样？Boz，你到底怎么把他请来的？</p>
+<p><strong>Alan Dye</strong>　我先回答。Mark，很高兴来。如果一年前你问我，会不会在这里和 Mark Gurman 聊天，我肯定说不会。真高兴见到你。我一直以为你头上长角，原来没有。</p>
+<p><strong>Mark Gurman</strong>　他们就是那么跟你们说的。</p>
+<p><strong>Alan Dye</strong>　我在苹果的工作很好。在那里快20年了，我还是很喜欢那家公司，那里有不少人对我非常重要。大约去年这个时候，突然接到 Mark 的电话，问要不要一起吃个饭。我就跟他和 Boz 坐下来聊。说真的，那次谈话非常精彩。我们聊了很多计算的未来、Mark 和 Boz 在超级智能实验室做什么、前面有什么机会来造出很好的产品。这些对设计意味着什么？Mark 准备投入更多精力在设计上，他想找人来定义未来 Meta 产品会代表什么，以及辨识度来自哪些设计准则。我常说，我在苹果过得很好，去 Meta 同样是适合我的选择。</p>
+<p><strong>Andrew Bosworth</strong>　我再强调一下，我们喜欢苹果。我用苹果的产品，也给他们加油。那是一家很了不起的美国公司，那里也有很多朋友。两家公司过去有些紧张关系，一天天过来，也没什么。</p>
+<p><strong>Mark Gurman</strong>　其中有几件待会儿会谈。</p>
+<p><strong>Andrew Bosworth</strong>　我真觉得苹果现在处境不容易。他们在这个时代采取了很明确的立场和路径，在 AI 上就让出了领先位置。所以不只是 Alan、Billy 以及加入我们团队的人。还有些人我以前找他们聊一聊都难以想象，如今也开始把头探出库比蒂诺。为什么？苹果是一家技术人才聚集的公司，他们希望做最新、最前沿的东西，尽力帮到消费者。今天要做到这些，很明显会经过 AI。</p>
+<p>Mark 押上很多东西来建超级智能实验室，请来 Alexandr Wang 和非常优秀的研究团队。现在我们有前沿模型，怎么用的思路也不同。我们要把它带给每个人，做个人超级智能。它当然可以去解很难的数学题，这很好。也可以先解决我不知道孩子学校哪天是化装日这样的问题。对更多的人而言，这比解纳维–斯托克斯方程更迫切。</p>
+<p>还有一件事特别值得说。苹果老将来到过去算半个对手的地方，已经让我们意外。更意外的是，一批苹果设计师进来，不到一年做出并发售了硬件。这体现了他们有多灵活、能做的跨度多大。</p>
+<p><strong>Mark Gurman</strong>　Alan，苹果做过这种事吗？我知道你们做用户界面有过十个月的项目，比如十多年前的 iOS 7，也许后来还有。真正从头到尾十个月做完一个硬件项目，有过吗？</p>
+<p><strong>Alan Dye</strong>　当然没有。也正因如此才让人兴奋。这对谁来说恐怕都是新领域。Meta 有时速度快得惊人，但即使放在 Meta，这也很快。</p>
+<h4 id="chapter-2">苹果的 AI 路径与 Meta 的平台押注</h4>
+<p><strong>Mark Gurman</strong>　既然你们提到苹果，干脆谈一谈。Apple Intelligence 2024年推出，我觉得基本一塌糊涂。WWDC 搞得声势很大。据我了解，他们内部知道自己的模型落后了几年，功能也落后了几年，测试中看出消费者大概不会用。过一年做了 Liquid Glass 大改版，我觉得像涂上一层好看的东西，让世界看到点新鲜的，遮过缺少 AI 的事实。到今年 iOS 27 有了 Siri AI，感觉赶上了行业2022年、ChatGPT 刚出来那会儿。眼下我们已经走入 AI 代理的世界，我觉得它会取代操作系统。以 Muse 这个 AI 代理为基础，你们现在已经具备取代 iPhone 的条件了吗？我用了一周，感觉整个行业，包括 Meta，离找到下一步已经很近了，可能再一年。</p>
+<p><strong>Andrew Bosworth</strong>　我觉得今天还没有，不过你看到的是我们第一次露出一点苗头。我要谨慎点。别家公司敢押一把大的，我不会因此唱衰它。就 Siri 和那笔收购来说，苹果有很长一段时间领先。先做到领先，之后可能没再向最核心的部分加码。苹果是例子，Alexa 或许也是。有人说没有坏主意，只有坏时机。过去确实有很多时机不对，有时执行也差一点，但概念本身是对的。</p>
+<p>难的是，你手上有操作系统，操作系统和上面的应用服务都是摇钱树，让你自己来颠覆自己非常难。微软也经历过。90年代看起来没人能打得过微软，互联网一出现，就很容易动摇它建立起的东西。手机最近也曾看起来牢不可破。我们在 Reality Labs 做虚拟现实、增强现实，就是想开出一些根本不同的交互方式，迈到有可能长出开发者生态的位置。</p>
+<p><strong>Mark Gurman</strong>　公平地说，AR 和 VR 这件事上，你们换公司名称是三四年前？你和扎克伯格的押注是，AR 和 VR 是未来，是你们的平台，是打破苹果围墙花园的方式。我认为你们那时候判断错了。你们现在才找到了新平台，也就是 Muse，以及以 AI 代理运作的操作系统。我感觉你们很快就从 Meta 转到了 Muse。</p>
+<p><strong>Andrew Bosworth</strong>　错得恰到好处。首先，我一直喜欢 Meta 这个名字，它要涵盖很多不同部分。我们知道 AI 会是未来非常关键的一部分，只是看错了时点。好消息是，接下来的事情很不可思议。Alan 和团队就在最前面。我们做了一组设备，有的发了，有的还没发，背后同一个战略问题，能不能建出一个新平台？比如带摄像头的眼镜依赖现有平台，但你可以想象它们成为新平台的起点。</p>
+<p>Muse 的形态一清楚，过去那些事马上都能解释通。以前卡住、决定不推出的产品，又被我们放回日程表，因为现在知道了它有什么用。Muse 把 Reality Labs 的图补完整了。就如你说的，靠原来的条件可能做不到。Muse 一明确，整张路线图都能解释了。我常开的玩笑是，好比一个素汉堡，你有面包、有酱、生菜、西红柿，就差肉。Muse 一来，肉也有了。现在我就会想，我只想告诉设备我要它做什么，为什么还得掏手机、一个应用一个应用地找？</p>
+<p><strong>Mark Gurman</strong>　我很想让你们谈这个。Alan，你接手苹果界面时已经有成品，是在原有基础上改进。打电话、做通信设备的东西总会在，但现在你有张白纸，可以做新东西。作为设计师，你怎么看？Charm 挺可爱，也很好玩，可它显然是我们都提过的 V0。</p>
+<p><strong>Alan Dye</strong>　首先，我们在 Apple Watch 上做的工作也让我很骄傲，那个也是 V0。</p>
+<p><strong>Mark Gurman</strong>　还有 visionOS。</p>
+<p><strong>Alan Dye</strong>　对，visionOS。在 Meta 特别让人兴奋的一点，是全公司转得有多快。Mark 行动非常快，差不多一夜之间，大家都去做 Muse。我们很早写了一个方案，叫 Intent OS，意图操作系统。我们想象一种新计算方式，你不用想该调用哪个工具，或者该开哪个应用，直接用对话告诉系统你想做什么，系统再自己去找合适的工具，替你做完。</p>
+<p>与此同时，超级智能实验室的人在做 Muse，进展极快。一位工程师用 3D 打印做了一个像电子宠物 Tamagotchi 的小设备。我们也已经在想，能不能做专门为此设计的东西，比如给你的 Muse 一个小小的实体载体？这对计算方式意味着什么？我们最兴奋的就是这件事。以角色或对话为核心的界面变得可能。</p>
+<h4 id="chapter-3">Charm 会变成手机吗？</h4>
+<p><strong>Mark Gurman</strong>　Boz、Alan，你们在做手机吗？用来取代手机的东西？Charm 下一步去哪儿？</p>
+<p><strong>Andrew Bosworth</strong>　有个挺好玩的地方，我给不了你一个明确回答，因为事情不只是做或不做。比如我们准备推出的 Meta VR 眼镜，眼镜本身很好，这边有设备负责驱动，让眼镜戴在脸上很轻很舒服。明年春天可以买到。这个东西可以说不是手机，也有不少手机具备的东西。它有处理器、内存、算力、温控。它没有屏幕，也不跑应用。现在有很多设备都可以做成手机，也可以不是手机，就是不同外形的计算设备。</p>
+<p>不久前你会说，为什么要造手机？人手一台，很容易买到。现有手机已经有应用商店和应用。直到你有一个 AI 代理，有连接器，能用浏览器，能安全地使用你的凭据，有你信得过的隐私保护，整个模式才会突然改变。妙处是不用先做一个双边开发者生态。你不用先拉来足够多的用户去吸引开发者，再拉足够多的开发者去吸引用户。可以非对称地启动，先给用户大量价值。因为它跨设备，开发者自然有动力让产品与代理兼容，也不用专门面向我们的设备开发。</p>
+<p><strong>Mark Gurman</strong>　那 Meta 的旗舰设备是什么？苹果的核心是 iPhone，其他东西都围着它转。</p>
+<p><strong>Andrew Bosworth</strong>　Muse 就是旗舰。你可以通过很多种很好的方式使用它。</p>
+<p><strong>Mark Gurman</strong>　那 Muse 会成为操作系统吗？要做 Muse OS 吗？用过 Charm 就知道，Meta 以前有设计，但 Alan、Billy 他们进来之后，这个看起来比你们上一代眼镜的界面好多了。没有冒犯的意思，不过这也是你们愿意花钱的地方吧。</p>
+<p><strong>Andrew Bosworth</strong>　我们走对了几步，休赛期的交易做对了。你没做那些交易的时候，确实不一样。</p>
+<p><strong>Mark Gurman</strong>　它确实很干净。刚才我跟 Alan 说，我拿起来就会用。虽然我本来就懂技术，但真的没有学习成本。我去东海岸和家里人过感恩节，原来以为大家会抢着玩 Duo。我还带了带触摸屏的笔记本，结果这个才是全场焦点。大家换自己的角色，我拿我的詹姆斯·邦德、蝙蝠侠给他们看。邦德是英国口音，蝙蝠侠用克里斯蒂安·贝尔的声音。大家一直玩。老人七八十岁也着迷，孩子那桌也一样。女儿办生日聚会，各个年龄的人都有，大家都喜欢，立刻就会。有人问它有关自己的事，问自己的配偶是谁，它可以深度搜索，把事查出来。</p>
+<p>你看得出来我剪头发了，我前几天从这个设备上约了理发，还替我太太和岳母约了东西，叫了餐，也查到黑五促销里我想买的鞋。</p>
+<p><strong>Alan Dye</strong>　圣诞购物特别好用。我也一直在用。</p>
+<p><strong>Mark Gurman</strong>　我上周想，什么是每个人现在都能用上 AI 或语音助手的场景？就是购物。我把各台设备并排摆着，Gemini、Muse、Siri 都在。Muse 很好，你们几家的代理差不多是同一类，Siri 单独在另一类，完全是两个太阳系。</p>
+<p><strong>Andrew Bosworth</strong>　这挺难的。也要把功劳说清楚。这个小东西——</p>
+<p><strong>Mark Gurman</strong>　我知道你在想办法给与苹果的关系解冻。</p>
+<p><strong>Andrew Bosworth</strong>　我是在享受这个小东西。我这个叫 Cooper，是美国南方的飞机维修工，有很棒的南方口音。很多团队参与了它。Nat Friedman 和 Muse 团队做得很好。Muse 易用，得归功于软件，软件是它的心脏。就像 iOS 及其 App Store 生态是苹果生态的心脏一样，Muse 是我们这套生态的心脏。</p>
+<p>Muse 对硬件的依赖比传统手机小。手机是高度集成的设备。它是软件，住在服务器，有自己的计算机，在云上，所以它到处都在。它在眼镜里、Charm 里、手机里、笔记本里、浏览器里，哪里需要就在哪里。你问是不是新的 OS，这个词反倒不太对。行业做久的人记得厚客户端、薄客户端之间来回摆动。现在差别淡了。它可以在厚客户端工作，利用我笔记本的处理器，也可以用它自己在云上那台能力很强的计算机。</p>
+<p>Muse 团队交付了这个核心。我们此前已经围绕某种平台理念建了很多架构和产品，现在这个平台就是 Muse。Alan 和他的团队正在抓紧做，让它进各种设备形态。也有 Reality Labs 那些长期积累的团队。为什么十个月做得出来？你看，我把这个倒过来，它摔倒了，现在爬起来。十个月能做成，是因为很多工作早就在跑，可以把它转给出色的工业设计团队，也能靠很强的机械电子和软件团队把设备做出来。刚才说苹果的时候提到没有坏主意、只有坏时机，这一次我们碰上好主意，也碰上好时机。</p>
+<p><strong>Mark Gurman</strong>　你们的包袱也少一些。苹果的操作系统有20年的代码，把 macOS 算上再往回20年。Siri 换过多个负责人，还有一堆技术债。在语音和 AI 这条线上，Meta 更新一些。再问一次，做不做手机？你还没回答。</p>
+<p><strong>Andrew Bosworth</strong>　手机这个概念我都不确定怎么定义。你要问能不能做一台更大、长方形、有屏幕的设备，我可以考虑。</p>
+<p><strong>Mark Gurman</strong>　拆开来看，这东西挺棒，直到我得发短信、视频通话、打电话。什么时候开放打电话、短信和真正的即时通信？这东西有自己的调制解调器，我看不出为什么不能做。</p>
+<p><strong>Andrew Bosworth</strong>　大家可以同意 WhatsApp 算真正的即时通信。</p>
+<p><strong>Mark Gurman</strong>　这一台上没有 WhatsApp。</p>
+<p><strong>Andrew Bosworth</strong>　Reality Labs 做眼镜一直有个目标。大家现在手机上做什么？能不能在手机还在兜里的时候就做？拍照片和视频、听音乐和播客、接打电话、问问题。我们沿着这张清单一项项做。对，这些正是你可以期待我们争取做到的目标。</p>
+<p><strong>Mark Gurman</strong>　那性能更强的 Charm，明年也许能视频会议？</p>
+<p><strong>Andrew Bosworth</strong>　我看不出为什么不可以。Alan，你觉得要不要做？就叫 Mark Gurman 款。</p>
+<p><strong>Alan Dye</strong>　有整整12个月呢。我们很期待围绕 Muse 做出来的东西。就像 Boz 说的，有很大的想象空间。</p>
+<h4 id="chapter-4">角色、界面和自有硬件</h4>
+<p><strong>Mark Gurman</strong>　Alan，我想听你聊用户界面。我看到一点 Apple Watch，一点以前 Meta 的东西。拿起来就能用的设计，以及底部在四个图标间切换，是怎么想的？</p>
+<p><strong>Alan Dye</strong>　第一次把想法拿去给 Mark 看，我们早期的草图就把角色摆在正中。我们不想给你传统那种界面，希望角色本身就是界面，而且可以无限个性化。每个人有自己的角色和名字。我的叫 Anna，说英国口音，很酷，懂很多造型和时尚。我们希望传统界面尽量少，因为这主要是个对话界面。</p>
+<p>像你说的，它可爱、好玩。可爱底下有个关于计算未来的大想法。就像 Boz 说的，叫它 Muse OS 不够，因为这件事比操作系统更大。它应当非常个人化，也很有趣，设备应当有趣轻巧，给人的感觉就像这样。所以你会发现小彩蛋和把玩时的小反应。界面会随你的 Muse 穿什么颜色而改变。</p>
+<p><strong>Andrew Bosworth</strong>　比如向上、向下摆弄它。</p>
+<p><strong>Alan Dye</strong>　这些小互动是程序化的。你翻过来，角色会像 Boz 演示的那样摔下去。模型知道你拿的是哪一种角色，也知道这个角色实际上会怎样实时摔下去。在这里好玩的一点，就是我们能把智能模型当成设计材料。我们不用坐着把每个可能的界面组件全部画出来，可以在模型接收的输入层设计，包括搜索结果的呈现。</p>
+<p><strong>Andrew Bosworth</strong>　这就是我觉得特别有意思的地方。Liquid Glass 代表过一种构想，走向一个透明感属于增强现实一部分的世界。以前构建一套那样的系统，苹果叫它 design codes，设计规范和 UI 规范，接下来得靠人一条条执行。现在用代理软件，我让 Muse 给我做一个个性化软件，它很乐意去做，也能做得好看。因为它沿用了精心整理的一套设计语言，适应那台设备和使用场景。过去需要这些技能，让高度复杂的组织做出一致的设计。现在可以把它们交给代理，让它为提出要求的用户做出好的设计。有些软件一个人只用一次，也能因为这些工作变得更好看。我们很期待请这一团队来做的就是这类东西。</p>
+<p><strong>Mark Gurman</strong>　说到界面，这是你离开苹果后第一次上播客。你离开前不久 Liquid Glass 推出了，那时大家挺喜欢，也没人怎么抱怨。你一走，批评一下子都来了。</p>
+<p><strong>Alan Dye</strong>　是，都来了。</p>
+<p><strong>Mark Gurman</strong>　我第一反应是，我们只是在聊一个操作系统，没人犯了多大的错。快两年过去，你怎么看 Liquid Glass？</p>
+<p><strong>Alan Dye</strong>　看到它发展到今天很开心。我们做的大部分工作，是为折叠屏之类的产品作准备，也为一些还没出来的产品和 VR 做准备。任何很重大的改版，都得过几年才能达到设计愿景。现在看到的基本就是第一天想要的东西。我还是很为团队骄傲，他们做得非常好，也有很多人越来越喜欢它。</p>
+<p><strong>Mark Gurman</strong>　你还用 iPhone？</p>
+<p><strong>Alan Dye</strong>　我每种都有一台，个人一台，公司一台。这里有一台新的。我也很喜欢我的 Motorola Razr，这台有一点木纹装饰。我的工作要求我试用不同设备上的每种应用，用各种方式去体验，所以总带两台手机。</p>
+<p><strong>Mark Gurman</strong>　我戴着 Apple Watch 呢，谢谢你，Alan。我注意到在表上打开相关应用，再打开 Muse Charm，基本就是一回事。你们为什么会考虑让苹果平台也拥有 Charm 上的体验？如果能在 App Store、Apple Watch、安卓上得到它，独立的 Muse 设备还有市场吗？做一款专门的 AI 设备的意义在哪？</p>
+<p><strong>Andrew Bosworth</strong>　分两部分。首先，Muse 应当到处都有。它是你的个人代理，只要你会觉得有用，它就应该在那里为你做事。其次，Alan Kay 说，认真做软件的人也会认真做自己的硬件。乔布斯在初代 iPhone 发布时说过这句话，很有道理。能访问更多系统服务、能调用更多传感器时，Muse 能做的事更多。第三方设备很可能不会给到相同权限，尤其控制软件的人也有自己的竞争代理，在系统层有另一套用智能的想法。如果你已经有一只表，我们就尽量让它对你更有用。我们一直是这么做软件的。以目前反馈看，也有很多人想要再多一点价值，想要功能更完整的设备。</p>
+<h4 id="chapter-5">产品组合、定价和设计组织</h4>
+<p><strong>Mark Gurman</strong>　那今天到现在卖了多少台？</p>
+<p><strong>Andrew Bosworth</strong>　你问得好，我很佩服你追问的劲儿，但我不会告诉你。</p>
+<p><strong>Mark Gurman</strong>　那需求是低于你预期吗？</p>
+<p><strong>Andrew Bosworth</strong>　这款小产品是限量版，一开始是给特别喜欢它的人、给粉丝做的，也是件挺好玩的事。我喜欢 Meta 和 Mark 的一点，就是愿意做这样一个有趣、酷、有前瞻性的限量产品。数字不说，但比我预期的多。</p>
+<p><strong>Mark Gurman</strong>　确实是很酷的小设备。我在评测里写，如果你是 Muse 铁粉，愿意把数据、把自己都交给 Muse，准备围绕它重新安排数字生活，那就没什么好犹豫的，像把自己交给苹果生态一样，交给 Meta 生态，索性就用这台专门的设备。回到取代手机。手机是你随身带的核心东西。你们离那个位置不远了。要加支付、摄像头要更好、逐向导航要更好、消息要更好，再考虑视频通话。说起来当然容易，但感觉这些都是标配，而且挺接近了吧？</p>
+<p><strong>Andrew Bosworth</strong>　消息和视频通话本身就是我们擅长的。在其他领域，我们也为这个需求准备了很久。比如为了眼镜，早就在做地图和逐向导航。Muse 像送了我们一份礼物。我们以前做的硬件都能因此更好，更能满足现在的消费者需求，也更有能力。我们非常兴奋。</p>
+<p><strong>Mark Gurman</strong>　Alan，第一代做出来后学到什么？第二代哪些事想换个做法？有哪些你喜欢的，哪些是想解决的痛点？</p>
+<p><strong>Alan Dye</strong>　我很为团队骄傲，我们动得很快，像是凭空做出了点东西。但就像前面说的，基础是很多人在别处花了多年的苦功。要是多一点时间，我们很期待重新设计它的外形，让它更有辨识度。我们可以做的还有很多，包括给 Meta 硬件发展出一组设计语言。我们很努力，也在往前赶。</p>
+<p><strong>Mark Gurman</strong>　对 Meta 硬件的总体设想是什么？乔布斯说过，一切在云端，手机、iPad、Mac、后来还有手表，围绕云端来建。现在 AI 成了新的云。你们是让 AI 在中心，一组外设围着它，Charm、普通眼镜、VR 眼镜各是一种，还是想做一件居中的 Meta 设备？过几年产品组合大体什么样？折叠机加眼镜再加 VR 吗？</p>
+<p><strong>Andrew Bosworth</strong>　Muse 在中心。你用最方便的方式跟自己的 Muse 打交道。Mark 讲过很久，眼镜是重点。它的传感器组合很好，能看到你看的、听到你听的，对 AI 很有用。已经有几十亿人戴眼镜。我们努力做出100多种款式，总有一副适合你。但有些人就是不愿戴，觉得不好看或者不舒服，原因各有不同。可以有 Charm 这样的形态，也可以戴在腕上，走法很多。</p>
+<p>我自己的 Muse 小家伙叫 Coop。跟它玩久了，你会发现大点的屏幕也有道理，比如我想在这里多看些媒体内容。这显然是手机非常重要的用途，你也能看出 Duo 很强调这一点。我们要的是一组设备。随着时间推移，每台都能接上 Muse。如果你有不止一件，它们还能协作，给到单件硬件给不了的体验。以后很难只靠一个形态，因为人和需求都不一样。</p>
+<p><strong>Mark Gurman</strong>　家里需要一个终端吗？说到做得太早，你们很早就推出了 Portal，现在大家都在做类似设备，包括苹果。你们在做 Muse 家用设备吗？</p>
+<p><strong>Andrew Bosworth</strong>　Portal 跟 Muse 简直太搭了。很多人还有旧 Portal。你要是跟了这个消息，我们已经解锁 Portal 的引导程序，你可以自己在上面装想要的软件。</p>
+<p><strong>Mark Gurman</strong>　这消息我漏了。</p>
+<p><strong>Andrew Bosworth</strong>　我们很多人已经把 Muse 装在旧 Portal 了。我很喜欢这个想法。家里是个重要场景。你把自己的设备带回家，它们也就能在家里用。要做多深、产品组合铺多宽，这还是个开放问题。过去家里的设备互相隔离，要跟一长串物联网硬件竞争，很难做。如果有 Muse 这样一个中心平台，你允许它跟哪些联网设备通信，它就能跟这些设备打交道，还能用 AI 动态协调，过去那种静态规则的方案做起来就很不同。</p>
+<p><strong>Mark Gurman</strong>　智能手表呢？你们这么多年断断续续做过。有了 Muse，是不是更接近推出，还是有了 Charm，这事反而没那么必要？做一条腕带，把薄一点的 Charm 套上去，要挂脖子就再摘下来？手表会往哪儿走？</p>
+<p><strong>Andrew Bosworth</strong>　Alan 和 Billy 到了以后，我对自己戴的表都得上点心。我们对发出去的东西要求很高。Mark，你报道过，我们做过不少手表，选择暂时不发。产品其实做得好，团队做得很棒，设计、工业设计、软件都好。但你得拿出推动这项技术前进的东西。别人凭什么买这款，不买早就有的那些？在 Muse 出现之前，这道题很难，我们没解开。有了 Muse 一下子就说得通。我觉得很多东西现在变得可能。</p>
+<p>Alan，回到你说的那顿饭，我觉得跟手表和形态都有关系。有件事说出来应该没问题，你当时挺意外，Mark 和我会对时尚、审美及个性化这么投入。手表就是这类问题。人会花时间决定要戴什么在身上，比如眼镜、手表、首饰。你愿意多聊聊吗？</p>
+<p><strong>Alan Dye</strong>　我确实很意外。看过很多文章讲 Mark 对手表有多着迷，后来我们也有过很多精彩的对话。他的收藏让人羡慕，而且对自己喜欢的手表非常挑剔。吸引我来的一点，就是我们在做软硬件时可以有更多想法。我们可以做一批产品，其中一款适合你，另一款适合别人。戴在身上，风格、时尚和选择就会非常重要。这跟苹果不同，也跟整个消费电子行业一直以来的做法冲突。消费电子一直想用尽可能少的 SKU 做出尽可能大的销量。我们有意走不同的路线，想让人们对自己的计算设备、对外观和使用方式有更多选择。</p>
+<p><strong>Mark Gurman</strong>　说到怎么做产品，Charm 卖300美元。技术上可能值，尤其你是重度用户。但降一点是不是更合适？按我了解的成本，即使算上存储器短缺，你们应该也有利润空间。要不要再降些，略亏一点，把它当营销手段，让用户黏在 Muse 上？</p>
+<p><strong>Andrew Bosworth</strong>　这是限量版，需求挺好，我们对定的这个价比较满意。还有另一件事在发生。扎克伯格这一年半在电话会上一直说，Reality Labs 做产品的时候很讲纪律，尤其是开发范围，要把雄心和市场大小、能做到的销量放在一起权衡，还要用一种长期能让我们自己和投资者都认可的方式定价。我们跟外界谈这些产品的方式确实在变。</p>
+<p>你说得也对，限量项目这个规模，完全可以记作营销费用。但它的确有实实在在的价值，大家反响也很热烈，我们觉得可能做对了。用“这只是营销费”说得太久，对自己反而危险。要记住是在做真正的产品，认可产品价值的人会认可它。</p>
+<p><strong>Mark Gurman</strong>　Alan，在苹果你主要做软件和用户界面。来到这里同时做硬件，很不一样吧？为什么想把职责扩到硬件，你在苹果的经历怎么让你有把握？</p>
+<p><strong>Alan Dye</strong>　我以前跟工业设计团队关系很近，我们在同一个工作室。我觉得有些时候从硬件方面得到的经验并不比软件少。这也是吸引我的地方。我一直认为，好的产品来自软硬件一起设计、一起开发，尤其现在，代理软件可以融进设计。这个机会其实盼了挺久。这里有很优秀的工业设计师。Peter Bristol 领导的团队在我到任前就已经很出色，这是优势。我们的关系非常紧密，西雅图那批人很有才华。</p>
+<p><strong>Mark Gurman</strong>　多讲一点，你接手 Meta 的软硬件设计时，Boz 手上原来有什么？你保留、改变和调整了什么？你的任务是什么，过去12个月做了哪些事？</p>
+<p><strong>Alan Dye</strong>　任务很简单，Mark 说我们有了这些了不起的新技术，能从里面做出哪些产品？怎么把设计、时尚和技术结合，做未来的可穿戴设备和代理产品？这一点很振奋。我们组建了一个未来设计工作室，少于12个人，Billy Sorrentino 领导。设计师非常热爱用 AI 做设计，手艺也非常扎实。还有一群很出色的人机界面、系统、软件和工业设计师。</p>
+<p>我觉得最大的改变，是 Muse 出来后我们把事情大大简化。过去为一件件产品做设计，现在先想 Muse。如果用纯语音，Muse 的体验是什么？如果有语音加显示，又是什么？在 AR 或 VR 里高度空间化的体验是什么？像 Boz 前面说的，具体外形可能没那么重要，重点是让所有产品的体验高度一致。希望带来的是更严格的产品管理，把事情简化，跟 Boz 紧密合作，让产品线聚焦。这非常有意思。</p>
+<p>我们更多地让 Mark 提早参与设计讨论，带他看工作过程。也不是每次都要他给答案，就是想要点反馈，帮助他熟悉我们谈设计时的用语。这对 Meta 有一点不同，对我们倒挺自然。</p>
+<p><strong>Andrew Bosworth</strong>　我常跟人说，我下个月就来这里满21年了。Meta 在从零到一的阶段有过很厉害的设计团队，跟 Soleio、Keo 和 Aaronson，还有 Mike Matas 一起工作过。〔此处个别人名转写不清。〕这些是了不起的设计团队。产品进入更成熟的阶段，设计工作就变成另一种类型。我原来的人特别有才华，他们很喜欢新的做法，因为现在能跟不同领域的一群专家合作，把范围打开。Alan 和 Billy 给了他们更大空间，让他们可以探索得更彻底。</p>
+<p>这是很棒的改变，也是很大的改变。适应有挑战，得学习不同的工作方式。最近 Alan 和我在差不多满一年的时候找团队做了一轮全方位访谈，让大家说下自己的感受。经历这么多变化，运营上也有挑战，大家还是很乐观，喜欢和这组出色的人一起工作，也有更多空间做该做的探索。我原来的团队现在能做好更多事，靠的是跟 Alan、Billy 搭起来的结构。两位来了就进入状态，大公司里做成这事并非理所当然，何况他们原来那家公司从架构到做法都很不同。我们很满意。最后得看实际成果，眼下还早。产品的建设周期长，后面有很多让人期待的东西。</p>
+<h4 id="chapter-6">与苹果的合作、竞争和隐私</h4>
+<p><strong>Mark Gurman</strong>　反过来，从我听到的情况看，Alan 这个级别的人要是从外面进苹果，内部往往排斥，不容易成功。这个方向过去一年看起来挺顺利，很有意思。Alan 离开苹果来 Meta 最让人意外的一点，是纸面上两家公司好像彼此讨厌。以前你们认不认识我不知道，但苹果和 Meta 曾为应用跟踪透明度、隐私以及能想到的各类隐私问题开战。突然之间，苹果的新 CEO John Ternus 到了，你们这边不少人来自苹果，关系好像有变化。</p>
+<p><strong>Andrew Bosworth</strong>　他们也请了我们以前的总法律顾问等几位。</p>
+<p><strong>Mark Gurman</strong>　请了 Jen，还有那位副总法律顾问之类的。到底发生了什么？Ternus 和扎克伯格见过面吗，是 Alan 安排的？</p>
+<p><strong>Andrew Bosworth</strong>　好问题，我们也很期待。我不知道。过去的竞争有点单方面。我们一直很钦佩苹果，只是合作很难，很遗憾。他们在巅峰时其实不需要跟任何人合作，可以做自己想做的事。这次转向 AI 让他们面对一个不那么占优的位置，所以合作对他们突然显得更有吸引力。我们和 John 及其团队从来没有问题，我们会积极推动合作。这是一家很好的美国科技公司，我们很多人尊重它、喜欢用它的产品。我们自己也看到 Muse 带来的新机会。总想以前的不愉快，对眼前的用户没什么帮助。想办法把软件送到他们手上，在每个有用的地方都能用到，才真的有帮助。</p>
+<p>整个体系正在起作用。硅谷很小，人会换工作，我们彼此都没离得那么远。发生这种事我一点都不意外，甚至有点奇怪怎么这么久才发生。</p>
+<p><strong>Mark Gurman</strong>　这跟 Tim Cook 有关吗？是不是因为以前是他带头？现在换成 Ternus，事情就变了？</p>
+<p><strong>Andrew Bosworth</strong>　Alan 可能比我知道更多内情，你问他他也未必会告诉你。我能说的是我们很期待，也乐于接受，这本来就是我们一直希望看到的。Mark 跟 Steve 的关系很近，我觉得彼此非常尊重。你喜欢和尊重的一家好公司，对你有那么负面的态度，又很难合作。明明把那些事放在一边可以给消费者许多好处，这对我们并不好受。现在看来有可能合作，那就很棒。</p>
+<p><strong>Mark Gurman</strong>　苹果当初专门针对 Meta 那套隐私攻势，是想用更私密的产品吸引人，主要是营销吗？你觉得真有隐私问题，他们说对了吗？过去确实有丑闻，现在你们在隐私上是什么立场？</p>
+<p><strong>Andrew Bosworth</strong>　我们比谁都认真。很久以前我写过一篇内部备忘录，当然马上泄露了。我讲90年代的微软，安全做得成了笑话。到我2004年大学毕业时，它被看成最擅长软件安全的公司。转折在于他们极为认真，找每个工程师做培训，人手一本安全编程手册。我去微软时的入职培训基本就是，当时刚有反垄断的事，别用开源软件，然后告诉你怎样写安全代码。这就是全部。</p>
+<p>我在内部说过，长远我们要成为隐私做得最好的公司。有证据说明，我们是人们最愿托付个人信息的公司之一，也许是最信任的一家。全世界给 WhatsApp、Messenger、Facebook 和 Instagram 的个人信息，恐怕比给任何其他服务都多。保护数据、安全和隐私上，我们做得非常好。这靠的不是碰运气，是严密的制度。每个产品都做隐私审查，每个工程师，其实每位员工，都要走完整个培训。信任来得慢、走得快，留不得漏洞。每天有几十亿人用我们的服务分享最私密的对话，从中能看到消费者信任我们。</p>
+<p>别家公司谈这个问题的时候，我倾向相信他们是真的在意。不过有时候大家反应得太快，觉得功能和隐私一定水火不容。其实还可以靠加密和可信执行环境。苹果自己就率先做了其中一些技术，工作非常好。我们也在展示两者可以并存。到了 AI 时代，如果公司的立场让部分数据碰不到，即使用户愿意，也很难提出基于这些信息的新功能。Ben Thompson 会说，原来的战略优势变成战略负担。曾经享受的好处，现在到了付账的时候。</p>
+<p><strong>Mark Gurman</strong>　你们现在跟苹果比十年前 Facebook 内置在 iOS 时还近。与此同时，你们似乎终于找到了一个可以彻底打破苹果围墙花园的平台。知道自己这么做的同时，两者怎么兼顾？</p>
+<p><strong>Andrew Bosworth</strong>　这个行业一直在变化。我们就看用户，看有什么能给他们真正的价值，然后去做。做 Muse 时没想过拿它去攻击别家公司，我也不认为苹果会那么看。我们看到代理和 AI 的走向，觉得这会是一款很酷的产品，就做了。它对竞品的影响确实有分量，但立项动机在用户这儿。我没有批评你们记者的意思，从人际竞争角度写是个好故事。不过苹果和我们真正的经营逻辑，都要看各自的使命。我们会有自己的看法，有时也有点小情绪。但大的动作是由与使命有关的想法推动的。我们想让人有更多能力，这就是这款产品做的。做出来以后，影响自然会显现。</p>
+<p>有些事我们会和苹果以及很多公司合作，有些事又会竞争。这很健康，对消费者好，对我们也好。多数时候同时做这两件事没多大问题。</p>
+<h4 id="chapter-7">VR 眼镜和2027年的计划</h4>
+<p><strong>Mark Gurman</strong>　Alan，最后一个大主题是 VR 眼镜。你到任时它已经做完了，还是你也参与了？你怎么看计算设备和眼镜分开？这像是 VR 的最后一搏。如果一副3,500美元、感觉像普通眼镜的设备都不能成功，VR 还能成功吗？</p>
+<p><strong>Alan Dye</strong>　我们会看到。到的时候项目进展得很深了，基本已经完成。但看到它解决了几个大问题，挺高兴的。我认为 Vision Pro 没成功，一个很大的原因就是太沉、太不舒服。新 VR 眼镜确实解决了这个问题。以前像要把自己绑进装置里，这副可以随手戴上摘下。如果它也走不通，那你问的问题可能真是该问的。但如果现在有什么能成功，我觉得就是它。</p>
+<p><strong>Andrew Bosworth</strong>　Alan 的团队帮了我们很多软件方面的忙，软件现在仍在做，我们很感谢。人们总想把我们和别的公司对立起来。其实 Vision Pro 当初给了我们启发。我们原本不敢尝试两件式设备，苹果做出来了，我们也觉得可以去探索。</p>
+<p><strong>Mark Gurman</strong>　它们算是做了，但我不会完全把它叫成两件式设计。如果是我，会换个做法。</p>
+<p><strong>Andrew Bosworth</strong>　我同意，也明白他们为什么做那些选择。我的意思是，这更像一种彼此交流。苹果做过以后，让我们作出不同决定，我觉得我们的产品因此变好了。</p>
+<p><strong>Mark Gurman</strong>　最后一问，Meta 2027年的大事是什么？新版 Charm？全新的产品？明年会做手表？别只跟我说全是 Muse，给点值得期待的。</p>
+<p><strong>Andrew Bosworth</strong>　我还是只给你这个答案，不过可以讲个小细节，让你知道我是认真的。我给团队写了篇内部帖子，还没泄露，因为我还没发。真不夸张，拟的标题就是说2027年全是 Muse。我们在 Connect 台上就谈过，不完全是新消息。但我很难形容重新看路线图时有多高兴。以前每台设备都要单独站住，单独有一套技术栈、界面、内存和各种系统，往前推很费劲。现在它们连起来了。我们也发现，之前的概念并没有错，只是那时缺一个把它们接起来的核心平台。你刚才那么说挺好笑的。我说2027年都是 Muse，你别觉得我在躲，那真就是我给帖子拟的标题。</p>
+<p><strong>Mark Gurman</strong>　但你们肯定会有新硬件，所以——</p>
+<p><strong>Andrew Bosworth</strong>　当然有。具体是什么就不告诉你了。</p>
+<p><strong>Mark Gurman</strong>　我问得更具体一点，明年会有能打电话、发信息的第二代 Charm，再往取代我们现在叫作手机的东西迈一步，对吧？</p>
+<p><strong>Andrew Bosworth</strong>　还没有定论。</p>
+<p><strong>Mark Gurman</strong>　你最好是对的。我就是试试能不能问出来。</p>
+<p><strong>Andrew Bosworth</strong>　我就直说吧，东西没做出来、没确定够好，我们不会对产品作承诺。现在有不少东西在做，肯定在考虑这台可爱小设备的后续，以及它们可能长什么样。其实有很多种版本，大小和成本结构都不同。我们很积极地在推，也很期待，但要等到真拿在手里，感觉确实好，才会确定。现在没有任何一款有保证。</p>
+<p><strong>Mark Gurman</strong>　期待看到你们最后拿出什么，非常高兴请到你们。Alan，感谢你把离开苹果后的第一次播客访谈留给《Power On》。很高兴见到你，Boz，也谢谢你来，一如既往聊得很愉快。</p>
+<p><strong>嘉宾</strong>　当然。谢谢你们。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
