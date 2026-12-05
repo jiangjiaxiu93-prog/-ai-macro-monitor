@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sharp Tech｜AI怎样改变购物发现，亚马逊还能守住什么（节选精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=2bdea202aa2b"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=2bdea202aa2b" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-05<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Sharp Tech｜AI怎样改变购物发现，亚马逊还能守住什么（节选精翻）</h2>
+<div class="metaline">Sharp Tech · Andrew Sharp、Ben Thompson · 2026-12-04 · <a href="https://www.youtube.com/watch?v=GwiK-LkJGv4" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文节选精翻</div>
+<p class="kw">关键词：AI购物代理；零售变现；亚马逊；通用购物车；商品发现</p>
+<h2>Sharp Tech｜AI怎样改变购物发现，亚马逊还能守住什么（节选精翻）</h2>
+<p><strong>Source</strong>: Sharp Tech · Andrew Sharp、Ben Thompson <strong>Published</strong>: 2026-12-04 <strong>URL</strong>: https://www.youtube.com/watch?v=GwiK-LkJGv4 <strong>Tag</strong>: 应用层探讨；回报与泡沫 <strong>Format</strong>: 节选精翻 <strong>Keywords</strong>: AI购物代理；零售变现；亚马逊；通用购物车；商品发现</p>
+<h3>要点</h3>
+<ul><li>两位主持人用各自的真实采购说明，代理可以在结账前参与界定需求、比较方案和选品。这部分价值不一定计入代理代付的成交额。</li><li>Thompson 分析搜索入口、统一购物车与实体履约各自能掌握的环节，并解释亚马逊为何仍可用配送便利留住交易。</li></ul>
+<p>本节选从原节目约1:16的 Muse 代理下单案例开始，至约55:42的商家自然获客讨论结束。按节目顺序保留这段零售讨论。原节目总长1小时31分41秒。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">从黑五成交额问起</a></li><li><a href="#chapter-2">从比较商品到解决问题</a></li><li><a href="#chapter-3">Google通用购物车与代理掌握的上下文</a></li><li><a href="#chapter-4">亚马逊的配送优势和广告收入</a></li><li><a href="#chapter-5">商家拦截代理和新获客机会</a></li></ul></details>
+<h4 id="chapter-1">从黑五成交额问起</h4>
+<p><strong>Andrew Sharp</strong>　很高兴来录节目。我人来了，心却不在这儿。能告诉你为什么吗？</p>
+<p><strong>Ben Thompson</strong>　请说。</p>
+<p><strong>Andrew Sharp</strong>　我的心在自家门口等着，因为明天下午 Muse Charm 就要寄到了。这是我头一次用 Muse 应用让代理买东西，就等着它送到。我很期待。我用 Muse，不过也算不上重度用户。没准 Charm 到了之后——</p>
+<p><strong>Ben Thompson</strong>　AI 还在一个只要用上了，就算重度用户的阶段。</p>
+<p><strong>Andrew Sharp</strong>　这倒是真的。我肯定是前1%。我很期待试一下 Charm，下回再做个小评测。我们先从代理购物开始。你这周写过，来信也很多，谈购物未来的不同方面，等会儿读几封。先看《纽约时报》这几天的一个标题。黑五谁让 AI 代理买东西了？几乎没人。报道里写——</p>
+<p><strong>Ben Thompson</strong>　等等，我来读这个故事好吗？</p>
+<p><strong>Andrew Sharp</strong>　你来当主持，随意。</p>
+<p><strong>Ben Thompson</strong>　“我不知道这些所谓专家是谁。”美国软件公司 Computer Associates 的创办人兼 CEO Charlie Wong 不屑地说，“去年互联网上只做了几亿美元交易。如果这就叫将要占领市场，数也太小了。让报纸杂志倒闭？不会的。我喜欢读周日的《纽约时报》，因为我并不知道自己想读什么。网上是给你知道要找什么的时候用的。有人说互联网会取代实体店，没这回事。知道要买什么时它是另一个渠道，但购物是一种社交体验。”噢，抱歉，我读的这是上世纪90年代末一篇关于电子商务的文章。</p>
+<p><strong>Andrew Sharp</strong>　哪一年？</p>
+<p><strong>Ben Thompson</strong>　不知道，我不小心发过一条推。反正是《纽约时报》。</p>
+<p><strong>Andrew Sharp</strong>　呼应了我们大概三四周前聊过的代理购物。</p>
+<p><strong>Ben Thompson</strong>　我念到第几句你才知道我在做什么？</p>
+<p><strong>Andrew Sharp</strong>　几句后我就想，这可不是我找的那篇。确实让我想起90年代中期的质疑，以及至少在我看来不可避免的结果，当然还要看。2026年，《纽约时报》写道，科技公司接连几个月说 AI 代理是网上购物的未来。到一年最忙的购物周，没发生。从黑五到网购星期一，使用 Stripe 的数字钱包 Link，由代理下单的交易总额只有大约2,000万美元。</p>
+<p><strong>Ben Thompson</strong>　Stripe 是我们的赞助商。</p>
+<p><strong>Andrew Sharp</strong>　报道说，这在一年最忙的购物周微不足道。去年同一时段 Stripe 处理了400亿美元支付。数字自己会说话。</p>
+<p><strong>Ben Thompson</strong>　几乎是逐字重复。当年的文章真是很精彩。</p>
+<p><strong>Andrew Sharp</strong>　报道还引了 Evertune 联合创办人 Brian Stempeck 的话。他们帮品牌分析 AI 模型和代理如何谈论它们。他说代理购物的增长确实令人失望。报道继续往下说。我还没跟你聊本周节目，读完就知道你会被这篇激起来。</p>
+<p><strong>Ben Thompson</strong>　我没上火，我觉得好笑。可以差不多逐字拆，我读三十年前的那篇其实已经把意思讲了。他说“代理购物的增长确实令人失望”。我们在节目和 Stratechery 里老谈增长。如果你不加说明，默认的增长口径是什么？</p>
+<p><strong>Andrew Sharp</strong>　什么？</p>
+<p><strong>Ben Thompson</strong>　我让你想，别光坐在这儿当我的修辞陪衬。</p>
+<p><strong>Andrew Sharp</strong>　交易量？</p>
+<p><strong>Ben Thompson</strong>　同比。说一家公司增长百分之多少，一般指同比。按季度比较会说环比，通常也不会直接拿季度比，因为还有季节性。说代理增长令人失望，去年我觉得才是零，这都接近无限增长了。</p>
+<p><strong>Andrew Sharp</strong>　应该就是零吧。能用这些方式采购的窗口也就三个月。</p>
+<p><strong>Ben Thompson</strong>　Muse 是8月、9月上线的？之前有 Instacart，Perplexity 去年也有，可能算得上最早的所谓代理。好吧，确实有增长。去年可能10美元之类，今年2,000万，增幅大得很。这报道蠢得可以。</p>
+<p><strong>Andrew Sharp</strong>　我就说你是被激起来了。</p>
+<p><strong>Ben Thompson</strong>　一方面，有些人就是想挑刺。另一方面，科技行业也有责任，这才是我这周想讲的。这整个讨论让我一直很挫败，因为基础全是交易本身。往好里想，大家关心交易是因为钱在那儿赚。但在我看来，这就是“能测到什么，就谈什么”。交易可以测，Stripe 可以确定特定情况下，有多少笔让代理走某个渠道付款。我要谈谈我用它做什么，也想谈谈 Jim 的例子，因为大家能听懂。他和我一起把演播室搭起来，包括让我现在还没对准的那台相机。</p>
+<p><strong>Andrew Sharp</strong>　开录前20分钟还在修。你那时不知道买什么，也不会搭演播室，所以依靠 Jim，他就像一个代理。</p>
+<p><strong>Ben Thompson</strong>　来回商量，我有点自己的意见。</p>
+<p><strong>Andrew Sharp</strong>　总会懂一点。</p>
+<p><strong>Ben Thompson</strong>　事情是 Jim 提出来，我说这太荒唐。然后我把每件事挨个过一遍，兜了个圈，最后完全按他原先说的做了。确实花了点时间。比如我问真需要这个吗？他说，想象一下哪件事出了问题。我说，你说得对，看来得买。这个房间里储存卡太多了，我也不知道怎么想的，像一堆金砖漂在空中。</p>
+<p>这是一个过程，几周，实际上好几个月。先想，如果我们做成了这个合作，就认真投入，把 Sharp Tech 做大。还涉及上周五读信节目讲过的，我们怎么看视频、它和赞助怎么联系。大额购买都这样，先有念头，逐渐酝酿，来回想，问别人的意见。真正要买时，再决定用哪台相机，有没有备份音频，还要什么部件。有些我反对了，有些改了一点。有的我以为家里有，到了却觉得 Jim 的想法更好，再买一个，还有补买的东西。</p>
+<p>总之整个过程很长。最后 Jim 确实在 B&amp;H 帮我把购物车填好了，我按购买，系统记成一笔——</p>
+<p><strong>Andrew Sharp</strong>　Ben Thompson 的采购。</p>
+<p><strong>Ben Thompson</strong>　对，一笔采购。网上到处是我和 AI 的这些冒险。但按购买是整个过程极小的一块，甚至在哪买在很多时候都不重要。大家都和别人合作过，置办家里的东西，或者去度假。先规划去哪、哪几天，来回讨论。最后确实要订酒店。但航空公司网站给你推荐目的地，我一直觉得很奇怪。你真的会跑到某个网站——</p>
+<p><strong>Andrew Sharp</strong>　决定自己去哪？</p>
+<p><strong>Ben Thompson</strong>　比如“让我打开 united.com 看看”，或者 aa.com。我从来不在航空公司网站上选目的地。万豪、凯悦也会在官网、邮件里推荐地方，也许有人这么订。我的办法是先想去哪，再找酒店和航班。</p>
+<p>最近我做的是跟 Jim 合作时一模一样的事，只不过搭档是 AI。我有这个问题，怎么解决？可以走这条路，也可以那么弄，给我个方案。我在文章里举的那个小屏示例，其实是最不复杂的一个。刚好能跟演播室连起来，我买的其他东西更夸张。整个过程先弄清我需要什么、想完成什么、觉得能做什么。有些也只是觉得有趣。最大的那个项目，我在八家店买了东西，还要做点我从没做过的电气活——</p>
+<p><strong>Andrew Sharp</strong>　你其实是先有一个结果、一个目标，再让它配合你做。</p>
+<p><strong>Ben Thompson</strong>　还没有，第一步只是有个问题。比如这周这个。我能看清屏幕和 Jim，你的视角不太一样，所以我想在这边放一块屏幕。</p>
+<p><strong>Andrew Sharp</strong>　我的机位里能看见。</p>
+<p><strong>Ben Thompson</strong>　就能提示“Andrew，对着相机说”或者“对着麦克风”。那怎么做？想了好几个方案。你也许听说过，我在玩3D打印，很好玩。最后我决定打印个盒子，放一块 Raspberry Pi，装到相机顶上。Jim 打字，消息就在你眼前。说起来，我真不知道 Jensen 怎么总能穿这种外套，我热得很。</p>
+<p><strong>Andrew Sharp</strong>　我一直想你能不能穿这身录完整场。就为了开头那个段子，也值得。</p>
+<p><strong>Ben Thompson</strong>　要点是，从问题开始。现在关于代理购物、乃至商业的一般讨论，会先假设客户已经知道想要什么。接下来才问怎么买。我可以去店里、用应用、上网站、请 Muse 买。这当然是购物方式。但把镜头拉远，很多购物先是有个问题，甚至某种意义上所有购物都这样。我要解决一个问题。有时问题只是厕纸用完了，答案很明确。我现在还希望亚马逊的 Dash 补货按钮回来，我一直觉得那是个好点子。另一些是生活中遇到的难题，得经过一番琢磨，不是每个人都能去找自己的 Jim。</p>
+<p>越来越多的人会有一个可以对话的 AI。以 Muse 为例，我跟它说我有这个问题。它提出几种办法。我的代理知道我拥有哪些设备，有3D打印机、有这些零件，知道我有什么爱好。我之前还写过程序，在家里其他地方做了专用屏幕。它可以说，我们可以这么做，怎么供电，用以太网供电行不行？来回讨论。方案定了，就去买。它去找零件，加到几家店的购物车，我逐个按购买。可按科技行业的统计，这不算代理购物。</p>
+<p><strong>Andrew Sharp</strong>　我之所以认真看这个，是因为我家里有个科技走在前面的人，我妻子就像你用 Claude 那样用 ChatGPT。我不知道能不能在技术上叫代理。家里有不喜欢的地方，她去拍张照，再让 ChatGPT 和她一起想象放不同家具会怎样。后院她也重新设想过。</p>
+<p><strong>Ben Thompson</strong>　所以你该加薪了？</p>
+<p><strong>Andrew Sharp</strong>　变得很费钱。ChatGPT 好点子多，Alice 全喜欢。她和它一起重新设计房间，ChatGPT 提出买这些东西，她就买了。按目前的办法衡量，技术上大概不算代理购物。但没有 ChatGPT 现在缠着我，这些购买原本就不会发生。</p>
+<p><strong>Ben Thompson</strong>　“原本不会发生”很重要，应该让人兴奋。它也连到关于 AI 悲观主义的讨论。到了 AI 时代，我们还做什么？我们会重新设计房间，想出完全不同的东西。你妻子又会刷到一条 Instagram 短视频，有人给家里设计了以前根本想象不到的东西。她未必只说“挺酷的”，很可能看到第15条就说我也要有。这个叫需求生成？愿望传播？我有个说法，想不起来了。</p>
+<p><strong>Ben Thompson</strong>　这产生于人对现状长久的不满足。住在小棚屋里，想改哪里很清楚。住豪宅也突然能列出500个想改的地方。房子和物件只是其中一部分。还有社会地位，自己和别人比在哪一档、向外传达什么、穿什么、夹克对不对路。</p>
+<p><strong>Andrew Sharp</strong>　改善生活的一部分很有成就感。Alice 就是觉得好玩。</p>
+<p><strong>Ben Thompson</strong>　而且买一堆东西是真好玩。让我想做什么？多工作，好买更多。</p>
+<p><strong>Andrew Sharp</strong>　你现在真是为了给自己开的一堆项目筹钱而工作。</p>
+<p><strong>Ben Thompson</strong>　有点夸张，不过比我希望的好像没夸张多少。确实如此。这才让人兴奋。执着于谁实际按了购买键，会遗漏这件事。另一面，嘲笑说没人用，甚至觉得很好笑，也是一种——</p>
+<p><strong>Andrew Sharp</strong>　短视？</p>
+<p><strong>Ben Thompson</strong>　还有点让人沮丧。他们好像在为“什么都别发生”叫好。这本身也像地位竞争。《纽约时报》想见科技失败，很高兴能写这篇。另一边，科技公司一如既往不知道怎么衡量自己做的，就给写文章的人现成的靶子。</p>
+<p><strong>Andrew Sharp</strong>　科技一侧的问题，是不知道怎么测量，还在用上一种范式的指标？</p>
+<p><strong>Ben Thompson</strong>　我说这句没有报酬，Stripe 因为那篇很兴奋地公布高增长的文章被挑出来打。我也不贬低这个数据。Stripe 是做交易的公司，就发布交易数据，完全可以理解。但确实触到商业模式的问题，究竟谁能靠代理购物赚钱？</p>
+<p><strong>Andrew Sharp</strong>　还没有答案。</p>
+<p><strong>Ben Thompson</strong>　正是。连怎么衡量、怎么描述都说不清，是因为谁也不知道商业模式是什么。我文章里也得承认这让人有点不满足。我可以说明代理购物是什么、是什么样。怎么用它挣钱？</p>
+<p><strong>Andrew Sharp</strong>　待定。不过现在讨论它好玩，也因为它还没定型。</p>
+<p><strong>Ben Thompson</strong>　对，如果我很清楚要怎么赚钱，那就回到2016年，对聚合理论的判断已不错，骰子已经掷下去了。等国会听证就好了。还是没定的时候比较有趣。</p>
+<p><strong>Andrew Sharp</strong>　国会听证先略过，我们这节目开头就是要做这点。</p>
+<p><strong>Ben Thompson</strong>　听证就在现在进行，大家都在问。我们今天没报道。</p>
+<p><strong>Andrew Sharp</strong>　下周大概再说，也不保证。先读来信。Joseph 给 Ben 和 Andrew 写道，“Ben 讲用 Claude 协助项目，同时用项目背景找到合适的东西，听起来可能是个奇怪的利基场景，但在开发工具里早就有了。Vercel、Supabase、Sentry 等已经投入很多，好让自己成为代理最先想到的选项之一。</p>
+<p>“活在代码里的服务显然特别适合代理购物，但这也说明手头一旦有项目上下文，为了购物跳去另一个代理毫无道理。我自己也买过项目里代理建议的东西，有营养、健身和桌面布置。我们可能比一般消费者更早采用代理，但对我来说这个范式不可避免。你着手推进自己的项目，就很难停。拥有这些背景的代理最能给出相关建议。我很奇怪讨论还没看到这一点，老盯着最后交易，前面这些步骤却不谈。为什么这个话题上大家这么短视？”你怎么想？</p>
+<p><strong>Ben Thompson</strong>　还是怎么测、怎么挣钱。到头来人的注意力都在这上面。那些更爱大声谈这个的，往往是为了贬低。我对《纽约时报》的真正批评是，回到90年代、互联网刚起步时，有人会嘲笑主流媒体写那么热情的报道，描述人们在网上做什么。后来有所反弹，特别是2016年后，像是决定再也不能说一句好话。</p>
+<p><strong>Andrew Sharp</strong>　因为媒体正和硅谷打仗。</p>
+<p><strong>Ben Thompson</strong>　对，科技被写成天生是恶、会带来特朗普，故事就剩这个了。</p>
+<p><strong>Andrew Sharp</strong>　《纽约时报》具体作了一个商业决定，认为摆出对抗姿态有利。</p>
+<p><strong>Ben Thompson</strong>　我们就错过了一整轮这种报道。现在落到我这个商业分析师身上，自己给自己写人物报道，“看我怎样用科技，有没有很酷？”问题是我是个怪人。该让《纽约时报》记者去你家。</p>
+<p><strong>Andrew Sharp</strong>　先声明，我生性就爱挑刺，对这些新东西自然会有疑问，但我见过我妻子怎么用。</p>
+<p><strong>Ben Thompson</strong>　这才是我们需要的，给 Alice 做个人物报道。她的故事比我的强多了。我会写自己在办公室3D打印个热靴支架，简直是最糟的例子，却没人写别的。一部分我本来不想写，因为这个体验太好了。我同意 Joseph，这是未来。你搞懂之后，就知道 AI 可以用在各种地方，不一定要讲螺栓或3D打印。我不爱写我自己，因为我太像一个漫画里的技术宅，感觉都败坏了代理购物的名声。该让 Alice 做个 YouTube 视频，很多人会有同感。比如对家里一角说不上来哪里不满意。顺便说，ChatGPT 在这里值得点赞。</p>
+<p>我家有个角落，放上圣诞树时特别合适，房间一下填满，灯光刚好把角落照出来。我一直开灯，好得我都想能不能全年放着。那里有个拱顶，很奇怪。</p>
+<p><strong>Andrew Sharp</strong>　圣诞树真的把一层连成了一体。1月要扔掉我会很伤心，可能就不扔了。</p>
+<p><strong>Ben Thompson</strong>　在台湾我确实爱上了人造圣诞树，现在做得太好。</p>
+<p><strong>Andrew Sharp</strong>　你用人造树？你怎么变成这样了？也是，你在台湾住了20年。</p>
+<p><strong>Ben Thompson</strong>　我就是在那里看到人造树怎么进步到现在的。然后我就问，这个角落没圣诞树该怎么办？它给了很俗的主意，放棵橄榄树，喜欢有树就换一棵。我不想做这么俗的事。就继续来回问，找到几款日本纸灯笼，应该很有名，名字想不起来。买了一盏灯，放上又不太对。我再一想，灯加橄榄树。完美，这让我非常满足。我一直在做空间效果图、拼各种东西。圣诞树现在又放上了，好看，我都不确定有没有 ChatGPT 之前出的那个方案好看。</p>
+<p><strong>Andrew Sharp</strong>　替你和 ChatGPT 高兴。它生成的效果图可把我折磨坏了，Alice 老拿来，说想象家和生活能有这么好。我说做不出这么好看的。不过到现在做出来的，确实令我惊讶。</p>
+<p><strong>Ben Thompson</strong>　我的文章本来该写这个。没有人在写这些事，跟以前太不一样了。现在的悲观有一部分是主流媒体造成的。乐观去哪了？</p>
+<p><strong>Andrew Sharp</strong>　我为《纽约时报》辩护一句。大部分人就是还没用代理，所以在这个阶段挑刺容易。</p>
+<p><strong>Ben Thompson</strong>　那才需要写些关于新事物的报道。以前常看见，来一种新技术，就有篇很热情的报道。一半最后没成。还有社交媒体的因素，现在记者会被嘲笑，大家就不想出去看，也不想显得兴奋。难怪悲观占了上风，没人兴奋、没人乐观。这些工具其实非常有意思。随手就能用 AI 让你做到的事写一篇好故事。我们的 AI 展示环节已经收到海量邮件，有人真想把这些变化展示出来。</p>
+<p><strong>Andrew Sharp</strong>　用在营养、桌面布置，什么都有。</p>
+<p><strong>Ben Thompson</strong>　从收件箱可以感觉到，人们喜欢这些新工具，又觉得自己有点孤零零、奇怪。很少有声音公开说，看这件事有多有意思，看看别人用它做了什么。这是很大的空白，最后大家只能看 Ben 写螺栓。</p>
+<p><strong>Andrew Sharp</strong>　要说兴奋，投资者这些年一直很兴奋。AI 花了这么多钱，是不是迟早会有人等不及、怀疑最后能得到什么回报？</p>
+<p><strong>Ben Thompson</strong>　《纽约时报》在乎回报吗？这里用《纽约时报》代表媒体，不过我一直琢磨这个事，直到录音时才觉得说清楚了。中间有个很奇怪的空白。</p>
+<p><strong>Andrew Sharp</strong>　它能做到的确实有意思。我用 ChatGPT 买衣服，还找到原来根本不会看到的衣服。</p>
+<p><strong>Ben Thompson</strong>　重新看 Stripe 那2,000万、4,000万美元之类的数字。没有上下文，怎么判断这个数小不小？</p>
+<p><strong>Andrew Sharp</strong>　现在太早。大部分人连代理都没用过，用过的也可能没用来购物。这里确实有实用价值，五年、十年后，有可能对几亿人都非常有用。</p>
+<h4 id="chapter-2">从比较商品到解决问题</h4>
+<p><strong>Ben Thompson</strong>　这就是 Joseph 对的地方，工具有用、好玩，也确实做得好到会普及。十年之赌我接，想押更短也行。没人说它，会不会拖长普及？可能。社交媒体过段时间会不会补上？我觉得会。负面情绪的问题是，到了社交媒体像在哈哈镜里被放大。在那儿也不敢说技术有多酷，要么被笑，要么评论区来找你。可长远看，说真的东西总归更容易，也更能持续。而代理非常有意思，也确实好用，特别是购物。</p>
+<p><strong>Andrew Sharp</strong>　从长远看，如果人不断发现新的想买的东西，也可能把电商的蛋糕做大。</p>
+<p><strong>Ben Thompson</strong>　Joseph 的邮件有一点很有意思，关于研究。都说 AI 擅长做研究，从某个角度看，我比过去做的研究其实更少。一个朋友也做电子器件和3D打印，我们手边几乎是同一套东西。因为 AI 给的推荐是一样的。这里有抽象层次的变化，这就是我在文章里想说的。我用代理解决的问题是，Andrew 怎么在录音中收到 Jim 的消息。要不要买树莓派触摸屏只是其中一个零件的选择。站在这个层次上，零件和店铺没那么重要。</p>
+<p>亚马逊重要，因为我知道它送得快。再往外看，也许没人愿讨论这是因为在发生某种同质化——</p>
+<p><strong>Andrew Sharp</strong>　几乎什么都在同质化。</p>
+<p><strong>Ben Thompson</strong>　大家说 AI 会让最好的产品获胜，因为人研究得多，能发现长尾产品。也许是真的。我觉得 AI 购物很棒，未来会普及。就我自己来说，我可能还比别人更愿意钻进细节，弄清想要的是这个还是另一个。</p>
+<p><strong>Andrew Sharp</strong>　过去购物对你的乐趣不就是这个嘛？把 Tom’s Hardware 翻个遍，研究最好的产品是什么。</p>
+<p><strong>Ben Thompson</strong>　回头说那很好玩，有点像回忆在 Atari 上玩《Pong》。那会儿没多少选择，当然好玩。现在如果我能直接做个系统，为什么要研究零件？以前确实喜欢做大量研究。</p>
+<p><strong>Andrew Sharp</strong>　我能想象，你在每个类别把最好的一款找出来，有一种不太健康的快乐。</p>
+<p><strong>Ben Thompson</strong>　对，但现在想不通为什么花那么多时间。我更愿直接解决问题。</p>
+<p><strong>Andrew Sharp</strong>　立新的项目。</p>
+<p><strong>Ben Thompson</strong>　这就是要点，以前的方式以后会变。现在购物的抽象层次和过去不同。以前我知道要这个东西，想找最好的。AI 让我往上走一层，我有一个问题，请想想怎么解决。到了另一个层次，下面那层滚来滚去的选品细节，就没以前那么重要了。</p>
+<h4 id="chapter-3">Google通用购物车与代理掌握的上下文</h4>
+<p><strong>Andrew Sharp</strong>　来读再两封。KP 说，“刚听了 Ben 和 Eric Seufert 聊 Google 的通用购物车，我把两件事连了起来。Ben 描述怎么和 Claude 购物，代理填购物车，Ben 自己结账。Eric 把这个叫辅助式购物（soft commerce）。Ben 说过，事物数字化的第一阶段会照搬线下好用的东西。网购20到25年来也一样，我们一次逛一家，像走进实体店。每个网站有单独的购物车和结算，顾客和店的关系是一对一。把代理加到这个模式里，收益有限，代理少让我浏览一会，我还是一家一家结账。</p>
+<p>“通用购物车打破这个模式。一辆车装很多店的东西。我操作一个购物车，填一个送货地址，代理跟每个商家完成购买。这是一对多，实体店做不到。是不是用了20年，又等来了代理，才找到第一种只有互联网能提供的购物方式？有什么想法？”</p>
+<p><strong>Ben Thompson</strong>　我觉得很有意思。购物到底变了多少？</p>
+<p><strong>Andrew Sharp</strong>　有点像电灯一下亮了，原来几十年来购物一直是同一个动作。</p>
+<p><strong>Ben Thompson</strong>　对，这就是我刚说的抽象层次。刚跟朋友说，我既用 Codex 也用 Claude。Codex 和它的界面，很像爱用邮件、把消息归文件夹的人。很有条理，一个事情开一个线程。也许这不是唯一用法，我一直这么用。比如我在做 Gecko，是管理公司各种事项的机器人，有已知的里程碑，我进去一个个做。</p>
+<p>我最近特别常用 Claude，是因为它跟得上我这个可能有注意力障碍、到处跳的脑子。很多具体工作都由子代理做。在 Codex 里其实也是这样，只是我充当总代理，自己去开各个项目和线程，相当于我在驱动子代理。后来我用 Claude，仍然在做不少任务，还做了一个小应用看它们都在哪运行。Codex 有一种让人满足的地方，所有在跑的工作你能看见，还有那个小圆圈。像发疯一样跟 Claude 做，可能同时有五件事，你不确定它们各是谁，其实都在往前走。</p>
+<p><strong>Andrew Sharp</strong>　你和 Claude 疯狂的关系。</p>
+<p><strong>Ben Thompson</strong>　所以我做了应用，能看每项正在跑的任务、在哪台电脑上、排队的是什么、接下来有什么，好大致知道没走偏。其实没必要，它做得很好。Codex 现在也许能做到，我上次用时没有 Claude 那么好。这是我做这类事继续用 Claude 的首要原因。</p>
+<p><strong>Andrew Sharp</strong>　你和 Claude 即兴合奏。</p>
+<p><strong>Ben Thompson</strong>　差不多。相比 Codex，这也是抽象层次上移。我从管理所有任务，变成讨论我的问题，任务有人替我管。购物也是这样。一直以来我们想的是，我有个想买的东西，所以去店里。后来变成我有个想买的东西，去网站上放购物车、买下来。两者都假设人是发起购买的中心。通用购物车说的和我其实是同一件事。</p>
+<p><strong>Andrew Sharp</strong>　所以 Google 提供通用购物车？</p>
+<p><strong>Ben Thompson</strong>　是他们在谈的概念之一。我和 Eric 聊的是这个，也许有些部分他们已经在做。我一直的判断是，Google 搜索本身会成为它的代理，独立的代理项目可以先放一边。顺便说，这星期好像就有报道，算是 Ben 说对了。</p>
+<p><strong>Andrew Sharp</strong>　好，拍拍自己肩膀。</p>
+<p><strong>Ben Thompson</strong>　如果在 Google 里，它把东西整合起来，看到的那个通用购物车，跟我现在的操作是一回事。我的通用购物车是 Claude，它实际还是把东西放进不同店的车。我需要去各站点点购买，啊，多了30秒，比一路点一次要久一些。好吧，不止30秒，但概念一样。我跟 KP 讲的是同一个方向。</p>
+<p>与阅读相比，购物一直没在抽象层次上移。回到90年代那篇文章，有人想让周日的《纽约时报》告诉我该读什么。今天很少有人坐下翻整本杂志，让它为自己找原来不知道想读的事。还是会有文章主动呈现给我们，只是经由社交媒体、算法。现在有多少人是先上一个网站说，我要读这个网站？更多时候是文章浮在各种地方，我碰到一篇就读。商业也是这样。先根据更上一层的目的去做适合的事，选哪家店只是解决问题的一步。</p>
+<p><strong>Andrew Sharp</strong>　我觉得最接近的是在亚马逊购物，什么想得到的东西都有。区别是把整个互联网变成亚马逊，输一次信用卡、一次地址，东西直接出现在家门口。读他的描述，我挺惊讶我们还没走到那儿。也许在代理时代就会走向那边。</p>
+<p><strong>Ben Thompson</strong>　我同意，我也是这个判断。顺便道个歉，我自己写的室内温控程序有个错误。室外低于华氏45度不该开空调，一直不好处理。我纳闷怎么开窗还这么热，外面大概55度，可能是厄尔尼诺。结果明明高于45度，程序却没开空调。</p>
+<p><strong>Andrew Sharp</strong>　里面像个汗蒸房。</p>
+<p><strong>Ben Thompson</strong>　刚才说话的时候已经打开了。谢谢 Claude。</p>
+<p><strong>Andrew Sharp</strong>　谢谢 Claude。再读两封。Jonathan 写，“两位高手，我很喜欢 Ben 对 Eric Seufert 的采访和周一的代理购物文章。Ben 的代理购物流程确实受益很多，我自己的经验更接近 Eric。过去几天完成了不少圣诞采购，主要用 ChatGPT 查产品。我还买了第一台3D打印机。”</p>
+<p><strong>Ben Thompson</strong>　欢迎加入。你说你跟我想得不一样，其实已经加入了。</p>
+<p><strong>Andrew Sharp</strong>　精神上加入。</p>
+<p><strong>Ben Thompson</strong>　之前有没有人写信说我应该买3D打印机，后来回来庆祝自己说对了？</p>
+<p><strong>Andrew Sharp</strong>　没有。如果你在听，请写信来。Ben，你是不是在研究第二台？</p>
+<p><strong>Ben Thompson</strong>　3D打印有两个问题。想做些体积很大的东西，就想要一台大幅面的机器。另一个是需求是一阵一阵的。我想做个东西解决问题，要三个零件，打完一个再等下一个。有几台一起跑，一次就能搞定。</p>
+<p><strong>Andrew Sharp</strong>　Ben 要因为耗材买破产了。继续读，“虽然看了 ChatGPT 推荐的不同网站，最后几乎所有购买都在亚马逊。价格低、送货快、退货政策宽松，加上亚马逊信用卡8%返现，根本不用想。但我享受整个过程，完全不像工作，挺好玩。Ben 有一句很好，人们不想提高效率，他们想要娱乐。我工作时烧 Claude 的 token，因为我要讲效率。我多数购物是消遣。有时买菜也像家务，但周末带孩子去杂货店很开心。信用卡账单说明我太太也觉得购物有趣，哈哈，她很多发现来自 Instagram。我看 Ben 绝大多数的代理购物，都是工作或提高效率用的。”</p>
+<p><strong>Ben Thompson</strong>　我那是为了好玩。</p>
+<p><strong>Andrew Sharp</strong>　让听众清楚，他做这些是为了好玩。你怎么看这一区别？他说生活里的购物要的是乐趣，希望被娱乐。</p>
+<p><strong>Ben Thompson</strong>　我完全同意。亚马逊等会再说。这个就是我努力想讲的。又像过去玩《Pong》，只是上下动一块发射板就觉得很好玩。购物原来确实好玩。现在可以拿相机拍自己的客厅，想象式地做室内设计效果图，再找到需要的全部东西。甚至还可以给 Muse 一个看守任务，请它留意 Facebook Marketplace 上某种古董桌。这样不比苦哈哈地去——</p>
+<p><strong>Andrew Sharp</strong>　在亚马逊广告里翻来翻去，好玩得多吗？是啊。</p>
+<p><strong>Ben Thompson</strong>　我们想得比他以为的更接近。它把更多购物变得有意思，我也想买得更多。相信我，我购物已经失控了。</p>
+<p><strong>Andrew Sharp</strong>　作为朋友，看你在这个世界越陷越深，我好几次想过是不是该说几句。</p>
+<p><strong>Ben Thompson</strong>　我觉得眼下做的一切都有好理由。</p>
+<p><strong>Andrew Sharp</strong>　演播室运转得很好，我们已经在这里了。</p>
+<p><strong>Ben Thompson</strong>　还有几个问题，我有信心能解决。比如坐近一点麦克风。你已经做得挺好了。不过正和我的判断一致，消费者想要乐趣。我下班后也想享受，只是兴趣比较怪。</p>
+<p><strong>Andrew Sharp</strong>　螺栓和3D打印。这个观点很好，是另一种娱乐方式。</p>
+<h4 id="chapter-4">亚马逊的配送优势和广告收入</h4>
+<p><strong>Ben Thompson</strong>　亚马逊的部分很有意思。我有过一段时间，总想让代理也去沃尔玛找，因为他们在支持代理购物，我要支持他们，沃尔玛送得也很快。周末有个项目。估计大家都听腻了，不想再听我的项目。但有朋友在用 MoCA，你听过吗？老房子每个房间有同轴线，可以用它接网络。结果会有个很大的黑盒子，要插电。路由器也要插电，用统一设备还要电源注入器，乱成一堆。</p>
+<p>我给朋友弄房子时，以为把它藏到烤箱后面就好。周末他太太才说，她从我装进去那天起就讨厌这个东西，只是我帮了忙，她不好意思说。我听着太伤心了。不过我后来3D打印了一个小盒子，什么都放得刚刚好。没有线从外面伸出来，有同轴口、以太网口。我还要找电源，实际需要一个插头伸出来、另外三个口的转换插座。沃尔玛刚好找到合适的。我想把活做完，又没时间去店里，就在沃尔玛下单，24分钟后到了门口。</p>
+<p><strong>Andrew Sharp</strong>　那太好了。</p>
+<p><strong>Ben Thompson</strong>　沃尔玛非常被低估。实话是，亚马逊还是更好。来信说它好的那些都是真的。我好像没办亚马逊信用卡，8%？真没想到那么高。</p>
+<p><strong>Andrew Sharp</strong>　读到信时我也是这个反应，啊？</p>
+<p><strong>Ben Thompson</strong>　有意思在这儿，而且有几个层次。第一，找到你真正想要的商品后，在亚马逊买还是最好。上面东西太多，难的是你能不能找到。代理直接把我带到商品那里，正合适。配送最快、最稳定。只要和 FedEx、UPS 一比，亚马逊就算差一些也还是好用。</p>
+<p>最后亚马逊这么好用，是由——</p>
+<p><strong>Andrew Sharp</strong>　广告。</p>
+<p><strong>Ben Thompson</strong>　由广告付账。它的前提是我上亚马逊，每个人都去上，看广告，还会点几个。跳过广告我倒不太内疚。那些广告是帮我还是帮亚马逊？十个搜索结果里七个是广告，谁在受益？对商家来说，要想被发现就得花钱买广告，有点像买门票才能参与。当然，我又享受到了超快的配送和很大的选择范围。</p>
+<p><strong>Andrew Sharp</strong>　也说明这些都很难测量。我用 AI 购物就是让它帮我确定要什么，然后自己去亚马逊买。如果大家都这样，这算代理购物吗？无论如何用这些工具，价值最后是不是都归到亚马逊？这还是悬而未决的问题。</p>
+<p><strong>Ben Thompson</strong>　很有意思的是，某种程度上各方都在和消费者想做的事较劲。亚马逊不想让你的代理往车里加东西。我演示里给亚马逊购物车加了东西，没人在那边找过我，我先不谈了。但他们并没帮我做一件原本能让我高兴的事。亚马逊一直说以客户为中心。你最近看过它的搜索页吗？我有点不信，这正是客户没有排第一的证据。最好的体验应当是任意代理可以用亚马逊，把东西放进车里。同时我也理解他们为什么不愿意。广告付了一部分账，让我享受低价和更好的服务，所以有这种矛盾。</p>
+<p>我上期说过一次，文章里没找到合适的位置再写。任何一家亚马逊以外的零售商，都应该抓紧做这个。这又回到我为什么被媒体惹恼。外面听到的全是代理购物有多糟、多邪恶的科技公司。</p>
+<h4 id="chapter-5">商家拦截代理和新获客机会</h4>
+<p><strong>Ben Thompson</strong>　我以前把 Cloudflare 归在会主动拦的这类。我们一段时间前为处理一个具体安全或机器人问题用了 Cloudflare 的一项服务。后来发现我想让代理呈现网站内容，有个地方不工作。原来是 Cloudflare 自动设了，我没要求，也没有想到会这样。</p>
+<p><strong>Andrew Sharp</strong>　我们收到过几封邮件讲 Cloudflare。</p>
+<p><strong>Ben Thompson</strong>　是 Cloudflare，确实说过会主动这么做。我忘了我们有附加服务，没去检查那个设置开没开。可是他们凭什么替我决定让谁看、展示什么？我做的是想法。模型可以拿去用，我可以再想新的，这就是工作。你可以复述常识，最好那还是我当初提出来以后大家都懂的。</p>
+<p><strong>Andrew Sharp</strong>　没什么问题。</p>
+<p><strong>Ben Thompson</strong>　何止没问题，又能买更多东西了。他们也在替小网站做类似的拦截。我找到一个很小的网站，有很多不容易找齐的零件，却不允许代理访问。如果没有代理，我永远不会找到他们，也不知道他们是谁。现在我愿意给钱让他们卖给我，就算是 UPS 运过来，配送没那么顺手，我也愿意费那个劲。结果怎样？</p>
+<p><strong>Andrew Sharp</strong>　怎么样？</p>
+<p><strong>Ben Thompson</strong>　我，准确说我的代理，在亚马逊找到了，还是同一个零售商以第三方商家身份卖的。很多小电商都这样，也在亚马逊卖，因为顾客在那里。最后我在同一个商家买了同样的东西，只是他的收入里给了亚马逊大概30%。</p>
+<p><strong>Andrew Sharp</strong>　35%。</p>
+<p><strong>Ben Thompson</strong>　他们自己却关掉了代理购物。</p>
+<p><strong>Andrew Sharp</strong>　未来这个地方我也会担心。我用 ChatGPT 买衣服，比如高端时装。我不懂，就让它当时尚顾问。放心，今天 YouTube 节目上穿的牛仔裤没用到这个。我上 Sharp Tech 就穿得随意。可是那么多网站屏蔽聊天机器人，结果好像只弹出 Macy’s。互联网以后会不会一直这么分割？代理出去，就面对一块一块割裂的世界。我希望大家别就接受了。</p>
+<p><strong>Ben Thompson</strong>　这确实是问题，也是我和 Eric 的分歧之一。如果是亚马逊……这里批评科技的人容易弄反。他们实际上在帮最大的公司赢。这是新电商和新应用的大机会。</p>
+<p><strong>Andrew Sharp</strong>　也可能冲击亚马逊。有很多商户觉得它对商家很苛刻。</p>
+<p><strong>Ben Thompson</strong>　就这个商家，我不敢相信。噢，亚马逊有，挺好。点开一看，是一模一样的卖家。</p>
+<p><strong>Andrew Sharp</strong>　Jassy 拿35%。</p>
+<p><strong>Ben Thompson</strong>　第三方商家要付搜索广告费、入仓费、交易费用。每项看起来不多，加在一起，亚马逊拿走相当一块。那些人不停让大家害怕 AI，制造一堆评论——</p>
+<p><strong>Andrew Sharp</strong>　也不停评论亚马逊。</p>
+<p><strong>Ben Thompson</strong>　结果是在帮亚马逊。长远我对市场有信心，这里有很大的机会。甚至店越高端，机会越大，因为本来就有很多利润率，多卖当然好。要担心的是非常依赖广告的参与者，所卖的东西往往更同质。亚马逊是特别的例子。像谈媒体不能拿《纽约时报》来概括整个行业，它已经赢了，同期把其他人甩开了。</p>
+<p><strong>Andrew Sharp</strong>　就像 NFL 对其他职业体育。</p>
+<p><strong>Ben Thompson</strong>　对，比喻很好。亚马逊物流厉害、选择很全、退货也好。做我这些项目就很适合。我有一箱东西要退，但在亚马逊买得多，也没有那么不好意思。所以它很特殊。不过，它做的这些也都花了很多钱。它需要交易量。如果交易量跟不上配送基础设施的投入，这套也会受到冲击。交易量比什么都重要，因为它把成本摊开。</p>
+<p>说好吧，只有4,000万还是别的数字，这确实也有用，和讨论有关。这个数字再大很多，亚马逊这样的公司才会在意或改变。真想让亚马逊改变，应该希望这个数字涨。</p>
+<p><strong>Andrew Sharp</strong>　也该希望 Cloudflare 放松一些限制。多少人甚至知道自己在默认同意什么？</p>
+<p><strong>Ben Thompson</strong>　我不觉得他们都知道。部分网站上，我连输信用卡都紧张，页面像1998年的。也能理解店主会说，我们不是 IT 公司，不想处理这个，你们别来。可这让人失望。也回到我文章里讲的 Meta。为什么我支持 Meta 广告？因为它能扩大经济活动，对创业者和消费者都好。它让我看见原来不知道想要的东西。</p>
+<p>许多其他广告产品，是从搜索结果里扣一笔。这里还有商家的一面。原来从自然搜索开始，像 Yelp 有名的是不停抱怨 Google。我的理解是，你享受了很久免费 Google 流量，现在 Google 要你付钱，你很生气。好像给过别人东西，后来就会被怨恨。</p>
+<p>一个长尾商家，以前得花钱才能被找到，通常付给 Meta。买了 Meta 广告，人们才知道你的东西存在。现在有人把遇到的问题告诉 AI，而你有解决方案。</p>
+<p><strong>Andrew Sharp</strong>　这就是想实现的效果。</p>
+<p><strong>Ben Thompson</strong>　搜索一开始有自然结果，然后加广告。这些利基市场原来上来就是广告，现在可以叠一层自然发现的机会。你有可能把那部分利润完整留下来，不是很好吗？他们却把它挡掉了，真想不通。</p>
+<p><strong>Andrew Sharp</strong>　希望接下来几年，整个生态和市场环境会朝那个方向变。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
