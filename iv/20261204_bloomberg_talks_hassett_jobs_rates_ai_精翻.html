@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Kevin Hassett谈弱非农、AI投资与利率｜较低短端利率如何影响通胀（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=d5e0a26fd096"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=d5e0a26fd096" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-07<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>Kevin Hassett谈弱非农、AI投资与利率｜较低短端利率如何影响通胀（精翻）</h2>
+<div class="metaline">Bloomberg Talks · Dani Burger、Michael McKee 对话 Kevin Hassett · 2026-12-04 · <a href="https://www.youtube.com/watch?v=CCYf7k2A1Y8" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：非农就业；联储利率；财政赤字；AI资本开支；劳动生产率；英伟达</p>
+<h2>Kevin Hassett谈弱非农、AI投资与利率｜较低短端利率如何影响通胀（精翻）</h2>
+<p><strong>Source</strong>: Bloomberg Talks · Dani Burger、Michael McKee 对话 Kevin Hassett <strong>Published</strong>: 2026-12-04 <strong>URL</strong>: https://www.youtube.com/watch?v=CCYf7k2A1Y8 <strong>Tag</strong>: 市场热点播客；AI宏观影响 <strong>Format</strong>: 精翻 <strong>Keywords</strong>: 非农就业；联储利率；财政赤字；AI资本开支；劳动生产率；英伟达</p>
+<h3>要点</h3>
+<ul><li>Hassett 认为生产率与资本深化支撑增长，劳动力供给放慢后，稳住失业率所需的月均新增就业随之下降。McKee 追问生产率数据能否识别出 AI 的贡献。</li><li>Hassett 转述 John Cochrane 的论点，称较低的短端利率在特定财政条件下可能缓解通胀。这是白宫官员讨论的政策机制。</li></ul>
+<p>采用 Bloomberg Talks 同日发布的约15分35秒完整版，包含较短视频省去的开场和首问。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">非农下修、就业平衡和制造业投资</a></li><li><a href="#chapter-2">供给扩张、短端利率与AI支出</a></li><li><a href="#chapter-3">如何识别生产率中的AI贡献</a></li><li><a href="#chapter-4">英伟达董事会责任与下一轮就业</a></li></ul></details>
+<h4 id="chapter-1">非农下修、就业平衡和制造业投资</h4>
+<p><strong>Dani Burger</strong>　欢迎全球彭博电视和广播观众。美国上月意外减少6,000个就业岗位，经济学家原预期增加9万，前月数据也下修了。现在请到白宫国家经济委员会主任 Kevin Hassett。Michael McKee 也加入这次访谈。Hassett 主任，很高兴见到你。我想请你回想一下——</p>
+<p><strong>Kevin Hassett</strong>　很高兴来。</p>
+<p><strong>Dani Burger</strong>　回到去年8月，有点似曾相识。那次就业数据很弱，低于预期，之前数字也大幅下修。劳工统计局局长当时被解职，因为你和总统都说需要可靠的就业数据。今天又是减少6,000，下修前值。局长明天还能保住工作吗？你认为这些就业数据可靠吗？</p>
+<p><strong>Kevin Hassett</strong>　这位局长由特朗普总统任命，曾在经济顾问委员会与我密切共事，整个特朗普政府完全信任他。我认为，之前真正促成相关行动的，是我们看到数以百万计的基准修订，时点可能落在选举之后等情况。这个表象让总统有些不安，单月数字本身倒在其次。</p>
+<p>回到今天的数字。我记得《华尔街日报》说它让人困惑，我觉得不难理解。生产率和 GDP 增长都很强，资本开支在推动 GDP。细看这份报告，建筑和制造业都有不少岗位。移民政策等因素让人口增速下降，现在维持失业率稳定可能只需要每月新增约4万个岗位。这差不多就是过去几个月的平均水平。在每月稳定新增4万到5万个岗位的情况下，GDP 仍能有很高的增长。我认为我们就在这样的阶段，这就是充分就业的样子。</p>
+<p>Mike 和我也到了这个年纪，经历过几次觉得快达到充分就业的时期。我们一向会看 JOLTS 职位空缺调查等数据。美国目前大约每名失业者对应1.1个职位空缺。找工作的人还有不少机会。</p>
+<p><strong>Michael McKee</strong>　既然要看历史水平，制造业就业其实不算高。总统曾承诺增加很多制造业岗位，但在他任内增速没有明显加快。最近又在增加了，距离2023年的高点还很远。特朗普先生承诺为美国创造的制造业岗位，究竟在哪里？</p>
+<p><strong>Kevin Hassett</strong>　这些岗位会来的。你说得对，特朗普政府刚上任时，制造业就业短暂抬了几次，随后有些下降。现在我们看到稳定增加，并预计会持续。已经有超过12万人在建工厂，等工厂投产，那里自然会有制造业岗位。</p>
+<p><strong>Michael McKee</strong>　那就得问问工厂。看外商直接投资数据，总统上任以来，工厂产能只增加约1%，历史平均是2%。除了工作在哪里，也该问工厂在哪里。他说有数万亿美元的项目正在建设。</p>
+<p><strong>Kevin Hassett</strong>　项目正在建。从建筑业就业里就看得到，建厂需要时间。接下来一年左右，随着工厂投产，影响会逐步传到整体经济和就业市场。事实上，Mike，你们今天可能也在报道，总统正在乘空军一号去参加一场大型项目的动工仪式。每天都有项目动工。动工时增加的是建筑岗位。现在就看得到这些岗位。</p>
+<h4 id="chapter-2">供给扩张、短端利率与AI支出</h4>
+<p><strong>Dani Burger</strong>　Kevin，既然你说经济这么强，你和总统对接下来加息应该很坦然吧？</p>
+<p><strong>Kevin Hassett</strong>　判断要不要加息，要看增长来自需求还是供给。乔·拜登搞大规模刺激时，名义 GDP 和总需求都大幅上升，同时他们在损害总供给。宏观经济学家会告诉你，这会引发通胀。你们可以回看，在通胀出现在数据里之前，我还是普通公民时就在电视上说过。</p>
+<p>今天正如刚才所谈，总供给大幅增加，在推动增长。这种增长带来的通胀要小得多。所以我同意总统，看起来压力并不指向加息。我也对 John Cochrane 等货币理论学者近期的研究感兴趣。他们认为，这个时候短端利率降低，可能会缓和通胀，因为会降低财政赤字。如果财政部能相应调整债务期限结构、降低利息成本，赤字能少很多。</p>
+<p><strong>Dani Burger</strong>　Kevin，问题也在于需求确实存在，消费支出能看到，AI 也在带动需求。你不久前在另一家媒体说，如果 AI 放慢，GDP 增长可能略为负值。现在市场有忧虑，OpenAI 的数字不及大家想象的强，英伟达的前景也有人担心。你有多担心 AI 放缓、给美国经济带来问题？</p>
+<p><strong>Kevin Hassett</strong>　先回想一下，上个季度增速接近4.5%，第四季度可能也差不多，因为生产率提高了很多。如果超级智能的收益已经充分扩散，这些生产率增益可能会变小。回答你的问题，我们会先看有多少比例的企业采用 AI，已采用的企业中又有多少发现它确实提高利润，从而继续使用。</p>
+<p>我的团队给过一个估算，大型超级智能公司的客户收入留存率远超100%。企业一开始花钱试着用工具改善业务，效果很好，于是相关支出翻两三倍。我认为我们现在还在扩散曲线前端。我在哈佛的老朋友 Zvi Griliches 以前会画这种 S 形曲线，说明新技术怎样扩散到整个经济。我们还在很早的阶段。</p>
+<p><strong>Dani Burger</strong>　互联网繁荣期也出现过这种情况。类比未必完全贴切，但技术再有前景，价格也可能被炒得太高，支出也可能过多。现在仍有这种可能吧？</p>
+<p><strong>Kevin Hassett</strong>　互联网繁荣期，我是联储负责企业部门的高级经济学家，深度参与了为艾伦·格林斯潘提供建议，讨论这次技术繁荣下货币政策该怎么做。我印象最深的是，格林斯潘明白那是一场幅度很大的供给冲击。即使增长很高，我们也不必随之加息。后来四五年的表现，是我一生见过的最好年份之一。</p>
+<p>但互联网年代，没几个人真正赚到钱。能看见计算机在普及，可 Robert Gordon 说过一句，Michael 肯定记得，到处都看得到计算机，生产率数据里就是看不到。〔此处保留嘉宾口述的归属。〕现在有个区别，AI 公司在挣钱，使用它们服务的企业看到利润增长，生产率数据里也能看到超级智能带来的结果。我觉得现在很不一样。</p>
+<h4 id="chapter-3">如何识别生产率中的AI贡献</h4>
+<p><strong>Michael McKee</strong>　这就看出我们认识多久了，那句“数据里看不到”，我刚想用来问你。你说生产率正在因为 AI 上升。你能否分辨，有多少真是 AI 带来的，又有多少只是通常的全要素生产率提升？我认识的联储人士和多数经济学家都会说，AI 的作用还没有在生产率数据里显现。</p>
+<p><strong>Kevin Hassett</strong>　目前数据在2.5%或更高，按现代经济的标准非常高。这正好伴随超级智能飞快扩散。如果原因不是这个，我很想听听其他假说是什么。</p>
+<p><strong>Michael McKee</strong>　沿着这个问题，美国潜在增长看劳动力增速与生产率增速。生产率也许在上升，劳动力却在减少。今年美国人口还可能出现历史上第一次下降。这有利于美国的经济前景吗？</p>
+<p><strong>Kevin Hassett</strong>　别忘了还有资本深化。我一直关注供给侧增长。正如你说的，三个组成部分是资本深化、劳动力供给和生产率。其中两项仍很强，明显好过奥巴马时代所谓低增长的新常态。有更多劳动力增长，我们能长得更快。现在已经相当接近充分就业，要做到这一点，就得让一些暂时退出的人回到劳动力市场。我们已开始看到这样的情况。不过你说得对，眼下主要靠另外两个因素拉动。</p>
+<p><strong>Michael McKee</strong>　我想再追问一下。美国人口萎缩是前所未有的情况。我要问的是，这对美国经济是好事吗？</p>
+<p><strong>Kevin Hassett</strong>　我认为保卫边境是好事。看看过去两年与边境管控同时发生的变化，也不知道你们是否报道过犯罪统计及其对美国企业的影响。犯罪数据改善得比我这辈子见过的都快。很多事情让美国更繁荣、更安全。犯罪减少，企业就能把原来用来保护自身的钱拿去改善经营。总的说，我认为这些政策的净效果很积极。</p>
+<h4 id="chapter-4">英伟达董事会责任与下一轮就业</h4>
+<p><strong>Dani Burger</strong>　Hassett 主任，我们也得问本周的新闻，黄仁勋的听证会。总统以及不少人都认为，黄仁勋对英伟达很关键，对 AI 和美国经济也很关键。你上次来我们也谈过。总统显然支持过他，昨天过后是否有变化？他对《纽约时报》的 Maggie Haberman 说，共和党人可以做他们认为必要的事，可以放手调查，这听起来支持力度弱了一些。总统对黄仁勋本人、对他是否仍是英伟达和美国经济不可或缺的人，有没有改变看法？</p>
+<p><strong>Kevin Hassett</strong>　总统的立场一直很一致。他希望所有信息公开，让美国民众和英伟达董事会拿到作出正确选择所需的一切信息。最终责任在英伟达董事会，决定由他们作。这是一个自由经济。特朗普总统对事情有自己的看法，公众和国会参议员也会有看法。关键是把信息公布出来，让大家能够理性决策。</p>
+<p>还有一点，这不一定直接针对黄仁勋本人。英伟达取得的进展实在惊人。我们一直在谈的那些可能去了不该去的地方的芯片，已经是老一代。下一代好十倍，再下一代叫 Feynman，大约一年后，好一百倍。〔原访谈未说明比较指标与基准。〕英伟达在帮助美国争取超级智能竞争的优势。我们有最好的芯片与模型，中国就不会支配互联网。所以我们要看到，美国拥有实力很强的芯片产业所带来的好处。</p>
+<p><strong>Dani Burger</strong>　很多人会同意这一点。那么总统对于黄仁勋行为的红线在哪？什么情况下，他会说尽管英伟达很了不起，我已不再信任黄仁勋？</p>
+<p><strong>Kevin Hassett</strong>　总统和白宫所有人最终都认为，这是董事会的工作，董事会作决定。</p>
+<p><strong>Dani Burger</strong>　但总统确实介入，也发表过意见，而且总统的意见很重要。所以我是在这个背景下问，到了什么地步他会改变看法？</p>
+<p><strong>Kevin Hassett</strong>　他的看法是，得让所有信息公开，使作为最终责任人的董事会能理性决策。我不认为这一点会改变。</p>
+<p><strong>Michael McKee</strong>　收尾时把这些串起来。更多 AI 设施、AI 带来的额外生产率增长，什么时候会转化为岗位？现在招人少、裁人也少，企业没有大量解雇。它们什么时候会大幅增加雇员？以后还会这样做吗？</p>
+<p><strong>Kevin Hassett</strong>　还是回到算术。失业率可能已低于美联储人士认为的自然失业率，劳动力市场很紧。经济有很多增长，有很多工作机会，岗位空缺数还是远多于工人。在这样的周期里，通常会发生一件事。我们可能已经接近工资增速显著上升的节点，工资涨快后，会吸引观望的人进入劳动力市场。</p>
+<p>如果明年想实现接近4%的增长，超过我刚说的3%，从增长核算看，我同意需要劳动力供给进一步增加。如果超级智能带来的成果让工资增速上去，就会出现这个变化。</p>
+<p><strong>Dani Burger</strong>　Hassett 主任，谢谢你今天早上加入，一如既往感谢你抽时间接受采访。刚才对话的是白宫国家经济委员会主任 Kevin Hassett。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
