@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sourcery｜Dylan Patel 谈 AI 产品、数据中心与研究独立性（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=33dc622109fa"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=33dc622109fa" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-07<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Sourcery｜Dylan Patel 谈 AI 产品、数据中心与研究独立性（精翻）</h2>
+<div class="metaline">Sourcery · Molly O’Shea 对话 Dylan Patel · 2026-11-17 · <a href="https://www.youtube.com/watch?v=cBArIbI6gVA" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：个人代理；企业采用；定价与变现；算力采购；AI资本开支；SemiAnalysis；Meta Muse；Citrini Research</p>
+<p>录制于 2026 年 11 月 11 日，节目全长 50 分 51 秒。</p>
+<h3>要点</h3>
+<ul><li>Patel 从 SemiAnalysis 的采购变化解释模型与产品的区别。公司每年约 1,500 万美元的 AI 支出中，约 45% 已流向持续运行的代理，主要经由 Perplexity Computer。</li><li>他称部分数据中心容量从 2027 年推迟到 2028 年，许可是主要约束。他预计，轨道数据中心在未来三四年内很难贡献有意义的容量。</li><li>他说明了 5 亿美元早期基金的投资范围，以及咨询、研究和基金的隔离安排。收购后，Citrini Research 保有自己的研究决定权。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜开场与轨道数据中心</a></li><li><a href="#chapter-2">06:42｜居民意见、税收、电费与用水</a></li><li><a href="#chapter-3">12:04｜模型轮换与消费产品</a></li><li><a href="#chapter-4">20:38｜应用层回报与 5 亿美元基金</a></li><li><a href="#chapter-5">25:22｜为什么从硬件和基础设施投起</a></li><li><a href="#chapter-6">30:30｜收购 Citrini 后，谁决定研究怎么写</a></li><li><a href="#chapter-7">34:03｜信息生意怎样保住公信力</a></li><li><a href="#chapter-8">41:07｜经营的代价与团队</a></li><li><a href="#chapter-9">43:29｜讲几句中文，与开场呼应</a></li><li><a href="#chapter-10">46:32｜未来十二个月最期待什么</a></li><li><a href="#chapter-11">48:03｜从薯片聊到辨色，及结束语</a></li></ul></details>
+<h4 id="chapter-1">00:00｜开场与轨道数据中心</h4>
+<p><strong>Molly O’Shea（开场摘句）</strong>　你在这儿建起了一整个商业版图。</p>
+<p><strong>Dylan Patel（开场摘句）</strong>　我们在十五个国家有人，大约一百一十五名员工，在纽约、芝加哥、旧金山、俄勒冈、新加坡和韩国都有办公室。我们跟踪全球每座数据中心。作为一家机构，我们对数据中心的了解，我认为比其他人都多。有 100 兆瓦级数据中心的县，49% 的人甚至不知道本县就有一座数据中心。</p>
+<p><strong>Molly O’Shea（开场摘句）</strong>　天哪。</p>
+<p><strong>Dylan Patel（开场摘句）</strong>　我们最大的客户是超大规模云厂商、半导体企业和 AI 实验室。</p>
+<p><strong>Molly O’Shea</strong>　Dylan Patel，欢迎来 Sourcery。</p>
+<p><strong>Dylan Patel</strong>　很高兴来。这里是巫师主题吗？节目叫 Sourcery，我还以为是在玩源代码或者魔法的双关。</p>
+<p><strong>Molly O’Shea</strong>　最初说的是找项目，sourcing deals。我是从风投行业出来的。当然，加一点魔法也挺好，确实说得通。</p>
+<p><strong>Dylan Patel</strong>　你刚才的魔法气场一下掉了。我还以为是源代码、巫师的源代码。</p>
+<p><strong>Molly O’Shea</strong>　结果是风投。好吧，也许真该多了解一点，所以我待在洛杉矶，离巫术和各种巫师近一些。</p>
+<p><strong>Dylan Patel</strong>　洛杉矶有巫师吗？</p>
+<p><strong>Molly O’Shea</strong>　那里什么都有，水晶、灵气疗法。</p>
+<p><strong>Dylan Patel</strong>　喜欢水晶的人我知道。灵气是什么？你说的巫师又是怎么回事？请给我解释一下。</p>
+<p><strong>Molly O’Shea</strong>　你得了解一下。能量疗愈、地球、大家围在一起那一套。有些可能也往北边传过去了，你们那边不也喜欢迷幻蘑菇、迷幻剂和死藤水吗？</p>
+<p><strong>Dylan Patel</strong>　我这辈子从没用过那类药物。</p>
+<p><strong>Molly O’Shea</strong>　真的？酒也不喝？</p>
+<p><strong>Dylan Patel</strong>　我是说药物。当然喝酒。</p>
+<p><strong>Molly O’Shea</strong>　天哪。不过今天很应景，我们管这儿叫霍格沃茨的图书馆。你办公室后面藏了一间秘密图书馆，还挺漂亮。恭喜。</p>
+<p><strong>Dylan Patel</strong>　是吗？谢谢。</p>
+<p><strong>Molly O’Shea</strong>　我一直在想今天从哪里聊起。和你能谈的太多了，IPO、模型、数据中心、新规、你们发布的研究，以及 SemiAnalysis 怎么长到现在的规模。最值得先谈的可能是华盛顿和美国各地的监管变化。有些州以前很欢迎数据中心，现在态度变了。你怎么看这种压力？把数据中心送上太空是一个解法吗？</p>
+<p><strong>Dylan Patel</strong>　太空要成为一个真正有量的方案，还得等几年。这期间监管怎么变有很多可说的。Elon 想在 2028 年做很大的量，我觉得大概还要晚些。这个十年里也许会有一个吉瓦的轨道算力，到了 2030 年左右吧，这只是我猜的。接下来三四年指望它解决问题，容量不会有意义。实际落地也可能比几年更久，工程很难。</p>
+<p>美国国内监管方面，得州的 Hinojosa 州长，我觉得她公开的表态是积极、建设性的。我们试着和她团队或身边的人谈过。她说不会拦数据中心，但要确保不推高电费、用储水的方式合理。我觉得多数数据中心都能解决这些要求。更棘手的是工会劳工。得州的工会劳工很少。给数据中心干活的电工、工业管道工能赚二十万美元或更多。你突然告诉他们，得加入工会才能继续做，再把同样要求用到其他施工人员身上，看起来不会受欢迎。从她和团队公开讲的情况，以及在得州真正盖过数据中心的经验来看，这是最可能卡住的地方。</p>
+<p>她有不少手段可以挡项目。用水、排污、雨洪管理、空气排放，都涉及许可。只要卡住其中一项，许多项目就走不了。有些数据中心不上电网，用水也很少，照样能被空气许可卡住。就看她在工会一事上会坚持到什么程度。我猜不会太强硬，因为不少资金、工人和产业正往得州走。别把所有项目投资额都算成得州所得。芯片、网络设备和很多材料来自州外。但在数据中心里干活的人还是很多，按窄口径是数万人，把上下游都算进去是数十万人。</p>
+<p>SemiAnalysis 跟踪全世界数据中心及时间表，我们确实已经调整了。原定 2027 年的一些项目，好几个吉瓦，推到了 2028 年。2028 年也有相当多容量往后延。施工能力、劳工和某类设备供应并不是这些项目当下的瓶颈，卡住的是许可。我觉得这是最大的风险之一。有很多美国地方政府明文禁止或暂缓建数据中心，但其中绝大多数地方本来就没有数据中心，至少没有多少容量正在建设。</p>
+<h4 id="chapter-2">06:42｜居民意见、税收、电费与用水</h4>
+<p><strong>Dylan Patel</strong>　我们做过一次民调，范围是已有 100 兆瓦以上数据中心、正在建这种项目，或未来三年规划了这种项目的所有县。很有意思，有 100 兆瓦数据中心的县里，49% 的受访者根本不知道本县有数据中心。</p>
+<p><strong>Molly O’Shea</strong>　天哪。</p>
+<p><strong>Dylan Patel</strong>　怎么会不知道？我们和 David Shor 一起做的。另一个结果，在未来三年将有 100 兆瓦数据中心投建的地方，只有 40% 的人知道项目要来。看选举的出口民调，数据中心也不是最受关心的问题之一。通胀、伊朗战争，还有和生活贴得很近的事，排在前面。</p>
+<p>很多人不知道本地已经有数据中心，或者将来会有，只是在网上见得多了，对数据中心有个笼统的负面看法。网上有合理的质疑，也有质量很差的报道，还有完全站不住脚、伪装成草根舆论的东西。关注气候的人也需要一个议题，外部还有人想推反数据中心的叙事。有数据中心的地方到现在多半也没禁，得州是例子。俄亥俄有些县禁了，州整体还是允许。我想以后会成为更受重视的问题，公司也有办法做。我们写过，可以给项目三十英里范围内的居民补贴电费，成本相对于项目很小。钱让当地居民分到一部分，就能缓解很多争议。</p>
+<p><strong>Molly O’Shea</strong>　那负面叙事从哪里来？我也听过很好的故事。Dina Powell 在 All-In Summit 讲过，还带了一位我记得是市议会负责人。数据中心给县里带来的收益和收入，据说已经让当地能负担整个教育体系的开支。</p>
+<p><strong>Dylan Patel</strong>　对，路易斯安那州有一个县，收到很大一笔钱，给所有教师发了大约两万美元。</p>
+<p><strong>Molly O’Shea</strong>　我想说的可能就是这个。</p>
+<p><strong>Dylan Patel</strong>　规定要求把收上来的部分财产税返还或分配给政府雇员，他们拿到这笔钱也很意外。项目没做好，你家又挨着它，噪声会很大。没做好也会用很多水。做得好，用水其实很少。Elon Musk 所有数据中心的用水，加起来还少于三家 In-N-Out。</p>
+<p><strong>Molly O’Shea</strong>　真的吗？</p>
+<p><strong>Dylan Patel</strong>　对，要算进养牛的供应链。</p>
+<p><strong>Molly O’Shea</strong>　我的天，原来你加了个脚注。</p>
+<p><strong>Dylan Patel</strong>　我觉得这样算公平。看的就是隐含用水量。对数据中心也一样算，建材的用水、制造芯片的晶圆厂、燃机发的电，以及油气供应的用水都算进去。两边都按隐含用水算，三家 In-N-Out 相当于 Musk 拥有的全部数据中心容量的用水。原因是农业用水很大，大家平时不关注。一座数据中心直接抽水、靠蒸发冷却，舆论就会激烈反应。确实也有非常低效的用水方案，但一般也没人愿意这样运营。</p>
+<p>项目做不好，能给社区留下的东西确实少。你免了它的财产税，它又接入电网，就有可能推高当地电价。税收留得不多，建好后运营也不用太多人。施工时热闹，完工后就会问，和我们有什么关系？先繁荣后退潮。多数人也没有细看这些，我觉得不少人就是嫌数据中心有点吵。离得近确实可能听到，离得远就听不到。民调想说明的就是这点。100 兆瓦可不是小项目，还有 49% 的人不知道县里有这么个东西。</p>
+<p><strong>Molly O’Shea</strong>　也可能和 AI 的负面形象有关。软件摸不到，数据中心是一座看得见、可以去抗议的建筑。</p>
+<p><strong>Dylan Patel</strong>　同意。另外还有不少错得很远的数字。《纽约时报》畅销书榜上好像有一本书，把数据中心用水高估了一千倍。后来改了，也没人注意，还是反复引用。我的感觉是，很多人更不喜欢的是 AI，数据中心只是一个能指给人看的对象。</p>
+<blockquote>译注：民调比例、县级发放金额和 In-N-Out 用水类比均为 Patel 在节目所述。用水类比采用他描述的供应链隐含用水口径。</blockquote>
+<h4 id="chapter-3">12:04｜模型轮换与消费产品</h4>
+<p><strong>Molly O’Shea</strong>　接着聊大家对 AI 的反感。今年已经有几场很大的上市，SpaceX 年初完成一场，现在也是 AI 公司。Anthropic 的 IPO 快到了，不知道节目播在它前面还是后面。之后还有 OpenAI。今年早些时候也有 Cerebras。最近 Apoorv Agrawal 来我节目，说 AI 像有四季，先流行谷歌，再到 Anthropic、OpenAI，第四家是什么来着？SpaceX。你怎么看这种不断轮换的领先者？</p>
+<p><strong>Dylan Patel</strong>　市场实际并没有把估值调得那么剧烈。舆论一天夸这一家、一天夸那一家，市场的变化平滑得多。Anthropic 二季度做得极强。OpenAI 三季度表现很好，Anthropic 三季度比前一季差一些，尚且可以。现在有 Opus 5.5 和 Fable 5.2，它又冲上来了，OpenAI 的模型一直推迟，谷歌也回来了。这就是竞争。我们天天泡在线上盯这行，很容易给一个数据点太多分量，是人性使然。</p>
+<p><strong>Molly O’Shea</strong>　我们还盯模型发布吗？还是该看应用了？感觉 Meta 现在赢在它发的那个，名字不是 Jolly，叫什么来着？Muse。</p>
+<p><strong>Dylan Patel</strong>　你给自己的 Muse 起名 Jolly 了？</p>
+<p><strong>Molly O’Shea</strong>　它本来就叫这个。我只是很喜欢那个小东西。</p>
+<p><strong>Dylan Patel</strong>　你说的是外形像熊的那只？白色的？</p>
+<p><strong>Molly O’Shea</strong>　对。我也不知道它是不是熊。</p>
+<p><strong>Dylan Patel</strong>　像个泰迪熊，或者别的泰迪玩具。</p>
+<p><strong>Molly O’Shea</strong>　反正是毛茸茸的东西。Muse 进来之后，你怎么看 AI 应用开始获得势头？</p>
+<p><strong>Dylan Patel</strong>　应用当然值得看。我觉得 Instinct 和 Muse 的模型能力不如 OpenAI 的模型，但产品比 OpenAI Dots 好很多。OpenAI 太看重一些安全限制。它有个叫 Guardian 的东西，阻止 Codex、Dots 里的模型做某些事，往往管得过了头。Instinct 和 Muse 会接着做用户想让它做的事。安全有价值，产品本身也得好用。发错一条短信、订错一个预约，有时我可以接受。</p>
+<p><strong>Molly O’Shea</strong>　万一它把很要紧的事取消了，或说了什么不妥的话呢？</p>
+<p><strong>Dylan Patel</strong>　那我就赌一把吧。</p>
+<p><strong>Molly O’Shea</strong>　好吧。</p>
+<p><strong>Dylan Patel</strong>　当然，我知道这么讲并不完全对。不过你没有不断听说 Muse 和 Instinct 在犯这种错误，所以我觉得 OpenAI 是约束偏严的那端。产品真的重要。以我们自己为例，一年下来各产品支出忽上忽下，大部分时间主要花在 Claude Code 上。</p>
+<p>最近几个月，我们从完全没用持续运行的代理，变成每年 1,500 万美元的 AI 开支中，约 45% 花在这类代理上。那 45% 里，绝大部分走 Perplexity Computer。Anthropic 的 Claude 代理、OpenAI 的 Slack 代理、Dots 等都占得少。Perplexity 底层仍用了 Claude 和 OpenAI 的模型，但把它们组织成了更好用的产品。我不确定我们自己长期会黏在哪个产品上。我们是一家规模小、转得快的机构。可这件事情显示，产品很重要。</p>
+<p>Instinct 多数时候用的是开放模型，模型未必最强，OpenAI 在那个场景里的产品体验却远比不上它。产品总体会更有黏性，Muse 和 Instinct 可能尤其如此，用户为某项任务形成使用习惯后就会一直找它。Claude Code、Codex 的黏性我觉得没那么强，因为开发者换起来很方便。企业合同倒可能很黏。我见过 Anthropic 给企业客户开出这样的条件，如果把 70% 以上的 AI 支出放在他们那里，就给折扣，没达到就没有。哪一种黏性最后更强，还得看。</p>
+<p><strong>Dylan Patel</strong>　我有时想，Anthropic 和 OpenAI 怎么会那么不擅长做产品。你见过 OpenAI 的聊天应用吗？进去有聊天区、工作区，两边各要选模型。聊天有即时答复、不同推理强度，还有 Pro。切到工作区也有模型选项，却没有 Pro，这到底给用户什么体验？</p>
+<p><strong>Molly O’Shea</strong>　大多数人登录就直接用了，根本不知道模型能来回切。我感觉大概有 90% 的人不知道。</p>
+<p><strong>Dylan Patel</strong>　我同意。那为什么要摆出这么多选项？这是一个有十亿用户的应用，这种体验做得很糟。</p>
+<p><strong>Molly O’Shea</strong>　有道理。特斯拉至少会把一些东西拿下生产线，模型产品也可以做减法。</p>
+<p><strong>Dylan Patel</strong>　Meta 就很懂产品。Muse 界面很直观。我参加过内测。Instinct 刚出来的那一周，Alex 给我发短信，说做了一段时间了，让我试一试。我试完觉得，确实不错，界面清楚好用。在 OpenAI 和 Anthropic 上我没有这种感觉。有时像是从 Meta 挖一个实际不怎么重要的副总裁，做出一堆很糟糕的东西，再挖一位，如此循环。我也不知道他们在做什么。</p>
+<h4 id="chapter-4">20:38｜应用层回报与 5 亿美元基金</h4>
+<p><strong>Molly O’Shea</strong>　市场重心在往应用走，你还是看好吗？我知道你的看法有一点变化，现在怎么判断？</p>
+<p><strong>Dylan Patel</strong>　你问的是对什么的判断？</p>
+<p><strong>Molly O’Shea</strong>　是投资回报。撇开行业头部，其他公司需要花那么多钱才能增长，回报跟得上吗？</p>
+<p><strong>Dylan Patel</strong>　大部分初创公司最后都会失败，这是常态，也会有一部分成功。Instinct 似乎有机会站住，它已经有很多用户。我不知道它值不值拿到的那个估值，可做得确实好，有机会留下来。Sierra、Harvey 的收入也增长得很快。也许获客成本很高，但业务扎实，已经进了市场。我认为这些公司能产生回报，有些别的公司则未必。比如推理供应商值不值现有的估值倍数？可能不值，也可能收入增速和利润率都好，撑得住。大多数初创企业会失败，少数会成功。我不想给别人泼冷水，每家公司我有自己的判断，但很多人做的事确实厉害。</p>
+<p>市场的特点是你得随时转向、动作很快。一部分应用公司会成，有些只是把底层模型的成本转手给用户。你看过 Harvey 的博客吗？它披露的利润率上上下下。我们公司现在 45% 的 AI 支出通过 Perplexity，可我不知道 Perplexity 在这上头赚多少。</p>
+<p><strong>Molly O’Shea</strong>　是。</p>
+<p><strong>Dylan Patel</strong>　我猜利润率没有多高。假如通过它使用 Claude，比直接用 Claude 更贵，我可能就不会换。</p>
+<p><strong>Molly O’Shea</strong>　这已经是在以投资人的角度说了。正好引到下一个话题，你在筹备做风投，还是已经开始了？</p>
+<p><strong>Dylan Patel</strong>　已经开始了。</p>
+<p><strong>Molly O’Shea</strong>　你可能不能说太多，但为什么想进去？可以说？好，是你不太想说。我们还是聊聊。你在扩张这整个版图，收购了 Citrini，又办了基金。目标是什么？打算怎样扩张 SemiAnalysis？</p>
+<p><strong>Dylan Patel</strong>　路有很多。先说我想在工作和生活里做什么。我想过得有意思、赚到钱，想把一切都弄懂。最后那个很夸张，当然不可能。我也想多花时间陪爱的人和家人。还有一个，我想对重要的人和事情产生影响。</p>
+<p>如果你想多知道些事，做研究、做分析师挺自然。你用研究、观点和事实去影响别人，也最接近那个什么都想知道的目标，虽然不可能真知道一切。这可以有多种收入方式。卖研究数据、做咨询，是我们收入的大头。数据集可以卖给客户，也可以和大云厂商、基础设施基金等做一对一咨询。这些项目和公开研究有隔离。</p>
+<p>如果很早就看到特别好的东西，还有另一种做法。我募到了 5 亿美元，自己担任唯一的普通合伙人，做一只投种子轮和 A 轮的基金。大概就说这些。投的都是基础设施范畴，从机器人到芯片、光学、制造、硬件和网络，各个方向都可以看，但只投早期。</p>
+<p>我绝不会借已经建起来的研究平台去吹捧自己投的公司。帮助它们的方式很多。SemiAnalysis 和 Citrini 合计大约 115 位员工。基金是第三个主体，和前两个独立、隔离。企业有需要，可以买研究，也可以请我们咨询。特别早期的项目，我们可能投资，再免费提供一些帮助。方式各不相同。回到我自己，想多知道、想过得有意思、想赚钱、想有影响，也想多和家人及亲近的人在一起。</p>
+<h4 id="chapter-5">25:22｜为什么从硬件和基础设施投起</h4>
+<p><strong>Molly O’Shea</strong>　你作为投资人的优势很明显，也可能有利益冲突，许多投资人也都有自己的公司或其他事业。你说到影响和行业知识，这些看来都汇到这只基金里了。为什么选硬件这边？</p>
+<p><strong>Dylan Patel</strong>　也有软件，像硬件配套软件、基础设施软件。至于面向用户的应用，我不懂。我要是不会把一个应用做到十亿活跃用户，为什么要投？用 Instinct 举例，我最近见过创始人，能跟他谈基础设施和成本。我可以帮到这部分。但我不懂它的产品，也不懂怎么扩大用户规模，甚至很难判断他会不会赢。他看起来很聪明，团队很好，但这还不足以让我作投资判断。</p>
+<p>SemiAnalysis 有来自 ASML、应用材料等半导体设备公司的同事。有人在台积电和英特尔做过研发，在英伟达设计过芯片、写过内核，在谷歌、微软、亚马逊做过基础设施。有人训练过模型、做过编译器，建过数据中心，也建过电厂。这些专长我都可以请教。</p>
+<p>我认为这家机构对数据中心、表后供电怎样建设、芯片和配套软件等环节，了解得比别人多。我们也做模型评测，用 GDPx 测试不同领域。有些我们已经懂，有些还在努力成为行家，卖数据、做咨询。范围主要是模型、基础设施和硬件。机器人是想进一步做的方向，没人真正看清它整个供应链。我们正在努力弄懂，等真的成为行家，再投就说得通。</p>
+<p>我不明白为什么有人会投自己根本不了解的领域。不论旧金山还是纽约，投资人的一个坏习惯，是以为对自己完全不懂的事无所不知。我对很多事都一窍不通。投的那些方向，我认为自己比多数人多懂一些，可还是一直在学。完全不懂，我不知道投资从何做起。投资有时是押创始人，有时是押想法，一家了不起的公司通常两样都有。在硬件里，只靠好创始人一路摸索更难，得有好创始人也有好想法。很多应用软件生意倒可以先投很强的创始人，再让他把具体方向做出来。</p>
+<p><strong>Molly O’Shea</strong>　你说的早期，单笔大约多大？各家定义差别很大。</p>
+<p><strong>Dylan Patel</strong>　这我保密。</p>
+<p><strong>Molly O’Shea</strong>　保密？</p>
+<p><strong>Dylan Patel</strong>　为什么要把做法告诉所有人？说死了，我以后就少了一种调整的可能。</p>
+<p><strong>Molly O’Shea</strong>　也许有人正想拿你的钱。</p>
+<p><strong>Dylan Patel</strong>　如果对方特别好，他会找到我，或者我会找到他。希望如此。</p>
+<p><strong>Molly O’Shea</strong>　有道理。你们会主动找很多项目，还是项目会来找你？还是经过你的那个小圈子？</p>
+<p><strong>Dylan Patel</strong>　你用的 cabal 这个词很重。</p>
+<p><strong>Molly O’Shea</strong>　我也不知道用得对不对。</p>
+<p><strong>Dylan Patel</strong>　听起来像在密谋做坏事的一帮人，有点邪恶的意思。</p>
+<p><strong>Molly O’Shea</strong>　不邪恶的版本要怎么说？你的朋友？</p>
+<p><strong>Dylan Patel</strong>　朋友，还有我的团队。</p>
+<p><strong>Molly O’Shea</strong>　朋友以外呢？</p>
+<p><strong>Dylan Patel</strong>　朋友、团队。我刚才说了，约一百一十五人为我工作，看到有意思的项目就会转过来。</p>
+<p><strong>Molly O’Shea</strong>　现在你要被路演资料淹没了。</p>
+<p><strong>Dylan Patel</strong>　大多数路演要么无聊，要么判断就是错的，我的大致看法如此。</p>
+<p><strong>Molly O’Shea</strong>　风投的日常。</p>
+<p><strong>Dylan Patel</strong>　是。不过好想法还是很多，有很多有意思的工作和创新者，我们会找到他们。单笔投多少这种细节，我确实不想讲。</p>
+<p><strong>Molly O’Shea</strong>　那就让大家想象一只 5 亿美元的基金会怎么开支票。祝贺你，也谢谢你愿意说这些。</p>
+<h4 id="chapter-6">30:30｜收购 Citrini 后，谁决定研究怎么写</h4>
+<p><strong>Molly O’Shea</strong>　聊聊 Citrini 吧。当时怎么想的？你们有时候看世界的方式似乎是冲突的。</p>
+<p><strong>Dylan Patel</strong>　对。他们看空 AI，也可以。James 很厉害，整个团队都很厉害。他们抓住了市场的想象，很多时候判断是对的。研究方式和 SemiAnalysis 很不同。我们可以让他们把运营做得系统一些，把能改进的地方做好，同时保留他们的研究取向和自己的身份。能互相提供帮助，这就是合在一起有意义的地方。</p>
+<p>Citrini 是一家独立公司，之后也会独立。研究主管 Kyle 对发什么、不发什么有最大的发言权。收购时，他们有一次问我，还能看空吗？我说，你们想怎么做就怎么做。我不是来改掉你们的声音的，我能帮的是把公司经营得更好。团队对这件事也挺积极。他们不少判断都很准。几个月前已经看空 AI，我当时还觉得这想法太激进了。</p>
+<p><strong>Molly O’Shea</strong>　他们一直对一些东西偏空。我记得大概二月那篇文章传开，把整个市场震了一下，变成人人都在聊的话题。那只是一件事，涟漪就这么大。</p>
+<p><strong>Dylan Patel</strong>　里面有些讲的确实出现了。他们当时也说是一个思想实验，和预测一定会发生是两回事。我们的做法是按照很技术、很量化的口径跟踪实物基础设施。Citrini 也会努力把研究做得具体。想看看 AI 药物设计到了什么阶段，他们就用 AI 做了一项蝎毒抗毒剂试验，按他们的说法有些效果，挺出人意料。他们想知道石油运输会不会停，就派人去了霍尔木兹海峡。他们还会做诸如此类很深入、很出格的事。这也是合作有道理的地方。Citrini 会继续独立运营。团队很厉害，也有可以提升的环节，我们愿意帮他们。</p>
+<h4 id="chapter-7">34:03｜信息生意怎样保住公信力</h4>
+<p><strong>Molly O’Shea</strong>　你现在在建设几家不同的公司。有哪位商业领袖是你想学习的？有谁的经验可以照着做，还是你自己摸索出来的？</p>
+<p><strong>Dylan Patel</strong>　历史上有很多有意思的企业。但我们做的这套组合，好像没有谁做过，是个没人走过的地方。媒体在被改写，信息服务公司也在变。像 Gartner、IDC 那些机构，我觉得效果很差。一方面，信息比以前更值钱，另一方面，怎么组织一家新的信息公司？</p>
+<p>媒体也要面对注意力怎么流动。老牌媒体有许多问题，《华尔街日报》、彭博、《纽约时报》当然还有非常棒的记者，但在我看来，这些品牌的影响力和质量也受了相当大的冲击。同时创作者经济起来了，有人在 YouTube、X、Instagram 和 Substack 等平台做得很大。注意力重要，可怎么变现？怎么既抓住注意力，又能提供真正有用的东西？SemiAnalysis 和 Citrini 的通讯、我们各自的社交平台，都可以发不少有价值的东西。注意力如何变现才合适？</p>
+<p>我觉得 Gartner 的做法有问题。它当然不会明说不给钱就把你排低，但你可以看它的 AI 软件代理排名。IBM 那个编程代理，我忘了具体排在 Cursor 还是 Claude Code 前面，总之有一个在它后面。</p>
+<p><strong>Molly O’Shea</strong>　IBM 排在前面？</p>
+<p><strong>Dylan Patel</strong>　是，在它那个魔力象限里。这个编程代理怎么就更好了？它还有别的类似排名。我们不愿意用这种方式，因为会消耗公信力，最后大家也就不在乎你怎么判断。这是我对它那套商业做法的看法。我们自己从未接广告，也不接受付费合作来发表某种看法。在我们的研究里，被批评得最厉害的经常正是最大的客户。</p>
+<p><strong>Molly O’Shea</strong>　是。</p>
+<p><strong>Dylan Patel</strong>　主要客户是大云厂商、大半导体公司和 AI 实验室。我想不出一家我们只说过好话。对 Anthropic，有时很欣赏，有时我们不满意，也会明讲。其他公司同样会写好的一面、坏的一面。要让别人觉得你的话有分量，你必须尽量客观，说出真正相信的东西。有人因为不高兴想撤合同，结果他们自己的团队说，数据还是要买。</p>
+<p>你有注意力，同时卖数据和咨询。客户愿意买，是因为他们相信你努力寻找事实、尽量独立。有一种注意力变现法是卖你的观点。那样做，连带毁掉的正是整个生意有价值的地方。我们还是要说自己的判断。当然也会说错，我就有完全说错的时候。可我和团队都会讲自己真的相信的东西。我们比较敢说。例如我们认为英伟达对待某些新云厂商的方式，有些做法不利于竞争。英伟达可能说不对，我们看到的多项数据让我们持不同意见。</p>
+<p>或者我们会说 OpenAI 的产品在不少用法里做得糟，Anthropic 的产品团队有些事做得很差。为什么我最常用的持续运行代理，是 Perplexity 提供的？它在很多地方做对了，OpenAI 和 Anthropic 在这件事上确实做得不够好。可在其他维度，我们仍可能认为后两家是世界上最好的公司。</p>
+<p>只要所说的出自真实判断，就算总有人怀疑，说是有人付钱让我这么写，我们也能承担这种怀疑。不同结论也可以同时成立。比如 IREN，我们说它的云服务技术不好，集群可能不够可靠，在 ClusterMAX 的测试里还缺一些东西。我们也说它手上有已配电的土地，那很值钱。反过来，我在 Fluidstack 投了不少钱，我们仍然公开写它的数据中心延期。投资不必让你牺牲判断。</p>
+<p>很多风投人一投某家公司，就觉得之后只能被它牵着走。好的创始人能够接受，你会给诚实反馈，我们会讲眼里真实的情况。不同意没关系，也没有恶意。做分析师时，批评最多的往往还是我们最关心的事。有财务利益，依然可以保持自己的判断。</p>
+<p><strong>Molly O’Shea</strong>　这会是你和其他投资人最大的区别？</p>
+<p><strong>Dylan Patel</strong>　对。我们不会公开为自己的被投企业抬轿。基金是与 SemiAnalysis 和 Citrini 完全分开的主体。研究公司不会为了风险投资那边的持仓发表吹捧。但各业务积累了很多联系，我认识供应链各层的人，可以帮忙介绍、协助招人。这里要把事情区分清楚。比如我在咨询合同下知道的信息，有合规约束，不能随意使用。我们在合规上花不少钱。</p>
+<p>一家企业即便是基金持仓、是 SemiAnalysis 大数据客户，或者买了很多咨询，做实证测试和跟踪供应链数字时，我们依旧会把看到的东西讲出来。认为技术方向不对，也会这样说。这是核心。</p>
+<h4 id="chapter-8">41:07｜经营的代价与团队</h4>
+<p><strong>Molly O’Shea</strong>　你的确建立了一家非常独特的公司，做得很出色，而且用时不长，赶上了令人难以置信的大市场。基金、研究计划和定价，好像也在给公司增加一些耐久性。但做起来不可能都这么顺。一路上最难学会的是什么？最不容易的时刻有哪些？</p>
+<p><strong>Dylan Patel</strong>　经营公司很难，会睡不着。倒也有意思。你得选择把时间花在哪里，也就会错过很多事，无论是别人生命里的、自己的，还是睡眠和健康，这些有时都会被牺牲掉。做艰难的决定很不好受。收入规模大了，这样的决定会更多，跟客户或团队成员商谈，处理员工争执等等。</p>
+<p><strong>Molly O’Shea</strong>　还有小猫。</p>
+<p><strong>Dylan Patel</strong>　是的，我们办公室一度有只小猫，非常可爱。但艰难决定一直都要做。有些投资人没面对过这样的决定，要不要投资一家企业，跟实际开除员工不是一个体验。你解雇过人吗？太糟了。被解雇的人起诉过你吗？那也很糟。你得学着怎么处理、哪些步骤要走。怎样跟客户和供应商谈，怎么招人、说服对方来，怎么让大家有动力？老实说，这些问题我心里也没有标准答案。很多时候是摸黑做，可能做过几次，可经验还是不多。</p>
+<p><strong>Molly O’Shea</strong>　你现在已经有多少办公室、多少员工？</p>
+<p><strong>Dylan Patel</strong>　十五个国家有同事，大约一百一十五人。办公室在纽约、芝加哥、旧金山、俄勒冈、新加坡、韩国。还有人在其他不少国家。</p>
+<h4 id="chapter-9">43:29｜讲几句中文，与开场呼应</h4>
+<p><strong>Molly O’Shea</strong>　这些地方的语言你都会吗？</p>
+<p><strong>Dylan Patel</strong>　我会英语、古吉拉特语、一些印地语和西班牙语。里面有两门能应付、能聊，但谈不上好。没有会那么多，我倒想再学。我的中文足够把别人逗笑。</p>
+<p><strong>Molly O’Shea</strong>　真的？是因为你讲得太差吗？</p>
+<p><strong>Dylan Patel</strong>　对，讲得差，而且会的都是些离谱的话。</p>
+<p><strong>Molly O’Shea</strong>　我敢不敢问你会哪些？</p>
+<p><strong>Dylan Patel</strong>　要看人问我什么。像有些中文老谚语，你根据当时的肢体语言就能说。哪怕完全没听懂，可以接一句短的。在某种语调下面，你说一个大意是“什么”“为什么”的词，对方会觉得，你怎么懂这个，好像真会中文。还有更复杂的，像牛弹钢琴，或者跟一个胖子共一把伞。有好多这样的说法，听起来很好玩。</p>
+<p><strong>Molly O’Shea</strong>　我如果想表现得自己也能接上话，该说什么？</p>
+<p><strong>Dylan Patel</strong>　别问我，我真不懂。</p>
+<p><strong>Molly O’Shea</strong>　你刚还说自己会那些话。</p>
+<p><strong>Dylan Patel</strong>　我在台湾地区住过一阵，但这些都得看上下文。我要是教你，就等于把我的超额信息交出去了，优势会衰减，泄露了。</p>
+<p><strong>Molly O’Shea</strong>　随你吧。</p>
+<p><strong>Dylan Patel</strong>　没了。你得自己发明几条巫师咒语。</p>
+<p><strong>Molly O’Shea</strong>　有道理，最后又绕回了 Sourcery 的魔法。</p>
+<h4 id="chapter-10">46:32｜未来十二个月最期待什么</h4>
+<p><strong>Molly O’Shea</strong>　差不多到时间了，可能还超了。Dylan，还是得问，你对未来十二个月最期待什么？</p>
+<p><strong>Dylan Patel</strong>　很多。我们自己要推出、要做的事就不少。会测试各种芯片的推理表现，包括华为、亚马逊和一些 AI 初创公司的芯片。新模型发布也令人兴奋。我们会推出一个叫 GDPx 的评测，涉及网络安全、芯片和硬件设计、材料科学、生物、量化以及递归自我改进等领域。各类模型在多数任务上表现还很差。任务确实很复杂。等模型逐渐擅长这些，就可以看对社会会产生什么新用途。</p>
+<p>我认为技术会有很大进展，尤其是硬件。它会大幅加速。过一年，做硬件的公司数量可能会猛增，能真正做好硬件的公司也会多很多。看看它会带来什么创新，应该很有意思。还有机器人，一些比较专门的半导体技术我也非常期待，特别是封装、网络和存储。所以我期待的事很多。</p>
+<h4 id="chapter-11">48:03｜从薯片聊到辨色，及结束语</h4>
+<p><strong>Molly O’Shea</strong>　太好了。说到 chip，你最喜欢的薯片还是 Takis？你上次这么说的吗？</p>
+<p><strong>Dylan Patel</strong>　Takis。</p>
+<p><strong>Molly O’Shea</strong>　Takis？这个你知道吧？</p>
+<p><strong>Dylan Patel</strong>　T-A-K-I-S。蓝的，或者紫的，我不记得是什么色了。</p>
+<p><strong>Molly O’Shea</strong>　它们是紫色吗？</p>
+<p><strong>Dylan Patel</strong>　蓝或紫。我有点色盲。</p>
+<p><strong>Molly O’Shea</strong>　真的？</p>
+<p><strong>Dylan Patel</strong>　别人说是红绿色盲，但我分得清红和绿，我也不是很懂。我的类型和 X 染色体有关。大部分颜色都看得见，没什么妨碍。</p>
+<p><strong>Molly O’Shea</strong>　是医院确认过的吗？</p>
+<p><strong>Dylan Patel</strong>　是。是 X 染色体上的。按我的理解，经常会从外祖父传到母亲那一边。母亲有两条 X 染色体，画出遗传方格的话，她将相关变异传给儿子的概率是 50%。如果遗传到她女儿那里，也可能隔一代才表现出来。我辨色稍弱，夜里反倒觉得看得更清楚。我猜和视杆、视锥细胞有关系，视杆负责明暗，视锥负责辨别颜色。我们周围这些颜色我都能看见，就是辨色稍差些。</p>
+<p><strong>Molly O’Shea</strong>　这是什么颜色？</p>
+<p><strong>Dylan Patel</strong>　红色。</p>
+<p><strong>Molly O’Shea</strong>　那这个呢？</p>
+<p><strong>Dylan Patel</strong>　蓝色。</p>
+<p><strong>Molly O’Shea</strong>　所以你看不见紫色？</p>
+<p><strong>Dylan Patel</strong>　紫色也看得到，只是我觉得紫和蓝相近。也可能是我自己有点笨。</p>
+<p><strong>Molly O’Shea</strong>　我不这么认为，别这么说自己。</p>
+<p><strong>Dylan Patel</strong>　我说的是审美上。</p>
+<p><strong>Molly O’Shea</strong>　审美上笨？</p>
+<p><strong>Dylan Patel</strong>　也许。</p>
+<p><strong>Molly O’Shea</strong>　没那么敏锐吧。</p>
+<p><strong>Dylan Patel</strong>　对，审美没那么敏锐。听起来讲究多了。反正，觉得自己黑暗中看得更好，这还挺有意思。</p>
+<blockquote>译注：此处是 Patel 对本人诊断和视觉体验的口头解释。X 连锁红绿色觉异常多见于男性，女性也可能表现出异常。夜视是他谈到的个人感受。</blockquote>
+<p><strong>Molly O’Shea</strong>　我们怎么聊到这里的？我也不知道。好了，Dylan Patel，谢谢你带来这次市场更新。</p>
+<p><strong>Dylan Patel</strong>　当然。谢谢邀请我来参加《少年魔法师》。</p>
+<p><strong>Molly O’Shea</strong>　这间屋我以后要占用了，我觉得太合适了。</p>
+<p><strong>Dylan Patel</strong>　太好了。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
