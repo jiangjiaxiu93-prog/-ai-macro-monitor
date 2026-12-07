@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>David Senra｜Scott Wu 谈 Devin 的企业回报、定价与竞争（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=2e6033262784"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=2e6033262784" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-07<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>David Senra｜Scott Wu 谈 Devin 的企业回报、定价与竞争（精翻）</h2>
+<div class="metaline">David Senra · 2026-12-05 · <a href="https://www.davidsenra.com/episode/scott-wu-2" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：编程代理；企业采用；按量计费；研发效率；融资估值；Cognition；Devin</p>
+<h3>要点</h3>
+<ul><li>Wu 讨论按使用时长收费、探索按结果交付，以及如何用企业实际任务衡量工时和效率。</li><li>他将 Cognition 的业务看作现场交付与按量软件的结合，并讨论更强 AI 如何改变资本、分发与执行力的价值。</li><li>访谈也覆盖并购、负责人授权、招募曾创业的人、与大客户建立关系，以及如何把经验传给下一代创始人。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">融资、增长与编程代理</a></li><li><a href="#chapter-2">企业交付和定价模式</a></li><li><a href="#chapter-3">资本、规模和并购</a></li><li><a href="#chapter-4">像教练一样工作，招到有自主性的人</a></li><li><a href="#chapter-5">与大客户建立关系</a></li><li><a href="#chapter-6">前辈的具体帮助</a></li><li><a href="#chapter-7">数学竞赛认识的创业伙伴</a></li></ul></details>
+<h4 id="chapter-1">融资、增长与编程代理</h4>
+<p><strong>David Senra</strong>　在这样的日子你会兴奋吗？我是说今天融资官宣。</p>
+<p><strong>Scott Wu</strong>　我觉得贝索斯那句话很对。知道我说哪句吗？</p>
+<p><strong>David Senra</strong>　哪句？</p>
+<p><strong>Scott Wu</strong>　有时有人过来祝贺他，说这个季度做得好。他说自己都不知道对方在讲什么，因为三年前就已经把这个季度的事做了。</p>
+<p><strong>David Senra</strong>　我们就从这儿接着聊吧。正好在你宣布融资当天录节目。融了约三十亿美元？</p>
+<p><strong>Scott Wu</strong>　按七百八十亿美元往上的估值。</p>
+<p><strong>David Senra</strong>　七百八十亿美元。五个月前来过这间办公室，我当时就觉得你迟早需要更大的地方。现在和那时完全不一样，我说错了吗？</p>
+<p><strong>Scott Wu</strong>　一个月以后我们要搬。</p>
+<p><strong>David Senra</strong>　这里已经坐得满满的，人多多了，氛围也更热烈。我本来没打算从这里开始，但既然见到了，聊聊自上次见面这五个月 Cognition 发生了什么变化。</p>
+<p><strong>Scott Wu</strong>　好。你说到办公室挺有意思。年初才搬进来，现在又要出去了。团队扩大不少，业务也在长。最大的变化是完整的 AI 软件工程师形态开始起来，大家像使用 AI 队友一样用它。一年到一年半前，我们去推销 Devin，有一些人在用，但多是针对性强的小场景，比如升级、换平台或者一大批常规工作。现在有人用它做各种事。</p>
+<p>我们也用 Devin 开发 Devin。团队基本已经不开终端，有很多人电脑里甚至不存代码。你和 Devin 对话就能做事，它会测试代码、接着执行。以前会问为什么我需要把文件放本地、为什么要亲自写代码和跑命令，现在这些都可以通过和 Devin 合作完成。业务也跟着增长。从数字看，自上次聊以来收入差不多是三倍。今天宣布融资时说到，收入运行率已经超过十四亿美元。现在一直在努力跟上、尽量快一点。</p>
+<p><strong>David Senra</strong>　太夸张了。现在是 2026 年底，你擅长数学，尽量猜一下 2027 年底会到哪里？</p>
+<p><strong>Scott Wu</strong>　按眼下预期，可能到二月左右就超过二十亿美元。对 AI 公司预测十二个月之后，需要给非常宽的误差范围。接下来两三个月还看得见一些，十二个月谁知道？如果做得很好，我们希望达到八十到一百亿美元的运行率。</p>
+<p><strong>David Senra</strong>　误差确实很大。过去五六个月的增长究竟来自新客户、新产品，还是已有客户花更多钱？</p>
+<p><strong>Scott Wu</strong>　都有。整体年化口径下，净留存接近 900%，这是很大的扩张，应用场景也越来越多。组织内部可以用 AI 做的工作，远没做完。</p>
+<p><strong>David Senra</strong>　可能刚开始。</p>
+<p><strong>Scott Wu</strong>　对。问题是选什么场景，怎样让团队了解合适的做法，衡量得到多少价值，知道哪些真的有用，再扩大建设。前几个月大家谈 token 用量追到平台期。我觉得有些 CFO 开始意识到，花了那么多 token，却不知道生产率回报怎么测。选对任务、认真衡量结果，价值仍然很明确。既有客户就能扩张，我们也继续找新客户。</p>
+<p><strong>David Senra</strong>　你们怎么追踪？要是我是你，我会很想知道客户拿到的回报。这也是推销给新客户最有效的依据之一。</p>
+<p><strong>Scott Wu</strong>　永远测不到完全准确，但可以认真做。有明确项目边界时能做得不错。比如一家企业原本打算把项目外包，假设需要 3,500 万美元、十八个月，这两个数字是我现编来举例的。现在一个内部团队带着 Devin 负责到底，可以快很多，节省的东西也可以量化。这是拿结果对比结果。内部我们也在真实任务上训练过分类模型，想看不同任务里，用 Devin 的一小时大约相当于原来多少人类工时。对各类任务可以分别测，再按每次会话把数据展示给用户。</p>
+<p><strong>David Senra</strong>　有实例吗？你大概上个月和我们共同的朋友 Patrick 做节目，也许是在那儿，你说花旗甚至给过一个数字。</p>
+<p><strong>Scott Wu</strong>　对。按我听到的花旗三季度电话会说法，预计 2026 年全年能节省约十五亿美元。</p>
+<p><strong>David Senra</strong>　十五亿？一年？</p>
+<p><strong>Scott Wu</strong>　对，我说的是 Devin 带来的影响。结果很令人兴奋。关键是让所有团队多发布产品、多完成事项。企业没有把可做的事做光。你能不能完成更多排期，把东西更快交付？我们在很多客户看到了这种变化。健康险公司、Gap 这样的零售商、运营商，还有不少科技公司。</p>
+<p>过去我们特别专注财富 500 强这样的大组织，其实没那么擅长让硅谷的技术原生、AI 原生公司买 Devin。过去五个月有很大变化。主要业务仍是大型企业，但是 Harvey、Fireworks、Decagon、Modal、Monte Carlo 和 OpenRouter 近几个月也都成了规模可观的客户。</p>
+<blockquote>译注：花旗节省额、其与 Devin 的归因及净留存率，均按 Wu 在节目中的原话归属保留。3,500 万美元和十八个月是吴给出的假设案例。</blockquote>
+<h4 id="chapter-2">企业交付和定价模式</h4>
+<p><strong>David Senra</strong>　我觉得先做大企业反而是很大的优势。我和 Ramp 创始人 Karim Atiyeh 有次同纽约的 Profound 创始人 James 一起吃饭。James 说他的工程师换工具快得让人发懵，今天 Cursor，明天可能全换 Codex。大企业当然都在变成科技企业，但对它们来说，找到能解决问题的方案就会继续用，没有必要每天试新的东西。硅谷有时不理解这一点。你的团队会派人去现场，花力气理解对方工作流和需要，效果接近定制。我感觉这比只吸引什么都尝试、什么都很快换的早期采用者更有黏性。你怎么看？</p>
+<p><strong>Scott Wu</strong>　黏性确实是一部分，更大的一点是，世界上多数软件就在那里做出来。普通工程师在哪里工作？通常不在两人的 YC 公司，更多人是在大银行、大承包商和政府。那里做的软件多得多。硅谷有时太专注给硅谷或个人爱好者造产品。大型组织想达成的结果，需要像你说的那样，把人派到现场。</p>
+<p>Cognition 有点介于两种模式之间。一边像 Palantir，弄懂对方的战略重点，和伙伴在现场做成事情。另一边像 Databricks、Snowflake，使用越多，收入随之增加。到现在为止，我们都按 Devin 和用量收费，实质上按小时给一名 AI 工程师付钱。</p>
+<p><strong>David Senra</strong>　这个会改吗？</p>
+<p><strong>Scott Wu</strong>　我们在探索能不能直接承担某些结果。我觉得挺有意思。大的方向上，按使用量的模式仍会在。</p>
+<p><strong>David Senra</strong>　你说大公司扩张潜力还很大，预计它们的用量会大幅提升？</p>
+<p><strong>Scott Wu</strong>　肯定。比如花旗，是我们很大的合作伙伴。它有大约四万五千名全职工程师，Devin 现在大致只覆盖到其中三成。</p>
+<p><strong>David Senra</strong>　这个人数相当于美国一个小镇。</p>
+<p><strong>Scott Wu</strong>　相当于一座全是工程师的小镇。它们的规模就是这么大，许多财富 500 强企业都有上万名软件工程师。</p>
+<p><strong>David Senra</strong>　你提到 Databricks。我在旧金山跟 Ali 一起吃过饭。我一直缠着他想请他上播客。桌上约二十个人，好多人都非常看好 AI。他先安静了一小时，第二个小时基本是一个对二十个。他说，我的客户都是财富 500 强，它们刚开始用，增长空间还大得多。你们根本不认识我谈的这批人。他是开玩笑式地教训大家，很有意思，跟你说的很像。</p>
+<p><strong>Scott Wu</strong>　如果 AI 已经饱和，为什么 GDP 还没有同比涨 30%？那么多组织都可以交付更多结果。我们在 Cognition 有个玩笑，什么时候知道工作做完了？去车辆管理局办事很顺，调病历也方便，登录银行都是愉快的体验。所有这些都是软件，现在软件还是许多事情的瓶颈。还可以把各方面的软件做得好得多。</p>
+<h4 id="chapter-3">资本、规模和并购</h4>
+<p><strong>David Senra</strong>　录制之前我提到，去 Ramp 创始人 Karim 家时，他转述你一个有意思的观点。你说进入通用人工智能阶段以后，资本会是最重要的资源之一，甚至排第一。我和他都有点意外。解释一下你的意思？</p>
+<p><strong>Scott Wu</strong>　创办公司的那天，你通常什么都没有，可能只有几位合伙人和一个未必靠谱的点子。微软、谷歌，或现在的 Anthropic、OpenAI，有庞大的团队、已经建好的技术、大量客户和分发渠道。为什么你可以赢？因为在合适的情况下，你能创新、跑得更快、执行得更好，或者先看到他们还没看到的前景。成功的概率不高，赢的那一些人能够快到及时追上去。</p>
+<p>假设 AI 聪明到人人口袋里都有个智商 300 的助手。长期开看，所有人战略和执行的质量都可能接近理想，或者至少远好于今天。我说的是长期，六个月内未必。到了那一步，已经掌握的分发渠道、供应链里的位置，会大幅影响企业之间的区别。把公司简化来看，是资本和劳动的组合。资本包括品牌、分发等，劳动是执行、提出想法、完成工作。AI 在某种意义上让你花资本就可以买到类似劳动的产出。它能提出想法、接手项目、完成执行。那一大类我统称为资本的东西，会成为很强的持久优势。</p>
+<p><strong>David Senra</strong>　这会改变你现在怎么经营 Cognition 吗？</p>
+<p><strong>Scott Wu</strong>　短期得先赢过别人。</p>
+<p><strong>David Senra</strong>　这是你最喜欢的事。没看过上一期的人可能不知道，有半集都在讲你有多好胜。</p>
+<p><strong>Scott Wu</strong>　大家爱谈护城河、防御力，长远看当然重要。短期有新技术时，你得去做产品、推向市场，用其他人还没做的方式提供价值。这个不会变。往远看，AI 行业会更集中。随着积累资源变得更重要，很多公司只有三个结果，做不下去、被收购、或者达到极大规模。未来五年、十年怎样，我不能预言。我们刚按约七百八十亿美元融资，可能所有事都出错，也可能做成一家代表一代人的公司。如果你告诉我，五年后规模和估值还恰好和今天一样，这反而是我觉得最意外的结果。</p>
+<p><strong>David Senra</strong>　要么值零，要么值一万亿美元。</p>
+<p><strong>Scott Wu</strong>　这话有些道理。能积累资源的公司会继续增长，这是那些力量导向的结果。互联网时代也有大量整合，大多数投资亏钱，Google 和 Facebook 大到足以让整个行业的投资有回报。AI 尤其明显，很多力量都在推动你做到非常大的规模。</p>
+<p><strong>David Senra</strong>　你做了很多收购。把 Cognition 叫初创公司感觉很奇怪，你也不像我想象的初创创始人。你三十岁生日我也去了，你才三十我觉得难以置信。对我这个整天研究已故人物的人来说，你有一种老灵魂。</p>
+<p><strong>Scott Wu</strong>　我还是觉得我们刚开始。你看看办公室，我们在这里玩得挺开心。</p>
+<p><strong>David Senra</strong>　你们赚到第一美元是什么时候？十一月？</p>
+<p><strong>Scott Wu</strong>　2024 年九月。</p>
+<p><strong>David Senra</strong>　随后到了十亿美元运行率。</p>
+<p><strong>Scott Wu</strong>　对，在 2026 年。</p>
+<p><strong>David Senra</strong>　这么年轻的公司做了不少收购。很多初创公司没有这样的轨迹。上次没聊到，你怎么看收购，为什么做？这一轮筹这么多钱，是已有别的标的了吗？</p>
+<p><strong>Scott Wu</strong>　我们很幸运，增长足够快，到了需要考虑收购的程度。以前一些公司做得很好。就像前面谈到的 Ali，Databricks 过去几年做得很好。Ramp 也做了不少很好的收购。</p>
+<p><strong>David Senra</strong>　Palo Alto Networks 也是。Nikesh 刚来过。他讲到，公司一开始有一个防火墙产品，市值大概一百八十亿美元。</p>
+<p><strong>Scott Wu</strong>　还有谷歌，它非常擅长收购，现在提起来都是旧闻了。</p>
+<p><strong>David Senra</strong>　可在公司这么早的阶段，你们是不是比较少见？</p>
+<p><strong>Scott Wu</strong>　我们倾向做收购，因为有一类人才在 Cognition 尤其能发挥作用。我们很喜欢业务总经理模式。加入以后，一整个产品领域由你负责，决定怎么做、招什么人。我们要靠这种方式增长，做市场也是这样。我们的生意不是按一个固定模板卖多少席位，关键是交付一个真正重要、能带来很大价值的结果。负责花旗、Wayfair 之类客户的派驻工程师，其实就像管理一项交付业务的总经理。</p>
+<p>慢慢发现，我们特别喜欢有创业经历的人。每次算这个数都在变，最近大概是五六百人的团队里，一百四十多人创办过公司。有的人创业后已经到了下一阶段，想找一个能百分百投入的事情。最好的人有时还在经营一家增长的公司，也有新的想法想实现。能吸引很强的创始人与整支团队，是公司长大的一部分。</p>
+<p><strong>David Senra</strong>　讲讲总经理模式，这些人直接向你汇报？内部是什么架构？</p>
+<p><strong>Scott Wu</strong>　不全向我汇报。我离黄仁勋那种同时盯那么多事的水平还远。我们希望给人足够大的责任，因为一路上有太多细小决定。我们有 Devin 安全、值班响应、自动化等产品，也有很具体的垂直用法。代理本身大体能够通用，有差异也还是同一个 Devin，靠共用的底层系统让它有能力、聪明、好用。把它做到企业的工作中，又要深入客户，搞清楚正在发生什么、怎样解决问题。你需要有人能横跨整个技术栈，以负责人的方式想问题。</p>
+<p><strong>David Senra</strong>　那信息怎样回到你这里？我们上次可能谈过，标准石油可能是最伟大的公司之一，它靠收购，也靠大量让创始人负责的人。Peter Rahal 做过类似的事，Nikesh 也做，Tobi Lütke 常说招创始人。这样的人自主性高，也证明了能把东西从头做起来。现在他们在 Cognition 做这件事，你怎么知道他们做的是你想要的事？</p>
+<p><strong>Scott Wu</strong>　我尽可能和大家一起了解细节。创业找产品市场匹配时，往往先花时间追随好奇心，当时没有一份战略计划告诉你为什么这个事实特别重要。弄懂公司的某条产品线或重要计划也一样。我想亲自知道强化学习研究在追求哪项突破，正在怎样推进。也想了解每个客户的情况，它为什么顺利、为什么不顺利。</p>
+<p><strong>David Senra</strong>　信息是你主动追，还是有制度让它回到你这里？</p>
+<p><strong>Scott Wu</strong>　我主动找很多信息，觉得有用。有时也会把一定的背景带回去。说到底是选对能信任的人，让他负责、执行、交付。很多项目我喜欢钻进细节，至少让我对实际情况有正确的理解。这些总经理并不需要被我逐项指挥。架构给他们灵活性去决定，时间一久你会有数据。</p>
+<p>开会可以争论一天 X 对还是 Y 对。如果总经理真的可以连续几个月作决定，你最后就会看到什么管用。很多公司没有充分闭合反馈回路，争很久，最后折中到谁都不特别喜欢的决策。它失败了，你也不知道是哪一部分出了错。如果大家充分谈过，由一位明确负责的人作决定，反馈会清楚很多。负责人自己也能看到后果，学到更多。</p>
+<h4 id="chapter-4">像教练一样工作，招到有自主性的人</h4>
+<p><strong>David Senra</strong>　你觉得自己是哪类创始人？我一直想弄清。你带公司，有点像教练带一支橄榄球队吗？</p>
+<p><strong>Scott Wu</strong>　有意思，也挺协作的。</p>
+<p><strong>David Senra</strong>　以 Spotify 的 Daniel Ek 为例。上次说到，初创公司面对 YouTube、苹果这些大公司时，他说当然可以列出许多取胜理由，归根结底是他会比对手更在意音乐。你对自己的赛道也有类似感觉吧？Daniel 确实像教练。我和 Spotify 的核心人物相处过很多，他会问你怎么看，一来一回。如果有人做产品比他好，他让那个人负责。</p>
+<p><strong>Scott Wu</strong>　你说的聚焦确实适用于我们。产品彼此有联系。比如 Devin 安全发现漏洞，也需要 Devin 代理去修复。值班响应有事件触发机制，又和其他工具配合得好。留在软件工程这个范围内对我们价值很大。我也不太擅长形容自己。最让我自豪的是能发现、招来非常棒的人。我有时觉得自己就是被团队抬着走。</p>
+<p><strong>David Senra</strong>　别人不是这么说你的。我把你当朋友，这么说是好意，你就是技术宅的王。你看过 Jeremy Stern 写你的文章，就知道许多有才华、聪明的人怎么理解你。</p>
+<p><strong>Scott Wu</strong>　这和我们刚才说的很一致，找到一位出色的创始人，让他负责，给他空间做事。</p>
+<p><strong>David Senra</strong>　有人来问我怎么看你，我就让他们读《Hard Drive》。那本书讲微软的形成和年轻时的比尔·盖茨。现在年轻人看到的是今天的盖茨，要了解他得看十八岁到上市那一段。书写了他最初几十年。</p>
+<p><strong>Scott Wu</strong>　他上市时多大？</p>
+<p><strong>David Senra</strong>　得查一下。但数字惊人。许多人忘了，微软当初并不是典型风险投资支持的公司。上市前他好像把九十九万五千股卖了一百万美元。</p>
+<p><strong>Scott Wu</strong>　给一家机构，他自己愿意这么做。</p>
+<p><strong>David Senra</strong>　公司已经赚了太多钱。我问过 Michael Dell，他十九岁创业，六十出头还在管公司，谁是他碰到最厉害、最不想交手的对手。他说比尔·盖茨是最好的 CEO，没人想和他交手。所以别人问我 Scott Wu 是什么人，我就想起那个时期的微软，不过你的“用户界面”友好得多。</p>
+<p>我回去看书是因为一直在想，你怎么招到一百四十名曾经创业的人？我看到你们现在做 AI，和早期互联网、软件及微软有相似之处。书里说，盖茨要找高智商、愿意彻夜工作的员工，他们想加入个人电脑的事业，愿意把能力和耐力推到极限。筛他的标准还有对这项工作的投入是否与他相当。最早的员工甚至在阿尔伯克基和盖茨、Paul Allen 同住同办公。他说自己不大信周末和度假，对很多人而言微软并不是理想的地方。这种强度吸引极投入的人，也会劝退其他人。</p>
+<p>我知道你们有不少共同朋友，所以也看到你在找相似的人。比如你刚招了从头建立销售体系的那一位。</p>
+<p><strong>Scott Wu</strong>　Chris Degnan，在 Snowflake 管了十一年销售。</p>
+<p><strong>David Senra</strong>　业务从零做到了非常大的规模。很多公司都想要他，你拿下来了。我总听到同类事情。你怎么招人？</p>
+<p><strong>Scott Wu</strong>　我们很幸运，吸引了不少特别棒的人。实情很简单，大家想听有什么奇招能说服别人，归根结底是怎样把公司变成一个极好的创始人愿意来的地方。首先要有足够大的使命。重做软件，是一个很吸引人的方向，市场也很大。其他细节也重要，办公室的饭得好吃，空间漂亮有价值，日常一起工作的人得是真心喜欢的。我们想找让同事愿意共事、感到受启发的人，每个人都出力。</p>
+<p>我们把标准保持得几乎有人会觉得人为地高。有不少人能给 Cognition 做有价值的工作，但我们还会问，你坐在他旁边会不会因此很受启发？把这个水准维持得越久越好。也要给他们自己决策和推动工作的权力。曾独立创业、有很多选择的人，不大愿意在一台巨大机器里只做上司吩咐的步骤。告诉 Devin 一个任务、让它执行，这一环做得挺好。越如此，我们越需要能独立思考、从头至尾推动项目的人。整个文化围绕这一点建立，也会吸引同类型的人加入。</p>
+<p><strong>David Senra</strong>　你个人花多少时间在招聘？</p>
+<p><strong>Scott Wu</strong>　很多，这是我花最多时间的事。我觉得 Cognition 每位业务负责人都这样，Russell、销售的 Chris、工程和产品负责人都一样。</p>
+<blockquote>译注：这段先说招募是管理者花时间最多的事项，自动字幕末句却录作“花时间最少”。前后口径相冲突。</blockquote>
+<p><strong>David Senra</strong>　有的人起初拒绝，或者推迟，你们就更坚持？Sam Walton 花了十二年招一个人，后来成了沃尔玛 CEO。你们有没有努力了半年、一年、十八个月才成功的例子？</p>
+<p><strong>Scott Wu</strong>　当然。每位拒绝过的人我们都有一份名单，目标是把它清零。一旦给了 Cognition 的聘书，我们很认真地希望对方加入。现在不能，半年或一年后也可以。不少人就是半年、一年后来的。</p>
+<p><strong>David Senra</strong>　他们最后同意通常因为什么？看到产品更好了，或者客户增长了？</p>
+<p><strong>Scott Wu</strong>　坦白说，有时主要是情感决定。数字的图表可以看，可是否投入接下来好几年，是很个人的选择。投资人参与一项事业并和创始人一起努力，和自己把职业历程交给这件事，是不同程度的承诺。有人原来在公司做得开心，根本没考虑走。我们联系他，让他见见团队，问怎么看。当时仍然拒绝也可以，我们要接着建立关系，让人信任我们，等愿意加入时已经感到像同伴。</p>
+<p>招聘和客户都有一个思路。有些人看起来绝招不到，拆成两个动作，先从“不”到“也许”，再从“也许”到“是”。假设对方很开心，有自己的事。谈一次以后，他能不能认为有哪怕 1% 的可能，这件事适合自己？先值得谈、值得考虑，不用现在就承诺。让人坐到桌前以后，再看看有很多好选项的他，怎样会认为你这个最合适。拆开来做，会发现很多看似不可思议的人选，其实能谈。</p>
+<p>Chris 就是这样。他在打高尔夫球、给人做顾问。</p>
+<p><strong>David Senra</strong>　非常有钱，本来不需要再工作。</p>
+<p><strong>Scott Wu</strong>　是。他拒绝过几次。说实话，最优秀的人多半至少拒绝过我们一次。一开始就是给他看看我们怎样思考业务，真的想听他的见解。他是 Snowflake 差不多第十位员工，从第一位销售做起，签下最早一批客户，再成为首席营收官，从零建起后来产生数十亿美元营收的销售体系。别的软件公司对他可能没多大吸引力，因为这个游戏他打过了。但眼下的机会够不够大、快得够不够值得看一眼？到了愿意考虑的程度，再问怎样把它变成对的选择。</p>
+<p><strong>David Senra</strong>　什么会触发从拒绝到也许？那本微软的书用了“事业”这个词，你有共鸣吗？</p>
+<p><strong>Scott Wu</strong>　我们常说要找洗澡时还会想这件事的人。你真正关心什么，想做什么，很多时候是情感问题。有些人理性上赞同 AI 很大，也看到一些公司有机会。可他们会说，那个人不会是我，我已经有自己的事情，而且挺开心。你需要有足够紧密的关系，在这个时候轻轻推一下。有人说别招朋友，也别和朋友一起工作。我恰恰是和最好的朋友创办的公司。很有说服力的邀请是，我是你的朋友，认识你很久了，我真的觉得你在这里会很开心。</p>
+<p>我经常和候选人谈，发挥最大作用的经常是最初介绍他们来的同事。对方可以说，我在这里度过了一段很好的时间，学到的东西比在其他任何处境里都多，你也可能会喜欢。先让人心里出现这个选项。只需要让对方能想象一下在这里会怎样，就比要求他马上从拒绝变成接受容易得多。</p>
+<h4 id="chapter-5">与大客户建立关系</h4>
+<p><strong>David Senra</strong>　Peter Thiel 谈过 Palantir 创业，说当年的项目规模，需要 CEO 直接跟 CEO 谈，Alex Karp 几乎总在路上。前几天你拉我进了一个群，里面有全球最大公司之一的 CEO，公司名不提。你大概也做很多这种销售。你们的产品是否和 Palantir 当初面对同样的情况？实际怎么运作？</p>
+<p><strong>Scott Wu</strong>　我和客户、合作伙伴花很多时间，还好有联合创始人，我们会分工。做这种规模的事，你得成为真正的伙伴。所有董事会、CEO 和 CIO 都看到了 AI 的变化，知道还有很多能做，问题是该怎么做、什么才是对的决策。像二手车推销员一样把所有产品一通推，对十万美元的小项目也许管用。如果真要参与对方怎样开发软件，甚至一起做整个 AI 战略，需要很多信任。</p>
+<p>旁观一些会谈，你可能觉得我们在反向推销，因为我们会讨论公司不擅长什么。对面本身就很懂经营、有成功业务，你作为伙伴直说，反而有效。Russell 和我花很多时间做这部分工作。销售团队能把交易谈下去、把场景挖深。高层更常谈，哪些是合适的 AI 场景、我本来没做的事有哪些值得做。我们要在这方面提供真正的帮助。</p>
+<p><strong>David Senra</strong>　这和招顶尖人才一样，很难一次谈成。你正在、也还会为全球一些最大的公司服务。是多次会谈、几天，还是几个月？</p>
+<p><strong>Scott Wu</strong>　通常是这样的过程。像告诉朋友他在这里会更开心之前，你得先真实理解他。自己要清楚能给这家企业做什么，它需要什么、又有哪些东西不需要。第一件事是弄懂事实，对自己坦诚。然后要积累信任，也有能力向他们展示这些。我觉得自然形成的关系效果最好。比如在活动和会议认识，几个月或几年偶尔见一次。很多人我也会向他们讨教，并想办法反过来帮他们。至少对我们的合作方式而言，越少把关系当交易，越好。</p>
+<p><strong>David Senra</strong>　谢天谢地。我不理解只把关系当交易的人，怎么不知道这会让人想躲开他们。</p>
+<p><strong>Scott Wu</strong>　这也是一种看不见的手。市场会倾向于真正回应需求的行为，有时候很简单，就是像一个真诚的人一样相处。</p>
+<p><strong>David Senra</strong>　你承受的压力和增长速度难以想象。今天见你第一句话我没有问生意，问的是你本人过得怎样，有没有什么想聊的，先确定你没问题。生意会好的。你刚才的话让我想到，有没有更年长、更有经验的人，可以帮你理理思路？</p>
+<h4 id="chapter-6">前辈的具体帮助</h4>
+<p><strong>Scott Wu</strong>　有很多，现在不少是我们的投资人，能打电话请教很有价值。比如 Ribbit 的 Mickey Malka，他很棒，是个我们真能找的人。</p>
+<p><strong>David Senra</strong>　他特别好，我做那期节目时就说过，这是懂的人才懂的一期。很多科技和创业界的人不认识他，最顶尖的人却知道他、尊敬他。过去我做 Founders 播客十年，最早一直一个人做，刚好找到了对的听众，然后都是对方来找我。我大概从没给陌生人发过私信或邮件，Mickey 是我主动联系的第一位。这个过程很像你刚才说的客户关系。我欣赏他的思考，想和他录节目。他还没到能当我父亲的年纪，更像个大哥。我们相处得很好，最后是他来跟我说，你已经把我说动了，录吧。任何有机会认识他的人，都值得花时间。</p>
+<p><strong>Scott Wu</strong>　Accel 的 Miles 也一直很棒。有些时候我突然打电话过去，我们一起把一个问题讲清楚。Peter Thiel 也很独特，总能想到别人没想到的。还有你刚提到的那些 CEO，我挺幸运能认识这么多领导者并向他们学。</p>
+<p><strong>David Senra</strong>　哪位 CEO 给过你最好的建议？</p>
+<p><strong>Scott Wu</strong>　我们已经说到 Ali，我很喜欢也很尊敬 Databricks 的 Ali。他很了不起。</p>
+<p><strong>David Senra</strong>　他告诉你什么，让你觉得有价值？</p>
+<p><strong>Scott Wu</strong>　很多，有些没办法在节目里说，都是很具体的事。</p>
+<p><strong>David Senra</strong>　哪些能说？</p>
+<p><strong>Scott Wu</strong>　办公司经常带一点光环，好像必须看见未来、做有远见的人，当然有这一部分。许多苦活也得一件件过。比如某个人告诉你他想走、想去做别的，你实际怎么把他留下？非常好的 CEO 和创始人敢钻进这些战术细节，宏观建议只能走到某一步。我给 Ali 打电话，常常是一个具体的人和一件具体的事，我问他现在应该怎么办。他很擅长给这种帮助。</p>
+<p><strong>David Senra</strong>　企业家彼此帮忙的程度让外行惊讶，有的人甚至可以被看作半个竞争对手。还有一个好处是，许多企业家老了以后知道时间有限，会写自传，把经验留下来。现在录这期距 Warren Buffett 去世只有几天。Charlie Munger 有次说，他觉得自己和 Warren 那么富，却有那么多人喜欢，有点反常。人的天性有嫉妒，富人经常被讨厌。他猜原因是他们花了很多时间教别人自己学到的东西。</p>
+<p><strong>Scott Wu</strong>　他直接和你说这事？好笑，好像他说，我一直在想，为什么我们这么富还有这么多人喜欢。</p>
+<p><strong>David Senra</strong>　有次吃饭他说了一件最让我笑的事。他当然有自负，很多把事情做得很好的人都有，无非藏不藏得住。有人说小小的自我做不成大公司，我忘了原话是谁。他说自己一辈子都觉得比别人聪明，如果再活一次，还是会这么认为，只是会藏得好一点。我见到他时他九十九岁，也没有理由再过滤什么。他愿意把时间花在这些事上，我在书里一遍一遍看到。</p>
+<p>Robert Noyce 先创办 Fairchild Semiconductor，后来创办 Intel。年轻时得到 HP 创始人 Bill Hewlett、David Packard 的指导。十九岁的 Steve Jobs 出现后，Noyce 邀请他吃饭、到家里来。我记得他夫人后来似乎也为 Jobs 工作过。他的传记说，自己之所以花那么多时间指导创业者，是在补充自己曾捕鱼的那条河。他得过年长企业家接电话和出手帮忙，也有责任把接力棒交给新一代。</p>
+<p><strong>Scott Wu</strong>　我同意。这是硅谷科技圈最好的地方，很多人真心愿意帮忙。很大一部分来自一种正和心态，大家都可以变得更好。</p>
+<p><strong>David Senra</strong>　我刚和 Instinct 创始人 Noah Shin 待了一会儿。我对他说，你应该和 Scott 聊。要是他愿意和你待一小时，你该想办法把这件事做成。</p>
+<p><strong>Scott Wu</strong>　他看起来非常棒。</p>
+<p><strong>David Senra</strong>　他才二十三岁。你也不老，但他更年轻。</p>
+<p><strong>Scott Wu</strong>　我现在觉得自己老了。</p>
+<h4 id="chapter-7">数学竞赛认识的创业伙伴</h4>
+<p><strong>David Senra</strong>　你的朋友 Alexandr Wang 来过节目，比我事前想象的还好，我们聊得很开心。他讲了自己十九岁生日聚会的故事。那场聚会有哪些人？</p>
+<p><strong>Scott Wu</strong>　其实认识他还要早。我可能十一二岁、六年级时就见过 Alex。他在新墨西哥州长大，我在路易斯安那州。全美 MathCounts 竞赛各州派四名选手去全国赛，好像是在迪士尼世界。我在路易斯安那队，他在新墨西哥队。我们妈妈认识了，交换联系方式，然后我们就开始聊天，成了很好的朋友。那群十二岁的人现在很多还在创业。和我一起办 Cognition 的 Steven、Andrew，我上中学时就认识。Perplexity 的联合创始人 Johnny、Decagon 的 Jesse、办 Hyperliquid 的 Jeff Yan 也很早就认识。Alex 说的是十九岁生日，那些人其实中学或高中便相识了。</p>
+<p><strong>David Senra</strong>　什么时候开始聊办公司？总不会初中就想了吧？</p>
+<p><strong>Scott Wu</strong>　其实当时就在想。</p>
+<p><strong>David Senra</strong>　这又让我想到比尔·盖茨。十二三岁时，他和一位朋友读《财富》和《福布斯》，说将来要创办公司当 CEO。那朋友后来很年轻就死于攀岩事故。</p>
+<p><strong>Scott Wu</strong>　我们有一份 Google 文档，写了一堆想法，大概都不太好，但当时 Alex 和我就说将来要办公司。</p>
+<p><strong>David Senra</strong>　彼此都支持这个想法？</p>
+<p><strong>Scott Wu</strong>　我觉得是。我们一起想点子，什么都不懂。我都不记得当时具体想的是什么，也未必知道开公司要做哪些事。这个想法从一开始就很有意思。我好像跟四年级数学老师说过，我有一天要建一家比谷歌还大的公司。想想挺好笑，我在路易斯安那长大，父母是化学工程师，我也不知道为什么会那么想，一直就是这样。</p>
+<p><strong>David Senra</strong>　我相信创业中有一部分是天生的，很多创业者也这么说。</p>
+<p><strong>Scott Wu</strong>　对，不太像理性计算，就是想做。</p>
+<p><strong>David Senra</strong>　我跟我们朋友 Lulu 说马上要和你录节目，她发给我一张照片，三年级的小孩得了九年级数学赛的冠军，你看起来只有别人一半大。她很会写东西，说你从来不知道别人认为你该待在哪个位置。那个四年级小孩在路易斯安那州巴吞鲁日说要开一家比谷歌大的公司，就是最好的例子。</p>
+<p><strong>Scott Wu</strong>　我回头也会想，那时候到底懂不懂这句话是什么意思。我不知道。</p>
+<p><strong>David Senra</strong>　好了，让你回去忙。别耽误你去建比谷歌更大的公司。总是很高兴和你一起待一会儿，谢谢你抽时间。</p>
+<p><strong>Scott Wu</strong>　也谢谢你。聊得很开心。回头见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
