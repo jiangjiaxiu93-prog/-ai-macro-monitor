@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Carmen Li谈亚洲GPU折价、租赁拍卖与token定价（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=8ea11c098d28"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=8ea11c098d28" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-07<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Carmen Li谈亚洲GPU折价、租赁拍卖与token定价（精翻）</h2>
+<div class="metaline">Monetary Matters · Jack Farley · 2026-12-05 · <a href="https://www.youtube.com/watch?v=mx5BR5UTNZU" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：算力采购；按量计费；推理成本；单位经济；token需求；Silicon Data；Compute Exchange；英伟达</p>
+<h3>要点</h3>
+<ul><li>亚洲现货折价、未通电服务器转售、全球合同指数各有自己的供需口径。观察跨区调拨，需要同时追踪交付时间、取消订单和区域间价差。</li><li>首次拍卖的一年期 B200 和 B300 合同每卡小时分别成交于 5 和 6.50 美元。统一合同可比，拍卖仍保留部分对手方风险。</li><li>token 支出指数会随用量构成变化。闭源模型的有效费率、开放权重模型的使用份额和企业自建用量，需分别观察。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">东南亚折价与全球租赁指数</a></li><li><a href="#chapter-2">GPU寿命周期、远期曲线与拍卖</a></li><li><a href="#chapter-3">合同交割、对手方风险与融资</a></li><li><a href="#chapter-4">token指数、模型使用构成与存储</a></li></ul></details>
+<h4 id="chapter-1">东南亚折价与全球租赁指数</h4>
+<p><strong>Carmen Li</strong>　今年各类芯片的价格都在涨。现在大家仿佛觉得只会继续涨。我们正在经历一个不寻常的周期。</p>
+<p><strong>Jack Farley</strong>　东南亚的 GPU 报价有的下调了 10%，有的跌得多达 30%。</p>
+<p><strong>Carmen Li</strong>　这也是异常周期的一部分。</p>
+<p><strong>Jack Farley</strong>　今天请到 Silicon Data 和 Compute Exchange 的 Carmen Li。她对 AI 芯片、GPU 的买价和租价非常熟悉，这个话题很重要。Carmen，欢迎来 Monetary Matters。</p>
+<p><strong>Carmen Li</strong>　谢谢邀请。很高兴这一个月里第二次见到你。</p>
+<p><strong>Jack Farley</strong>　我也一样。The Information 报道英伟达 GPU 租价猛跌，同期半导体股也很弱。你看到报道是什么反应？这和你在实际交易里看到的吻合到什么程度？</p>
+<p><strong>Carmen Li</strong>　非常有意思。文章出来以后，好多人来问我们。这里有几个细节。Silicon Data 的指数是标准化的全球指标。有的地区波动会很大，按我们给那个地区的权重，未必会显著体现在综合指数。全球指数整体变化不大，价格挺稳，有的甚至涨了不少。第一点是，我们的指数没有看到那个幅度。第二点是期限。区域租价与转售价的变化，未必是对当前可用算力的重新定价。一般而言，亚洲区的租价比美国低 10% 到 15%。</p>
+<p><strong>Jack Farley</strong>　什么期限的租赁？</p>
+<p><strong>Carmen Li</strong>　按需。</p>
+<p><strong>Jack Farley</strong>　也就是按小时？</p>
+<p><strong>Carmen Li</strong>　对。亚洲的小时租价通常比美国便宜 10% 到 15%。现在新规会让中国客户可以用到多少算力，具体比例还不清楚。东南亚本地确实有压力，我看到有服务器转售。关键是，那些服务器可能还没接电运行，也就还不在当期供给曲线上。把尚未投入使用的设备转手，改变的主要是地区未来几个月的供给。卖家在卖，是因为不再有把握能租出去或把它用到自己的业务里。</p>
+<p>有趣的是，买下这批转售设备的人，可能取消原先给英伟达的采购订单。假设你是一家北美新云厂商，手上的订单要等六个月。现在有一批整集群可买，价格相近或更便宜。如果你的土地、电力和机房外壳都准备好了，你可能取消原订单，把转售的 B200、B300 设备装到已有设施里。供给上的变化，是把短期交付从一个地区搬到另一个地区，并取消一些更远期的订单。按需租价未必变，中期供给的价格却可能有变化。</p>
+<p>更远一点看，当地可能有人因为监管不确定，不想再建数据中心，也不想再做新云厂商。远期供给反而可能更紧。GPU 这种商品有明确的期限结构，当期按需发生的事和远期定价有不同的驱动力。</p>
+<p>第二个细节更复杂。人们经常把每笔成交价都当成整个市场的价格。拿油市作例子，OPEC 产油商和中美买家直接做交易，有专门的定价和条款。你我作为企业或个人，拿不到同样的条件。那是实际交易，但其他市场参与者未必能以同样价格买到。另一边，交易所衍生品相当流动，你我都能用自己的期货账户买卖原油合约，那才代表可交易的市场价格。双边交易会继续存在，有些价格非常好，有些非常差，能不能说明整个市场，要逐笔看。就算确实成交，也可能有人操纵，或者这个数字本身就偏离市场。比如你是新云厂商，我是初创公司，我们俩关系好，你给我很大折扣。这是真实价格，却只适用于我们之间的关系，对别人未必有参考价值。</p>
+<p><strong>Jack Farley</strong>　所以报道里东南亚便宜 10% 甚至 30% 的现象确实发生过，范围主要是当地。你的数据反映出的全球状况里，有些租价还涨了。对吗？</p>
+<p><strong>Carmen Li</strong>　对，有些涨了很多。昨天我们刚在华盛顿的 GTC 做完 GPU 拍卖。我们做的是标准化双边拍卖，一个 B200 池，一个 B300 池，规格、服务级别协议和支付条款标准统一。每个池有多家供货人和多个买家，竞价六小时，以中间价方式结算。B200 成交价为每卡每小时 5 美元，B300 是 6.50 美元。租期一年，预付 20%，从 2027 年 4 月 1 日起租。</p>
+<p>在我的预期范围里，价格相当稳。倘若真的大量过建，按理说价格应更低、出售者更多，想退出 GPU 合同的人也会更多。至少在我们昨天三点结束的这场双边拍卖里，我没看到这一幕。</p>
+<p><strong>Jack Farley</strong>　我先确认你的原则。发生在某一市场的几笔交易，不能直接代表整个市场。原油 90 美元时，有的俄罗斯原油以 50 或 60 美元成交。伊朗冲突期间，霍尔木兹海峡内外的油价也有很大差别。</p>
+<p>那未来这会怎么体现到 Silicon Data 的全球数据中？据我理解，新规涉及新加坡、马来西亚等地的数据中心。这些中心位于东南亚，过去会把算力卖给中国客户。现在这种交易可能受到限制，今后也许需要申请。此前的需求面临冲击，一批芯片需要找到新买家。我理解得对吗？这些设备会对全球数据产生多大的影响？</p>
+<p><strong>Carmen Li</strong>　脉络是对的，要补的是具体执行条件。就我所知，BIS 尚未公布到底有多少算力还能租给中国客户。我不认为它现在绝对是零，比例是多少还不知道。生效时间也不明晰。明天、下周还是下个月，结果会不同。它们都会影响供给。假设新规要求向 BIS 注册，并给六个月时间退出现有合同，那未来几个月很可能照常运营。到六个月后，不少合同可能集中释放，那个期限上的区域租价就可能下跌。究竟限制 10%、20%，还是全部，决定供给曲线变化的幅度。</p>
+<p>需求同样需要预测。假设符合法规的美国和欧洲客户需求维持不变，他们原本面对短缺，突然可以买到一批新区供给，可能会把部分工作负载迁到亚洲。时延有时限制迁移，能迁多少取决于业务。也可能有需求从大云厂商迁给新云。如果你原先预期所有人的用量会翻倍、价格也跟着大涨，那么这一批额外供给只是缓和涨幅，价格仍可能比现在高。</p>
+<p>我们的全球标准化指数权重偏美国。亚洲数字会有影响，程度取决于当地冲击有多大、欧美客户有多少工作负载可以搬迁。还有人可能直接把实体服务器从亚洲运往北美或别的地区，届时它就变成美国当地供给，呈现的价格反应又不同。需要看事情最终如何发展。</p>
+<p><strong>Jack Farley</strong>　在其他条件一样时，有不少东南亚设备流入西方算力市场，带动一些价格下降。至少这个设想有可能？</p>
+<p><strong>Carmen Li</strong>　要看中国公司当前用了多少 GPU。假如占全球用量 20%，影响自然大。假如只占 10%，其中一半对应的影响就小得多。我没有可信的当前用量数字。能做的是监测区域价差。Silicon Data 有区域分指数，看亚洲折扣会不会从 10% 至 15% 扩大到 20%。再看美国有没有更多服务器交易和上架，是否有买家转向亚洲采购并把机器搬回来。这种情况下，也可能看到更多英伟达订单取消。</p>
+<p><strong>Jack Farley</strong>　回到报道本身，你觉得它缺的是背景，你的全球数据给了另一个视角。</p>
+<p><strong>Carmen Li</strong>　对。文章提到的那些成交或观察都可能真实。它们未必足以推导全球冲击，或者你我以及其他参与者能得到的价格。</p>
+<p><strong>Jack Farley</strong>　你在东南亚听到和看到些什么？当地算力卖家要为设备找到新客户，有多紧迫？</p>
+<p><strong>Carmen Li</strong>　新规以前，融资就已经是全球性的难题，东南亚数据中心尤其如此。美国资本更多，懂 GPU 的金融机构更多，风险管理和对冲工具也更多，不同类型的贷款更容易安排。亚洲资本池相对小，采用这些金融工具的阶段也相对晚。客户多元化一直重要，尤其是取得区外客户，比如美国客户。现在紧迫感更强。大家理想上都想找投资级客户，拿不拿得到取决于价格。</p>
+<p>有了信用更好的美国客户以后，怎么融资又是另一个问题。当地金融市场能否支撑本地集群？欧洲、东南亚和澳大利亚也都发展主权云，想给本地初创公司和应用自建 GPU 与 AI 基础设施。几股力量都在起作用，融资依然很难，丰富客户结构有助于融资。</p>
+<h4 id="chapter-2">GPU寿命周期、远期曲线与拍卖</h4>
+<p><strong>Jack Farley</strong>　现在你对算力价格怎么看？一个月前如果你很看多，亚洲多了这么多供给，会改成谨慎看多吗？原来中性，现在看空吗？</p>
+<p><strong>Carmen Li</strong>　我从来没有给自己定多空立场，坦白说我这性格挺适合做指数。人们总假定价格只往一个方向走，这很有意思。去年各种芯片都在降价，大家都很悲观。我当时说降价很正常。从 V100 到 A100，每代刚上市时，最新、最好的芯片价格都高。你要用最好的硬件，自然付更多，而且一开始可供选择的服务商少。供给陆续上线以后，价格会跌，之后趋稳。时间再长一点，价格还会走低，最后设备会退出使用。大致呈 Z 形，这才是正常的寿命周期。</p>
+<p>去年期限结构一直向下倾斜。签三年 A100，相比签一年，每卡小时要更便宜。你承诺租三年，同时市场预期未来这个型号会降价，所以自然要求折扣。当时还有人问，早晚会跌到零，干吗对冲？我说谁都不知道。它是商品，价格可涨可跌。别太笃定。</p>
+<p>今年价格全在涨，大家又觉得只会涨。按一般逻辑，新一代推出、更多供给上线，老芯片该便宜才对。A100、V100 居然比去年还贵，就像汽车开了两年以后，二手价格比买的时候还高。从机器的折旧角度很奇怪。想想疫情时也有二手车比新车指导价还贵的阶段。在我看来这仍是异常现象，不宜外推。</p>
+<p>商品价格是供给和需求的交点。大家觉得能预测供给，知道有多少 GPU 和数据中心，可以算。六个月后会用多少 token，你知道吗？我连自己会用多少都不知道，何况要外推到每个国家、估计届时的采用程度？需求很难预测，价格也就难预测。</p>
+<p>能做的是监测期限结构和已签的更长期合同。它们形成了市场对未来的共识，依然可能错。去年大家以为价格还会跌，今年却涨了。看曲线是远月升水、趋平，还是向下倾斜，看曲线上移还是下移，能够了解目前的位置。拍卖是透明度较高的办法，不过需要定期做。我们计划从一月开始逐月拍，随后尽快转成每周。我们拍的是设备在各区域的预留远期产能，期限可以有一年、两年、三年。各地的价差会清楚一些。条款标准化以后，相同合同还可以去二级市场流转。合同会因为稀缺升值，也可能因为大家预期能以更低价格买到而贬值。持续看这些交易是我能想到的办法。</p>
+<p><strong>Jack Farley</strong>　现在我们是在十二月初录节目，你刚做完拍卖。有怎样的结果？是现货，还是一年、两年、三年？租价往哪个方向动？</p>
+<p><strong>Carmen Li</strong>　这次是 4 月 1 日起租的一年合同，提前四五个月成交，预付 20%。两个池分别是美国交付的 B200 和 B300。B200 每卡小时成交 5 美元，B300 是 6.50 美元。服务标准规格在网上可查。超过 70 方注册，注册意味着已经过核验。如果是初创公司，要交财务报表。我们了解你的账上有多少钱，根据 20% 预付款要求，算出你实际上能承担多大规模。当天临时参加，我们不接受。</p>
+<blockquote>译注：自动字幕此处把服务级别协议写为 9.5%，她在随后举例时明确说 99.5%。该场合同的正式规格应以挂牌文件为准。</blockquote>
+<p><strong>Carmen Li</strong>　两个合同都很活跃，B300 的流动性看起来更好些。我们刚起步，这场拍卖只覆盖了市场的一个部分。如果今天我们是 CME，每天拍卖，就更能判断整体偏好。两个池都顺利出清，两个型号都有需求。让我核一下当天的报价区间。B200 是 3.51 到 6.44 美元，B300 是 5 到 6.84 美元。过程中区间变化挺大。</p>
+<p><strong>Jack Farley</strong>　这些价格不低，但比我在 Silicon Data 上看到的现货低。曲线这段仍然是现货升水，近端比远端贵。</p>
+<p><strong>Carmen Li</strong>　对。而且预付只有 20%，在现在的市场算偏低。预付款低，费率就会高一些。提高预付款，其他条件相同时，租赁费率可能更低。</p>
+<h4 id="chapter-3">合同交割、对手方风险与融资</h4>
+<p><strong>Jack Farley</strong>　我想了解算力市场。想来很大一部分是场外交易，甚至比场外更直接，是亚马逊高管与 Anthropic 团队见面签下来。再往外有你们参与探索的期货，还有你们和别人举办的拍卖。除去亚马逊与 Anthropic 这种安排，交易目前通常怎么做，未来怎么变？</p>
+<p><strong>Carmen Li</strong>　你说得很准。多数交易还是预留合同，其中大部分在 AWS、GCP 和 Azure 这种大型云厂商里成交。</p>
+<p><strong>Jack Farley</strong>　也就是亚马逊、谷歌、微软。</p>
+<p><strong>Carmen Li</strong>　对。现阶段想锁价格，工具很少，常常只能签更长的合同。如果 CME 有标准化的期货，哪怕只是按指数现金结算，也能对冲一部分远期波动。用户会更愿意缩短合同、减少长期预留数量、用更多短租或按需容量，因为价格风险可以另外管理。</p>
+<p>如果有实物交割的期货，交易所可挂牌列明实际规格，像我们的标准合同，CME 上也可交易类似规格的合约。Compute Exchange 可以做交割中心，买方通过期货交易所采购，在交割时点拿到资源。这个安排的好处是交易对手方风险由交易所的机制来管理。现在我们的拍卖只能限制其中一部分风险。假设我是新云厂商，你是初创用户，撮合完成后你破产了，我仍有损失。若我倒闭，你的预付款也可能拿不回来。</p>
+<p>在期货交易所，风险由保证金机制管理。价格不利于你时要补保证金。设想交付方倒闭，交易所会根据规则接管保证金账户，经交割中心采购替代容量或退款。今日大宗商品已有这类机制，实物期货是很好的采购工具。等它可以交易，我预计不少成交量从直接预留和双边议价转过来。</p>
+<p>我们还可以类比航空燃油。航空公司知道下个月多少航班、用多少油，会对冲很大部分的近期风险，我举的例子至少约 50%。三年后的航线安排未知，还要考虑疫情这类突发情况。他们不愿超额对冲，对冲本身有保险成本。所以一开始可能只保 10% 到 20%，到期滚动，临近时再提高对冲。使用 GPU 的初创公司天然是算力空头，想买期货保护采购价格。拥有 GPU 的新云厂商是天然多头，可以卖期货或买看跌期权。未来合同上也可能有看涨、看跌期权。</p>
+<p><strong>Jack Farley</strong>　实物交割挺有趣。铜要交割，你得准备卡车把铜拉走。算力的交割意味着什么？你帮买卖双方接上、确认有设备就行吗？</p>
+<p><strong>Carmen Li</strong>　和我们的拍卖很类似。在准入环节，卖家说在冰岛有 20 个 B200 节点，配这些 CPU 和内存，我们会核对设备唯一识别码、机器号、CPU 和库存。到了 4 月 1 日，要跑基准，确定是同一批识别码、性能达到约定级别，再走 API 交接。合同持续一年，还要监测 SLA，举例来说，服务可用性不得低于 99.5%。这是一整年的持续监测和交付管理。</p>
+<p><strong>Jack Farley</strong>　SLA 是服务级别协议？</p>
+<p><strong>Carmen Li</strong>　对。交付的是可用的服务。铜和油可以入库，算力这种交割没有储存环节，交易还有持续监测和服务交付等部分。</p>
+<p><strong>Jack Farley</strong>　这种报价让我们能看到期限价。这里有一年，超出了现货。</p>
+<p><strong>Carmen Li</strong>　是远期预留价，4 月 1 日开始的一年租期。它和现有 Silicon Data 报价口径不同。现在指数里的预留和按需价格，描述的是今天发生的交易。拍卖成交的远期预留合同有自己的曲线。</p>
+<p><strong>Jack Farley</strong>　有报道说 SpaceX 把小规模 Blackwell 集群的现货价从约 15 美元降到 12 或 10 美元。如果这种成交发生了，什么时候会进入你们的指数？</p>
+<p><strong>Carmen Li</strong>　得看数据许可。我们有 150 多家数据来源，除非对方愿意共同公开，否则不会公布。是数据提供者，只意味着我们有权使用，实际未必进指数。我们也不会通知数据方哪笔被纳入，免得有人有针对性地影响指数。假设 SpaceX 是提供者，合同如果授权全量，这笔报价就会进数据池，授权 80% 则未必在里面。即使进入数据池，如果离我们的市场报价太远，也不会纳入指数计算。其他提供者同样适用。</p>
+<p><strong>Jack Farley</strong>　那长期合约到底发生了什么？B300、B200 现货价在涨。拍卖的 5 至 6 美元，相比此前你们记录的长期价格或其他交易如何？</p>
+<p><strong>Carmen Li</strong>　长期价格有一点上涨。相对按需，未来十二到二十四个月的价格较低，市场预期会便宜。到三十六个月又向上走，仍低于按需，但高于二十四个月的期限价。它反映大家对 2028、2029 年，尤其是 2029 年的不确定。中期选举以后、监管会怎么走，都还需要猜。对这个市场来说，三年很长。</p>
+<p><strong>Jack Farley</strong>　Leopold Aschenbrenner 在 Situational Awareness 的 LP 信里说，Elon 开创了算力现货市场，或者至少是早期推动者。进入现货的比例在提高吗？有谁会觉得，与其卖给 Anthropic、被十五年合同锁住，不如每小时滚动交易？</p>
+<p><strong>Carmen Li</strong>　融资能力很关键，有时候决定并非完全出自商业偏好。按需价更高，大家都知道。可具备投资级信用或者拥有 Elon 那种资产负债表的人不多。为了融到钱，很多人只能签长约。风险在于融资结构设计不好。比如签长约把收入锁死，今年价格涨了，企业拿不到上涨收益。若同时债务成本是浮动的，利率涨时支付额增加，两头一挤，利润就薄了。两端都要管理。不能把收入锁定，却放任成本浮动。</p>
+<p>所以主要问题是，你能不能用按需模式融到钱，有没有优势？大型云厂商有，电信公司可能也有。你我如果明天创办一家新云公司，显然没有。我们最好去找长期客户。资本市场和风险对冲形成了这套约束。商业上按需能提供更大的弹性，同时你必须有足够高的利用率。市场营销、产品服务、按 token 计费，各家都在找办法。</p>
+<p>按 token 计费有一个理由。假如你的编排或模型服务能力很好，每张 GPU 比竞争对手多产出 token，最终的价差就更有利。一张卡每小时能产生多少可售 token，决定收入。每卡小时支付多少是成本。收入与成本之间是毛利。如果采购效率高、每卡小时成本低，同时还能让 GPU 多产出一些，毛利就高。</p>
+<p>也可以做专属部署。比如我是企业，我希望你帮我部署开放权重模型，希望要专属 GPU 实例与自己的环境。我按 GPU 时间付钱，再额外付一笔类似 SaaS 的部署和支持费。</p>
+<p><strong>Jack Farley</strong>　主要是推理。比如我是初创公司，要跑大量 token，希望控制成本，所以用来自美国或中国的开放权重模型，再向一家供应商租推理算力。</p>
+<p><strong>Carmen Li</strong>　对。你可以为某个模型的专属部署付额外费用。你还是按 GPU 时间交钱，这就需要自己把机器尽量用满。每百万 token 的计费，是另一种用法。</p>
+<h4 id="chapter-4">token指数、模型使用构成与存储</h4>
+<p><strong>Jack Farley</strong>　你们跟踪算力和芯片租赁的指数不少，token 价格呢？</p>
+<p><strong>Carmen Li</strong>　我们也有很多 token 数据，还有几条传播很广的 token 指数。其中一个叫 LM Token Expenditure Index，这名字是我起的，起得很差。</p>
+<p><strong>Jack Farley</strong>　指数名字可能差点，公司名 Silicon Data 很好，这才要紧。</p>
+<p><strong>Carmen Li</strong>　谢谢，公司名挺直接。我想做的是，单一模型每百万 token 花了多少，客户从账单就知道。更有意思的问题是，整个市场实际每百万 token 花多少。这里既有定价，也有使用行为。我们对 300 多种模型的价格按调用量加权，包含开放源码、开放权重和闭源模型。若各模型都涨价，指数会上升。大家从便宜模型转用更贵模型，也会抬高指数。反过来，全部降价或者更多人改用最便宜的模型，指数都会跌。</p>
+<p>年初以来综合指数曾大幅上涨，体现过企业追求扩大 token 用量的阶段。后来跌到现在每百万约 0.63 美元。有人因此担心 Anthropic 和 OpenAI 没有定价权。拆开来看，我们有开放和闭源两个分指数。开放模型去年这时候和今天都在每百万约 0.33 美元附近。闭源模型波动很大，先涨、回落，最近又有所上涨。我们估计闭源价格仍比一年前高不少，我口头给的是约 84%。</p>
+<p><strong>Jack Farley</strong>　Ramp 的 AI 指数里，我看到的是 OpenAI 和 Anthropic 的闭源 token 价格在跌。</p>
+<p><strong>Carmen Li</strong>　要看起点。和去年十二月比，举例来说，当时有效价格约每百万 1.14 美元，现在约 2.45 美元。今年六月十一日是 3.93 美元，和那时比确实降到 2.45 美元。看另一处图上的点，闭源价格原先约 1.20 至 1.23 美元，一度到约 4 美元，后来明显回落，最近慢慢走到了 2.48 美元。</p>
+<blockquote>译注：节目口头提到的同比估算、画面点位与基准日并未完全对应。这里保留原有口径，核心比较是相对去年仍偏高、相对年中高位已有回落。</blockquote>
+<p><strong>Jack Farley</strong>　这张图比 Ramp 的更偏多。十二月到六月是扩大 token 用量和价格齐升的阶段，后来回落，但九月至今又略有上涨。Ramp 和 Silicon Data 的方法有什么差异？</p>
+<p><strong>Carmen Li</strong>　我们的样本来自 token 生产方和 API 路由商。没有涵盖大型云平台价格、本地部署或聊天应用，因此有覆盖偏差。若它们的样本来自大型云厂商，数字可能与我们很不一样。我猜大型云上购买通常更贵，绝对价格可能更高。</p>
+<p>在我看来，价格能升说明有定价权。如果开放模型的能力继续落后，或者中国科技企业获得 GPU 的能力进一步受限，价差有可能继续拉大。但你看开放模型此前越来越好时，价格也在一点点升，曾经翻倍，随后趋稳再下跌。亚马逊的新模型如果是按开放规则计入的，也可能带来变化。</p>
+<p>我们的指标有约 14 天的滞后。新模型今天发布，明天就算用量很高，放到 14 天平均也很难立即拉动指标。要再观察。如果两种模型的能力接近，很多用户可能转用开放模型。更多需求又可能推高开放模型的价格，两种效应会部分抵消。</p>
+<p><strong>Jack Farley</strong>　开放模型价格图上，近几周确实跌得很快。我猜其中一部分是否由于 Anthropic 停止蒸馏，使中国开放权重模型更难追上前沿。我强调，这只是我猜的。我们刚看过闭源和开放的分项。总体指数从 2026 年五月以来明显下跌，也有看空的人把这拿来说明定价权瓦解。你为什么不这样解释？</p>
+<p><strong>Carmen Li</strong>　用户在迁移。按图看，有些开放模型的价格还高于去年同期。向下的力量，一部分是价格从峰值回落，一大部分则是工作负载从闭源转向开放权重。闭源价格仍在每百万约 2.45 美元，对比开放模型约 0.30 美元，差七八倍。我认为这个差距仍然相当大。GPU 租赁上，大型云相对新云的定价约是两三倍。到了 token，价差是七八倍，说明不少人仍肯给闭源模型付很高的溢价。</p>
+<p><strong>Jack Farley</strong>　所以综合指数下跌，很大程度反映开放权重模型在全部用量里的占比上升。闭源模型单独的定价权要看分项。</p>
+<p><strong>Carmen Li</strong>　对。用量也可能同时增加。比如原来用五个单位，现在用五千，其中开放模型的占比更大，但闭源模型的绝对用量也可能比之前增加很多。</p>
+<p><strong>Jack Farley</strong>　明白了。能不能看一下内存指数？</p>
+<p><strong>Carmen Li</strong>　当然。存储这块值得另外细聊。</p>
+<p><strong>Jack Farley</strong>　就是内存。</p>
+<p><strong>Carmen Li</strong>　对。我们原先跟踪 GDDR6，最近发了 DDR5 指数。两者涵盖不同市场。GDDR6 更接近 HBM 的市场表现，我把它作为 HBM 的一个代理，因为我们还很难直接观察 HBM 定价。DDR5 更接近消费级，两者可能在不同晶圆厂生产，供需曲线和投机程度有差别。DDR5 距 HBM 的价格形成稍远，也能作为这一链条另一部分的指标。</p>
+<p><strong>Jack Farley</strong>　DRAM 是动态随机存取存储器，HBM 是高带宽存储器，消费级 NAND 又是另一种。DDR5 今年涨很多，内存这样涨挺少见。十月到十二月略有一点回落。我们十一月在奥斯汀参加 Tomorrow X 大会时，我碰到非常看空的投资者，其中不少来自韩国、台湾地区和新加坡，也有来自中国大陆的人。我个人感觉，他们那么悲观的一大原因在于内存价格开始下行。图上这一点跌幅看起来小得几乎不值一提，却至少在内存板块引发了很大的情绪波动。</p>
+<p><strong>Carmen Li</strong>　市场现在也把 GPU 租价当指标。内存更容易受情绪左右，波动比较大。DDR 价格下来了，至少没再涨，单是这一点就有人很慌。对商品价格而言，回落是正常现象。GDDR6 看过去六个月一直慢慢涨，最近也从高点略有回落。内存是这项投资很重要的供应链因素。CPU 也是如此。</p>
+<p><strong>Jack Farley</strong>　对。</p>
+<p><strong>Carmen Li</strong>　时间不够了，我们可以专门再做一期讲各类零部件。要让 GPU 跑起来，得有很多东西同时可用、连接到位。我们有各种数据和指标来观测这些环节。</p>
+<p><strong>Jack Farley</strong>　Carmen，今天先到这。很高兴一起走了一遍算力和 token 的价格体系。大家可以在 X 上找到你。能不能说说去哪里找 Silicon Data、去哪里找另一家公司 Compute Exchange，以及两者有何区别？</p>
+<p><strong>Carmen Li</strong>　Silicon Data 在 silicondata.com，Compute Exchange 在 compute.exchange，很好记。你要买卖 GPU、token、土地、电力、机房外壳等实际资源，可以用 Compute Exchange。它像算力的纳斯达克，你可以在那里买卖。Silicon Data 像算力领域的彭博，提供数据、信息和指数。客户有半导体企业、金融机构，也有交易半导体多空头寸的个人、以及其他和算力相关的参与者。也欢迎在 X 找我。我加入 X 比 Elon 还早，却没多少关注者，看来我不够酷。</p>
+<p><strong>Jack Farley</strong>　我们来改变一下这件事。</p>
+<p><strong>Carmen Li</strong>　那就靠你们了。</p>
+<p><strong>Jack Farley</strong>　谢谢 Carmen，也谢谢大家收看。下次见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
