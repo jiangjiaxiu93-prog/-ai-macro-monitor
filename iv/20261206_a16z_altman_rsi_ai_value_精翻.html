@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>a16z｜Sam Altman谈模型进步、算力需求与企业采用（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=8faddca27f4a"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=8faddca27f4a" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-07<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>a16z｜Sam Altman谈模型进步、算力需求与企业采用（精翻）</h2>
+<div class="metaline">a16z · Sam Altman、Ben Horowitz、Erik Torenberg · 2026-12-06 · <a href="https://www.youtube.com/watch?v=oXqDllZfe5g" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：生产率；前沿实验室；AI监管；算力采购；AI资本开支；OpenAI；机器人</p>
+<h3>要点</h3>
+<ul><li>Altman 以密码基础设施迁移解释机器研究与社会适应之间的速度差，讨论递归自我改进的限速方式、能力度量和协调。</li><li>他认为企业普及与前沿研究都可能推升算力使用，同时强调科研需求、架构替代与回报预测都存在不确定性。</li><li>对机器人而言，他期待普通用户在开放环境里提出新任务、验证实际结果。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">从加密迁移谈起</a></li><li><a href="#chapter-2">能力差、人类控制和协调</a></li><li><a href="#chapter-3">数学突破、科研验证与人的工作</a></li><li><a href="#chapter-4">可预测的时间变短，代理能用的算力变多</a></li><li><a href="#chapter-5">估值、企业形态与机器人的普及节点</a></li><li><a href="#chapter-6">如何面对不确定性和公众疑虑</a></li></ul></details>
+<h4 id="chapter-1">从加密迁移谈起</h4>
+<p><strong>开场摘句</strong></p>
+<p><strong>Sam Altman</strong>　我们到了奇点前夜。</p>
+<p><strong>节目开场</strong>　各位，节目开始。Sam Altman 是当今科技界最有影响力的声音之一。</p>
+<p><strong>Sam Altman（旧片段）</strong>　大约一年前的 11 月 30 日，我们把 ChatGPT 作为一次低调的研究预览发布，结果还挺好。</p>
+<p><strong>Sam Altman</strong>　我们对这些模型能做什么、不能做什么的直觉，有不少其实是错的。</p>
+<p><strong>主持人</strong>　怎样安排次序，让头部实验室先交出更可靠的新协议，再去研究现有加密的脆弱性？</p>
+<p><strong>Sam Altman</strong>　这个决定应当由政府来作，政府也决定承担这件事。</p>
+<p><strong>嘉宾</strong>　在 2000 年，你似乎可以相当准确地预测 2020 年。现在我对 2029 年都很难有把握。</p>
+<p><strong>嘉宾</strong>　到那时我们又能拿到数据中心产能了。</p>
+<p><strong>Sam Altman</strong>　我们用模型做事时，目标的尺度还不够有想象力。要等这些事情做起来，才知道结果会有多强的幂律分布。</p>
+<p><strong>主持人</strong>　每种新技术都有好处和坏处。要怎样安排采用过程，才不会造成灾难？</p>
+<p><strong>Sam Altman</strong>　人应该始终掌握未来。我们不希望控制权在有意或无意间交给 AI。这条原则会产生一些实际要求。</p>
+<p><strong>主持人</strong>　Sam，欢迎回来。</p>
+<p><strong>Sam Altman</strong>　谢谢。</p>
+<p><strong>主持人</strong>　OpenAI 刚和另外七家公司一起呼吁加快迁移到后量子密码。为什么是现在？你想让大家从声明里理解什么？</p>
+<p><strong>Ben Horowitz</strong>　除了恐慌得跳窗，我原本是想那么做的。</p>
+<p><strong>Sam Altman</strong>　先别跳窗。最近模型的数学能力进步得很快，我预计还会下去。世界上会有很多模型擅长数学，能在现有密码系统里找到严重弱点。我没听说一个即将发生的紧急危机，没到人人都需要恐慌的地步。可迁移很难，从现在开始、带着紧迫感去做，是好事。拥有先进数学模型的人也该和政府合作，用模型开发能在更长时期保持可靠的新加密方法。</p>
+<p><strong>Ben Horowitz</strong>　那怎样让大实验室一起做？我们在谈奇点，进入不熟悉的世界。怎么有序进入？怎样让实验室先准备好更可靠的协议和算法？</p>
+<p><strong>Sam Altman</strong>　加密稍微特殊，因为政府在这件事上有切身利益。</p>
+<p><strong>Ben Horowitz</strong>　政府掌握很多工作。</p>
+<p><strong>Sam Altman</strong>　先说加密，再谈更一般的问题。政府会对工作在哪里做、怎么做有明确意见。开发新算法时，了解攻击面的存在是提高抗性的必要部分。这些发现也可能对旧算法有影响。所以政府和企业之间需要比过去更紧密的合作。工作的顺序、怎样迁移、怎样验证算法、谁在什么时间获得信息，都属于政府有理由决定的事。密码是一个重大的国家安全问题，政府会主导计划和参与规则。</p>
+<p>这也指向更大的问题，奇点到底怎么度过？不仅仅是怎么避免灾难。即使一切顺利，当 AI 以这种速度做发现，我们的日常生活和体验会是什么样？当前模型已经能作出真正的新发现。下一代的标志之一，可能是给模型投入大量算力、配上某种数据反馈，就可以发明或发现以前办不到的东西。小到很棒的游戏，中间有新的芯片和计算内核，再大到太空电梯、纳米机器人之类原来像科幻的事情。先后次序很难猜，方向似乎已经清楚了。</p>
+<h4 id="chapter-2">能力差、人类控制和协调</h4>
+<p><strong>Ben Horowitz</strong>　新的是速度。依赖人类智力时，大家至少能预期一个节奏。技术有好处，也有风险。假如一千年的发明压缩到一年，应该怎么采用才能避免灾难？</p>
+<p><strong>Sam Altman</strong>　在回答前，你说到了最近很触动我的东西。在我的体验里，生活在这个阶段最奇怪的是时间变了。到目前为止，这种感觉比任何单项生活变化都强。</p>
+<p><strong>Ben Horowitz</strong>　对，很怪。历史给人的参照变少了。以前发生的事已经很难说明现在会怎么走，因为速度完全变了。</p>
+<p><strong>Sam Altman</strong>　我们开始公开模型的困惑度，让大家感受能力在多快地提升。这有帮助。但模型比人聪明很多以后，很难凭直觉说它们到底能做什么、会有多快。究竟是把一千年压进一年、把一百年压进一年，还是别的量级？</p>
+<p>我们开始谈相对于人类的模型能力上限，是为了让社会仍能理解正在发生的事，并对未来作出较好的预测。我们难以彻底理解的能力，也可能难以掌控。这不必是一道永久的固定上限。人也会变得更聪明。机器可以解释得更好，人本身很擅长理解，也可能出现生物学发现、神经接口等进展。但是人和机器之间的差值很重要。当太空探测器起飞、各种匪夷所思的事发生时，人依然要掌握未来。为了避免有意或无意交权给 AI，随着能力提升，社会可能需要共同的界限。</p>
+<p><strong>Erik Torenberg</strong>　开源能限制权力集中吗？你怎么看它的作用？</p>
+<p><strong>Sam Altman</strong>　两条原则最重要。一是人牢牢握住对未来的控制。二是权力不要过度集中到一个模型、一家公司或一个人手里。两条原则都关系到力量失衡，一个是人和 AI 的力量，另一个是人与单一机构的力量。我们希望多元主义持续，希望社会维持一种大体可理解的力量平衡，以及从这种平衡带来的好处。需要有多家前沿公司，开源是其中一环。还有谁能拿到算力和模型，以及大家如何达成共识，让决策不被一个 AI 或一家公司垄断，这可能更重要。</p>
+<p><strong>Erik Torenberg</strong>　昨天有人提议，让实验室先面向公众发布模型，再拿它做递归自我改进训练。你怎么看？政策上最希望出现什么，才能实现你刚才说的目标？</p>
+<p><strong>Sam Altman</strong>　我对这种方法还没有把握，但目标我同意。公开困惑度数字，是想让大家留意正在发生的事。更能让人体会到的，可能是科学发现逐周、逐月地出现。递归自我改进有风险，让大家使用模型、做测试、看看它能做什么，会有帮助。可我骨子里是个想加快技术进展的人，说要限速、划一道界限，对我很难。我更在意人能继续过得好，能掌握未来。假如现在就让模型全面递归自我改进，我对人们能安然度过的把握没有那么高。需要对它能多快、能走多远制定共同限制。这个比单纯要求在自动科研前让公众试用更重要。我也愿意听更好的想法。</p>
+<p><strong>Ben Horowitz</strong>　我们也是天然希望技术走快的人。最近我想了很多，时间这个问题变了。从用火开始，每项技术都有收益也有危险。过去我们有时间应对风险、尽可能用好技术，现在时间不在我们这边。</p>
+<p><strong>Sam Altman</strong>　你愿意看它走得慢一些吗？或者至少比接下来那种速度慢一些？</p>
+<p><strong>Ben Horowitz</strong>　我确实有点担心速度。加密像个早期信号。只要留有时间，我们可以做更好的算法、准备应对量子计算。现在有一些加密方法，安全性建立在人的能力极限上。我们还没找到破解办法，也没有从数学上证明在所有相关条件下都可靠。数学上更强、能给出安全性证明的方案当然会更好。可如果旧系统先被打坏，新系统还来不及装上，就会很糟。我怀疑这类情况还有很多。</p>
+<p><strong>Sam Altman</strong>　机器在机器的时间尺度上工作，人仍得按人的时间尺度行动。这个错位会带来许多难题。过去二十年里，遇到特别难的战略管理问题，我只找你讨教过寥寥几次。今天再问一次。如果你是我，要怎样决策？看到什么之后才会说，可以推进递归自我改进了？</p>
+<p><strong>Ben Horowitz</strong>　这是个好问题。我和 Demis 聊过，他说他们差不多发明了那个想法，后来往后退了。沿当前路径就能得到许多好东西，何必马上走那条路？这让我吃惊，因为某种意义上，他一直是推动整个领域加速的人。他的想法你也说过，先解决智能，再用智能解决其他问题。这个思路很好。已经获得的智能还有一大批问题没用它解决，就急着把能力推得远得多，我也越来越担心。麻烦在于你们不能自行停下来就解决问题，还需要你们、Anthropic，以及全球各家实验室一起做。怎么做到，这是难点。</p>
+<p><strong>Sam Altman</strong>　几周前我们开始分享困惑度和其他指标，解释为什么有意义。本周早些时候，我们提出，结合安全和人机能力差来设定困惑度界限，是值得考虑的。我们也在拟定一个更具体的建议。以前有人提过许多方案，这只是其中的一种。和人类能力相当的系统也有可能造成别的严重事故，人要用其他方式承担责任。就这件大事达成某种共识，我是有些乐观的。你说的感受，很多人也有。</p>
+<blockquote>译注：此处自动字幕录作“我们没有与其他实验室讨论”，语气和时态存在听写疑点。</blockquote>
+<p><strong>Ben Horowitz</strong>　应该有帮助。讨论困难，还有一个原因是很多恐慌预测和现实不沾边。普通人最担心的是意识、AI 形成自己的意志。可一个人拿着超智能系统做极其愚蠢的事，系统无需拥有自己的意志也能造成损失。</p>
+<p><strong>Sam Altman</strong>　对。公共讨论过于科幻，对那些乏味但切实的事情关注不够。</p>
+<p><strong>Ben Horowitz</strong>　恰恰是这些现实问题会造成损失，现在已经很严重。</p>
+<p><strong>Sam Altman</strong>　要是至少先解决一件事，大家会安心很多。我也会。</p>
+<p><strong>Ben Horowitz</strong>　看路线图，事情还有个先后顺序。以密码为例，它一方面是特例，另一方面说明，要是大家能先同意做出更可靠的方案，再研究攻击问题，情形会好得多。其他领域也有类似的问题。</p>
+<p><strong>Sam Altman</strong>　要造出真正可靠的东西，也要知道哪些地方会出问题、该避开什么，两件事有一些重合。</p>
+<p><strong>Ben Horowitz</strong>　对。为了验证可靠性，总要尝试验证系统会不会失效。</p>
+<p><strong>Sam Altman</strong>　只是重合不完全。假定我们已经决定不依赖一整类旧思路，又只研究全新的路，就没有必要挨个验证那些已经排除的东西。</p>
+<p><strong>Ben Horowitz</strong>　是。比如问超智能模型，能否设计一种可以证明常规计算机或量子计算机都无法破解的协议。也许做不到，有结果的话，最好先看到这个方向的成果。</p>
+<p><strong>Sam Altman</strong>　用最新内部模型，我们已经感到过去对能力边界的直觉有点错。一年前我可能会说，不会有电脑能证明某种东西在任何计算方式下都不可破解。现在对这一类问题，我都不敢下结论。</p>
+<p><strong>Ben Horowitz</strong>　以前谁能想到这些？单按普通人的能力来看，加密已经相当强了。</p>
+<h4 id="chapter-3">数学突破、科研验证与人的工作</h4>
+<p><strong>Sam Altman</strong>　数学可能是今年进展最大的例子。现在有人回头说，模型当然会这样。可真能找到一位 AI 或数学专家，在年初就预见到年底有这样的结果吗？</p>
+<p><strong>Ben Horowitz</strong>　很难。我和数学教授聊过，他们也没想到。</p>
+<p><strong>Sam Altman</strong>　当时有人判断模型做不出突破，缺少创造力。</p>
+<p><strong>Ben Horowitz</strong>　这是另一种智能。没人会去写 25 万页的证明。</p>
+<p><strong>Sam Altman</strong>　对。还有很多类似的事情。我们看过机器几小时就写出上千万行 Lean 形式验证代码。你会意识到这真是不同的东西。</p>
+<p><strong>Ben Horowitz</strong>　最让我意外的是，人做数学必须追求优雅，对机器却无所谓。我们这里有几位数学教授，对应用这部分很兴奋。有些东西已经得到证明，接着可以问能用它做什么，这个空间突然比以前大得多。从某种意义上说，几十年来，理论数学中对这一类应用意义重大的突破并不多。整个领域重新打开了，这是非常积极的。可能危及我们整个线上社会的那一部分，就没这么有趣了。</p>
+<p><strong>Erik Torenberg</strong>　假如今年是数学突破之年，明年生物学、医学和科学可能会是什么样？</p>
+<p><strong>Sam Altman</strong>　我预计进步会很大。必须到物理世界做实验和收集数据以后，速度会慢多少，我没有很强的直觉。我听过专家的预测，在数据有限时 AI 能超出人多少，各行各业的说法差异很大。有一个迹象挺有希望。AI 给创业公司带来的变化本来就惊人，尤其是那些追求艰难科研进步的企业。以前它们可能根本不会尝试，现在却能动手，而且对把类似方法用到大部分科学领域颇为乐观。</p>
+<p><strong>Ben Horowitz</strong>　那会很了不起。谁知道可能做到什么，也许还能时间旅行。</p>
+<p><strong>Sam Altman</strong>　OpenAI 最近有人说，我们也许最终会发现，大多数没有被物理法则排除的事都能做，而且物理法则允许的空间或许比我们想象的大得多。</p>
+<p><strong>Ben Horowitz</strong>　实在令人兴奋。我最近读了不少工业革命史，那大概是理解人会经历什么的好类比。当时也有和现在几乎一样的政治问题。工业革命之前的生活比我们往往想象的苦。大家知道平均寿命大概三十五岁，可那意味着不论你多富多成功，家里可能有一半人死得很早。我读到 J. P. Morgan 的第一任妻子，病得很重，得到的处方是喝黑啤，然后她去世了。那样的生活真难。如果大家都平安度过这一段，未来的人也许回望我们时会说，你们居然会死于癌症，简直难以相信。</p>
+<p><strong>Sam Altman</strong>　我也建议读读文艺复兴。在进展顺利的情形下，我觉得这次的体验可能更像文艺复兴。</p>
+<p><strong>Ben Horowitz</strong>　展开说说。文艺复兴更多是社会的重组吗？</p>
+<p><strong>Sam Altman</strong>　那时有许多科学进步和新知识，社会也重新组织起来。人们用新办法联结旧思想和新思想，在许多领域同时迸发出创造力。人对自己能做什么的认识变了，最终了解的世界也变了。经历工业革命的人则可能觉得它新奇、怪异又吓人，同时为物质丰裕和生活改善高兴。可每天在工厂轮班、重复机械的动作，也可能让人觉得生活更缺少人情味。</p>
+<p><strong>Ben Horowitz</strong>　这次也会经历某种换轨。我同意，工业革命让人高度专业化。AI 让几乎每个人都有可能去试很多事情，像文艺复兴式的通才，很了不起。像我这个年纪，要重新调整，也许就有点像从农场出来到福特上班。农场活也并不轻松，一周七天，一天十二小时。</p>
+<p><strong>Sam Altman</strong>　正要说这个。干农活很难，进工厂也难，现代生活也谈不上容易。生活本来就未必容易。要是生活一直毫不费力，多数人也未必快乐。我觉得人想要的是生活更好、选择更多，能以更高的水平作贡献。重新培训从来不简单。</p>
+<p>AI 和其他技术有一点区别。我特别喜欢看人第一次使用 AI，几乎任何人都用得起来。一个没用过 AI 的孩子，或者一个从来没用过的八十五岁老人，坐在 ChatGPT 前打开语音模式，很快就能做出让你吃惊的事情。很多人能很快上手。我相信学习、获得价值和创造价值的难度，会低于许多前一代技术。</p>
+<p><strong>Ben Horowitz</strong>　已经能看到。现在能用代码做出东西的人多得惊人。我认识的一些人，以前根本没有机会做应用，现在真能做，也非常兴奋。</p>
+<p><strong>Sam Altman</strong>　我的大致图景是，AI 会带来巨大的降价效应，社会会富裕许多。</p>
+<p><strong>Ben Horowitz</strong>　富裕许多。</p>
+<p><strong>Sam Altman</strong>　是。GDP 甚至可能下降，用它衡量可能很差，可实际生活质量会提高很多。不用两三百年，二三十年后的人回头看，都可能无法理解我们过得有多苦。像我们听说有人生病喝黑啤那样，他们会说，真不敢相信你们是这样生活的。我希望真会发生。</p>
+<p><strong>Erik Torenberg</strong>　你的孩子将来最难理解 2026 年什么被当成正常？</p>
+<p><strong>Sam Altman</strong>　小到感冒和流感。就因为去了一个聚会，会难受五天，还对身体有损害。人会觉得不可思议，我想这类事情会消失。还有，人一生花很多时间做没成就感的事，只因为不得不做。那种辛苦没有什么积极意义，只是无谓的劳作。比如每天单程通勤一个半小时，后人会觉得很疯狂。</p>
+<p>我相信人想创造、想作贡献。但谈工作的价值，也很容易忘了大多数人其实不喜欢自己的工作。</p>
+<p><strong>Ben Horowitz</strong>　可能是大多数。也得把另一边加回来，即使不喜欢现在的工作，许多人仍然更愿意有一份工作。</p>
+<p><strong>Sam Altman</strong>　我同意。而且每个人都有可能找到自己真正喜欢的工作。要是大家能够喜欢自己做的事情，觉得能力在发展，也在给社会作贡献，情况会更好。</p>
+<p><strong>Ben Horowitz</strong>　那会很棒。只要能匹配到自己擅长、能够作贡献的地方，就会有巨大的好处。</p>
+<p><strong>Erik Torenberg</strong>　如果 AI 能做的事越来越多，在白领任务上也胜过人，你觉得人会专精于哪些事，会在哪里找到独特性和意义？</p>
+<p><strong>Sam Altman</strong>　我不想划定将来大家应该做什么。我觉得人的创造力和活力会让我们大吃一惊。能确定的一点是，人确实看重其他人。很多情况下，人希望由某个具体的人为自己做事，或者看重那个过程中人的品味、判断和独特性。比如我觉得世界不会忽然都想看 AI 网红，也不觉得 YouTube 创作者会输给一份模仿自己的 AI 版本。</p>
+<p><strong>圆桌插话</strong>　机器人来表演。</p>
+<p><strong>Sam Altman</strong>　我一点兴趣也没有。但假如最后留给人的工作只剩照料、陪伴、表演这类必须由人提供的事情，我也会觉得遗憾。我希望人仍能在一些领域直接创造有用的东西。它还没有答案。</p>
+<p><strong>Ben Horowitz</strong>　这太难想象了。假设我是 1880 年一个农夫，一辈子离家最远都不到二十英里，我怎么想象自己当夜总会老板？那完全是另一个世界。</p>
+<h4 id="chapter-4">可预测的时间变短，代理能用的算力变多</h4>
+<p><strong>Sam Altman</strong>　除了时间压缩，另一个让我觉得怪异、而且联系紧密的现象，是我们能够看清的未来期限大幅缩短。</p>
+<p><strong>主持人</strong>　一下看不到三年以后。</p>
+<p><strong>圆桌插话</strong>　现在当未来学家真惨。</p>
+<p><strong>Sam Altman</strong>　在 2000 年，感觉能挺准确地预测 2020 年。到 2020 年，还能相当准确地预测 2025 年。现在我对 2029 年都很难给出很有把握的预测。</p>
+<p><strong>圆桌插话</strong>　那时我们又能拿到数据中心容量了。</p>
+<p><strong>Sam Altman</strong>　我觉得供给会好转。世界已经建了很多数据中心，压力会缓解。</p>
+<p><strong>圆桌回应</strong>　希望如此。中期选举过后，容量会在这里建，或者在别处想办法，总会有个安排。</p>
+<p><strong>Sam Altman</strong>　我也这么想。我这辈子在很多事上判断错过，但这件事我还是这样看。</p>
+<p><strong>主持人</strong>　有没有一个时刻，让你一下子对递归自我改进、或这一阶段切换有特别强的感受，所以更认同限速？还是一点点变化的？</p>
+<p><strong>Sam Altman</strong>　公司成立将近十一年了，那时就在谈这件事，已经想了很久。可从理论里的事情变为就在眼前、切身能够感到，还是非常奇怪。</p>
+<p><strong>圆桌回应</strong>　是。它已经到来了。很令人惊叹。</p>
+<p><strong>主持人</strong>　谈谈代理集群，它是很多数学突破的关键之一。你觉得已经弄明白的部分里，什么最有意思？接下来会怎样？会看到可预测的规模定律吗？</p>
+<p><strong>Sam Altman</strong>　让大团队的代理处理同一个问题，并以相当去中心化的方式协作，是规模定律一个新而且重要的方向。或许也带来一些有利于对齐的特性。最基本的变化是，我们可以在有价值的问题上投入远多于以往的算力，而且能有效使用。我想做一张图，从 2020 年算起，每一年，在一个问题上能有效用掉的算力最多值多少钱？这个数增长快得惊人。我们既能解更难的问题，也能把大量计算集中到一个问题上。</p>
+<p>在数学上看到这个过程很震撼。假设有一万个代理协调协作，它们可以做出很难想象由一万人无领导地一起完成的工作。没有自负，也没有作者的面子包袱。某个想法成功率低，可以毫无感情地放弃，改走更有希望的方向。目标就是解决问题。</p>
+<p><strong>Erik Torenberg</strong>　用量上似乎存在很强的幂律。极少数重度用户得到大量价值、也花很多钱。即使 ChatGPT 已经有那么多用户，技术还没有扩散到整个企业部门和经济。我印象里 Stripe 花在这上面的是约 1%，平均企业约 0.1%，而实验室花在 token 上的比重或增速已经到两位数。你觉得重度用户今后仍会拉动很大一块商业模式，还是会向大众铺开？</p>
+<p><strong>Sam Altman</strong>　我预计所有人的用量都会大幅上升。用得少的公司会用更多。用它做前沿科学发现的公司，用量会涨得非常快。我们还没有足够放开想象，去思考可以让这些模型做多大规模的事情。在看到这种想法落地以前，很难判断分布会有多强的幂律。但我最期待的是在一年内推进过去一百年甚至一千年量级的科研，那需要非常多算力。从这个意义上说，分布可能继续有幂律特征。</p>
+<h4 id="chapter-5">估值、企业形态与机器人的普及节点</h4>
+<p><strong>主持人</strong>　回到预测的差异。华尔街在按一种情形定价。</p>
+<p><strong>圆桌插话</strong>　泡沫会垮。</p>
+<p><strong>主持人</strong>　对，比如觉得解码和投入的边际收益在递减，一切快结束了。旧金山的讨论却是递归自我改进已经在眼前。有人认为实验室会商品化、谁也不能永远对训练投入融资，最后会达到均衡。又有人觉得实验室会是最后剩下的公司，其他都消失。两端的方差大得惊人。</p>
+<p><strong>Sam Altman</strong>　每个说法里都有一些我能指出的道理。我觉得旧金山的人说得对，我们在奇点前夜。它的一层含义是，很难继续按旧方法给东西定价。现有芯片可能更值钱，也可能因为超智能能够发明更好的计算载体而贬值。有些人既非常肯定超级智能明年会到，又能准确告诉我经济会发生什么，我很难理解这种确定性。</p>
+<p>有些初创公司用了很多 AI，三位创始人配极大量的代理。研究这些公司，可能帮助我们理解未来经济会是什么模样。即便在一年前，最积极使用 AI 的初创公司都没有到这一步，现在已有一些到了。它们对未来的公司形态能提供有意思的线索。刚才的诸多说法，多多少少都有一些道理。</p>
+<p><strong>Ben Horowitz</strong>　还有短期和稍长一点的时间。至于长期，还能不能看得见，我也不知道。工业革命期间，有过很严重的恐慌和衰退。债务供应中断，铁路公司就接连破产，可整个长期方向并没有随之改变。</p>
+<p><strong>Erik Torenberg</strong>　说到短期和长期，想问一个投资问题。以前我总说希望持股尽可能久，我喜欢不流动性溢价，觉得对我有利。可如果我现在还在做投资，资本被锁十年会很不舒服，因为十年已经根本难预测。你怎么看？</p>
+<p><strong>Ben Horowitz</strong>　我觉得说得很准。今天令人兴奋、客户和现金都很多的业务，也可能很快消失。到目前为止，企业家有时能辨认自己处在这种情况，并通过并购，把业务放进能够跨过变化的组织。并购活跃得多。即使像 SaaS 这样被说马上要消失的行业，有些业务的缓冲期也比大家以为的长。整体而言，过去两年的投资回报和退出似乎更好。能不能持续谁也不知道，市场确实变了。过去的说法是，手上有好业务千万别卖。你已经赢了，一个赢家不会这么快过时。现在我们看过许多机器人模型，Astro 突然在机器人上比那些模型都强。</p>
+<p><strong>Sam Altman</strong>　这对我们也是很大的意外。</p>
+<p><strong>Ben Horowitz</strong>　当时就愣住了。我们没投很多这类方向，投过的 World Labs 后来卖给了 AMD。这仍然很让人震惊。</p>
+<p><strong>Erik Torenberg</strong>　那接着聊机器人。你想过机器人版 ChatGPT 时刻会是什么样吗？我们已经接近了吗？</p>
+<p><strong>Sam Altman</strong>　Astro 在机器人上的表现让人意外，下一个模型也会带来意外。大家早就看过令人吃惊的机器人视频，比如波士顿动力的那些。ChatGPT 的时刻之所以成立，是人能亲自和它互动，能相信做的是真的。机器人版的那个时刻，可能要等到你给机器人一个任务，亲眼看它做出来。不一定非得线下，也许可以通过直播完成。得让人感到惊喜、可互动、真实。看到机器人跳舞，大家已经有些习惯了。</p>
+<h4 id="chapter-6">如何面对不确定性和公众疑虑</h4>
+<p><strong>Erik Torenberg</strong>　还有心理层面。未来难预测，有人会传播恐慌，可能还会越来越多。我们都跟同一位教练 Joe Hudson 合作过。Ben 也写过《创业维艰》。你自己或者公司要怎么面对不确定性、尽量保持冷静？</p>
+<p><strong>Sam Altman</strong>　我们尝试保持务实、尽量走在中间。走到任何极端，都容易让自己崩溃或者造成损害。反复大幅摇摆也很难承受。一个和我很亲近的人曾说，事情进行得还不错，他见过很多 AI 公司里工作的人。要成功，你需要避免一件事，就是别把自己逼疯。因为他看到的很多人仿佛最后都逼疯了自己。当时我笑了。现在见过更多公司和行业中的事，我觉得它比听上去重要，做到并不容易，压力大得惊人。</p>
+<p><strong>主持人</strong>　怎样让人保持冷静？</p>
+<p><strong>Sam Altman</strong>　说清我们在做什么、为什么做，能力发展到不同阶段会怎样调整。光说事情会极其可怕，所以只能采取某种极端的行动，这种说法无助于大家。前一种方式，我觉得哪怕只是沟通本身也有帮助。</p>
+<p><strong>Erik Torenberg</strong>　从更宏观的角度看是公众对 AI 的感受。我们私下也谈过，美国和中国及其他国家相比，对 AI 的看法特别消极。你怎么看成因？有什么可以做的？</p>
+<p><strong>Sam Altman</strong>　我看过一张图，没有核验过。一个轴是国家富裕程度，另一个轴是偏个人主义还是偏集体主义。把各国排在一起，越富、越偏个人主义的国家越不喜欢 AI。我觉得这个猜法挺有意思，也有些可信。</p>
+<p><strong>主持人</strong>　相关性很高吗？我有时觉得美国是个特殊点。</p>
+<p><strong>Sam Altman</strong>　并不完美。我再说一遍，有可能只是有人主观把各国放到那个位置。美国人感觉自己在 AI 面前已经有很多可能失去的东西，而一些较穷国家的人更容易看到会得到什么。</p>
+<p><strong>圆桌回应</strong>　已有的自由和财富都不多，AI 听起来可能是好事。</p>
+<p><strong>Sam Altman</strong>　比如一个人完全付不起医疗费用，突然有一项工具可以用，他会觉得很好，我愿意试试。</p>
+<p><strong>Ben Horowitz</strong>　很多地方就是这样。我们和墨西哥合作过，那里的医疗开支大约是 GDP 的 2.5%，GDP 大约是美国的四分之一。这样算，支出相当于美国的四十分之一左右。它有全民医疗，但按美国人的体验，很多服务还是难以获得。现在他们在做 AI 医生，对这种处境来说可能太有意义了。</p>
+<p><strong>Sam Altman</strong>　是，简直像奇迹。美国还有另一层。AI 行业听起来像在说，我们会让你得到非常多的物质财富，条件是交出自由、行动能力和定义未来的机会。美国人整体已经相当富裕，同时珍惜自由和自己决定未来的能力。如果有人暗示，你可以变成一只过得很幸福的宠物，我听起来很糟，多数美国人也会这么觉得。</p>
+<p><strong>Ben Horowitz</strong>　这种表达很糟，方向本身也很糟。</p>
+<p><strong>Sam Altman</strong>　是。需要让大家看到的世界，是你能用所需的 AI 去创造价值、作贡献，社会还是正和的，人靠自己的工作仍能把事情推向新的方向。我希望、也愿意相信，这能让大家有更好的感受。</p>
+<p><strong>主持人</strong>　我觉得这个地方正好收尾。</p>
+<p><strong>Sam Altman</strong>　谢谢。谢谢你们。</p>
+<p><strong>圆桌回应</strong>　谢谢。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
