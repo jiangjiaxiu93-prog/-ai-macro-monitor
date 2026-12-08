@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Michael Lebowitz｜标普 200 日均线、英伟达仓位与联储流动性（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=1925fe8c08f0"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=1925fe8c08f0" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl on" href="../market_podcasts.html" aria-current="page" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-08<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../market_podcasts.html">← 返回美股和科技相关</a>
+<div class="card"><article>
+<h2>Michael Lebowitz｜标普 200 日均线、英伟达仓位与联储流动性（精翻）</h2>
+<div class="metaline">Thoughtful Money · 2026-12-05 · <a href="https://www.youtube.com/watch?v=AsVt-yLFv0w" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Michael Lebowitz；Adam Taggart；市场广度；英伟达；准备金管理；美债</p>
+<h3>要点</h3>
+<ul><li>Lebowitz 把标普能否稳住 200 日均线、50 日线是否下穿长均线和市场广度作为调节组合风险的条件。</li><li>谈话延伸到英伟达交易、网络安全支出和联储短票购买，区分准备金、银行融资及传统购债对风险资产的影响。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">反弹能否站稳 200 日均线｜00:00</a></li><li><a href="#chapter-2">加密担忧为何先影响比特币和网络安全股｜10:30</a></li><li><a href="#chapter-3">英伟达估值与仓位再平衡｜25:50</a></li><li><a href="#chapter-4">联储加息和短票购买为何能同时发生｜35:35</a></li><li><a href="#chapter-5">哪一种转向利好资产｜44:00</a></li><li><a href="#chapter-6">组合表现和巴菲特留下的投资方法｜53:55</a></li></ul></details>
+<h4 id="chapter-1">反弹能否站稳 200 日均线｜00:00</h4>
+<p><strong>Adam Taggart</strong>　欢迎收听 Thoughtful Money，我是创办人 Adam Taggart。又到了周度市场回顾，今天请到有点神秘的投资组合经理 Michael Lebowitz。Michael，怎么样？</p>
+<p><strong>Michael Lebowitz</strong>　神秘？怎么想到这个词？</p>
+<p><strong>Adam Taggart</strong>　这几天新闻全是 AI 可能危及加密，今天录音时比特币又重挫。用这个词开个玩笑。你也一向不太亮底牌，静水深流。Lance 出差了，谢谢你再次替他来。我们是周四收盘后录的，你明天也要出门，所以周五的行情不会出现在这次节目里。</p>
+<p><strong>Adam Taggart</strong>　先说市场有没有见一个短期底。两周前跌得太快，大家猜是不是发生了强制平仓。我们可能永远不知道，也许是几个大投资者做反方向，被迫清掉头寸。短期确实超卖了。Lance 当时说，通常会有技术性反弹，眼下很可能出现。下一个交易日看起来就见了低位，随后整体往上。上周他还不肯说跌完了，因为标普跌破 200 日线以后，会开始他常说的四周观察期。如果这四周里迟迟无法明确站回均线，历史上往后表现不佳。如果重新站稳，随后表现通常不错。我们仍在窗口里。他说要是强力重回均线以上，也许回调已经结束。你在 RIA Advisors 怎么看，继续计时还是已经动手？</p>
+<p><strong>Michael Lebowitz</strong>　一个低点已经出来，问题是它是不是最后一个。过去大概六到八个交易日反弹了百分之五到七，一度收复 200 日线，MACD 转正，市场广度也明显改善，这些都是好事。Lance 的 20 个交易日还没走完，市场有些后继无力，我给你们看图。11 月 20 日跌得很难看，成交量又大，通常这不理想。之后反弹、回踩，再连续涨了四五天。蓝线就是 200 日线，反弹大致在这里停住。黄线即 50 日线还在往下走。</p>
+<p><strong>Adam Taggart</strong>　能放大一点吗？下面的 MACD 是不是刚发出买入信号？</p>
+<p><strong>Michael Lebowitz</strong>　对，蓝线穿过红线，柱子变绿，都是同一个信号，而且是从低位触发。4 月也有相似的一次，布林带此前收得很紧，伊朗战争带来抛售，然后市场上行。再后来进入一段很长的横盘，一直有成长、价值轮动，标普本身几乎不动。再次跌破 200 日线后，布林带又从窄变宽。这次反弹之后，低点和高点都往上抬。眼下停在 200 日线，我谨慎乐观。</p>
+<p><strong>Michael Lebowitz</strong>　现在进入共同基金做分配的时段，可能再带来一周压力。之后岁末的季节性可能更有利，比如大家常说的圣诞行情。我们还没加回仓位，现阶段下一步更像是买入。不过只要稍有下跌，就会回到 200 日线下面，50 日线又在向下靠，可能形成死亡交叉。和一周前比，局面好一些，仍有风险。再看我们的绝对与相对评分，图上约有十五到二十项。相对平时明显偏离的点，现在都挤在中间。</p>
+<p><strong>Adam Taggart</strong>　通常会有少数指标远在某个象限，现在都很集中。</p>
+<p><strong>Michael Lebowitz</strong>　各个行业也是如此。这给广度指标提供了正面信号。市场各部分开始一起走，某类股票大涨、另一类大跌的日子少了些。不过技术面改善还没到让我加仓的程度。英伟达和黄仁勋今天的听证、加密新闻、流动性和联储，都要留意。</p>
+<p><strong>Adam Taggart</strong>　如果从这里横盘，到 Lance 的 20 日窗口结束时还在 200 日线下，你还会把其他信号一起看，还是直接减仓？</p>
+<p><strong>Michael Lebowitz</strong>　要是横着走，或只是较慢地向一两周前的低位靠，50 日线有可能在这个窗口到期附近下穿 200 日线。若两个条件同时出现，我们大概会减风险。可以卖高贝塔、换到低贝塔，也可以加空头，或直接减仓。具体形式还没定，已经开始讨论。</p>
+<h4 id="chapter-2">加密担忧为何先影响比特币和网络安全股｜10:30</h4>
+<p><strong>Adam Taggart</strong>　先聊加密。据说最新的前沿 AI 涉及某种 RSA 加密风险，具体情况还很不清楚。</p>
+<p><strong>Michael Lebowitz</strong>　这里讲的也包括量子计算机。</p>
+<p><strong>Adam Taggart</strong>　我听到的新闻起初是在讲 AI 模型，AI 与量子计算是两回事，也可能结合。今天有些网络安全公司的管理者说，他们听取了简报，有令人担忧的内容，还不能公布细节。有人说安全公司想卖东西，所以会夸大；可那些高管也有自己的品牌信誉。美国国家安全局同时要求公司加快准备。我们想讨论的是它对市场意味着什么。</p>
+<p><strong>Michael Lebowitz</strong>　通知提到迁移到后量子方案。我理解是，把过去预计等量子计算真的普及以后再做的准备，提早着手。</p>
+<p><strong>Adam Taggart</strong>　我先想到的是银行系统的完整性。比特币今天一度跌约 14%，比不少小币种跌得更多。比特币使用的协议和报道中说的 RSA 不同。市场担心量子条件下某些既有保障是否仍有效，这一直是个问题。即便可以解释加密资产的反应，我还想问，金融股为什么没同样大跌？</p>
+<p><strong>Michael Lebowitz</strong>　盘前银行股也曾跌 2%–3%，我早上看到的加密市场跌约 12%–13%。两边的投资者不同，银行股票有大量长期持有人、共同基金和 ETF，加密资产的交易更活跃，相对标普的贝塔也更高。它这次跌得更凶，我不意外。假如明天有人说找到了补救办法，它也可能弹得最厉害。今早金银涨约 3%–4%，收盘我还没看。实物黄金也会被偷，但不依赖数字账户的防护方式。</p>
+<p><strong>Adam Taggart</strong>　我第一晚在 X 发过帖，认为这是一个非常大的主张，得有同等分量的证据。如果银行系统的加密真受到威胁，我们持有的黄金可能都太少。</p>
+<p><strong>Michael Lebowitz</strong>　政府会尽力保护银行系统，也会给自己留足应对方式。它没有同样的理由去保护比特币。这些消息对我们或许突然，对银行和政府未必如此。我的猜测是他们已经在做防范。银行系统的安全关乎整个经济。</p>
+<p><strong>Adam Taggart</strong>　我也同意。我问过网上自称银行业从业者的人，防御做得怎么样。这些身份我无法验证，部分回应说并不够好。银行数以千计，很难家家一样。前互联网时代也有银行，只是慢很多。如果大家今天不再相信系统安全，冲击会很大。</p>
+<p><strong>Michael Lebowitz</strong>　提升能力的技术也能帮助防守，攻防都会变化。</p>
+<p><strong>Adam Taggart</strong>　你们持有 Palo Alto Networks。这个情况是不是加强了网络安全板块的投资理由？如果政府认为必须解决，支出会持续。</p>
+<p><strong>Michael Lebowitz</strong>　各行各业都一样，网络安全是没法随便省掉的支出。我们大概一个月到一个半月前买了 Palo Alto，几周前加过。考虑因素之一是攻击事件数明显增加，同时开放模型能力也在进步。过去需要专业人员、很多时间和成本的工作，现在能力门槛在变。封闭服务的请求通过运营商网络，可以管控；模型在本地运行时，服务商的控制力就弱很多。</p>
+<p><strong>Adam Taggart</strong>　这几个月我自己越来越常用代理，很多任务已经看不清它内部怎样完成。能力提高得快，攻守之间最后谁占上风，还不清楚。防守方要顾及所有缺口，攻击方只需要发现一个。</p>
+<p><strong>Michael Lebowitz</strong>　是的。今天看到的模型，三到六个月后可能聪明很多。进步会同时表现在攻击能力和防护能力上。四到六个月前，我为了学量子计算写过一篇文章，随后追了很多关于宇宙和物理的视频。从原子往更小的粒子看，再从银河系往外看，这个题目很容易越读越远。</p>
+<p><strong>Michael Lebowitz</strong>　我看过一个视频，说宇宙的星星比海边沙粒还多，近处的恒星也要按光年来算。读量子计算很容易一路读到宇宙有多大、我们有多小。</p>
+<p><strong>Adam Taggart</strong>　再岔开一点，假如地球遇到外星智慧，很可能先遇到他们放出来探测的机器人或者无人机。我们在火星放的探测器，大概也会给当地观察者留下类似的印象。不过回到投资，我知道你和 Lance 都不喜欢按市场故事买股票。眼下这个故事很热，你会不会提高 RIA 整体组合里的网络安全仓位？</p>
+<p><strong>Michael Lebowitz</strong>　要看是不是已经有些超买。存储芯片也是很好的例子，需求依然非常强，有些股票却跌了 50% 到 60%。</p>
+<p><strong>Adam Taggart</strong>　跌完到底是便宜，还是原先太贵？</p>
+<p><strong>Michael Lebowitz</strong>　可能两样都有。我们买 Palo Alto，也并非挖到没人知道的东西。市场看好网络安全已经有一段时间，估值起点不便宜，跟 Anthropic 一样。这个阶段也不像 1997 年买 Amazon，当时业务规模很小，盈利也很少。今天 Palo Alto 涨了约 15%–16%，几天前发生了财报或其他消息时又涨约 10%，我们买入之前它已经涨过。现在预期需求比一周前高，价格也计入了不少。我们可能继续加，但得做功课。也谈过它的竞争对手 CrowdStrike，Palo Alto 更偏网络，CrowdStrike 更偏终端。各自有用武之地，组合可能会动。</p>
+<p><strong>Adam Taggart</strong>　换个方式问。是持有这个板块的逻辑加强了，然后仍需要按估值决定什么价格入场？</p>
+<p><strong>Michael Lebowitz</strong>　对。公司的生意变好了，只有在股价还没有把这点甚至更高的预期算进去的时候，股东才可能获得新的机会。</p>
+<h4 id="chapter-3">英伟达估值与仓位再平衡｜25:50</h4>
+<p><strong>Adam Taggart</strong>　你也提到英伟达。我今天忙着做采访，只看到黄仁勋出席国会听证的一些标题。听上去交锋激烈。对英伟达或整个 AI 板块的投资判断，这场听证提供了什么新信息？</p>
+<p><strong>Michael Lebowitz</strong>　我也很忙，只扫了标题。两党问得都很尖锐，好像有些说法不一致。股价今天跌不到 1%，从这个角度看，至少没有出现市场原先担心的那种坏结果。听证前已经因为不确定性跌过，投资者会担心黄仁勋或参议员说出未知的东西。如果真出现严重坏消息，跌幅可能会大得多。他答得怎么样，还有待仔细看。</p>
+<p><strong>Adam Taggart</strong>　这是我的看法。摄像机开着，有些议员会表现自己的道德态度，之后事情还是照常运行。除非有足以让他再次离任的结果。想一想两个月前和现在，首席执行官是同一个人，运营看起来照常，听说还有新一代芯片在排队。估值掉了很多。它现在多少倍？</p>
+<p><strong>Michael Lebowitz</strong>　我想当前市盈率大约 17 倍，远期大约 9 到 10 倍。</p>
+<p><strong>Adam Taggart</strong>　这样似乎比可口可乐还低。你们在加吗？</p>
+<p><strong>Michael Lebowitz</strong>　这只股票把我们来回甩得厉害。涨约 30% 前我们做过买入，跌了就把它补回模型权重，跳涨后又往下调回去。有空间买得更多，现阶段大体是原来的基准权重。举个简单例子，两只股票各占 50%，一只涨一只跌，权重自己就会变。我们有大概 25 只股票和一些债券，英伟达跌下来，许多价值股和其他股票还在涨。假设基准是 3%，下跌把它压到约 2.25%，我们买回至 3%。实际模型权重可能是 4%，这里举的是例子。它单日再涨约 30%，原先 3% 变成约 3.8%，就卖出一部分回到基准。便宜时买，急涨后减回去。</p>
+<p><strong>Michael Lebowitz</strong>　政治风险仍在。如果出现证据表明高层原先知情，或者其他官员知情而没有公开，事情可能进一步升级。国会分歧很大，届时反应也会更激烈。</p>
+<p><strong>Adam Taggart</strong>　你怎么判断这些风险已经下降到可以加仓？</p>
+<p><strong>Michael Lebowitz</strong>　这事太特殊了。我现在没法告诉你等看到哪个事件就一定可以加。风险压住了价格，也让估值看起来便宜。便宜的东西依然可以变得更便宜，得持续看组合的风险。未必会一下跌 20%，也可能每天跌 1%–2%，慢慢往下走，等你发现已经跌了很多。</p>
+<p><strong>Adam Taggart</strong>　你们平时更像是靠一次次小胜稳步拿回报。不过投资本来也是找价格合适的好公司。之前特斯拉经销商、工厂遇到破坏，有人在政治上很反感特斯拉。我当时买过，判断那段抛售里有不少非经营因素，难以持续。结果我的判断碰巧奏效，当时也可能跌得更低。英伟达或许类似。业务强，增长空间大，政府想让美国的 AI 行业继续走，价格近期受公司运营之外的因素拖累。如果有严重的知情或违法证据，结论会变。如果这事过去了，大家或许会记得它曾以低于可口可乐的远期倍数交易。有承受风险能力的资金可能会先建立小仓位观察。</p>
+<p><strong>Michael Lebowitz</strong>　也披露一下，前几周我帮女儿看退休账户，她买了大概十股英伟达。我告诉她，这个价格很便宜，可以放一放看看。我理解这套想法，风险还是很大。要像管别的公司那样管它，不能假设一年后的公司一定和三个月前一样。总统的支持很重要，我认为监管部门和司法部主动行动的可能性较低，但参众两院仍可能追问，两个院再过一个月就换届。便宜有便宜的理由。我们现在还持有英伟达，做的是边际交易，核心仓位保留。</p>
+<h4 id="chapter-4">联储加息和短票购买为何能同时发生｜35:35</h4>
+<p><strong>Adam Taggart</strong>　这期受时间限制大概一个小时。先聊联储，再谈 2027 年。有几位我最近访问的人认为，2027 年某个时候联储会转向，对风险资产有帮助。有人认为是政策因素，有人认为会先出市场危机，联储被迫救市。后一种情况里，转向之前市场可能很糟。你先讲讲它现在在做什么吧。</p>
+<p><strong>Michael Lebowitz</strong>　我认为它可能在犯错。通胀很大程度上来自伊朗局势推高能源价格、AI 扩张推高芯片价格，以及关税，这些都不在联储直接控制之内。它通过让个人、企业和政府融资更难来抵消其中一部分。它能打击的是增长和由此带来的其他物价压力，眼前这些供给涨价却碰不到。下周四，应该是 10 日、议息后的第二天公布 CPI。石油降了很多，总体环比有可能是零，甚至负 0.1%。说的是总体，核心读数另算。</p>
+<p><strong>Michael Lebowitz</strong>　油价已经从高位回落。只要不再出台新的关税，既有关税带来的额外涨价也会逐步衰减。芯片企业在增产、建厂，新增产出可能一年内就能出来。三项冲击到那时都可能转为抑制通胀，联储却在同时给经济其余部分施压。现在做的事，也许明年就得想办法撤回。货币市场已经有流动性压力。</p>
+<p><strong>Michael Lebowitz</strong>　看联邦基金利率，再看有担保隔夜融资利率 SOFR。前者在这里代表无担保的隔夜融资，后者主要来自以国库券或附息国债作抵押的回购融资。通常有担保融资成本应该略低。最近约一周，SOFR 却比联邦基金利率高约 10 个基点。银行准备金略低于联储认为充裕的 3 万亿美元水平。财政部大概也会开始囤现金，应对可能出现在明年 2 月的融资和债务上限难题。财政部一般账户增加会抽走一部分流动性。因此，我认为联储最早周三就可能宣布准备金管理购买计划，也就是 RMP，买的是短期国库券。它可以一边加息，一边补准备金。</p>
+<p><strong>Michael Lebowitz</strong>　RMP 和量化宽松都会扩大联储的资产负债表、向银行系统增加准备金。买什么，传导却有区别。买十年期国债，理论上会压低长端收益率，卖出国债的机构会把钱投向公司债、股票或其他资产。国库券与现金很相近，买短票造成的资产腾挪小得多，长端利率对经济的影响也更大。货币基金如果买不到足够的国库券，可能把更多钱放到回购市场。商品、股票和公司债都可能借回购融资放大仓位，所以还是会有一部分传导。Warsh 原先说不喜欢量化宽松，希望收缩资产负债表，才上任约半年到九个月，就可能已经要做扩大资产负债表的操作。</p>
+<h4 id="chapter-5">哪一种转向利好资产｜44:00</h4>
+<p><strong>Adam Taggart</strong>　市场现在大概预期未来半年加三次。如果一面加息一面补流动性，流动性会不会继续慢下来，最后冲击市场？</p>
+<p><strong>Michael Lebowitz</strong>　RMP 大概能抵消掉一部分。2019 年出现过流动性问题，当时联储跟得没这么紧。现在应该更留意，也许会走在冲击前面。从流动性看还可以加，但每加一次，紧缩过度的问题都更深。</p>
+<p><strong>Adam Taggart</strong>　你预计 2027 年会停止加息，甚至开始降息？</p>
+<p><strong>Michael Lebowitz</strong>　有可能。通胀若下来，就提供了降息理由。就业似乎好转了一点，明早就会公布就业数字。</p>
+<p><strong>Adam Taggart</strong>　首次申领失业救济人数刚降到大概上世纪六十年代末以来最低。</p>
+<p><strong>Michael Lebowitz</strong>　现在这个数字我不太看重。开 Uber 或做零工可能比领救济划算，很多人就不申请了。就业市场的底色是停滞，雇人少、裁人也少。本周 JOLTS 和 ADP 还可以，是一些好迹象。明天或许能看到得体的读数，就业增长仍谈不上强。假如通胀在油价带动下放缓，就业又没有过热，联储就有降息空间。要是经济真的放慢或衰退，更会推动这个方向。</p>
+<p><strong>Michael Lebowitz</strong>　还要考虑 AI。现在经济很大一部分靠它拉动。假如明年数据中心仍建这么多，建设本身依旧有规模，但比今年没有增长，对 GDP 增速的边际拉动就接近零。因此，即使建设不停，也可能拖累总体增长节奏。</p>
+<p><strong>Adam Taggart</strong>　对 GDP 增速和盈利增长预期都是这样。盈利预期下调会打击市场。</p>
+<p><strong>Michael Lebowitz</strong>　增长速度迟早要降。联储的融资条件对这没有帮助。Google、Meta、Amazon、微软现在要到市场借钱，已经有影响。英伟达还能不能继续给其他公司提供融资、维持这条链，也是问题。这解释了为什么它的影响超过一家公司。</p>
+<p><strong>Adam Taggart</strong>　我把两个方向接起来。眼前如果确认市场见底，到年底或年初还有反弹空间。再往后，许多人认为 2027 年某个时间联储会转向。假如届时确实增加流动性，风险资产或者贵金属有可能受益。最不明朗的是中间那段，是有涨有跌，还是恶化到必须由联储救场。我们要继续按概率和新的证据修正。</p>
+<p><strong>Michael Lebowitz</strong>　要当心把降息就当成买入信号。联储之所以降息，可能是因为问题已经发生了。利率起点高，降得不够快，政策传导还要时间。先问清降息原因、经济到了哪一步、AI 进展如何，再谈怎么买。</p>
+<p><strong>Adam Taggart</strong>　过去约五十年里的历次衰退，联储经常加息加进了衰退，随后一路降息。市场通常会比官方数据更早感知衰退将结束，何时开始涨却不知道。若转向恰逢衰退开始，资金或许多等一等更有道理。要是没有衰退，市场反应可能快得多，所以中间路径值得天天跟。</p>
+<p><strong>Michael Lebowitz</strong>　如果经济保持现状，光是通胀放缓，联储降息通常是利好。要是经济进入衰退、盈利正在掉，转向时就要谨慎得多。还要看联储到底会不会做 QE。Warsh 说过不愿做，也许他自己会把短票 RMP 和 QE 分开。若他坚持不做真正的 QE，推动资产上涨的力量可能低于市场预期。</p>
+<p><strong>Adam Taggart</strong>　市场似乎不相信他能坚持，这本身是个风险，最终还要由委员会投票。Darius Dale 和我说，他猜 Warsh 私下更想降息，只是不想强行推动，而会让已有的委员会讨论，最后由委员会提出偏鸽的结论，再据此决策。这是他的一种猜测，要看后面的结果。</p>
+<h4 id="chapter-6">组合表现和巴菲特留下的投资方法｜53:55</h4>
+<p><strong>Adam Taggart</strong>　收尾说交易。过去一周做过什么大调整吗？这轮波动里模型组合跑得怎样？</p>
+<p><strong>Michael Lebowitz</strong>　没做重大交易。我们离历史高点大概还有几个百分点，跌时跌得比基准少，涨时也跑得比基准快。Palo Alto 两周涨约 35%，英伟达买后隔天大涨，今天 AMD 也表现很好，这几只都有贡献。几周前把配置向成长股倾斜，最近一周半成长相对价值好一些，也有帮助。现阶段几个因素正好都站在我们这一边。</p>
+<p><strong>Adam Taggart</strong>　本周投资界失去了业绩记录可能最好的人，沃伦·巴菲特。他对你有什么启发？有人觉得他的去世标志着一个基本面投资时代的结束。</p>
+<p><strong>Michael Lebowitz</strong>　我从他身上最看重的是谦逊、耐心，还有形成观点后能坚持，不随每天市场涨跌动摇。他能容忍很长时间看上去是错的。到头来看他的记录，2000 年和 2008 年他都看对了。眼下伯克希尔手里有很多现金，还要看这次判断是否正确。他教我们不用追着市场跑，也不用追邻居的收益。你的财务目标是什么，就按那个目标行事。在市场上看起来暂时错了、难受一下也可以。我谈不上是他的狂热粉丝，但很看重他对市场的态度。</p>
+<p><strong>Adam Taggart</strong>　我一直记得他借 Ted Williams 的打法打过比方。我在波士顿北边长大，是红袜球迷。Williams 把好球区分成许多小格，知道自己各格的击球率。在红色那一片，他能打到四成以上。于是他等自己擅长的球再挥棒，别的球能放就放。巴菲特说，他也只想打最擅长的球，还有一个更大的优势。Williams 已有两次好球时，碰到落在好球带但位置不理想的球也不得不抉择。投资人能看着无数个球过去，等到真正熟悉的机会才出手。市场每天都在催你说机会马上没了。花时间研究自己擅长什么，等到那个投球出现才挥棒，这恰恰是难的地方。</p>
+<p><strong>Michael Lebowitz</strong>　Anthropic 和 SpaceX 就是个例子。投资人对它们知道得有限，却人人想买，因为觉得公司很好。市场价格已经反映了这种情绪。从巴菲特那里至少应该学到一件事，别让市场牵动的情绪替你作决定。</p>
+<p><strong>Adam Taggart</strong>　谢谢 Michael 再次替 Lance 上场。如果冬天之前节目里不再碰面，祝你和家人一切顺利，希望很快再见。</p>
+<p><strong>Michael Lebowitz</strong>　当然。保重，Adam，谢谢。</p>
+<p><strong>Adam Taggart</strong>　也谢谢大家收看。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
