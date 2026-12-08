@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>The Compound｜AI 投资回报、股票分化与英伟达治理（节选精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=fd8754b83120"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=fd8754b83120" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-08<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>The Compound｜AI 投资回报、股票分化与英伟达治理（节选精翻）</h2>
+<div class="metaline">The Compound and Friends，TCAF 271 · 2026-12-04 · <a href="https://www.youtube.com/watch?v=cy3dtWREBnE" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文节选精翻</div>
+<p class="kw">关键词：Shannon Saccocia；Owen Lamont；AI资本开支；股票分化；英伟达；盈利预测</p>
+<blockquote>节选范围为原节目 43:32–1:30:29，从 ChatGPT 四周年章起，覆盖 AI 投资、股票分化、IPO、网络安全、英伟达听证与创始人治理。早段巴菲特纪念与危机交易回顾可在原节目收听。</blockquote>
+<h3>要点</h3>
+<ul><li>圆桌讨论 AI 投入从新奇产品、基础设施到回报考核的速度，以及应用企业的盈利增量何时接替芯片和云厂商的估值推动力。</li><li>Lamont 认为市场按盈利信息分化可以体现效率，同时提醒当前幅度接近 2001 年。Saccocia 主张把公司管理能力、信用杠杆和经营杠杆放回估值分析。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">四年走过怎样的投资周期｜43:32</a></li><li><a href="#chapter-2">从出版业裁员到股票分化｜48:46</a></li><li><a href="#chapter-3">芯片股见顶之后，标普其余公司能否接力｜60:16</a></li><li><a href="#chapter-4">加密标准迁移与安全公司的定价｜1:08:57</a></li><li><a href="#chapter-5">英伟达听证与芯片股估值｜1:12:20</a></li><li><a href="#chapter-6">创始人权力、双层股权与明星管理者｜1:21:51</a></li></ul></details>
+<p>主持人 Josh Brown、Michael Batnick。嘉宾为 Neuberger 财富业务首席投资官 Shannon Saccocia 与 Acadian 全球股票投资组合经理 Owen Lamont。字幕未标注身份的部分主持人交接以“主持席”呈现。</p>
+<h4 id="chapter-1">四年走过怎样的投资周期｜43:32</h4>
+<p><strong>主持席</strong>　ChatGPT 是 11 月 30 日发布的，这周满四年。把那张图放出来吧，线太多了，谁来解释？</p>
+<p><strong>Shannon Saccocia</strong>　这是美国银行做的一份图。短短四年，谈论的重点已经从新鲜事物转向基础设施，再转向投资回报。右边画的是二十一世纪增长加快，重点在速度。左边画美国铁路从开建到成熟经历多少年，对照 ChatGPT 或 AI 四年的发展速度。</p>
+<p><strong>主持席</strong>　这是把前面的周期以快进方式走了一遍。</p>
+<p><strong>Shannon Saccocia</strong>　所以我不太习惯把它与太空竞赛、铁路甚至互联网直接并列。互联网最初被理解为面向消费者的东西，很多年以后人们才意识到，云是企业功能，互联网可以改变公司怎样经营。AI 从概括一份文档，走到有人设想由它管理生活、让一家企业在人很少的情况下运作。</p>
+<p><strong>主持席</strong>　早年 Facebook 转移动，大家等了好几个季度才知道它能不能赚钱。整个云计算的增长花了十年。现在，Anthropic 的数字无论取哪一个口径，已经是数百亿美元的收入。</p>
+<p><strong>Owen Lamont</strong>　而我们还不知道它到底能做什么。就像互联网用了好多年才摸清用法，AI 的用法也还要摸索很多年。</p>
+<p><strong>主持席</strong>　肯尼迪提出登月的时候，是 1960 年还是 1963 年？他那时候已经是总统了。美国直到 1969 年才登月。马斯克去年才在网上说把数据中心放在太空，现在据说星座计划已经开始推进。这就是你说的加速。</p>
+<p><strong>Shannon Saccocia</strong>　这也解释了为什么今天很难投资 AI、或者相信延伸到 2028、2029、2030 年的收入和盈利预期。只看最近十二个月，效率和 token 优化变了多少。存储过去是同质化行业，市场以前一年的变化来外推整个行业定价格局，未来十二到二十四个月技术还会继续变。</p>
+<p><strong>主持席</strong>　存储股的行情给出过另一个答案。有些股跌了 70%。</p>
+<p><strong>Shannon Saccocia</strong>　头部云厂商不一样，它们已经有云业务，也已经有可盈利的自由现金流，可以在既有业务上向前推。现在市场却在存储里买进去、卖出来、再买进去，试图找到另一个简单的投资入口。看到创新的斜率，要么非常战术性地做，要么找那些因采用 AI 改善业务、最终能胜出的公司。回报未必在最近六个月或一年就出现。</p>
+<p><strong>主持席</strong>　也就是投资能用到创新成果的人。再看互联网颠覆报纸、Amazon 冲击 Barnes &amp; Noble。旧行业的每股盈利还在涨，股票已经跌得很厉害，因为市场怀疑盈利的持续性。AI 像是一夜之间就在改造行业。除了找赢家，你还得问谁有可能归零，甚至要比五年早得多。</p>
+<h4 id="chapter-2">从出版业裁员到股票分化｜48:46</h4>
+<p><strong>主持席</strong>　Business Insider 这周裁掉约 25% 的记者，两年前也裁过约 25%。我理解是，它想缩到大概十位有名气的记者，为他们做精致的付费通讯。过去的做法是尽量多写，谁也不知道哪一篇能从 Google 得到流量，再在流量上卖广告。现在 Google 直接给答案，点击链接的人少了。这批作者里有人去年才从一流媒体被六位数薪资挖来，现在就被告知工作无法变现。这个速度很惊人。</p>
+<p><strong>Owen Lamont</strong>　就像 Blockbuster。问题是标普 500 有多少只股票会成为下一个 Blockbuster？五十家、五百家，没人知道。市场每周都在改变看法。</p>
+<p><strong>主持席</strong>　你一向试着从资产管理人的角度看这轮 AI 建设。你说过对一些判断持怀疑态度。今天距 ChatGPT 已有四年，什么都像翻了一遍，你们是怎么适应的？</p>
+<p><strong>Owen Lamont</strong>　如果你指的是我不轻易把它叫泡沫，那是我的意思。我们做量化和系统化投资，AI 已经在彻底改变我们的工作，也改变了我自己的工作。2025 年 1 月你和我聊的还是比特币之类的东西，跟今天完全不同。市场的分化体现了这种不确定性。你可能会看到 Apple 一天涨 15%、微软一天跌 15%。构建组合时好像突然把杠杆开大了十倍。1999 到 2000 年也有这种剧烈的分化。股票一直有随机性，最近是随机波动的幅度尤其大。</p>
+<p><strong>主持席</strong>　周一是一个市场，周二变成另一个，你无法猜周三。每天不怎么连续。</p>
+<p><strong>Owen Lamont</strong>　从一般经济学角度，人类正在 AI 上下一个很大的注，向那里投了大量资源。图上看，就像两年干了铁路三十年干的事。这可能是一笔好投资。假如真有一项技术能够治愈癌症，当然值得花钱。无论如何，AI 建设已经是今天美国经济里最重要的事实之一。它需要兑现。</p>
+<p><strong>Shannon Saccocia</strong>　我经常听人问，哪些东西和 AI 没关系？把完全不沾 AI 又正受到市场认可的股票找出来，数量并不多。</p>
+<p><strong>主持席</strong>　我持有 Live Nation。它最近创记录，仍在和十几个州的总检察长就票务问题交涉。公司有麻烦，不过现场演出是一个离 AI 比较远的消费例子。旅行、IMAX 也是。你不能对着对话框打几个字，就复制这些体验。</p>
+<p><strong>Owen Lamont</strong>　我有时觉得市场分成两边，一边是 AI，一边是 Walmart、Costco 这样看起来在干另一件事的公司。这些还是很重要的消费生意。</p>
+<p><strong>主持席</strong>　还有 McDonald’s、Exxon Mobil、Marriott。昨天 Salesforce 财报，管理层说收入、利润率、当期剩余履约义务及过去十二个月现金流都创纪录。但股价开盘跌 12%，之后才从低位弹了一些。AI 会颠覆传统软件的担心在那儿，公司说什么才能打消？</p>
+<p><strong>圆桌</strong>　很多股票像是先被判有罪，又找不到证明清白的证据。</p>
+<p><strong>Owen Lamont</strong>　市场总要回答新问题。Salesforce 的反应到底合不合理，我不知道。技术在经历没有先例的变化，确实很难估计结果。每个时期大家都说不确定，这次分布特别宽。</p>
+<p><strong>主持席</strong>　以往自下而上的分析师盈利估计通常相当准。未来十二到二十四个月，估计与实际盈利之间的差距可能很大。谁能有把握说出 Salesforce 到 2031 年赚多少钱？</p>
+<p><strong>Shannon Saccocia</strong>　可以缩短投资视野，例如不能给 2031 年建模，但能看清下季度。也可以寻找下一个领导者。这时要问，篮子里哪些管理团队能处理变化、它们过去在困难周期里面表现怎样。就像刚才谈到 Meta，能不能把需要的能力拼起来？市场指数高度集中让我担心，里面也会有输家。要做出公司之间的比较，就得缩短久期，或更仔细判断自己持有的驱动因素能不能持续。无论定性还是定量，2027 年的长期投资都会更难。</p>
+<p><strong>主持席</strong>　量化模型过去看重的输入，有哪些可能变得不重要？</p>
+<p><strong>Owen Lamont</strong>　我们一直试图改进模型。有点出人意料的是，今年总体是量化策略的好年份。我并没有一个好的解释。本以为这么乱，正常规律可能失效，实际上不少还在。现在要把注意力放到风险管理和组合构建上。这样的分化中，个人做出巨大收益或者把组合弄垮，都有可能。</p>
+<p><strong>主持席</strong>　考虑到这么不确定，分化是不是市场在正常运作？你可能不喜欢自己个别持仓的结果，可市场在用很迅速、很猛烈的方式摸索答案。</p>
+<p><strong>Owen Lamont</strong>　我认为这是效率的迹象。处在这种近似科幻的变化里，价格应当对信息作出反应，尤其是盈利消息。让我犹豫的是，上一次看到类似分化是 2001 年，听起来多少有点像下一轮下跌要来了。至少现在市场在对应该关心的东西作反应，反应幅度是否完全理性还有待判断。</p>
+<p><strong>Shannon Saccocia</strong>　我们以前把科技七巨头看成一起涨跌的整体，2023 年尤其如此。现在投资者想要广度和差异。行业分化还要看得更深。如果一个篮子里每只股票都一起走，无论管理层质量、资产负债表、信用杠杆和经营杠杆如何，那才值得怀疑。</p>
+<p><strong>主持席</strong>　等权软件指数前几天离历史高点只差 2.5%。看看 Adobe、Salesforce、ServiceNow 就能感到不同。这个篮子也有 CrowdStrike、Palo Alto 等表现很好的细分行业。</p>
+<p><strong>Owen Lamont</strong>　即使按 AI 和非 AI 把市场粗略分成两边，各边内部也高度分化。同组的两只股票可以走完全不同的方向。价值、成长、大盘、小盘这样的粗分，在这种情形下都不够用。</p>
+<p><strong>主持席</strong>　在技术方面，你说的是自己记忆中最不确定的时候？比九十年代末还不确定？</p>
+<p><strong>Owen Lamont</strong>　从纯技术角度，远不止九十年代末，也许要追到铁路甚至印刷术。我是很保守的，对新东西常有意见，比特币尤甚。自动驾驶我倒没有那么反感。AI 的确令人惊叹，也许因为我做研究，这个工具能改变很多事情。如果我在挖沟，体感可能就不一样。对我而言，这样的变化可以与车轮和印刷术相提并论。</p>
+<h4 id="chapter-3">芯片股见顶之后，标普其余公司能否接力｜60:16</h4>
+<p><strong>主持席</strong>　我跟讲 AI 交易的人说过，AI 泡沫已经破了。我坚持这个说法。这个夏天半导体恐怕已经出现过一次极端冲高。大概从 6 月起有些变化。我不觉得半导体会再回到标普 500 权重的 19%。存储股有过一场泡沫，这段行情已经降温，而标普指数扛住了。资金转去买 Target、Home Depot，这些股在涨，同时也买了 Anthropic。我持有 Anthropic。上周它只有 74 美元，现在大约 117 到 121 美元。考虑到稳价安排，幅度或许超出寻常，但上市头一个月波动大，并不奇怪。</p>
+<p><strong>主持席</strong>　人们把 AI 交易说成一件快做完的事，可我们连实体 AI 和大规模机器人都还没见到。Google 和 Uber 的无人出租车只是开端。制造业经济体需要的机器人还没有真正铺开，因此欧洲还没充分体现 AI 的影响，亚洲市场也没完全看到它的广度和深度。</p>
+<p><strong>主持席</strong>　标普七巨头之外的 493 家，能不能至少牛到十年末？随着自动化提高，这些公司能否不断带来 AI、最终还有机器人推动的盈利惊喜？眼下标普大约十七到十九倍远期盈利，七巨头约十八倍，谈不上离谱。部分半导体公司的业绩本来预期非常好，假如芯片出口等风险让业绩打折，靠什么再涨？我的多头情形是，未来八到十二个季度，其他公司先前给 Amazon、Google 等云平台花的钱，逐步落实成高于预期的盈利。牛市延续可以少依赖半导体。你怎么看？</p>
+<p><strong>Owen Lamont</strong>　可能发生。条件是现有企业把 AI 装进去，生产率一下提高一倍，原班人马就能拿到红利。技术扩散往往伴随颠覆。也许 493 家会做得很好，只是未必是现在那 493 家，可能是从地下室或车库新长出来的公司。科技泡沫时期也冒出很多以前不存在的公司。Anthropic 也许只是第一个。</p>
+<p><strong>主持席</strong>　你预计会有一波 IPO？这些公司可能上市时已经价值一万亿美元，IPO 波和标普一样集中在一两家。一般环境，或者疫情之前，公司不会在私募市场一路融到最后几轮。有人把变化归给公平披露规则 Reg FD。</p>
+<p><strong>Owen Lamont</strong>　这个解释不太成立。2021 年有成百上千家上市。为什么现在那些公司没出现？</p>
+<p><strong>主持席</strong>　当时许多是质量不高的 SPAC。现在公司就算来，市场也可能不看、没有研究覆盖。反倒会等到 Cerebras、Databricks 或 Stripe 这样的成熟公司，上市市值可达五千亿到一万亿美元。已经有 SpaceX 和 Anthropic。对风险投资人很好，可从零到巨大市值的那一段涨幅，不会落进罗素 1000 或标普指数的回报。好比婴儿出生时已经 35 岁。</p>
+<p><strong>Owen Lamont</strong>　这一点说得通。Anthropic 有点像反例，因为上市时它大概只有五年历史。但如果从零到两万亿美元的价值在上市前就形成，指数确实拿不到那段。现在也许是巨型公司的时代。</p>
+<p><strong>Shannon Saccocia</strong>　我会关注并购。未来几年值得看现有公司如何并入私企，尤其是大家之前谈过的多元化经营模式。</p>
+<p><strong>主持席</strong>　在这样的国会环境下？不过私募股权已经在会计、我们的行业，甚至大型律所做整合了。</p>
+<p><strong>Shannon Saccocia</strong>　还要找哪些公司能在科技以外继续提高盈利。也未必是全部 493 家，可能是 400 家或 350 家。我关注比较周期性的业务。工业转变涉及数据中心和基础设施，也包括国防、国家安全。供应来源不稳、各地更重视本地制造，企业得重新布置生产。把 AI 用在这些工业业务中会有很大价值，投资者的情绪还没有充分体现这种可能。</p>
+<p><strong>主持席</strong>　还有什么事情被漏看了？</p>
+<p><strong>Owen Lamont</strong>　想想印刷术。我们都同意它伟大。古登堡破产，抄他点子的人也破产。印刷扩大了普通人的阅读能力，也和随后欧洲的长期宗教冲突相伴。我很喜欢 AI。要保留一件事的两面性：受益或代价都可能很大，负面影响现在还难预料。</p>
+<h4 id="chapter-4">加密标准迁移与安全公司的定价｜1:08:57</h4>
+<p><strong>主持席</strong>　早上起来全是加密的消息。我们听到 Dario Amodei 呼吁把新模型发布暂停六个月，Altman 也表示赞同。有人说几家公司开了个会，Cloudflare 的首席执行官又在网上发了引起外界担心的话。那么作为投资人、甚至作为普通人，该怎么判断？</p>
+<p><strong>Owen Lamont</strong>　先说投资。这种程度的不确定性，最基本的应对是分散，因为没人知道将来会怎样。安全问题是人们几年前就预料到的一种代价。如果现在能提前准备、在事态发生之前修补，及早重视也许是好消息。千年虫当时被说得很严重，大家讨论、投入修复，最终过渡平稳。准备本身有意义，例如用密码管理器、备份资料。现在的消息让我重视风险，但还不足以得出灾难情景。</p>
+<p><strong>主持席</strong>　网络安全股这一组，未来五年是不是几乎能确定有需求顺风？除非公司自己犯大错，做网络防护的公司很难完全不受益。我从 CrowdStrike 上市差不多六年前就持有，涨了也不想卖。当然，如果公司自己出了大规模安全问题，投资判断会被改写。</p>
+<p><strong>圆桌</strong>　假如 Anthropic 也进入这个市场呢？你又会跟谁站在一起？</p>
+<p><strong>主持席</strong>　那就成为竞争对手，也可能彼此打压盈利。有没有什么资产能让你对未来感到踏实？</p>
+<p><strong>Owen Lamont</strong>　我天生偏悲观，看每样都担心。也许买地。我自己得找地方住，确实持有一些土地。如果机器人普及，土地可能仍有价值。</p>
+<p><strong>主持席</strong>　农地，还是普通地产？你看好 Boca Raton 吗？</p>
+<p><strong>Owen Lamont</strong>　我是说房子。我不想买一个十年后可能被水淹的地方。</p>
+<h4 id="chapter-5">英伟达听证与芯片股估值｜1:12:20</h4>
+<p><strong>主持席</strong>　聊英伟达。你今天看了吗？我们放一段。</p>
+<p><strong>听证片段，提问者</strong>　你曾对彭博和美国公众说，每一颗芯片你们都清点过，知道它们到了哪里。提醒你，你现在宣过誓。那句话是真的吗？</p>
+<p><strong>黄仁勋</strong>　我们就 Megaspeed 做过调查……</p>
+<p><strong>听证片段，提问者</strong>　那句话是真的吗？这是一个可以回答是或否的问题。你现在宣誓作证，是否是说每一颗都清点过、知道去了哪里，而且可以确认没有被转运到中国？</p>
+<p><strong>黄仁勋</strong>　我作出的陈述是真实的。要按那篇报道以及你问题的语境来理解。我们派过团队。</p>
+<p><strong>听证片段，提问者</strong>　你当时说的是你知道它们去了哪里。你没有说卖了许多芯片、其中有一部分也许流向了别处。</p>
+<p><strong>主持席</strong>　光看都替他捏一把汗。就你看到的部分，你觉得他可信吗？</p>
+<p><strong>Shannon Saccocia</strong>　这次作证对他很难。最值得注意的是，问题一次次回到国家安全。在治理和私人关系问题上，我觉得他应对得稍好。但安全许可、他知道什么和不知道什么，这部分回答很困难。</p>
+<p><strong>主持席</strong>　你说他在宣誓后不能说谎，可能因此坐牢。实际上谁会让这事走到那里？所以你觉得他说法可信吗？</p>
+<p><strong>Owen Lamont</strong>　我也在参议院作过证，场面没这么激烈。那种情况下，人觉得压力很大，多半会按律师告诉他的方式回答。这样的听证有时会成为一个时代的焦点，有点像大萧条之后调查华尔街和摩根的佩科拉听证。黄仁勋原先积累了很多善意。他给我的印象跟部分硅谷明星不一样，例如像巴菲特一样说自己是爱国者、愿意纳税。如果我是董事会成员，发现有人违反公司政策，会解聘，也不会重新聘回。这与大家喜欢黄仁勋可以同时成立。他的创业经历很出色，建成了一家了不起的公司。当然我过去也觉得 Sam Bankman-Fried 人不错，凭观感这种事很难判断。</p>
+<p><strong>主持席</strong>　我喜欢他，也是英伟达股东，很高兴他回去继续掌舵。但我觉得他今天的回答可信度不高。我的理解是，他不赞成对芯片销售设限制，同时又知道现有规则。在没出事的时候，他一直很直率地辩护。我猜他认为全球广泛使用英伟达芯片符合公司和美国的利益，因此放过了本来值得多查的信号。这是在国会很难表达的立场。</p>
+<p><strong>Shannon Saccocia</strong>　他多次回到美国要拥有技术优势的主张。我也觉得那是他在听证中最有底气的一段，他确实相信美国保持领先、公司掌握领先技术这一点。</p>
+<p><strong>主持席</strong>　这里有两个问题。一是政策应怎么定。你可以主张多卖芯片，政府订了边界还是要遵守。二是公司如何确认最终需求。节目里拿新加坡记账的销售额相当于英伟达年收入约 15% 做例子。我的猜测是，其中相当一部分不能直接理解为当地用户自己的需求。议员又问到海外数据中心的远程算力到底由谁使用。我们不知道具体情况，我认为黄仁勋当时没能充分解释。商务部长 Lutnick 也可能被要求向国会说明。我本希望律师能让黄仁勋多说一点，例如承认在公司股价大涨、自己到处出差的时期，在一些环节可能应当多留意。这和承认故意违法是两回事。他当时一直强调自己不知情，没说到这一步。</p>
+<blockquote>译注：关于管理层知情和终端需求归属的说法，是主持席依据听证所作的判断。节目没有提供足以证实这些判断的材料。新加坡一项为主持席口述的销售额口径。</blockquote>
+<p><strong>Shannon Saccocia</strong>　也要考虑议员愿不愿让证人完整说。委员会换届在即，在电视上，他们往往花很多时间把观点讲给选民听，深入挖掘问题的时间有限。我想知道的是，到了 2027 或 2028 年，这会局限在英伟达，还是越扩越广？委员会的职责会怎样变，对国家安全还有哪些要求，会不会影响贸易政策？这些都可能影响芯片股估值。</p>
+<h4 id="chapter-6">创始人权力、双层股权与明星管理者｜1:21:51</h4>
+<p><strong>Owen Lamont</strong>　如果把私人纠纷放到一边，这是个更一般的问题，即明星首席执行官。二十年前，首席执行官受董事会监督，董事会按流程和规则办事。现在有马斯克，也有 Anthropic 创始团队等带特殊控制权的例子。董事会的约束更弱，他们是不是在最大化股东价值，也不容易看出来。环境已经变成大家说的创始人模式。</p>
+<p><strong>主持席</strong>　公司有不同投票权的股类，公关建议也变了。过去是尽量少说，一年上一次《60 分钟》，发业绩的时候找 Andrew Ross Sorkin 谈两次。现在公关顾问会让你去 Joe Rogan 那里。创始人自己变成娱乐人物。Steve Jobs 约三四十年前就这么做过。Travis Kalanick 走这条路曾经付出很大代价。马斯克则可以一直争论，个人关注度可能对特斯拉销量不利，对 SpaceX 的股票估值却有帮助。</p>
+<p><strong>Owen Lamont</strong>　有人会说对股东最好的事，是让马斯克按自己的方式行事，让创始人自由发挥。我做学术研究时，研究的是上世纪八十年代那些大量浪费资金、扩张帝国的经理人。当年我们的论文讨论董事会怎样约束他们。今天也有扩大帝国的首席执行官，但有人认为他们很有才华，做的是对股东好的事。很难一概而论。双重股权过去是忌讳，现在成了标准安排。</p>
+<p><strong>主持席</strong>　我刚入行时，《纽约时报》是少数让公众股东无法左右决定的公司。Sulzberger 家族通过信托控制股份，避免外部股东要求公司违反其使命。当年很特殊，现在反倒显得温和。后来科技业流行把表决权与经济权益拆开，Google 和扎克伯格都保留投票控制。创始人作决定，投资人可以上车，也可以转身走。我理解两边的想法。</p>
+<p><strong>Owen Lamont</strong>　让我想到 Henry Ford。他是公众崇拜的企业家，公司在他生前一直没有上市，等他去世后才对公众发行。他很有眼光，也会在下属建议汽车可以涂别的颜色时坚持只有黑色才对。三十年后，也许人们会用类似方式回看马斯克。</p>
+<p><strong>主持席</strong>　Snap 就是另一个例子。Evan Spiegel 把自己放在扎克伯格的位置，华尔街不认同。公司上市后股东长期没有赚到钱，管理层还不断给自己发行期权，价格越走越低。这就是把扎克伯格式的权力交给另一位创始人之后，可能遇到的结果。</p>
+<p><strong>Shannon Saccocia</strong>　治理一步步让位给个人崇拜，很容易滑得越来越远。市场之外也一样，有政治人物、央行官员。一个人可以塑造这么多市场叙事，投资也变得难做。</p>
+<p><strong>主持席</strong>　AI 时代反而还有这么多事情归结到那个人是谁，挺讽刺。</p>
+<p><strong>Owen Lamont</strong>　在数学等领域，英雄个人的时代可能很快过去。一些过去由研究者独立完成的任务，现在可以交给 Claude Code 等工具。明星科学家的作用可能变化，首席执行官和面向公众的人还会很重要。</p>
+<p><strong>Shannon Saccocia</strong>　有一大部分我们以前在电脑上做的事，将来会由其他人或系统完成。但怎么让团队和投资者理解并信任决策，还是靠沟通。这也回到先前说巴菲特的地方。无论听众喜欢或不喜欢内容，把判断说清楚的能力仍然重要。</p>
+<p><strong>主持席</strong>　你们都很擅长沟通。谢谢两位从波士顿过来。波士顿街道窄，自动驾驶车辆可能也会来得晚。Owen，你平时在哪里发文章，多久发一篇？</p>
+<p><strong>Owen Lamont</strong>　叫 Onomics，在 Acadian Asset Management 的官网和 LinkedIn 上都能找到。想写、有时间时就发，通常两周左右一篇。</p>
+<p><strong>主持席</strong>　我每次都能学到东西，谢谢。Shannon，最近除了和我一起上节目，还在做什么？</p>
+<p><strong>Shannon Saccocia</strong>　也常在 LinkedIn 写。我参与了你最近同 Jenny 和 Bryn 谈过的一本书。我那一章说，投资有三个理由：你需要做、你有能力做，而且你在乎结果。</p>
+<p><strong>主持席</strong>　谢谢 Owen 和 Shannon。谢谢各位收听，周末愉快。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
