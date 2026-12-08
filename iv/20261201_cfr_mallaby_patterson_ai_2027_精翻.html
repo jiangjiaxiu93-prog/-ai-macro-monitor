@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>2027年AI展望｜Sebastian Mallaby与Rebecca Patterson谈能力、融资和采用的落差（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=998bd3d17706"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=998bd3d17706" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-08<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>2027年AI展望｜Sebastian Mallaby与Rebecca Patterson谈能力、融资和采用的落差（精翻）</h2>
+<div class="metaline">Council on Foreign Relations · The Spillover · Rebecca Patterson · 2026-12-01 · <a href="https://www.youtube.com/watch?v=W9rRq9UZblE" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：人工智能；企业采用；生产率；资本开支；OpenAI；信用风险；美联储；2027年展望</p>
+<h3>要点</h3>
+<ul><li>Mallaby 认为，模型进步加速与安全审查时间拉长，使内部能力和公开产品之间的落差扩大。</li><li>两人分别讨论投资级发债与项目资金拥挤、新兴算力云的信用风险、前沿实验室的分期股权承诺。</li><li>眼下工具在单一任务上的提效，仍受到企业流程、激励和培训的约束。部分消费者所得也不直接进入 GDP 统计。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">2027 年展望的三个问题</a></li><li><a href="#chapter-2">模型进步与公开能力的落差</a></li><li><a href="#chapter-3">发债挤出与模型公司的资金来源</a></li><li><a href="#chapter-4">英伟达向算力生态传导的两条路径</a></li><li><a href="#chapter-5">外部冲击、系统中断与加密迁移</a></li><li><a href="#chapter-6">企业采用、生产率与责任边界</a></li><li><a href="#chapter-7">哪些决定适合交给 AI</a></li><li><a href="#chapter-8">新书与片尾</a></li></ul></details>
+<h4 id="chapter-1">2027 年展望的三个问题</h4>
+<p><strong>Rebecca Patterson</strong>　我职业生涯的大部分时间，每年这个时候都在忙一件事，做下一年展望。客户收到铺天盖地的预测。要么抢先，要么给人不一样的东西。不然就像树在森林里倒下没人听见，或者邮件掉进垃圾箱，没有人看。《The Spillover》不抢第一，我们想谈些不同的东西。接下来几周，每周看一个明年的议题。我们不做精确到小数点后两位的预测，想研究几个影响面广、会向别处传导的问题。包括外交、经济、货币政策、大宗商品，我还很想深入聊欧洲。当然也要聊 AI，这就是今天的主题。</p>
+<p>为了开场，我问了自己常用的 Claude，2026 年最大的 AI 进展是什么。稍后请到独一无二的 Sebastian Mallaby。他暂时放下正在写的新书，前些天刚在《纽约时报》发了一篇很值得读的评论，设想用 AI 管理美联储。今天我们透过水晶球看 2027 年的 AI，谈速度、风险和采用。我是 Rebecca Patterson，欢迎收听。Sebastian，很高兴见到你。我想念以前每周的对话。</p>
+<p><strong>Sebastian Mallaby</strong>　光听开场我就怕错过了。你要做这么多展望，肯定有意思。幸好 Claude 只取代了我一半。策划、动脑筋的活归 Claude，我来给大家娱乐一下。</p>
+<p><strong>Patterson</strong>　我其实在研究用代理做一个 Sebastian。未来几个月吧，也许圣诞假期就动手。等我太想你，而你又在硅谷忙得顾不上，我就跟虚拟的你聊天。你没意见吧？</p>
+<p><strong>Mallaby</strong>　完全没意见。我甚至愿意花钱入股，这样我就能同时出现在几个地方。你知道的，我以前在节目里说过，有人真推销过让我同时身处多地的想法，要把我切成薄片上传云端。只要不切我，我就参加。</p>
+<p><strong>Patterson</strong>　昨天我看到，白宫有了全息圣诞树，多亏 Melania Trump。那为什么不能有 Sebastian 代理、再加一个 Sebastian 全息影像？到时没人知道你不在。</p>
+<p><strong>Mallaby</strong>　未来真美好。</p>
+<p><strong>Patterson</strong>　接下来谈明年，但想先回想一下我们刚经历的这一年，只从 AI 讲。昨晚 Claude 提醒我，一年前人对 AI 的用量还超过机器对 AI 的用量，没有专门做 AI 的上市公司，发债纪录也还是疫情期间创下的。这三件事一年前都成立，现在都变了。世界变化有多快，从这就能看出来，我也不知道有多少人预料得到。Claude 没有提英伟达或黄仁勋，也没提网络攻击惊人的增势，我们知道至少有一部分借助了 AI。Sebastian，今年有什么是你想补到清单上的、一年前很难预测的？不许说黄仁勋，这我们都知道了。</p>
+<h4 id="chapter-2">模型进步与公开能力的落差</h4>
+<p><strong>Mallaby</strong>　有些事趋势上可以预见，实际发生还是吃惊。我会说数学突破。如果所谓解决黎曼猜想的结果最终能得到证实，那就很了不起。Anthropic 的系统为那项表面上的证明生成了大约二十五万页密密麻麻的内容。黎曼猜想是数学的珠峰，很多人会说它也是各领域知识探索的珠峰。如果 AI 能做到，给它足够的化学、物理之类的专业知识，理论上就几乎什么都能做。最深、最难的科学问题，可能没有哪道单凭智力就跨不过去。</p>
+<p>谈预测，理性上知道进展是指数级的。模型变强的同时，提升的速度本身也在提高。按 METR 的观察，它作为外部团队在 Anthropic 做了十周研究，过去十二个月 AI 改善的速度实际上翻倍了。于是才出现黎曼猜想这样的例子。事前就想清楚这意味着什么，依然很难。</p>
+<p><strong>Patterson</strong>　数学这个角度很有意思。我的一个女儿读大四，有些朋友数学特别出色，本打算读数学博士，现在在重新想人生和职业。我猜不少数学家挺沮丧。希望最后是帮助他们工作，接着看吧。你说的速度正是我想拿来谈明年的第一件事。我也在看 METR。按他们的分析，2019 到 2025 年，AI 可以无人工参与完成的任务时长每七个月翻倍。现在大约每四个月翻倍。能独立完成的事越来越多，很惊人。</p>
+<p>如今开放权重模型更便宜、开发者用起来也更灵活。这给头部实验室带来加速压力，要守住自己的优势，一边与其他大实验室竞争，一边应对开放模型。Claude 给我的说法是，Anthropic 2025 年大致一季度发一款新模型，今年接近每月都有。你肯定看得更紧。这未必意味着明年发布还会提速，但可以看出现在有多快。最后再给听众一个尺度，Anthropic CEO Dario Amodei 本周早些时候说，出于安全会暂缓推出最新模型至少六周。我读了两遍，单位是周。飞机载着人飞遍世界，人命系于它，安全检查会只停飞六周吗？可能更久。AI 的时间尺度就是几周，有别于通常熟悉的几个月或几年。</p>
+<p><strong>Mallaby</strong>　确实很不寻常。我觉得有几件事同时发生。第一，改善越来越快。第二，公开模型和实验室内部未公开模型的差距扩大了，一部分因为提速。比如内部模型做出来到公开有四个月间隔。在这四个月里，相比约一年前，新增的能力已经多了一倍，所以同样四个月的等待，在能力上相当于从前八个月。再者，现在的延迟本身也在变长，因为保障安全更难。为谨慎起见，实验室必须多保留一段时间。听众要知道，能看到的模型能力和实验室里最前沿的能力，中间有很大而且不断扩大的差距。</p>
+<p>只在内部不断积累能力、一直不放出来，现在看来也让人担心。Amodei 暗示的下一步，其实他已经明确说了，甚至内部训练也不按最快速度进行。一代模型参与下一代研发后，自我改进可能加速，实验室还不知道怎样控制这过程。现在到了有点疯狂的时候。</p>
+<p><strong>Patterson</strong>　“落差”正是能概括这件事的词。实验室内外有差距，实验室和公众、政策制定者、企业也有差距。花钱建设和赚到收入之间还有时间差。AI 最终成败，很多就在这些落差。这让我对 AI 的感受很矛盾。模型能做的事、已经给研究等工作带来的改变，让我很震撼。Sebastian，你大概会为我高兴，我周末用了一个新工具 Replit。你用过吗？</p>
+<p><strong>Mallaby</strong>　你领先我了。</p>
+<p><strong>Patterson</strong>　这还是第一次。它基本上是用自然语言搭应用、仪表盘和网站。应用可能最重要。如果公司想做代理保护客户账户、抵御恶意代理，过去要好几周的工作现在可能一天完成。我就试了一下。按照你那篇评论的思路，我搭了一个仪表盘来跟踪美联储所有谈 AI 的论文和演讲。它不仅会给过去滚动三个月的每篇文章和演讲做摘要、归类，还会按对 AI 增长影响的态度，从非常正面到非常负面排出来，有很多功能。我只用了约十五分钟。还没做完，我会发你，也可以公开，不过我觉得目前还不宜放给公众。这就是用技术做好事的一个例子。如果把它用到公司防御这样的事上，影响会很大。</p>
+<p>但这是我的小天地，我也被速度吓到。AI 公司显然在竞相实现递归式自我改进（RSI），希望得到曲线陡峭上行带来的收益。大多数想安全地做，最终又需要利润，慢不下来。就算知道该慢，Amodei 也还是要快。你觉得他会为安全甘当第二吗？</p>
+<p><strong>Mallaby</strong>　利润动机这点我的看法不同。如果放慢训练、整个市场冷静下来，资本开支就会降，而资本开支本来拖累现金创造。我不确信核心是利润。更像害怕失去最前沿的位置，尤其是输给中国，当然也怕输给美国同行。我认为 Amodei 的一个核心判断是，要成为领先者才有影响力，才能影响技术怎样使用、部署和开发。所以得保持很强的竞争位置，才有机会把安全理念贯彻进去。我觉得他在这点上很真诚。假定其他企业一起慢，他也可以慢，Anthropic 的财务可能还行。</p>
+<h4 id="chapter-3">发债挤出与模型公司的资金来源</h4>
+<p><strong>Patterson</strong>　我真觉得略微慢下来有诸多好处。资本开支、劳动和其他投入对经济中其余部分的挤出风险会小些。发债可能少一点，对国债及其他企业债的挤出和价格压力也小一点。这一块的通胀更低，央行不必那么激进。适度放慢有好处，市场也已经重估了一部分。接下来还有很长一年，看看会怎样。</p>
+<p>说到风险，明年还有一个融资速度问题。今年股权融资是竞赛，Anthropic 先上市，OpenAI 暂缓，可能改到明年。不过更大的新变化是发债，AI 相关债务增长惊人。摩根大通上月预计，明年美国投资级债发行 2.1 万亿美元。那是所有行业，其中科技和媒体预计约 6,120 亿美元，占供给约 30%。这还只是美国投资级债。AI 公司也用别种货币融资，链条上还有非投资级债。</p>
+<p>企业要赶在两件事前面，一是利率更高，二是投资组合持有这个行业太多，机构只能先卖点什么才愿意加仓，于是开始挑剔。已经看到投资者不想在 AI 企业债中过度暴露，防止局势转差。Sebastian，这也正好问你怎么看 OpenAI。秋季想融资，得调降目标，又推迟上市。它很好地说明实现 AI 愿景需要承受什么融资风险。你看明年会怎样？OpenAI 仍是问号吗？</p>
+<p><strong>Mallaby</strong>　先区分两类融资风险。数据中心建设主要用债，借款方是云公司，以及 CoreWeave 这类新兴云。据我看到的分析，Google、Microsoft、Amazon 等大云厂商问题不大。债务与 EBITDA 之比大概为 1.3，相当低。融资工具很多，背后的资产负债表也很强。CoreWeave 一类新兴云的资产负债表弱得多。这才是问题，你能从它某些债券的信用利差看出来。</p>
+<p>另一类是股权融资，前沿实验室靠募股维持。我从 2026 年初开始就说，要盯 OpenAI。Sam Altman 好像看到数字就要多加三个零，什么都超大规模。一二月我在《纽约时报》写第一篇相关稿件时，他们对 2026 到 2030 年的预计是要烧掉 6,600 亿美元，需要靠股权或其他融资填。我觉得他们很难筹到这么多。2026 年春季左右那轮融资，标题数字巨大，很让人印象深刻，细看则有很多附条件的承诺。</p>
+<p><strong>Patterson</strong>　“这笔钱我们会给你……”</p>
+<p><strong>Mallaby</strong>　“如果你上市，我们给。如果你买我们的芯片，我们今后分批把钱给你。”再看作分期承诺的人，例如 SoftBank 的孙正义。他因为有过大亏而著名。几次牛市上去时赚了很多，后来又失去。2000 年初他大概曾是全球首富，互联网泡沫调整后财富几乎掉光。2021 和 2022 年又来了一次。现在他非常激进地做 AI。他承诺投 OpenAI 股权，但钱要靠他自己发债。日本发债成本提高，低价借日元、拿来为 OpenAI 融资的利差交易更难做。他开始在欧洲发债，整个体系过度扩张，还有其他问题。这是一个预警。</p>
+<p>近一个月看到的事是这些趋势的延续。OpenAI 说要募 300 亿美元，本身就值得留意，上一回还募逾 1,000 亿，这次已经大幅缩小。300 亿募不到，改口说其实想募 200 亿，现在据报道 200 亿都难。我跟投资基金的出资人聊过，OpenAI 说按某个估值募，比如流传的 1.4 万亿美元，有时会私下对投资者说，可以按 1.4 万亿买一部分，我们就能对外说估值是这么多，另外再给认股权证或打折股票。这样综合入场成本隐含的公司估值低得多。我估计这次也在用类似安排。即便如此，200 亿还筹不齐。相比原先说需要的 6,600 亿，这只是一小部分。最新数字我看到已经把 6,600 亿下调到 2,800 亿，筹钱仍然难。</p>
+<p>所以 2027 年的大问题是能不能上市。上市成功后可以打开债券融资渠道。如果再过了你刚说的关，信用投资组合里的 AI 债尚未多到机构不愿再买，它就有机会走过去。我年初说过，有一半概率钱花完、得由别人收购。现在大致还是五五开。有利的是产品出人意料地好。假设在 2026 年二季度问产品能不能跟上 Anthropic，大家可能说不能，Anthropic 的递归自我改进领先，能让一代代码参与下一代研发，增长曲线会陡起来。结果 OpenAI 在前沿能力上意外跟上了。他们的产品和研究都好，融资却不稳，所以我还是认为能不能撑过去各一半。</p>
+<h4 id="chapter-4">英伟达向算力生态传导的两条路径</h4>
+<p><strong>Patterson</strong>　把 OpenAI 记在 2027 年的观察清单上。它能筹到多少，以什么估值、用什么方式？会去 IPO 吗？英伟达的命运会在多大程度上影响它？问这个是因为英伟达在 AI 生态的许多方面占主导地位。之前节目反复讲过，媒体的报道也已经很多，我不想陷在这一个话题里。但公司很重要。2024 和 2025 年纳斯达克综合指数大涨，很大程度来自 AI，分别涨 31% 和 21%。今年仍涨，我记得年初至今约 6%。英伟达今年迄今约跌 19%，即使在总统部分推动黄仁勋回任以后也是如此。英伟达的命运、黄仁勋扮演“AI 央行行长”的角色，会影响你对 OpenAI 的判断吗？两者能分开看吗？</p>
+<p><strong>Mallaby</strong>　关系很紧。英伟达是 OpenAI 的大投资者，OpenAI 如果倒下，英伟达的资产负债表会受打击，并不致命但有影响。它还是英伟达的大客户，英伟达会失去很多芯片订单。</p>
+<p>英伟达本身仍很强。要区分两个方面。一方面，最好的 AI 芯片还是它的。我们说“芯片”，实际是一套软硬件，放进大型机架，包含复杂的内存和冷却系统。你看它像滑板那么大。一般以为芯片像 iPod，或像那个耳机，AirPods？</p>
+<p><strong>Patterson</strong>　对，AirPods。</p>
+<p><strong>Mallaby</strong>　我这里就有一只，那样小的东西。会以为芯片就这么大。其实像滑板，因为里面是一套芯片和很多工程技术。产品极复杂，也有其他供应商。Google 的 TPU 分走了份额，AMD 也分走一些，Amazon 也在尝试竞争，我认为它稍逊一些。英伟达丢了些份额，但总市场指数增长，销量仍很大。客户做供应多元化，一部分是为避免过度依赖单一供货商。英伟达的产品依然极强，又处在资本主义史上最热门产业的中心，也许只有铁路热能与之相比。这个业务不会凭空消失。</p>
+<p>另一方面，是黄仁勋个人特点带来的那部分。英伟达卖产品之外，还非常积极地给客户融资，并希望开放权重在未来占很大比重，免得专有实验室过于强势。所以它想买开放平台 Hugging Face，推动开放模型扩散。也许带有黄仁勋个人色彩的这部分会收缩。他受挫后，长期融资可能不再那么激进。但这种人真的会受挫后收敛吗？性格里有这一面吗？Trump 就很难被挫败。中期选举失利，转身又促成黄仁勋回任。问他为什么，他说凭感觉，有时做、有时不做，言外之意是大人物不守常规。黄仁勋可能属于这一类。他觉得一般规则不约束自己。我看他的个人生活、让子女和女婿进入公司、又没有明确的继任计划，这些事让我怀疑，人会改变吗？所以问英伟达是否从“整个生态的央行”位置退下来，得猜黄仁勋在想什么。跟猜 Trump 一样，我不可能知道。</p>
+<p><strong>Patterson</strong>　直白讲，这是双向风险，对生态整体如此，对 OpenAI 尤其如此。</p>
+<p><strong>Mallaby</strong>　是。前面说 OpenAI 的风险会传回英伟达，我认为英伟达足够强，承受得起。反过来才值得盯。如果英伟达缩手，AI 建设中的边缘公司本来就不容易融资，又会多一个困难。许多数据中心靠举巨额债务来建。信用支持的一部分是租约，比如由 OpenAI 或 Anthropic 这类要运行模型的公司签五年，承诺将来支付很可观的使用费。你凭这个借钱，再让英伟达给项目里的芯片残值做担保，把融资包做强。我记得俄亥俄州一个大项目里，英伟达的担保是 1,050 亿美元〔这是嘉宾记忆中的数字，英文逐字稿为“105 billion”〕，并不小。如果英伟达不再这样做，建数据中心会更难，整个建设也可能慢一些。</p>
+<h4 id="chapter-5">外部冲击、系统中断与加密迁移</h4>
+<p><strong>Patterson</strong>　我醒着的时候想了很多这类事。你从年初谈 OpenAI，我则一直想叠叠乐里的经济和股市，现在是 AI 在撑住它。什么会把塔推倒？可能是你说的生态内部问题，也可能是外生冲击。伊朗战争是一个例子。它可通过能源、全球供应链和航运成本引发通胀，直接传到 AI，也推高边际通胀和利率，进而影响 AI 交易。类似冲击还有很多，我在想都有哪些。</p>
+<p>还有十一月，太不平静了。系统中断一再发生，公众并不信任给出的解释，这让我印象深刻，说明家庭和企业的信心有些脆弱。我担心 2027 年中断会更多、更严重。AI 进步加快，企业和政府都被迫先找漏洞、赶快打补丁，免得恶意行为者用 AI 把问题放大。即使没有真正的恶意攻击，修补的过程也会带来问题。于是中断次数、类型，或某场明确由恶意行为者造成的故障，都可能拖垮情绪。这个问题让我睡不着。你怎么看？</p>
+<p><strong>Mallaby</strong>　过去大约二十四小时，英国有个进展让我印象很深。首相说，工作与养老金部相关系统受到的攻击，看起来确有恶意行为者使用 AI 协助。攻击速度让政府相信这确是 AI 驱动的网络事件。这在英国是大新闻。首相 Andy Burnham 还说，四个月前上任时他对这个问题掉以轻心，没意识到 AI 对其首相任期会这么重要。开始有人说服他设一个原本没有的职位，类似 AI 大臣。他公开说，当时觉得用力过度，不想做，现在很庆幸做了。政治领导人会一个一个开始认真看 AI 安全，忽然意识到问题。</p>
+<p>补丁可以引发故障，恶意攻击可以持续较长时间、波及多个目标，也可能使大城市断电，或影响水坝造成洪水。你举的这类风险都有可能。我们至少知道，十一月金融市场波动大得惊人。从某种意义上又很正常。AI 在剧烈改变生活、经济和线上活动。市场本来就是对不确定未来的下注，既有秩序出现这么大的变数，波动自然增加。随着 RSI 更受重视、技术提速，这不会改变。我们会推迟六周发布，但像你说的，这点时间不多。未来会很不平静，投资者该把它当成常态。</p>
+<p><strong>Patterson</strong>　我不想吓坏听众，但得谈谈另一个缩写，RSA，具体是 RSA-2048。AI 辅助的攻击也许能在量子计算机成熟很久之前威胁加密。你花时间看过，我才开始理解。社交媒体、现在一些大众媒体都讲了，但我妈 Betty 很关心新闻、见多识广，也不知道 2048 是什么。为她和同样懂很多但不研究 AI 的听众解释一下，这是什么，为什么要关心？</p>
+<p><strong>Mallaby</strong>　有点难为情，RSA 几个字母我说不清，2048 或许还能试着讲。你考到我了。</p>
+<p><strong>Patterson</strong>　太意外了。我努力跟上，真不容易。如果我跟上你了，会很高兴。我能说两句 RSA 吗？</p>
+<p><strong>Mallaby</strong>　那你再告诉我 2048 这部分。我跟你一样刚开始弄懂。想象两个大质数，比方各有十位。把它们相乘很容易，拿到乘积之后想倒推出原来两个质数就很难。这是一种单向很容易、逆向很难的数学问题，是 RSA 的基础之一。安全性很高，很多我们默认互联网安全的部分建立在这类加密上。</p>
+<p>如果 AI 解了黎曼猜想、能解很复杂的数学题，进而想到可以快速反推质因数的算法呢？这只是外行层面的直观。黎曼猜想讨论的是质数的分布，跟它们在自然数中的位置有关。我理解如果掌握了所有质数及分布，也许能用穷举思路解 RSA，但这点我可能说错了。〔译注：嘉宾在作类比，黎曼猜想本身并不直接给出快速整数分解算法。〕这是人们突然紧张的背景。社交媒体上传言说，前沿实验室没有发布最强的东西，内部可能握有影响很大的发现。</p>
+<p>过去二十四小时，Anthropic 透露了密码学的一项新发现。结果和 RSA 有些不一样，涉及一种过去以为会被量子计算威胁的加密方法，风险可能更早出现。公告还伴随一群学术密码学家宣布成立委员会，关注 AI 进展、评估网上的密码安全威胁。我的猜测是 Anthropic 已经手握结果，在和外部专家筹备委员会，想在宣布发现的同时也给出响应办法。外部沟通或许走漏了消息，才有社交媒体上“密码学发生大事”的说法。一个做量化对冲基金的朋友发邮件说，他五十五年没有进过教堂，现在也许要开始去，因为他非常害怕这对网上的所有事情意味着什么。</p>
+<p><strong>Patterson</strong>　Sebastian，我不是末日准备者，但这个手电筒很亮。我最近买了几只。我不是不相信手机照明，但万一有大范围中断，我想留着点手机电，还买了备用电池，至少得有光。</p>
+<p><strong>Mallaby</strong>　那你得告诉我们什么牌子，在哪儿买的。</p>
+<p><strong>Patterson</strong>　亚马逊，评价好，又便宜。名字好像叫 ThruNite，字太花，我自己都看不清。</p>
+<p><strong>Mallaby</strong>　你准备得很好，需要的是新眼镜。</p>
+<p><strong>Patterson</strong>　显然是。手里的现金也比很久以来都要多，还买了瓶装水。我不少朋友做得比我过头。回到 RSA-2048，这里的 2048 指加密方案模数的位数〔官方逐字稿此处为“模块的数量”，按密码学术语校正〕。一般认为可抵御经典计算攻击，是一种很常用的高安全标准。量子计算存在潜在威胁，常见说法是最早到 2030 年左右。大家怕 AI 进步足够快，在量子计算机之前就找到解这些难题的方法，影响现在常用的高强度加密。这是挺吓人的。</p>
+<p>应对也在发生。英国设了 AI 大臣。英格兰银行约一两周前出的金融稳定报告，明确要求英国金融公司优先升级密码机制。欧洲央行方面给金融机构的期限是十一月底，让它们制定完整行动计划，理论上现在应当做完。G7 制定桌面推演，据说已经开始做。有人响应当然好，但还是那句话，要留意落差。如果 Anthropic 已经有内部发现，别的实验室可能也接近了，英国却刚想到需要一个大臣，政府、公司和监管者该怎样在落后几个月的情况下应对这些公司的进展？</p>
+<p><strong>Mallaby</strong>　我最近其实更乐观了。</p>
+<p><strong>Patterson</strong>　太好了。</p>
+<p><strong>Mallaby</strong>　给大家打打气。</p>
+<p><strong>Patterson</strong>　好，我可以把手电筒收起来了。</p>
+<p><strong>Mallaby</strong>　手电筒还是挺明智的。关于 AI 怎么部署、在技术和融资上怎么推进，不确定性都很大，会有巨大波动。这个时期可能既让人紧张又让人兴奋。不过谈真正的末日设想，有人说人类会被消灭，越细想越觉得荒唐。人太多，从实际执行的角度看，要波及所有人很难。阿拉斯加还藏着人呢，甚至要波及三分之一都很难。我们会不会从现状一下跳到某种传播极快、感染者起初毫无察觉、却高度致命的病原体，四处传了之后，到一年后才有人陆续死亡？在我看来，这一步跨越的概率极低。</p>
+<p>更可能出现的是中间地带的严重事件，比如系统中断、航空停运，出行被打乱，或大城市停电两天，引发抢掠和缺水，局面可以很糟。但 9·11 和新冠疫情让我们看到什么？社会会改变，会做以前以为不可能的事。9·11 之前没人想到美国会派地面部队去阿富汗，新冠之前也没人想到发达民主国家可以大范围限制出行、要求民众留在家。真看到一个城市停电两天，我们会采取现在还想不到的办法控制局面。会发生糟糕的事，人也会作出反应，严重程度例如会比一场大战低很多。</p>
+<h4 id="chapter-6">企业采用、生产率与责任边界</h4>
+<p><strong>Patterson</strong>　我也觉得特大危机的概率很小。夜里醒来脑子停不下时，很容易把小事想大。明年可能有更多小危机，希望只是小的。最近我在 CFR 和多个行业的首席战略官、首席风险官吃饭，多数来自金融，也有科技及其他行业。那晚最后基本同意，大家甚至希望有个小危机，正是你说的，能给政治人物采取不受欢迎的行动一个理由，也能促使家庭、企业甚至科技公司行动。市场短期会痛，会给风险重新定价，然后可能平静下来、往前走。历史上有许多这类例子，你也举了几个。</p>
+<p>我们可以聊上几小时，结束前还有一个 2027 年话题，就是采用。我想看几件事，也想知道你关注什么。第一是代理。我早上在 LinkedIn 上说，2027 年银行等金融机构除了“了解你的客户”，也得“了解你的代理”。会用得多广？规则怎样演进？一个代理在网上替我买了我不想买的东西，谁担责？代理、我、银行还是模型实验室？代理明年很重要，也可能带来一些令人担心的情况，但并非一定。</p>
+<p>第二，大公司有资源迅速采用 AI，小企业有的采用不了，有的不愿意，两者之间的差距有多大？会不会出现 K 型的 AI 经济，表现出来是什么样？最后，依然在寻找生产率奇迹。企业已经大量投资几年。美国生产率在增长，不过早在这之前就在增长。AI 贡献多少还不清楚，大概不多，但大家都希望它能带来一些。增长若不嵌入更多通胀，对股票和央行都是好事。所以我们会很仔细地分析数据，弄清生产率改善到底有多少。采用还有许多问题。Sebastian，明年你最关注什么？</p>
+<p><strong>Mallaby</strong>　我的基准判断是，采用仍会缓慢推进。新工具很难在一家公司内部转成足以清楚测量的大幅生产率跃升。比如给编程团队 AI，团队生产率可以翻倍，而全公司增量可能只有 1% 左右。因为代码多了一倍，还得让产品人员判断消费者会不会喜欢、法务人员审核，发布前有许多内部环节。整条流程按最慢的一环前进。</p>
+<p><strong>Patterson</strong>　对。</p>
+<p><strong>Mallaby</strong>　AI 有些事做得特别好，但需要重新设计整个组织才拿得到收益。重新设计很痛苦，要调人、再培训、承担风险，还可能第一次做砸。我部分同意 K 型判断。难度这么高，有些公司做得成，有些做不成。做成功的最终会争夺市场份额，其余只能模仿或被挤出。会来，但我觉得不会很快。</p>
+<p>跟互联网一样，技术的好处会成为消费者剩余。我们作为消费者或 AI 用户得到新东西，可以更快学习，但这些没被计入 GDP。好处有很大一块不在统计里。它会表现为个人技能和能力提高，人们享受这种变化。统计未必能把它体现为在相同投入下利润或销售额增长，也就是通常看到的生产率提升。</p>
+<h4 id="chapter-7">哪些决定适合交给 AI</h4>
+<p><strong>Mallaby</strong>　还有一类完全不同的采用问题，是我在《纽约时报》写的。某件事上 AI 高效，甚至比人做得好，我们要不要采用？还是即便如此，也希望由人来做？到时会有广泛社会辩论。比如 Waymo 这样的无人驾驶。如果把所有开车的工作自动化，劳动力市场受到的冲击会很大，所以不太可能。本身汽车昂贵，很少有家庭会一下买很多。高端 Tesla 在某种程度上已经有这个能力。有朋友在旧金山开车带我，二十分钟没碰方向盘，车自己跑。这对大多数人仍是少见的豪华体验，一部分因为价格，一部分因为不想让劳动力市场太快受到冲击。我们会限制技术实际的使用速度。</p>
+<p>另一例是愿不愿意让 AI 替美联储定利率。我在那篇稿里说，它很快会比人做得好。这当然可以争论，问题复杂。如果目标函数是管理经济周期、稳定通胀和就业，二战后可供学习的周期只有几轮，训练数据很少，对 AI 很难。对人也很难。人得看短期信号，试图判断最新 CPI 数据与如何定利率的联系，政策影响又有时滞，远没那么清楚。双方都面临这道难题。我认为 AI 到了能在这个任务上超过人的临界点。是否愿意让它定，就是复杂的问题。</p>
+<p><strong>Patterson</strong>　还有制度惯性和激励。美联储系统雇了很多人，世界上其他央行也是。他们想保住工作。大家习惯并信任的是现有办法。尤其在美国，公众对 AI 的信任还不高。我们很早以前在节目里简短聊过，我一直觉得美联储现在就该做一套独立运行的 AI 系统，早在昨天就该做。让它和实际决策并行，比比它哪里做得好，人能学什么，然后改进。如果过一段时间证明它一贯做得比人好，环节里仍要有人，但可以让 AI 的角色大得多。这样才能建立公众信任。</p>
+<p>Sebastian，你我都知道，美联储设定政策利率可能是对全球经济和金融市场影响最大的单一政策工具，我想不出哪个更重要。无论怎么看人的缺点，下星期就把它盲目交给 AI 都不合理。但如果长期留下稳定记录，证明能力，再给它更大角色就说得通。要把人的情绪从各类决策里去掉并不容易。我很高兴你写了文章，假期读得很喜欢，希望别人也去看。</p>
+<h4 id="chapter-8">新书与片尾</h4>
+<p><strong>Patterson</strong>　我们得收尾了，本来还能聊很久。最后问你，新书在写，你已经搬去硅谷没有？背后的画我分不清是苍鹭还是雪鹭，不过你现在在佛罗里达。你肯定不在那里写这本书。最近到底去哪儿了？</p>
+<p><strong>Mallaby</strong>　我在旧金山来回跑。已经开始采访下一本书里 Anthropic 的人物。明年一月会正式搬过去。我给旧金山市中心的短租公寓付了押金，可以从公寓走到 Anthropic 的楼。很兴奋。</p>
+<p><strong>Patterson</strong>　太让人期待了。我们会央求你在接下来几个月回来告诉我们进度。也看看明年这些想法有几条应验，会不会更波动，SoftBank、英伟达、OpenAI、融资、美联储、系统中断、代理都会怎样。又会是忙碌的一年。你在佛罗里达至少去海边走走，找回一点平静。我觉得那里很适合。</p>
+<p><strong>Mallaby</strong>　没错。屏幕看得越多，越需要去海边。</p>
+<p><strong>Patterson</strong>　完全同意。谢谢你来，很高兴见到你，也很高兴听到你的想法。</p>
+<p><strong>Mallaby</strong>　我也很高兴。感谢再请我来，也感谢屏幕外的所有人。你们的团队很棒，我怀念过去一起工作的日子。</p>
+<p><strong>Patterson（片尾）</strong>　我也是。本期制作是 Molly McAnany 和 Gabrielle Sierra，视频编辑是 Claire Seaton，声音设计和音频制作是 Markus Zakaria。谢谢收听。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
