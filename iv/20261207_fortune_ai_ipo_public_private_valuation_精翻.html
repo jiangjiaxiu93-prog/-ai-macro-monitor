@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>《财富》AI IPO 圆桌：公开市场如何给模型公司定价（精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4ec3b5e23a17"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4ec3b5e23a17" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-09<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>《财富》AI IPO 圆桌：公开市场如何给模型公司定价（精翻）</h2>
+<div class="metaline">Fortune Conversations · Brainstorm AI · Allie Garfinkle · 2026-12-07 · <a href="https://www.youtube.com/watch?v=igY3Ou1UXb8" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：融资估值；前沿实验室；定价与变现；AI资本开支；IPO；Anthropic；OpenAI；SpaceX；私募信贷</p>
+<h3>要点</h3>
+<ul><li>Anthropic 与 SpaceX 的大额 IPO 让公开市场看见此前缺乏可比标的的 AI 业务。嘉宾认为规模、收入可见度与可承保的近年现金流将影响下一批发行。</li><li>嘉宾预计 2027 年发行量或回升，合适的窗口仍偏短。部分应用公司可通过并购继续获得资金与分发渠道。</li><li>已上市的 Anthropic 为私人投资提供了可交易的比较标的。圆桌同时讨论了私募资本的实际回款及信用市场的 PIK 利息。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00　头部公司上市，给市场留下了什么</a></li><li><a href="#chapter-2">07:14　不是万亿美元规模，也有退出路径吗</a></li><li><a href="#chapter-3">11:43　流动性、资本供给和实际回款</a></li><li><a href="#chapter-4">19:17　泡沫与公开市场的比较标杆</a></li><li><a href="#chapter-5">22:45　2027 年的发行量与 OpenAI</a></li></ul></details>
+<p>出场嘉宾为 CapitalG 普通合伙人 Jill Chase、Vista Equity Partners 董事总经理兼资本市场联席主管 Ashley MacNeill，以及 PitchBook 研究与市场情报执行副总裁 Nizar Tarhuni。主持人为《财富》Allie Garfinkle。个别多人交叠处用「嘉宾」标注。</p>
+<h4 id="chapter-1">00:00　头部公司上市，给市场留下了什么</h4>
+<p><strong>Allie Garfinkle</strong>　大家好，谢谢各位来参加。今天没什么可聊的。〔笑〕今年听说过 IPO 的请举手。今年可真安静。谁不举手，就是在骗我。2026 年是超大规模 IPO 的一年，SpaceX、Anthropic 都来了。我们学到了什么？这是新的常态吗？Jill，你坐得离我最近。</p>
+<p><strong>Jill Chase</strong>　今年太精彩了，我很期待 2027 年。看看接下来会发生什么。我觉得，Anthropic 给公开和私募市场都帮了一个大忙。公开市场以前缺了智能层和应用层那块拼图，大家重点关注半导体和超大规模云服务商，对其余部分主要靠猜测，任由它们留在私募市场。</p>
+<p>现在，哪怕才刚开始，已经能看到人们认真研究以智能层为核心的商业模式会是什么样，以及应用层会怎样发展。这对今后一年打算上市的私人公司很有帮助，我期待看接下来会出现什么。</p>
+<p><strong>Garfinkle</strong>　Ashley？</p>
+<p><strong>Ashley MacNeill</strong>　你看到我脸上的表情了吧。Anthropic 和 SpaceX 都非常有意思，确实有很多可以学。我尤其想讲交易的技术因素。现在公开市场可以投资智能层的业务，这是好事。我们开始沿 AI 产业链向上走，真正看到不同领域能怎样创造价值。同时，这两笔都是非常特殊的交易，有许多发行与交易所需的技术条件，未来未必存在。</p>
+<p>我预计 2027 年不会重演今年这样的大型发行。还有一家在传，名字就不说了，最后可能会来，也可能不会。有不少值得研究的地方。我会把今年视为资本市场很特殊的一年。</p>
+<p><strong>Garfinkle</strong>　Naz，你怎么看？</p>
+<p><strong>Nizar Tarhuni</strong>　我同意。现在要做一家经营得好的上市公司，必须有一定规模。看看今天少数几家市值上万亿美元的公司，过去并没有那么多。像 AI 这样的范式切换，基础设施层、智能层、前沿模型层更有机会冲过规模门槛。大量应用建在这些基础之上，底层公司因而更容易达到在公开市场生存所需要的体量和成熟度。</p>
+<p>如今可能有 <strong>1,600 或 1,700 家</strong>独角兽。申请上市或认真考虑上市的约有 <strong>8 家</strong>。</p>
+<p><strong>Garfinkle</strong>　已经有一千六七百家独角兽了吗？</p>
+<p><strong>Tarhuni</strong>　对。上市计划这么少是有原因的。许多公司还在应用层，收入增速不断变化，未必已经为公开市场做好准备。我也不觉得会迎来上市潮。至少你已经看出一点，公开市场会接受怎样的公司。</p>
+<p><strong>MacNeill</strong>　Elon 跟大家说，过去一家可能上市的私营科技公司，竞争优势是速度和获得资本的能力。谈到数据中心，他又加了规模。规模会极其重要，我同意，还要看增长是什么样，以及用哪些指标衡量。</p>
+<p>公开市场看待这些公司的方式也得有很大的变化。大家都喜欢可预测的收入，我也一样。目前创新的节奏快、机会多，很难让收入极度可预测。怎样使这些公司用上面前的大量创新机会，容纳它们自己都很难准确预测的增长，同时又让它们有机会拿到公开市场的资本？这个问题值得重新想一想。</p>
+<p><strong>Garfinkle</strong>　刚才提到「收入可预测」，你们两位表情都很严肃。我的感觉是，有公司告诉市场有朝一日它能治好癌症，同时连自己的 IPO 价格都定不下来。当然，我很尊重大语言模型。</p>
+<p><strong>嘉宾</strong>　可它能创造多少价值——</p>
+<p><strong>Garfinkle</strong>　抱歉，预算不够。你继续。</p>
+<p><strong>嘉宾</strong>　从治愈疾病创造的价值看，投资者是在出价买那个机会。公开市场交易有些技术问题经常被误读。Anthropic 的交易里看得到，SpaceX 程度可能小些，大体也有。只有大约 <strong>40% 的 IPO</strong> 现在交易在发行价以上，这里面有原因。</p>
+<p><strong>Tarhuni</strong>　世界在变，公开市场也要尝试理解。现在私募市场有的资本比过去多。无论你是考虑并购的董事会，还是在看 IPO 的共同基金或其他投资者，假如项目的投资前提几乎都压在第七、第八年之后陡峭上升的增长上，或者全部靠十到十二年后的终值，由于变化这么快，买家或投资者都会很不放心。</p>
+<p>Anthropic 这样的公司不一样。它本质还是早期创业公司，有早期创业公司的增速，又已经有那样的规模。承保第二年、第三年、第四年的现金流，你会放心一些。很难把一群投资者叫来，对他们说：「这是几家 AI 公司，接下来会很颠簸。到第四、第五、第六年，息税前利润和经营现金流怎样都不知道，可能还会和在私募阶段一样烧钱。到第十二、十三、十四年，我要把净现值的 <strong>80%</strong> 押在终值上。」很难让人接受。</p>
+<p><strong>Chase</strong>　我觉得你所说的和我们眼下所在的位置，中间还有一些办法。所以我很高兴看到 Anthropic 上市。散户和机构投资者能深入理解 AI 产业链的每一层，对整个生态很有价值。</p>
+<p><strong>MacNeill</strong>　我同意。这让大家看到了以前看不见的一环，参与 AI 交易的门槛也降了。要成功上市，大体需要三个条件：地缘环境相对确定，公开市场投资者有承担风险的意愿，最重要的是商业模式具备可预测性。公开市场投资人没有私募投资者那样的非对称风险条件，还要他们投入，就得考虑这一点。</p>
+<p>往后可能会出现专为 AI 企业设计、公开投资者也能理解的关键指标。进公开市场投资的人比以前多，可及性在增长，投资者教育也要跟上。</p>
+<h4 id="chapter-2">07:14　不是万亿美元规模，也有退出路径吗</h4>
+<p><strong>Garfinkle</strong>　完全同意。各位早上好，地上是岩浆。谁想 IPO？如果你不是一家万亿美元公司，IPO 窗口到底开着吗？我做记者这十年一直被问「窗口开了吗」。现在连这个问题什么意思都快说不清了。Ashley，你笑得很开心。</p>
+<p><strong>MacNeill</strong>　我一听「窗口」就有点难受，因为它听起来开关分明。市场机会更像潮水涨落。</p>
+<p><strong>Garfinkle</strong>　说得好。</p>
+<p><strong>MacNeill</strong>　姑且沿用这个词。我觉得 2027 年不会特别旺。2025 年约有 <strong>200 宗 IPO</strong>，今年大概只有一半，略高于一半。明年发行量应该会回升，但前面说的三个条件未必能按适合很多公司的顺序相继到位。公司体量与可预测性又会起作用。我们真正理清 IPO 的技术问题以前，2027 年合适的发行时段恐怕比我们期望的更有限。</p>
+<p><strong>Garfinkle</strong>　还是很像窗口。Naz 呢？我是说，不到万亿美元规模的企业，能上市吗？</p>
+<p><strong>Tarhuni</strong>　企业得判断这是不是自己的目标。这关系到估值，也有别的路。刚才在后台谈过，我很喜欢过去几年建在前沿智能模型上的应用层。很多任务具体而明确，对消费者和企业客户都很有价值。硅谷的情况和纽约可能略有不同。在目前的创新周期里，如果离前沿和基础设施层都更远，估值和投资条款就不太好看。如果一年内不能从零做到 <strong>1 亿美元</strong>，融资条件可能不理想，条款往往附带更多结构。</p>
+<p>与此同时，很多公司有独特的软件开发方法、供应链系统，从技术与组织文化两方面都很难被替代。很多应用公司有大型收购方想要的东西。这些公司目前的估值也让买家能谈下去，对话比过去顺畅。两年前看过的有些价格实在夸张，现在谈的类似质量的资产，估值降下来了。</p>
+<p>对这样的企业，会有不错的归宿。定价更合理，过去几年可能融过几轮、摊薄也不多，收购方也更有把握。上市只是其中一条路。假如走的并非 Anthropic 的路径，上市会是一件要花大力气的事。</p>
+<p><strong>Garfinkle</strong>　所以你是并购派。</p>
+<p><strong>Tarhuni</strong>　我是。</p>
+<p><strong>Garfinkle</strong>　好，我们还是朋友。Jill，特别是对市值达不到万亿美元的公司，你怎么看？</p>
+<p><strong>Chase</strong>　有并购派，也有 IPO 派，我支持的是让员工获得好结果。员工把心血花在过去十年中最令人兴奋、已经真实落地的技术上，好结果可以有多种形式。你们都提到了组织成熟度。过去 <strong>6 至 12 个月</strong>，在整个投资组合里，我们开始看到来自成熟上市公司的资深管理者，对加入从零起步、奔向上亿营收的公司非常兴奋。即使外界认为风险很大，他们也愿意加入。</p>
+<p>接下来的十二个月会很有意思。把有纪律的组织运作、成熟度和眼下的技术势头结合起来，这些公司会怎样变化？并购与 IPO 两方面都可能有好机会。</p>
+<h4 id="chapter-3">11:43　流动性、资本供给和实际回款</h4>
+<p><strong>Garfinkle</strong>　这引出了我一直好奇的流动性问题。大家好像都认同，变现途径有很多。还有一条最好的吗？早期风投行业当然把 IPO 当目标。你们听起来觉得要看情况。Jill，你想看到怎样的结果？什么叫结果好？</p>
+<p><strong>Chase</strong>　我每天和投资组合里的公司、创始人和团队密切合作。我会再回到流动性，先说一个听起来也许有点绕开问题的回答。我真心相信，对很多创始人而言，好的结果是还能继续做自己倾注了心血的技术，因为他们切近地看见技术怎样改变世界。</p>
+<p>近五年大家也常说「我要改变世界」。看看 Physical Intelligence、Isomorphic Labs。这些公司确实会改变我们的生活。当然，大家也关心流动性，要有一条能实现流动性的路，可以是并购，也可以是 IPO。大多数人主要想继续做他们视为使命的事，在世界留下点什么。这件事有许多实现方式。</p>
+<p><strong>MacNeill</strong>　我想说的是资本可得性。大家希望下一代、再下一代创新也能获得资本。不管用并购、IPO，还是别的回报或流动性安排，都要问怎样最有效地取得资金，让创始人继续开发和投入，才能有下一个前沿模型、下一种应用。</p>
+<p>人们可能把过多注意力放在流动性上，它是结果。要驱动的是速度、规模和获取资本的能力。我怎样才能拿到资金？IPO 是一个渠道，也是一个选择。并购也一样，创始人可以自己选。我非常同意 Jill。眼下有人关注这门技术，也愿意给它投入。我们得想办法让创新循环在商业模式能承受的条件下继续，让企业不断能拿到资金。</p>
+<p><strong>Garfinkle</strong>　Naz，眼下什么算好的流动性？最理想的又是什么？</p>
+<p><strong>Tarhuni</strong>　放到整个行业看，今年的大部分流动性仍来自那两宗 IPO，可退出的机会没有那么多。过去几年，这一资产类别返还给配置方的资本，远少于他们投进去的金额。你站在资本市场和私募链条的不同位置，看到的流动性不同。</p>
+<p>如果你是配置方，又投到了这两家，肯定高兴。但 DPI，也就是已分配金额相对实缴资本的倍数，很可能还没有达到你想要的水平。钱投下去十五、二十年没有流动性，最后收回来时，你可能会换一种方式部署。这是行业要面对的。</p>
+<p>我们不频繁做并购，但会看很多公司，花时间准确想清楚，哪些能力适合从外部收进来。我们爱和自己行业的创始人交流。甚至与十八个月前相比，我都觉得更多人重新重视做东西本身。也有人以前想，在 AI 上建点东西，看看能不能高价卖掉，或者有一天上市，快速致富。现在有人来找 PitchBook，说他在做我们这个领域，你们的分发能力很强。我们看生意不错，问他们为什么不去再融一轮。越来越常听到的回答是，他们也不想离开，希望进 PitchBook 继续做。这样的事情我乐于见到。追求流动性的人各有目标，不一定要把卖价或退出规模推到最大。</p>
+<p><strong>MacNeill</strong>　从事建设的人更多了，因为 AI 时代让人更期待能做出什么、产生怎样的影响。也要看到另一面，整个系统里的流动性比以往都多。货币市场基金里约有 <strong>8 万亿美元</strong>，私募信贷与股权约有 <strong>3 万亿至 4 万亿美元</strong>。我们刚才说到 DPI，市场也出现更多让大众接触公开市场或私募投资的产品。大家还在谈每天 <strong>23 小时</strong>交易，等等。</p>
+<p>要平衡流动性与资本可得性，让创始人有资金继续开发。这样的机会不能简单说一辈子一次，可能再也不会有。它对资金供给会有很高的要求。</p>
+<p><strong>Tarhuni</strong>　那里的流动性有细节。今年早些时候，私募信贷里有人想变现时发现流动性不足，引起很大震荡。当然，可以说相关基金处理得相当好。即使只看企业直接贷款，交易附带的 PIK 利息也约为原来的 <strong>两倍</strong>。实际效果是把利息加回债务，以后再还。我们的信贷业务在跟踪和管理这些情况，看见过不少，也收到很多问题。</p>
+<p>二级交易工具或接续基金确实是创造流动性的一种手段。我同意这一点。目前看到完整走完流程的还不多。看资金现在流向哪里，像你们两位所在的头部公司还能继续募资。处于中间的一些基金和部分早期基金正在大幅出清。我们的数据看得到，客户名单里也看得到，他们本来就是我们的客户。我同意整个市场里的钱比过去多，同时要看这些变化。</p>
+<p><strong>MacNeill</strong>　这反映的是资本成本变化。要证明的事情更多，资金价格在上升，还会更贵。回到可预测性，商业模式在变，所有事情又发生得很快。对我来说，这说明资本成本在变。</p>
+<p><strong>Chase</strong>　也有人认为，你说的融资侧变化可能发生在公司侧。比如最后只有大约 <strong>50 家</strong>举足轻重的公司。要建成这样的公司越来越难，它们都是全栈公司，需要很多资本，也要面对许多终端市场。如果资本必须投中那一批大公司，风投生态会怎样？</p>
+<p>所以在供给侧，很多钱会围绕投资论点去找特定领域。比如机器人，现在很热的物理 AI，或者药物发现。大家在问，哪些足够大、足够扎实的类别有机会出现一个 Anthropic 级别的结果？</p>
+<h4 id="chapter-4">19:17　泡沫与公开市场的比较标杆</h4>
+<p><strong>Garfinkle</strong>　时间差不多，可以问最实际的了。我本想问台上各位，还是让台下也举举手。觉得我们正处于 AI 泡沫的请举手。</p>
+<p><strong>嘉宾</strong>　先定义泡沫。</p>
+<p><strong>嘉宾</strong>　有些地方确实有泡沫。</p>
+<p><strong>MacNeill</strong>　我也想这么形容。可以叫气球，气会充进去，也会放出来。我们就在经历这个过程。</p>
+<p><strong>Garfinkle</strong>　所以你觉得我们在一个 AI 气球里？再解释一下。</p>
+<p><strong>MacNeill</strong>　回顾过去技术进步，大致分成几波。我不知道这次会不会照着重演，未来也预测不了。第一波往往是硬件，第二波是把能力做成基础服务的超大规模云商，第三波是采用技术的企业和应用层。现在已经能看到我们沿着这个进程往前走。</p>
+<p>硬件经历过不少波动，现在开始看到一些过高的预期回归理性。说已经商品化又太强。我们到了超大规模云商和 AI 采用者这一步。Anthropic 是一个标志性时点，因为它使人开始看清，前两波怎样走向第三波。</p>
+<p>热情和动量随时可能跑到基本面估值前面。变化这么快，终值很难算。大家容易忘记 Anthropic 只有五年历史，SpaceX 有二十四年。</p>
+<p><strong>Garfinkle</strong>　我可没忘。〔笑〕</p>
+<p><strong>MacNeill</strong>　所以要放在一起权衡。建设时间很短，却能这么快达到这个体量，这是它了不起的地方。你问是不是泡沫，我认为实际价值存在，也理解价格有时会冲过头、有时又会低估。</p>
+<p><strong>Tarhuni</strong>　市场里有价值的地方每年都在变。我去过许多私募股权、风投、银行业活动，几乎次次都听见类似的说法：「钱太多、交易太少、估值太高。」无论处在大家所谓的泡沫顶峰，还是看起来景气很差，都听得到。</p>
+<p>市场随时间变得更有效率。人们找到价值正在积累的地方，资金随着一次调整移进去，有时就从另一个板块撤出。投资者的工作是在有泡沫的环境里判断什么合适、哪些是好资产、哪些假设值得承保。要是投资论点错了，还得想有没有办法处理。我倾向于认为每年总有地方藏着泡沫。</p>
+<p><strong>Garfinkle</strong>　总有泡沫，我们要想办法避开它。气球充气又放气。Jill，你从哪儿看？</p>
+<p><strong>Chase</strong>　有一个很实际的变化。Anthropic 已经是公众都能投资的资产。从私募投资人角度，这改变了游戏规则。以前我们看每笔新的私募投资，会问如果 Anthropic 来做这件事怎么办，OpenAI 来做又怎样。当时 Anthropic 本身还是私人公司。</p>
+<p>现在任何人都可以把钱放在 Anthropic 上。做私人投资要弄清这个变化怎样传导。你有了一个谈不拢时随时可以选的方案，也就是直接投资 Anthropic。它是一项流动性较好的资产，有时会被低估，有时也会被高估。这种新机制传回私募市场，会很有意思。</p>
+<h4 id="chapter-5">22:45　2027 年的发行量与 OpenAI</h4>
+<p><strong>Garfinkle</strong>　好了，还有三十秒。2027 年 IPO 市场会怎样？OpenAI 会上市吗？Jill，你坐我旁边。</p>
+<p><strong>Chase</strong>　我觉得会。</p>
+<p><strong>嘉宾</strong>　我同意你前面说的。开年可能偏慢，但我认为 OpenAI 会上市。</p>
+<p><strong>嘉宾</strong>　对，OpenAI 会上市。发行量应该比今年高一点，不过窗口开了很快又会关。市场可能比今年略活跃，差距也不会那么大。我认为他们会上市。</p>
+<p><strong>Garfinkle</strong>　时间到了。非常感谢各位。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
