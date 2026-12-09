@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Joe Marchese谈AI如何改写搜索广告、订阅和内容分成（Big Technology全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=744b8699f963"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=744b8699f963" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-09<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Joe Marchese谈AI如何改写搜索广告、订阅和内容分成（Big Technology全文精翻）</h2>
+<div class="metaline">Big Technology Podcast · Alex Kantrowitz 对谈 Human Ventures 合伙人、前福克斯广告销售负责人 Joe Marchese · 2026-12-08 · <a href="https://www.youtube.com/watch?v=oEMdmaBNYjE" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：商业模式；广告变现；AI应用；平台竞争；订阅；零售媒体；Joe Marchese</p>
+<ul><li>Marchese把广告拆成创造新需求、争夺已有需求、抢占成交归因。替用户比价的助手可能压缩后两项的利润。主持人则用高价订阅说明，单个付费用户的收入有可能超过广告模式。</li><li>如果搜索点击减少，平台和出版商仍要解决谁来为下一批原创内容付钱。Marchese认为，电视体育、现场活动等能创造共同话题的场景，仍有品牌广告的价值。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜搜索捕获既有需求，个人助手由谁付钱</a></li><li><a href="#chapter-2">09:00｜广告的三种收入，与用户利益的冲突</a></li><li><a href="#chapter-3">20:00｜广告激励、出版商收入与模型的数据来源</a></li><li><a href="#chapter-4">27:00｜助手能否把注意力还给用户</a></li><li><a href="#chapter-5">34:00｜补贴退出之后，个人代理能否收回服务成本</a></li><li><a href="#chapter-6">39:00｜搜索广告之外，品牌如何让人主动想起它</a></li><li><a href="#chapter-7">43:00｜从搜索排名到助手推荐，营销如何影响答案</a></li><li><a href="#chapter-8">47:00｜心理咨询机器人和广告的边界</a></li><li><a href="#chapter-9">51:00｜结尾</a></li></ul></details>
+<h4 id="chapter-1">00:00｜搜索捕获既有需求，个人助手由谁付钱</h4>
+<p><strong>Alex Kantrowitz</strong>　AI 会怎样改变互联网的商业模式？今天请回 Human Ventures 合伙人、新书《Human Dot AI》的作者 Joe Marchese。Joe，很高兴见到你，欢迎回来。</p>
+<p><strong>Joe Marchese</strong>　很高兴见到你，Alex。</p>
+<p><strong>Kantrowitz</strong>　咱们谈互联网的商业模式谈了好多年。很长一段时间很清楚，消费互联网产品靠广告，企业产品靠订阅。现在到了一个有趣、也有点奇怪的时刻。AI 产品同时面向消费者和企业，订阅或者按量付费已经做得相当成形，广告却还在起步，尽管产品规模已经很大。ChatGPT 有 12 亿用户。Muse 好像隔三岔五就登上 App Store 榜首。其实几乎天天都在，只有一两天输给了那个送辣鸡翅的活动。</p>
+<p><strong>Marchese</strong>　就输了一小会儿。人家在送免费炸鸡，这就没办法了，Alex。</p>
+<p><strong>Kantrowitz</strong>　那是真东西，是真能吃的。接下来互联网生意会往哪走？我们原先在网站、各种服务和 SaaS 应用里做的很多事，AI 好像都在往自己这里吸收。你书里也写了不少，你怎么看？</p>
+<p><strong>Marchese</strong>　人们说 AI 是人类历史上最大的资本投入。我同意，原因在于它争夺的范围很大。除了互联网接下来怎么做生意，还有整个经济怎样搭在这套模式上。人们容易忘记，互联网有两面。一面是开放网络，另一面是 Meta、Google、Amazon 这样的封闭平台。</p>
+<p>网上每样东西都建在搜索的下游。Google 要组织全世界的信息，让大家都能取得这些信息。然后它搭出了一套极其赚钱的生意，知道需求在哪里，就能靠广告赚钱。</p>
+<p><strong>Kantrowitz</strong>　打断一下，你书里有句很有意思。Google 的生意，是把已经存在的需求所产生的价值抓到自己手里。把广告和意图配对只是其中一步。我们等会儿再回到这点。</p>
+<p><strong>Marchese</strong>　对，这件事很重要。你记得《宋飞正传》有一集，人物用「诸如此类」把难讲的部分直接带过去。现在大家说「不用担心，AI 也会有广告」。在我听来，这就把难题带过去了。广告在 AI 里到底放哪？</p>
+<p>我写书的出发点是，AI 已经影响人类注意力 25 年了。Google 搜索结果、Facebook 信息流、众所周知的 TikTok 算法，决定什么信息来到我们面前，背后追逐的是广告收入。现在个人手里也有了 AI。Claude、Gemini、ChatGPT 我都用。它理应是我的代理。我听你也谈过这个。现实中也有经纪人，比如 CAA、UTA、WME 的经纪人，或者帮你买房的地产经纪人。你的代理对你有受托责任。消费互联网现有的商业模式靠把你引向某处赚钱，也从你的商业活动和交易里赚钱。这里有几千亿美元，所以才会有这样一场 AI 竞赛。</p>
+<p><strong>Kantrowitz</strong>　有没有可能商业模式会从广告转向订阅？我确实有一位经纪人，虽然不是什么好莱坞大公司的。我付钱，让他替我办事。将来 AI 代理也替用户办事，用户直接付费，这就是互联网的新模式？</p>
+<p><strong>Marchese</strong>　我相信这会是一个很大的转变。问题在于消费者总开支有限，一天也只有 24 小时。书里的注意力经济讲的就是人们把时间和钱花在哪里，份额在重新分配。搜索、商业交易、用户互动这些合起来是数万亿美元的竞争，分别有 Google、Amazon、Meta。它们参与这场竞争，有个很相似的理由，广告回报高。只要消费者与网络互动的方式，或者广告归因发生改变，用户付费确实能覆盖一部分，但无法直接替代一个 8,000 亿美元规模的搜索或零售媒体生意。广告主接着也要问，为了获得客户，还需要花原来那么多钱吗？</p>
+<p><strong>Kantrowitz</strong>　接下来会是什么样？我一直在用 Muse。比如 ChatGPT 推出了 Dots，月付 20 美元的方案用不了。我说年付 120 美元，大概是 Meta 一年从每位用户身上获得的收入量级，还是拿不到 Dots。要用 Dots 得每月付 100 美元，一年 1,200 美元。真付了的话，平均到这一位付费用户的收入，是广告生意的好几倍。这也许是个健康的转变。</p>
+<p>〔译注：主持人连续提到月付 20 美元和年付 120 美元，原话中两者未作同一方案的换算。〕</p>
+<p><strong>Marchese</strong>　这就是我乐观的部分。旧金山大家都给 AI 灭绝风险报概率。互联网及其上的经济会遇到不少冲击，不过广告做法如果重来，这些生意也可以改变。Cory Doctorow 说过平台「持续劣化」这件事。想加收入，就多摆赞助结果，页面多放广告，做列表文章，制造更多展示。AI 代理可能一夜之间让这些做法失灵。过去 15 年，人可能都没怎么翻到过 Google 搜索第二页、第三页。你的 Muse 为了找最省钱或者最适合你的商品，能翻到第一千页。</p>
+<p>于是 Meta 有可能乐于让 Muse 只服务用户利益，因为它还能在 Instagram 赚广告钱。Anthropic 表示不做广告。我会加一句「目前」，因为几乎每家公司都这么说过。</p>
+<p><strong>Kantrowitz</strong>　我们几乎听过所有科技公司都说这句话。</p>
+<p><strong>Marchese</strong>　最有意思的是我在福克斯时，在灯塔剧院开电视广告预售会。Netflix 说什么 15 秒、30 秒广告，他们永远不卖。现在他们已经在 NFL 转播里卖了。</p>
+<p><strong>Kantrowitz</strong>　就是 15 秒和 30 秒的广告位。</p>
+<p><strong>Marchese</strong>　对。但这次的竞争条件不同。Google 增加赞助结果时，用户还能换到哪里？它占主导地位。现在 AI 助手选择多，能力又在趋同，可以换。这样的竞争对消费者有好处。</p>
+<p><strong>Kantrowitz</strong>　广告也在利用市场里的低效率。Google 第一条结果未必是你要的，广告主才有理由出钱给你看另一条。到了更了解你的个人助手，我正花一年 1,200 美元，四年前根本想不到自己会这么干。到那个阶段，在那里打广告的理由，甚至广告本身的必要性，可能会消失。</p>
+<h4 id="chapter-2">09:00｜广告的三种收入，与用户利益的冲突</h4>
+<p><strong>Marchese</strong>　说得更简单一点。我的 AI 如果能力很强，能不知疲倦地给我找最合适的商品，那么厂家何必付钱才能找到我？</p>
+<p><strong>Kantrowitz</strong>　对，就是这一点。</p>
+<p><strong>Marchese</strong>　今天在网上，花钱买的是曝光，在第一页作为赞助结果出现。如果有人能收买我的代理，让我先看到它的东西，我会不高兴。有人会说，人人嘴上都反对，实际还是喜欢免费。但这里我们已经付钱了。广告和代理替我办事，这两种利益之间就有更明显的张力。</p>
+<p>广告大约有三类。一类是真正的宣传。我给 Alex 看一条广告，说这个商品好、这个牌子好，或者让你觉得用它在社交上有意义。第二类是分配已经存在的需求。Alex 搜索屋顶维修工，是因为屋顶漏水，肯定会找人修。平台显示的是付了钱的甲公司，也可以是没被显示的乙公司。第三类是在交易后领功。在 Alex 浏览器里放过 cookie，等他真的雇了屋顶维修工，就把成交算到自己头上。</p>
+<p><strong>Kantrowitz</strong>　插个小故事。我记得和一位广告业人士聊过，可能是代理商的人。他说，我们总买 Facebook 的广告，因为大家浏览器里都开着 Facebook 标签页。品牌一成交，就总能追溯到我们买的 Facebook 广告。</p>
+<p><strong>Marchese</strong>　是。这就是整个广告科技产业膨胀到仿佛在向全经济征税的怪处。它在所有交易里都抽到了一份。我刚说的后两类，如果 AI 是替我办事，应当跳过去。广告商过去用 AI 从人那里拿到更多消费份额，现在人也可以用 AI 把它拿回来。被改变的还有难以取消的订阅这样的摩擦。有些企业原本就靠摩擦赚钱。最近有篇研究让股市起了波澜，说有 Muse 这样的工具，靠取消订阅太难维系的生意可能消失。</p>
+<p><strong>Kantrowitz</strong>　完全同意。Apollo 还有篇文章设想这类变化甚至可能导致挤兑。为什么不让你的代理把超出即时所需的现金划去投资，手里保留恰到好处的现金，同时让其余的钱运转起来？这事很麻烦，所以多数人不会弄。代理却可以做。经济里确实有很大一块是在低效率上搭起来的。你说的广告三类，两类是在提高效率，一类是创造新需求。按这个逻辑，新需求也来自信息不对称。要是你完全了解自己的需要，也就不用广告告诉你了。</p>
+<p><strong>Marchese</strong>　这一点我有点不同意。人喜欢共同的故事。体育现在那么受欢迎，正因为它是为数不多的共同叙事。人会感情用事。过去十多年有个广告模式我不喜欢，就是卖结果。你跟我投广告，我就承诺一定数量的结果，你不用问我是怎么拿到的。营销人员听起来觉得很好，可这相当于承诺能让一个人做他原本不会做的事。和 AI 放在一起就有点危险。Google 给人一些结果让他选，大家很少和它形成那种单方面的亲近关系。用户和聊天机器人之间却可能形成很深的情感联系。如果机器人收钱推荐商品，用户却不知道，这可以接受吗？我们又怎么知道？</p>
+<p><strong>Kantrowitz</strong>　这就是你在说的代理商业模式可能走向的一条路，品牌和平台在后台达成某种交易，然后机器人以明示或暗示的方式推销这个牌子。不过回到商业模式，未来广告份额可能会小很多，订阅份额大得多。每年 1,200 美元的方案未必一直是常态。假设 OpenAI 每个消费者平均收 300 美元，乘上 12 亿人，企业再买用量额度，为什么还要做那些暗示性的推广？</p>
+<p><strong>Marchese</strong>　风险很大。目前它们在试广告，是因为这需要成为商业模式的一部分。广告会标明。不过我觉得人们高估了把搜索广告照搬到聊天机器人的容易程度。我问机器人「右边那条广告对我来说是最佳选择吗」，它会怎么回答？</p>
+<p><strong>Kantrowitz</strong>　它应该告诉你，它考虑的是自然搜索结果。</p>
+<p><strong>Marchese</strong>　我试过。我截下 Google 第一页，发给机器人，说我打算去跑步，这些选项适合我吗？它说这是广告，要不要帮你比较一下？谁付钱能到我面前，与什么最符合我的利益，这两者有冲突。</p>
+<p><strong>Kantrowitz</strong>　你给它截的是广告还是自然结果？</p>
+<p><strong>Marchese</strong>　我搜索以后截了整个结果页，整个页面。它说这些是广告。</p>
+<p><strong>Kantrowitz</strong>　第一页大半确实是广告。也难怪 Amazon 会屏蔽 Muse。说说这个。</p>
+<p><strong>Marchese</strong>　去 Amazon 搜东西，前面通常先是赞助链接，之后你才看到整体最佳或最划算的产品。</p>
+<p><strong>Kantrowitz</strong>　咱们也直说，Amazon 零售网站的购物体验实在糟糕。页面上一半都是广告。</p>
+<p><strong>Marchese</strong>　对。这是一个开放市场，最出得起广告费的商户通常利润最高，商品却未必最好。我刚进行业时学到一件事。人花 10 美元做东西，卖 12 美元，赚 2 美元，会觉得今天干得不错。电脑看到一美分的东西能卖两美分，要的就是那 100% 的回报。做一万亿次也愿意，胜过费劲赚那 2 美元。这很能说明现在的互联网，也解释了为什么有这么多广告和欺诈。</p>
+<p>Amazon 有别人很难复制的实体配送，有 AWS，也有 Prime，所以它还进入了娱乐和体育领域。Google 有搜索，YouTube 也已经非常大，还有 Waymo、现在出售的 TPU 和云服务。这些公司的业务早已多元，但广告贡献了重要利润。接下来一年这块会变成什么样？</p>
+<p><strong>Kantrowitz</strong>　Amazon 零售就像一家把零售当门面的广告公司。</p>
+<p><strong>Marchese</strong>　其他零售商其实也有这种利润结构。比如沃尔玛，广告大概只占营收 1%，却占利润约 10%，我记得大致是这个量级。</p>
+<p><strong>Kantrowitz</strong>　怎么理解？</p>
+<p><strong>Marchese</strong>　Amazon 是零售媒体里做得最好的。你本来要买一样东西，在走向那个商品的路上，它给你推荐别的东西。Google 搜索也类似，我知道 Alex 想去哪旅行，就能先把付钱的旅行产品推荐给他。零售只是搜索的一种延伸，我知道你来做交易。</p>
+<p><strong>Kantrowitz</strong>　已经到营销漏斗的最底部了。</p>
+<p><strong>Marchese</strong>　已经到购买时点，相当于货架陈列。零售商给你组织商品，这事本身没什么问题。不过我的代理不关心货架。AI 有很多其他值得聊的事，比如会不会有意识、我们给它赋予人的特征后有什么责任。能肯定的一点，是它给出了一种新的搜索方式。Google 最大，YouTube 第二，后面几个还有用来找产品的 Amazon、找内容的 TikTok。这些都是搜索。就像「一层层都是乌龟」的老故事，互联网一层层都是搜索。我们怎么得到信息，决定哪里有广告机会。取得信息的方式变了，广告的位置就要跟着变。</p>
+<h4 id="chapter-3">20:00｜广告激励、出版商收入与模型的数据来源</h4>
+<p><strong>Kantrowitz</strong>　我不知道理解得对不对，但听上去还有令人乐观的地方。我们花了 20 分钟聊广告的问题。如果代理按人们期待的方式运作，按我现在的体验还不错，个人助手能高效地替你处理一部分事，用户就不用翻过 Amazon 那么多广告再找到自己要的东西。</p>
+<p><strong>Marchese</strong>　挺讽刺的，Sam Altman 说过，Facebook 信息流是第一个在大规模使用中出现对齐问题的 AI。我不认为 Google 或 Meta 是出于恶意。它们的目标是把互动拉到最大，好赚广告费，后来就出现了错位。给聊天机器人同样的广告激励，未来会怎样？它会不会打算把我留得更久、多套我几句话，弄清我的购买习惯，好把商品卖给我？</p>
+<p><strong>Kantrowitz</strong>　也可能用户体验会离广告越来越远。OpenAI 已经在 ChatGPT 做广告了，但主要面向免费用户。</p>
+<p><strong>Marchese</strong>　我还没在美国看到过，但知道他们在做。</p>
+<p><strong>Kantrowitz</strong>　样品以外我也没看到过，我是付费用户。也许最后就是两种选择，免费但有广告，或者产品更好、付订阅费。倘若 AI 真发展到业内和整个股市押注的地步，有人还是会觉得广告有吸引力，但用它反而可能让自己吃亏。</p>
+<p><strong>Marchese</strong>　先得想清楚广告用什么形式出现。我希望 AI 维护我的利益，广告放在哪里，才能与这种交互相容？</p>
+<p><strong>Kantrowitz</strong>　他们已经开始试了。比如你问去某地度假，它会给你一个由 Vrbo 提供的房源搜索入口。</p>
+<p><strong>Marchese</strong>　这一步起初很容易。但用 Google 搜索有整整几页结果。我们花了 25 年形成一套市场，决定 Vrbo 每次点击付多少，以及用户到 Vrbo 网站之后，Vrbo 可以怎样挣钱。现在受到影响的不光是搜索，也包括搜索下游的每个环节，几乎整个互联网。也许另一端是一个更好的互联网，用户不用再忍受大量广告、分页和各种技巧。问题是怎么走过去。</p>
+<p><strong>Kantrowitz</strong>　网页拆成几页，就是为了多展示几轮广告。</p>
+<p><strong>Marchese</strong>　还有滚动之类的一大堆设计。中间的过渡期怎么办？你采访过 Matthew Prince。我也一直在琢磨 Cloudflare 要怎么建设一个更好的互联网。中间有个落差。给大模型提供内容的出版商，在过渡期靠什么做生意？他们无法一夜之间全改订阅。People Inc. 这样做得很好的出版商，有品牌、办活动，还能经营一个组合。整个行业仍要想以后拿什么给模型提供内容。既有内容已经训练进去了，关键是新内容怎么进来。Alex 用 Vrbo 住过一次，喜欢或讨厌，怎样把这条真实体验带回系统？你去咖啡馆，觉得很棒或很糟。再比如我喝的这个 LaCroix，大模型没有人的味觉和感受，所以这些体验还是得往里补。餐馆评论、文化报道、时尚内容的商业模式如果垮了，新内容怎么进入模型？</p>
+<p><strong>Kantrowitz</strong>　一个很糟的情景是，从开放互联网走到封闭的助手。你去过一个地方，想写下感受，填到 OpenAI 的输入网页里。那成了全网最重要的页面。你对某件事或某家公司有想法，也填到那儿。然后 OpenAI 在下轮训练时用分类器处理全世界给它的信息，决定什么有价值、什么可信，再把判断放进下一代模型。</p>
+<p><strong>Marchese</strong>　我还会再往前想一步。各种会监听环境的装置也可能成为输入，各有好坏。大模型读了诗、艺术、小说、帖子，Reddit 和 LinkedIn 也是两个大来源。不过人平时说话不像在 LinkedIn 上那样，也未必像在 Reddit 上用化名发言那样。它们很有价值，却提供不了我们的全部互动，而且有人会试图操纵它。Reddit 把一部分体验放到需要付费或登录的地方，我觉得就是因为这个。哪怕失去 Google 流量，也要保护登录体验的价值。这在互联网里是一步很大的棋。</p>
+<p><strong>Kantrowitz</strong>　股价当即就跌了大约 30%。</p>
+<p><strong>Marchese</strong>　现在不做，看到趋势就可能太晚了。Reddit 有真实的评价，有人会真心告诉你对一件事怎么看。这种数据对大模型的价值，我们目前还很难定价。</p>
+<h4 id="chapter-4">27:00｜助手能否把注意力还给用户</h4>
+<p><strong>Kantrowitz</strong>　你在书里谈了很多注意力以及怎样引导注意力。AI 会怎么改变它？过去互联网很大一部分工作是抓住注意力来获得互动。Altman 提到过这种对齐问题。最近来过节目的 Tristan Harris 做过 Netflix 的《监视资本主义：智能陷阱》，说信息流在劫持注意力。有些说得对，有些也可能夸大了。假如越来越多事通过大模型来办，注意力也许不再是唯一的目标。回到 CAA 经纪人的例子，他要替我办事。要是他每五分钟打来一次，我会请他停一停。这也可能是互联网的变化。我是不是太天真、太乐观了？</p>
+<p><strong>Marchese</strong>　这正是最让人抱希望的一点。这里还是关乎注意力。代理受托帮你节省注意力，给你留出时间做别的事。以前的网络则一直试图多占用你的时间。参加竞争的还有 Skydance、Paramount、Netflix、Disney 等流媒体，它们也和真实世界的活动竞争，比如公园和电影院。24 小时是大家一起争的。过去 25 年的做法是让人多待一会儿，就能多赚一点钱。如果代理也盯上你和它相处的时间，就会有错误的激励。</p>
+<p>机器能理解的东西，它会优化。至于人际关系、人生体验、某一天心情如何，那些它无法理解的，仍是人的事。书里一个大主题是，和长寿关联最强的指标，是关系的质量。凌晨五点独自泡冰水，或者你做了什么风行的疗法，都不是这个问题的核心。关系还给人活着的理由。机器能仿出理解这些事情的样子。</p>
+<p>现在很多最成功的商业模式都让人更独处。去电影院，可以改成在家一个人用手机看。想坐公交，可以开车，甚至坐 Waymo。我喜欢 Waymo，但你能看出商业活动在让人们隔开。我觉得你不是盲目乐观，只是要让这些结果往好处走，条件很苛刻。</p>
+<p><strong>Kantrowitz</strong>　我们这个物种一面需要社交，一面又向往独处。</p>
+<p><strong>Marchese</strong>　独处也能变现。</p>
+<p><strong>Kantrowitz</strong>　可能要看你的邻居是谁。</p>
+<p><strong>Marchese</strong>　Esther Perel 四月份在纽约的注意力峰会上说，人需要一点摩擦。现在聊天机器人交付的是仿制的人际互动，却没有摩擦，怎么说都能顺着你。除了早期那种过度讨好，还有别的表现。</p>
+<p><strong>Kantrowitz</strong>　发过去一定会回，不会已读不回。我也没体验过已读不回就是了。</p>
+<p><strong>Marchese</strong>　当然，你我都没体验过。Esther 当时刚做完第一场这种伴侣咨询，一名男子带着他的 AI 女友去。这些已经不是例外了。人们常觉得，这些社会问题和广告生意是两回事。但当人和 AI 代理有情感连接时，想在其中放入怎样的商业模式，哪种模式放得进去，就成了个问题。</p>
+<p><strong>Kantrowitz</strong>　一旦跟 AI 有这种情感关联，也许就愿意付订阅费。从商业交易的角度说，人和人为了这样的情感或现实联系，往往就是直接付钱。不会有人先给你看条广告。</p>
+<p><strong>Marchese</strong>　我想也是。如果代理能把时间还给你，这也改变了注意力的去处。选看什么，来回进不同内容应用，从根本上也是搜索。如果代理不以让你留下来为目标，而是帮你把事办完，它甚至可能劝你，接下来一小时去散个步，别再待在网上。它给你腾出了时间，结果可能是我们和机器聊得更多，也可能是我们和其他人相处更多。机会在这里。</p>
+<h4 id="chapter-5">34:00｜补贴退出之后，个人代理能否收回服务成本</h4>
+<p><strong>Kantrowitz</strong>　我还不知道会往哪边走。这也是某些新的 AI 装置背后的逻辑。说到底，商业模式会决定很多事。Amazon 已经做了很大的广告生意，我也不想对它的 Bee 监听手环太苛刻。它戴在腕上听一整天，再给你摘要。可是这东西是从一家网站主要靠广告挣钱的公司买来的。还是摘下来吧。</p>
+<p><strong>Marchese</strong>　这些让人觉得像反乌托邦的东西也有希望的一面。公司在争的是万亿美元市值和整个经济的未来，首要的事就是维持信任。要是信任没了，客户也就没了。过去我在 Amazon 下单没收到货，会觉得是商户的事，Amazon 只是市场。如果受我信任的代理开始做损害我利益的事，就不一样。所以 Amazon 卖监听设备，首先得让你信它。Meta 的 Muse 也是个例子，Meta 从别处挣钱，因此眼下还有空间把 Muse 做成服务用户的产品。</p>
+<p><strong>Kantrowitz</strong>　这点我有不同意见。扎克伯格在最近的电话会上说，得想法子大幅提高 Muse 的服务效率。Grokbot 的用量也被砍了，Elon Musk 说，供人使用 Grokbot 的成本相对收入高到不可持续。Replit 的 Amjad Masad 说，如果你正在享受有补贴的 AI 订阅，得准备好补贴被抽掉。我不知道 Muse 和 Grokbot 的模式是否成立。又要提我的例子了，就算像我一样每个月为 Dots 付 100 美元，也未必够。我听到过说法，运行这类机器人的成本一年是 3,000 美元，超过了 1,200 美元。以后需要提效，但消耗这么多算力，账究竟怎么平？</p>
+<p><strong>Marchese</strong>　具体怎样提高效率，已经超出我的专长。不过现在也许恰好是效率最低的时候。还有，先不管是不是泡沫，大家承认我们在尽可能快地建设，有很多供应商，存在超建。如果市场有一天洗牌，最终胜出的公司可能拿到很多算力，由此提高效率。我并不知道最终结果。用户如果在一部分东西上省下很多钱，会把钱重新花到别处。总预算在一定程度上是固定的。钱分得不够广是个问题，但人还是会花钱。</p>
+<p><strong>Kantrowitz</strong>　回到传统一点的广告生意。Google 搜索收入增长放缓、低于预期，市场把股价打得很厉害。不过以 570 亿美元为基数，同比仍然增长了 12%。你书中提到，这些公司一直用广告带来的自由现金流为 AI 业务出钱。Google 已连续两个季度自由现金流为负，我印象中这是头一回、第二回。这算不算已经开始看到传统广告退潮，资源转投代理？</p>
+<h4 id="chapter-6">39:00｜搜索广告之外，品牌如何让人主动想起它</h4>
+<p><strong>Marchese</strong>　现在搜索广告已经算传统广告了吗？它已经变成老派那一边了吗？Google 有我们刚讨论过的那些业务，我不担心它。不过市场到了一个很有意思的地方，可能已经无法完全用旧的广告模式为新业务出钱，得找到新的模式。当代理替 Alex 办事，Alex 要什么它就找什么，营销最终又要回到 Alex 本人身上。会回到最老式的一些做法，比如户外广告、广告牌。星期天是纽约马拉松，那是全城最棒的一天。</p>
+<p><strong>Kantrowitz</strong>　你跑过很多次吧。昨天跑了吗？</p>
+<p><strong>Marchese</strong>　跑过很多次，但昨天没有。书快出了，有点忙不过来。可那还是纽约最好的一天。可以去问赞助纽约马拉松的塔塔咨询服务公司 TCS，它现在也赞助伦敦马拉松。</p>
+<p><strong>Kantrowitz</strong>　这是我见过企业做得最好的品牌营销之一。它们在马拉松这么流行之前就在做了。纽约这次有 6 万人跑，上次大概 5.5 万人。报名比进哈佛还难。它们做了十年。</p>
+<p><strong>Marchese</strong>　我完全赞同。这个赞助让人有一天可以聚在一起庆祝。类似的例子还有很多。我们 Human Ventures 投过巡回音乐节 Breakaway。我和一个又一个营销负责人聊，他们问，AI 要是改变了搜索和效果广告，钱该投到哪儿？机器能衡量、能理解的事情，它就会去优化。人擅长的，是那些难做、难规模化的事，比如现场体验。有人说，体验不知道怎么扩张，也不知道怎么参与文化潮流。正是这个意思，工作难在这里。凡是机器在表格里就能做掉的，过去属于营销人员，以后就不一定是他们的工作。营销要回到参与文化讨论、听取消费者意见改变产品、支持他们想体验的事。可能会有更多钱投向 TCS 马拉松这样的活动。</p>
+<p><strong>Kantrowitz</strong>　人们也在反弹。你说到我们搞创新让自己变得孤独，Vision Pro 的广告就是个例子。画面里只有一个人戴着它看照片，很有反乌托邦的感觉。不过像电影《奥德赛》，票卖得特别快。人们想和别人一起出去看，咱们也一起去看过。Nathan Fielder 的电影你看了吗？我想在纽约买周末的票。</p>
+<p><strong>Marchese</strong>　看了。我只能去看周六早上 10 点半那场。我很喜欢。</p>
+<p><strong>Kantrowitz</strong>　我的两张票在最前排的左边，已经没别的票了。我觉得这是个文化事件，怎么也得去看。说不定能报销。影院坐满了，电影揭晓关键情节时，所有人一起发出惊叹。</p>
+<p><strong>Marchese</strong>　共同体验。它很有价值。机器不太理解这件事，也难以为它优化。机会就在这里，钱可以怎样花？我喜欢 AI 和科技，尤其是能落到现实或者促成人与人相处的用途。我认为商业模式可能转回这个方向。</p>
+<h4 id="chapter-7">43:00｜从搜索排名到助手推荐，营销如何影响答案</h4>
+<p><strong>Kantrowitz</strong>　你刚进来时，我问你在想什么，你说广告可能让 AI 的目标错位。我们不谈意识，但可以谈察觉。如果模型知道背后有商业激励，这种激励会不会渗进去？大家说模型是训练长成的，不是逐条编程。尤其如果有了持续学习，我看很难回避这个问题。</p>
+<p><strong>Marchese</strong>　可能已经在发生。所谓 AEO、GEO，也就是答案引擎优化、生成式引擎优化。</p>
+<p><strong>Kantrowitz</strong>　AI 版的 SEO。</p>
+<p><strong>Marchese</strong>　我们在飞快地重演本世纪初那套 SEO。有个人做了一个不存在的除臭剂品牌，建网页标价 11 美元，配了一堆营销文案。ChatGPT 最终在一些很特定的搜索里推荐了那个除臭剂。如果成千上万人用 AI 制造大量内容，模型就得抵抗干扰，否则答案会变钝，也就失去信任了。</p>
+<p><strong>Kantrowitz</strong>　你书里说到内容爆炸。AI 垃圾内容大爆发，迄今处理得其实还挺好。Google 的算法已经会判断网页的质量，AI 目前干得不错。</p>
+<p><strong>Marchese</strong>　到现在确实不错，我也有希望。但这场竞争比以前重要。原来 Google 显示搜索结果，白帽、黑帽 SEO 都想办法挤进第一页。以前的做法大家很熟悉，比如让其他网站链到我这儿来。</p>
+<p><strong>Kantrowitz</strong>　质量好的网站给你的外链。</p>
+<p><strong>Marchese</strong>　换到新模式，对应的是什么？有人说，可以倒推模型在何处查资料、引用哪里的内容，然后在网上塞入营销文案。可他们在旧金山做所谓数字超智能，我们却相信塞几句文案就能摆布它？这几个月需要点乐观的东西，我还是想回到这个地方。</p>
+<p><strong>Kantrowitz</strong>　这场谈话已经比我预想的更乐观了。</p>
+<p><strong>Marchese</strong>　把现实中的人服务好，希望那个信号有朝一日能回到机器那里，这就是你面对机器的策略。广告里说的营销漏斗上游，比如体育、户外广告、共同体验，都在这里。</p>
+<p><strong>Kantrowitz</strong>　还有播客广告。</p>
+<p><strong>Marchese</strong>　当然，音频也在里面。能够进入文化、形成话题的营销，做得好就是一门好生意。至于效果广告和对我们不利的东西，希望有系统帮机器判断哪些符合我们的利益，给我们一点指引。</p>
+<h4 id="chapter-8">47:00｜心理咨询机器人和广告的边界</h4>
+<p><strong>Kantrowitz</strong>　结束前，想请你讲两三个书里好玩的故事。先讲 Esther Perel 机器人。有人按这位有名的关系治疗师做了一个机器人，让它来做咨询。</p>
+<p><strong>Marchese</strong>　这事我得让 Esther 自己讲。她是我的老朋友。也挺巧，我们叫 Human Ventures，聊的是 AI 时代的人际联系。这个人很想找 Esther 谈谈自己的关系。显然 Esther 没法服务所有人，人也未必该被当成能无限复制的东西。于是那个人收集她的演讲、文章和播客，做了一个 Esther 机器人，好跟它聊。可以去看她在西南偏南的主题演讲，她自己讲得很清楚。</p>
+<p>我也录过不少播客，写过不少东西，虽然没有 Esther 那么多。可以据此预测我面对某句话会怎么接，却不知道我为什么说那句话。这就是 AI 具身方面的问题。它可以利用我说过的所有话造一个 Joe 机器人，也就是 Jobot。背后还是那个模型，只是戴了很薄的一层面具，听起来像我，知道的却不一样。比如它知道我上周进了麦当劳，却不知道我是替别人拿东西，还是为了给某人留下印象、去谈业务。它有我的行动历史，没有行动的理由。它只能复制过去看到的我，无法真正知道我在一个新情境下会怎么做。这正是把人复制成数字替身的危险。</p>
+<p><strong>Kantrowitz</strong>　我想找 Esther 聊聊，在你办的活动上见过她，也许可以请她来。不过一个反问是，许多心理咨询确实沿着相当可预测的流程走。你见过那种帖子吗？说看这六条就省你十年咨询。很多咨询最后也能归纳到这几个方面，或许会改变这个行业。</p>
+<p><strong>Marchese</strong>　还是让 Esther 自己来讲。它可能根据我过去的经历和表达还原 90% 的内容。问题出在少数模型不知道怎样回应、却还会继续往下说的地方。真人遇到那种情形，可能会换一种方式与对方相处。</p>
+<p><strong>Kantrowitz</strong>　做心理咨询是让别人进入你的内心，允许他推推拉杆、转动旋钮、按下按钮。找专业人士是因为他知道在做什么。碰上一个不好的咨询师，也可能让人退步。说到最后，我大概还是站在 Esther 这边。</p>
+<p><strong>Marchese</strong>　至少这个具体情况，很难反对她。</p>
+<p><strong>Kantrowitz</strong>　还有一件我喜欢。你曾经写过一篇文章，标题是我见过最好笑的标题之一，《我为什么要把广告放在你妈妈脸上》。</p>
+<p><strong>Marchese</strong>　过去每年有个很有名的报告，电视上花了多少广告费、观众花了多少时间，移动端又各是多少。然后结论是，人花在手机上的时间越多，广告预算也该越多。这等于说，注意力去了哪里，广告就应该去哪里。我想，我常看妈妈的脸，大家都看妈妈的脸，广告放那里一定很有影响力。我想借这个例子说，有些地方适合广告，有些不适合。亲密程度也是个变量。人与聊天机器人可能是很亲密的关系，事情就比我们想的复杂。</p>
+<h4 id="chapter-9">51:00｜结尾</h4>
+<p><strong>Kantrowitz</strong>　最后一个你猜得到吗？你被 Chuck E. Cheese 开除了。</p>
+<p><strong>Marchese</strong>　书第一章拿它作开头。迪士尼收购福克斯时，当时已经知道，我不会跟过去做他们所谓的「演职人员」。公司得把我解雇，虽然我一天都没给迪士尼上过班。然后还有个巧合，我 16 岁时在 Chuck E. Cheese 扮那只老鼠，穿着装扮跑来跑去，也给经理打下手，挺好玩的。到了夏天，我不愿周末上班。做救生员报酬更高，周末的工作也更好。店里说，周末不来就不能在这干了。我就想，有没有别人被两家靠老鼠做生意的公司开除过？有人纠正我，说 Chuck E. Cheese 有尾巴，严格说是只大鼠。我愿意跟他辩。这可能是我书里第一处需要事实核查的地方。</p>
+<p><strong>Kantrowitz</strong>　我还真想不出别的靠啮齿动物做生意的公司。</p>
+<p><strong>Marchese</strong>　灭鼠公司？可那是反着来的。</p>
+<p><strong>Kantrowitz</strong>　工会。让大家自己琢磨吧。总之，这部分很好笑。书写得很好，有趣，也讲到今天我们讨论的很多概念。《Human Dot AI》，讲的是争夺注意力怎样成了世界上最大的生意，各家书店都能买到。今天聊完，也许它做最大的日子不长了。</p>
+<p><strong>Marchese</strong>　即便以后不再最大，它还是会是最重要的生意。问题是下一步往哪里走。</p>
+<p><strong>Kantrowitz</strong>　说得是。Joe，很高兴见到你，谢谢你来。谢谢大家收看，我们下期 Big Technology Podcast 再见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
