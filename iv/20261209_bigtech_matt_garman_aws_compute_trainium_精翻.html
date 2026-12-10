@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AWS CEO Matt Garman谈算力缺口、Trainium与企业AI收入（Big Technology全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=fc00d4a3098d"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=fc00d4a3098d" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-10<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>AWS CEO Matt Garman谈算力缺口、Trainium与企业AI收入（Big Technology全文精翻）</h2>
+<div class="metaline">Big Technology Podcast · Alex Kantrowitz 对谈 AWS 首席执行官 Matt Garman · 2026-12-09 · <a href="https://www.youtube.com/watch?v=k9XDB2aTPvU" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：AWS；Trainium；AI资本开支；算力供给；开放权重；推理收入；企业采用；网络安全</p>
+<ul><li>Garman判断算力需求是现有供给的数倍。他用两倍和四倍说明量级，强调自己并不知道确切倍数，且芯片、内存、电力、组网和融资都会影响供给。</li><li>他解释AWS为何降低Trainium的迁移门槛，以及为什么企业通过AWS调用模型所产生的收入，与实验室直接购买训练算力是两类业务。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜开放权重：客户需要什么，界线又在哪</a></li><li><a href="#chapter-2">11:37｜后量子加密迁移与漏洞处置</a></li><li><a href="#chapter-3">18:16｜用自动推理给代理加可验证的规则</a></li><li><a href="#chapter-4">21:37｜算力需求是数倍，融资也会卡住供给</a></li><li><a href="#chapter-5">27:33｜Trainium的移植、优化与英伟达订单</a></li><li><a href="#chapter-6">31:45｜数据中心的社区阻力和海湾业务</a></li><li><a href="#chapter-7">36:22｜美中技术关系</a></li><li><a href="#chapter-8">38:03｜AWS增长：模型伙伴、企业推理与核心云迁移</a></li><li><a href="#chapter-9">42:42｜小团队的产出、代理客户与云的渗透率</a></li></ul></details>
+<h4 id="chapter-1">00:00｜开放权重：客户需要什么，界线又在哪</h4>
+<p><strong>Alex Kantrowitz</strong>　AI业务接下来怎么增长，能维持这个速度吗？今天请来AWS首席执行官Matt Garman。我们会讨论开放模型、芯片和网络安全。Matt在re:Invent收尾时来做客，欢迎回来。这周你们发布了开放模型、代理、AI基础设施和芯片等一系列消息。先说最受关注的开放模型。新模型Ergo有1.1万亿参数。杰夫·贝索斯说，你可以微调、修改，将它用在商业产品里，在自己的硬件或Bedrock上运行。它能做什么，为什么有必要做？</p>
+<p><strong>Matt Garman</strong>　谢谢邀请。客户最初的反馈非常积极。我们看模型市场，一批工作负载确实需要前沿能力，中间还有很多任务在用开放权重模型。那时只有中国的开放权重模型可选。美国政府和许多企业常告诉我们，他们有条件宁愿不用，有些机构则明确不会用。很多企业想要一款美国开放权重模型，鼓励我们投入。过去一年我们重做了AI开发流程，目标是做出世界一流、能进入前沿竞争的模型。这是第一款，重点是客户最感兴趣的编程、代理任务和工具调用。它没专门为写十四行诗设计，眼下也不生成图片，将来可能会做。我们瞄准的是客户常用的工作负载，希望给它们尽可能好的性能和价格。</p>
+<p><strong>Kantrowitz</strong>　我们2024年谈的时候，开源大体被视为好事，软件生态也不该什么都封闭。但现在有人说AI可以当武器。恰恰是你说的编程、代理和工具调用，如果所有人都能在网上下载权重，就可能有严重风险。你们权衡后还是发了，为什么？</p>
+<p><strong>Garman</strong>　这里有几项权衡。终有一天，某款模型的能力可能意味着我们不能把权重随意发给所有人，原因就是你说的那些。对已经发布的这款模型，我们认为能力和开放风险达到了合适的平衡。某些能力确实需要护栏。行业将不断划界，未来也可能只向某些类别的客户开放权重，具体办法大家还没定下来，我们在积极参与讨论。</p>
+<p><strong>Garman</strong>　滥用不能忽略，但先单独看客户一侧。即便大多数客户更愿意在AWS或Bedrock上跑Ergo，有开放权重做后备方案也很有价值。如果与AWS的关系变差，不喜欢我们的做法，或认为迁回本地更合适，他们可以把工作负载带走。这就是大家喜欢开源软件的原因。Linux允许快速迭代，也允许迁移，多数客户仍愿意在AWS运行Linux。客户喜欢在Aurora上跑Postgres，同时知道自己随时可以换地方。开放权重提供类似选择。未来也许会有面向通过身份与资质审核的客户的开放权重许可。</p>
+<p><strong>Kantrowitz</strong>　那你把界线画在哪里？你说的是世界级的编程和代理能力。我最近听说，漏洞从暴露到遭到攻击，往往只有48小时，补丁却要43天才出来。这意味着可能用不到Mythos级别的模型也能造成严重损害。你是怎么考虑这条界线的？</p>
+<p><strong>Garman</strong>　安全也有另一面。企业很挫败的一件事是，想用模型给自己的软件修补漏洞，或提前找到漏洞，模型却会限制这类操作。判定自己或他人代码中是否有漏洞，技术判断很相似。</p>
+<p><strong>Kantrowitz</strong>　Hugging Face的事件就遇到过这种情况。</p>
+<p><strong>Garman</strong>　对，防守操作也会被挡掉。目前已有不少很有能力的模型，包括中国实验室与其他来源。如果别人用模型来攻击，企业却因此很难用类似工具防御，那也是风险。监管和行业惯例会演变。我们的目标是让客户有好工具来开发、降低成本和防御威胁。这次re:Invent发布的一些服务，就是为了让客户以机器的速度响应。用43天做补丁，对整个技术行业都不是可以接受的状态。</p>
+<p><strong>Kantrowitz</strong>　我还在形成自己的看法。杰弗里·辛顿最近把大模型权重比作可裂变材料。他说，网上买不到钚是有理由的。如果网上能买到，社会就会更不安全。我们似乎都同意，开放权重到一定程度是合理的，越过某个点就会变危险。我想知道，那是看到时才懂的一条线，还是你们已经设定了能力达到什么程度就不发布？</p>
+<p><strong>Garman</strong>　这个类比很危险，也不恰当。应该反过来问辛顿，私人公司能持有钚吗？不能。如果把类比贯彻到底，政府就可以关掉各家公司的模型研发。这个比喻很快就不成立了，因为每家公司都会说自己负责，别人不负责。由少数私企来认定哪几家有资格拥有一项技术，这条路很危险。我们的责任是开发工具、护栏和防护措施，与各国政府合作制定规则，在Bedrock内置安全控制。我们也会判断什么不宜发布，认定不安全就不会发。我们认真承担这项责任，也有信心这次发布相对于已有的中国模型，并未增加显著的新风险。</p>
+<p><strong>Kantrowitz</strong>　我理解开放权重的理由，是让客户能把模型带走、自己定制。担忧开放风险的一派会说，完全可以只提供标准版，按算力收费，甚至不必按token收费。</p>
+<p><strong>Garman</strong>　在Bedrock上也可以按token付费、直接使用。</p>
+<p><strong>Kantrowitz</strong>　但你们理念上还想让权重开放，让客户能拿走、定制，不担心受你们管控。</p>
+<p><strong>Garman</strong>　对。还有，有的实验室希望世界上没有开放权重模型，但这些模型已经存在。如果所有最好的开放权重模型只来自中国，有谁愿意接受这样的局面？</p>
+<p><strong>Kantrowitz</strong>　中国模型接下来也面临不同的开发难题。至于只想要封闭模型的实验室，可能就包括亚马逊投资过的公司。</p>
+<p><strong>Garman</strong>　对。他们并非毫无立场。</p>
+<h4 id="chapter-2">11:37｜后量子加密迁移与漏洞处置</h4>
+<p><strong>Kantrowitz</strong>　我们录制时，亚马逊、Anthropic、苹果、Cloudflare、谷歌、微软、OpenAI和甲骨文刚发出联合声明，播出时应该已是上周的事了。声明强烈支持美国政府的指导，敦促组织改用美国国家标准与技术研究院（NIST）后量子密码标准中的算法，尽可能加快迁移。现在到底发生了什么？为什么大家突然这么担心现有加密？</p>
+<p><strong>Garman</strong>　技术进步可能比一些人预期的快，现有加密手段不再可靠的时间也就可能比希望的近。亚马逊推广后量子安全加密有一段时间了，多项服务已在部署，也一直鼓励客户迁移。现在正好提醒大家，别以为可以等到2035年，可能连2030年都等不到。没人认为下周互联网加密就会失效，但企业现在就该关注密钥长度和所用算法。NIST核准的多种算法，比很多机构现行方案更强。我们正在与客户一起推进，力度也可能加大。这件事不能先放五年再看。</p>
+<p><strong>Kantrowitz</strong>　签署方之一Cloudflare的Matthew Prince在X上说，他很担心，情况可能比预期更糟。看了声明和他的说法，我感觉像是已出了什么事。最近有加密遭破解，或发现了某个安全漏洞，才必须这么紧急地发声明吗？</p>
+<p><strong>Garman</strong>　没有。我觉得是一些新认识让大家重新重视这个问题。Anthropic近期发过一篇论文，我记不清细节，大意是他们演示了某种很小的密钥可以破解。以前用别的方法也证明过可以做到，这次可能更快些。它表明这条路径可行，进展也可能比之前以为的快。一些人本来认为能等到2030年，现在未必。Matthew说应该担心，这点是对的。迁移无法一两天完成。有DNS路由、网络设备和各条网络路径要处理，需要确定整套系统都支持。它完全可做，亚马逊内部已做了不少，但是要花时间。行业和单个客户都需要投入。</p>
+<p><strong>Kantrowitz</strong>　你在恐慌刻度表的哪一格？很淡定，还是已经开始慌了？</p>
+<p><strong>Garman</strong>　我没有慌。等着我们解决的事情里，有不少既紧迫又重要，这只不过是其中之一。做安全，我一直有一份紧张感，不能自满，要一直跑得更快。AWS过去二十年就是这样建设的。团队花了大量时间思考如何保护自己和客户。我们会优先花精力和客户解决。即使比真正需要的日期早一年完成，也很好。</p>
+<p><strong>Kantrowitz</strong>　我提恐慌刻度，是因为做安全的人原本大多乐观，知道问题严重，仍然挺风趣。但上个月的“黑色十月”后，他们累坏了、焦虑，真的在慌。</p>
+<p><strong>Garman</strong>　我完全理解。这比RSA的事情更广。过去一年漏洞数激增。我印象中今年的CVE数量是去年的两倍，单月发现量比五年前一年还多。访问任何安全团队或软件团队，他们都被漏洞报告淹没了。其中不少是假阳性，模型也确实找到很多需要修补的漏洞，处理起来很耗力。疲劳本身会成为风险。我们新推出的Continuum有个重要功能，就是理解客户实际环境，判断是否已有可依赖的缓解措施，再给发现排优先级，把真正要立刻处理的问题提出来。如果每件事都标为紧急，就没有真正的紧急。人会疲劳，也会错过问题。</p>
+<h4 id="chapter-3">18:16｜用自动推理给代理加可验证的规则</h4>
+<p><strong>Kantrowitz</strong>　亚马逊现在有一种称为自动推理的方法，防止AI模型或代理失控。说说它是什么。</p>
+<p><strong>Garman</strong>　我们积累这方面的能力已经大约十年。用数学方法证明某件事为真，是它的核心。没法逐个测试所有可能结果时，你可以用规则证明，只要每条规则都满足，结果就具备某项性质。拿国际象棋举例，你没法把所有可能的棋局都模拟一遍，但能规定每步棋是否合法，比如车怎么走、王能不能走进被将军的位置。只要每一步都合法，你就能证明按这些规则走完的是一局合法的棋。你还要验证规则相互不冲突，不能同时规定车必须直走三格，又必须往前两格、横走一格。棋盘好处理，规则覆盖面很广时问题就难了，但仍可以沿用同一个证明思路。</p>
+<p><strong>Garman</strong>　我们的设想是，把AI和数学证明结合，在会自主采取行动、不具确定性的大语言模型外面，套上一组必须遵循的规则。比如给代理规定，它永远不能提升自己的权限。若能检查它为了完成任务可能尝试的种种动作组合，并证明它提不了权限，就能给客户很强的约束。如果证明不了，也知道哪些环节需要增加控制。我们用AWS Greenlight把这个设想做成服务。它还不能为所有情况写出规则，我们会逐步扩大范围。客户很感兴趣，因为这能给非确定性系统加上确定性的约束。</p>
+<h4 id="chapter-4">21:37｜算力需求是数倍，融资也会卡住供给</h4>
+<p><strong>Kantrowitz</strong>　说说芯片需求。亚马逊就在它的中心，AI业务能长多大也取决于算力。我听说，假如公司能凭空变出芯片，能用掉的可能不是比现在多百分之几，而是现有供给的三倍。你的观察也是这样吗？</p>
+<p><strong>Garman</strong>　芯片只是其中一部分。还得有内存、电力和网络。</p>
+<p><strong>Kantrowitz</strong>　那就说算力。</p>
+<p><strong>Garman</strong>　我不知道是不是三倍，但确实是数倍。可能两倍，可能四倍，我不知道确切数字，总之多得多。我们现在受到明显的供给约束。其中相当一部分也是资本问题。按现有商业模式，要在收入到来前就投进大量资金很难，得边增长边投入。现在增长太快，资本承受压力。过去一年，我们投入了超过2,000亿美元资本来扩建云业务，接下来还会积极投入。但哪怕亚马逊、谷歌这类企业，支出也有上限。</p>
+<p><strong>Kantrowitz</strong>　像谷歌这样的公司，很多年来第一次出现负现金流，同行也有类似情况。</p>
+<p><strong>Garman</strong>　现金流转负会让人担心，我能理解。但有机会时就是适合投资的时候。投资有周期，多数投资都要先付钱，后拿回报。我们有位董事爱说，如果你很喜欢一门生意的投资回报率，就应该想办法尽量把投资做大。</p>
+<p><strong>Kantrowitz</strong>　市场对这个“I”已经有些谨慎。债务融资更难，发股也更难。像Meta似乎就打算趁窗口没关先融。如果资金供给最后关上，会发生什么？</p>
+<p><strong>Garman</strong>　有可能。我不会预测金融市场。过去一年我们在债市筹了不少钱，业务也能自行产生现金流。亚马逊，尤其AWS，风险和新型算力云很不一样。我们有几十万乃至数百万客户做长期承诺、使用不断增长，把推理工作负载放在这里。收入和未来需求很分散，来自摩根大通、强生、迪士尼，还有很多不同的初创公司。有些新型算力云只有一两个、两三个大客户，风险就高得多。我们当然有全行业或整个经济的风险，但不依赖一两家客户，也能较清楚地看到客户未来一年、三年和五年的需求。因此，我们对提前投资有信心，客户也欢迎这套投资路线图。</p>
+<p><strong>Kantrowitz</strong>　这些公司的预算从哪儿来？是用工预算、研发预算，还是别的？AI已经过了随手拿点试验经费的阶段。他们拿这些算力做什么？</p>
+<p><strong>Garman</strong>　没有统一答案，要看公司。有的是为了节省人力、时间或外包开支，不必再找咨询机构或临时用工。很多是希望加快收入增长、打开新收入来源。还有一些是把旧的预算转过来，比如原来靠传统软件或SaaS做安全，现在需要AI代理参与安全工作。不同客户和用途都不同。我看到有人为拓展业务买单，有人替代已有支出，也有人用来降本。</p>
+<h4 id="chapter-5">27:33｜Trainium的移植、优化与英伟达订单</h4>
+<p><strong>Kantrowitz</strong>　Anthropic路演有张图，说原来要六到十二个月才能把东西迁到AMD芯片，现在用Mythos写适配软件，三天就能跑起来。你说过，英伟达的护城河来自芯片、CUDA软件和InfiniBand互连的组合。现在AWS有Trainium，谷歌有TPU，AMD也有GPU。芯片参数可以逐项比较，但替代硬件在追上来。用AI写适配层，看起来连最大的软件护城河也在变浅。你怎么看？</p>
+<p><strong>Garman</strong>　尝试新硬件的门槛已经比以往低很多。过去六到十二个月，我们投入了大量资源来简化客户使用Trainium的过程。使用PyTorch的人改一行代码，就能把编译目标从英伟达芯片切换到Trainium。有些模型还要做适配优化，但计量单位是天。若要把性能充分榨出来，内核级和其他低层优化还要花几周。过去可能需要九个月。Trainium 3是个好例子。黄仁勋邀请大家在InferenceX上比测，SemiAnalysis做了测试，Trainium 3在那项测试中表现是GB200的两倍。软件门槛下降，模型能去最适合自己的平台。有时还是英伟达。今后的差别在于执行和芯片性能，不会只是“我的代码写出来只能在你那儿编译”。英伟达、AWS和AMD都得把芯片做好。让客户用对工作负载最好的平台，赢家也许随工作负载而变。</p>
+<p><strong>Kantrowitz</strong>　有人说，英伟达过去几周遭遇动荡后，有公司想让芯片供应更多元。你也看到了吗？</p>
+<p><strong>Garman</strong>　我可以说，大家对Trainium 3非常感兴趣。在re:Invent，几乎人人都想拿到更多芯片来测试、运行和加速工作负载。遗憾的是，我们也受到供应限制，正在尽力生产并交到客户手里。一两年前用它的只有少数客户，Anthropic自然是老客户。现在感兴趣的客户广泛得多。</p>
+<p><strong>Kantrowitz</strong>　你们对英伟达的订单，过去几周没有变化吧？</p>
+<p><strong>Garman</strong>　没有。我们和英伟达有联合公告，未来两年会到货200万块英伟达芯片。两家都有空间。这不会是赢家通吃的市场，很多硬件供应商都能提供好选择。</p>
+<h4 id="chapter-6">31:45｜数据中心的社区阻力和海湾业务</h4>
+<p><strong>Kantrowitz</strong>　2026年中期选举后的政治反弹，影响了你们的数据中心建设计划吗？</p>
+<p><strong>Garman</strong>　它提醒我们，长期以来，要在运营地做一个好的社区成员。从建配送中心开始，我们学到，在当地运营就要为社区做贡献，带来高薪岗位，增加税基，不推高费用。建数据中心时，我们会考虑怎样给电网带来新增零碳能源、尽量降低用水、扩充当地税基。不是每家都这样做。有个非常高调的人，或者说那几家公司，盖数据中心的方式就不一样。</p>
+<p><strong>Kantrowitz</strong>　你说的是谁？</p>
+<p><strong>Garman</strong>　我一时想不起名字。</p>
+<p><strong>Kantrowitz</strong>　要我说吗？我猜是Meta。你继续。</p>
+<p><strong>Garman</strong>　有人公开炫耀自己连数据中心建设的规定都不遵守，说“看，我没按规定办，也把数据中心建出来了”，还发到网上。这对谁都没帮助，也会让公众以为所有人都那么做。我们跟许多新上任的政府团队交流得不错，讨论怎么建立负责任的建设框架。他们很讲道理，知道技术对美国经济很重要，并不希望增长停下或减速。他们同样承认基础设施重要，希望企业负责任地建，给当地社区带来好处。我们完全同意。框架就位前，个别地方可能略微放慢，以目前的合作方式看，我并不特别担心。</p>
+<p><strong>Kantrowitz</strong>　所以你预期只是轻微延期，没有很大的冲击。</p>
+<p><strong>Garman</strong>　我判断AWS是这样。别人可能没有提前建立关系、考虑怎么运营，我没法代表全行业。我们还要同新政府继续处理一些问题，但迄今双方合作，我有信心找到好的办法。</p>
+<p><strong>Kantrowitz</strong>　有伊朗安全官员近日发帖称，如果美国重新开战，伊朗会攻击数据中心。我和其他记者都报道过，AWS在当地有数据中心遭到袭击。你们还打算按原来的计划在海湾建设吗？</p>
+<p><strong>Garman</strong>　海湾客户对我们非常重要，也是世界经济重要一环。不能把他们丢下。我们想和当地伙伴合作，用安全、负责任的方式建有韧性的基础设施，支持民众和客户要运行的工作负载。那里多国是美国和AWS的良好伙伴。我们仍有区域在运行，也在与受影响的客户合作。我希望没有战争和暴力，大家都能相处，这对所有人都最好。在此期间，我们会继续投入当地，同伙伴合作。</p>
+<h4 id="chapter-7">36:22｜美中技术关系</h4>
+<p><strong>Kantrowitz</strong>　英伟达的事情让美中技术关系受到审视。你认为双方关系应该怎样？</p>
+<p><strong>Garman</strong>　节目多长来着？</p>
+<p><strong>Kantrowitz</strong>　你有多少时间，我们就聊多久。</p>
+<p><strong>Garman</strong>　我下一项安排是什么？这个问题很棘手。首先，我们站在美国以及西方国家的利益一边，这点没有模糊空间。同时，我们在中国也有规模很大的业务，跟客户和合作伙伴关系紧密。他们中许多在为自己的客户开发有意思的产品，和国家安全没有关系。我们想服务好这些客户，也完全理解针对新技术的担忧。支持电子游戏、图像模型、银行等普通商业活动，和技术可能被用于国家层面的活动，二者如何平衡？两边的出发点我都能理解。我们会研究怎样遵守美国政府的规则，同时尽可能服务好中国客户。我相信能在两者之间找到办法，具体还要继续摸索。</p>
+<h4 id="chapter-8">38:03｜AWS增长：模型伙伴、企业推理与核心云迁移</h4>
+<p><strong>Kantrowitz</strong>　2024年第四季度到2025年初，你们的增长率一直在17%左右。最近2026年第三季度同比接近40%，此前也经历过25%左右及连续几个季度百分之三十多。有人说是亚马逊投了几十亿美元给Anthropic和OpenAI，钱再回来计成AWS的收入。这部分在增长中有多大？增长究竟来自哪儿？</p>
+<p><strong>Garman</strong>　两家都是很好的合作伙伴。与他们有关的大部分收入来自最终客户，比如摩根大通在AWS用OpenAI模型，或初创公司通过Bedrock在AWS用Opus。</p>
+<p><strong>Kantrowitz</strong>　所以是推理。</p>
+<p><strong>Garman</strong>　很多确实是不同客户的推理。这种情况下，我把实验室视为非常重要的合作伙伴，真正带来需求的是最终客户。他们也在AWS上做一些训练，那属于直接收入。这两家和其他公司还迁移了一批内部负载，比如自己的数据处理。他们也确实是大客户，我们很欢迎并支持他们。不过，相当多AI负载来自我们广泛的客户群。</p>
+<p><strong>Garman</strong>　过去几年还有两件事。第一，过去两三年我们显著加快了产品创新，那是增长提速的重要因素。第二，客户热衷跑AI，也想让它贴近自己的数据和应用。如果数据迟迟不上云，他们发现代理就没法真正发挥价值。于是核心计算、存储和数据库业务也明显加速。有人从VMware迁到更现代的AWS环境，有人把本地存储阵列迁到S3，也有人从大型机换到现代数据架构。把代理跑在本地VMware集群或大型机环境里很难。客户迁移核心工作负载后又能跑更多AI，并从中获得更多价值，形成正向循环。</p>
+<h4 id="chapter-9">42:42｜小团队的产出、代理客户与云的渗透率</h4>
+<p><strong>Kantrowitz</strong>　亚马逊CEO Andy Jassy说，Bedrock团队用六位工程师、76天重建了推理引擎，以往要40人做一年。有人说，做法是让很小的团队大量使用AI，而非给既有工作方式加个AI工具。你在re:Invent也说过，工作方式本身需要重想。你说的就是这种模式吗？</p>
+<p><strong>Garman</strong>　正是。我们在AWS、亚马逊以及客户那里都看到，一些高度专注、擅长使用代理的团队，用原生的代理式方法交付，产出增幅不是20%，有时能做到原来的十倍，在很短时间内获得很大进展。团队里主要是个人贡献者，可能有一位产品同事、三四位开发者和一位资深负责人。我们随之扩大这种做法，整个业务推出产品的速度也更快。</p>
+<p><strong>Kantrowitz</strong>　未来所有工作都会这样吗？</p>
+<p><strong>Garman</strong>　我觉得很多工作会这样。组织结构会逐步演变。交付速度上升后，组织可能更动态，汇报线、绩效评估和现代组织的结构都得重新摸索。优先做最重要的事情，需要时快速集中力量，小团队能敏捷地处理大问题。这不仅出现在软件开发。亚马逊法务在用Amazon Quick自己做应用，不用配软件开发团队。人力资源也在做应用，营销在自动化部分流程，做得更快、效果更好。接下来几年还要学习新的组织和工作方式，让职业成长和导师辅导跟得上。这是个值得解决的问题。</p>
+<p><strong>Kantrowitz</strong>　还剩四分钟，最后两问。亚马逊一向讲以客户为中心。如果用产品的是代理，你们也得如此在意代理的使用体验吗？</p>
+<p><strong>Garman</strong>　是的。我在主题演讲里就说，代理也是新的客户，我们同样得认真服务。每套系统都要考虑，除了传统人机交互，代理解决问题的行为有什么不同。它们做并行工作的程度更高，请求流量呈突发式，能同时浏览许多数据集。它需要上下文。我们因此发布AWS Context，作为企业可在其上开发的一项基础能力。我们也在逐项审视AWS的服务，考虑怎样同时服务好人和代理。</p>
+<p><strong>Kantrowitz</strong>　2024年我问你计算在云端和本地的比重。你说云端两成、本地八成，希望有一天能把这个比例倒过来。现在是什么水平？</p>
+<p><strong>Garman</strong>　好问题。可能差不多。云端比那时多，也许25%。我随口猜的。[笑]</p>
+<p><strong>Kantrowitz</strong>　我也料到你这么说。请继续。</p>
+<p><strong>Garman</strong>　本地配置的问题还在于灵活性低。要是你只想让数据永远不变，原样放着，那当然可以。但大宗硬件涨价了，买服务器在本地运行，成本达到过去的三倍，AI系统又访问不了数据。要是你愿意把数据就这么锁着，不让AI系统从中获得价值，那就继续留在本地。</p>
+<p><strong>Kantrowitz</strong>　Matt，很高兴又和你聊。谢谢你在忙碌的一周抽时间。</p>
+<p><strong>Garman</strong>　谢谢邀请。</p>
+<p><strong>Kantrowitz</strong>　也感谢大家收听、收看，下期Big Technology Podcast见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

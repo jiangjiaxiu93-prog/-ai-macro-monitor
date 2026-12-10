@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Dharmesh Thakker谈AI定价与算力开支：编程之后，客户为什么付费（Yahoo Finance全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=fc00d4a3098d"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=fc00d4a3098d" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-10<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Dharmesh Thakker谈AI定价与算力开支：编程之后，客户为什么付费（Yahoo Finance全文精翻）</h2>
+<div class="metaline">Yahoo Finance · Deirdre Bosa Live · Deirdre Bosa 对谈 Battery Ventures 普通合伙人 Dharmesh Thakker · 2026-12-10 · <a href="https://www.youtube.com/watch?v=YlUSYdrQTbY" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：AI资本开支；单位经济；开放权重；推理成本；按量计费；GPU租赁；Battery Ventures</p>
+<ul><li>Thakker用编程、客户服务和销售说明，从按token收费过渡到按结果收费，需要先定义可验收的任务和可衡量的成果。</li><li>他认为算力仍然短缺，客户、前沿模型能力和融资缺一不可。推理优化和替代芯片扩大了用户的选择，可能压低GPU价格。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜开放模型赢得采用，前沿模型赢得支出</a></li><li><a href="#chapter-2">03:30｜编程还能增长多久</a></li><li><a href="#chapter-3">06:16｜OpenAI增长传闻暂未压低租金</a></li><li><a href="#chapter-4">08:30｜训练支出、推理效率和芯片定价</a></li></ul></details>
+<h4 id="chapter-1">00:00｜开放模型赢得采用，前沿模型赢得支出</h4>
+<p><strong>Deirdre Bosa</strong>　节目早一点谈了大型云厂商越来越依赖债务来给AI建设融资。下一位嘉宾刚发布《2026年AI现状》，今天独家在节目上分享。报告预计，2026年到2028年，大型云厂商的资本开支将超过经营现金流的100%。Battery Ventures普通合伙人Dharmesh Thakker第一次来，欢迎。报告里有很多与眼下有关的信息。刚才我和你也认识的Somesh聊到开放模型的采用量和支出，我觉得讨论时经常漏掉支出。为什么采用量上来了，钱仍花到前沿模型上？</p>
+<p><strong>Dharmesh Thakker</strong>　两类模型都有各自的用处。有些应用需要非常高的智能。给大银行写代码，你会用Claude、Codex或最好的模型。给制药公司找新药，也会用前沿模型。但要总结销售人员和客户的通话、概括季度财务数据，Nemotron或Qwen就足够。先看任务，再选模型。</p>
+<p>需要一般智能的日常任务数量大得多，所以开放权重模型的采用量上升。单个日常任务的价值却未必有写代码高。我预计，开放权重模型的整体价值会在采用量上去后约三到六个月追上来。前沿智能仍有需求，市场整体会扩大。</p>
+<p><strong>Bosa</strong>　有人说，大家会少看每token的成本，多看每个成果的成本。这对前沿模型更有利吗？</p>
+<p><strong>Thakker</strong>　有利也有难处。中间还有一步，企业很难给成果定价，甚至很难先定义什么叫好成果。如今多数公司卖的是token，可能花几百万token写出一行代码。中间一步叫任务，比如交付一个能运行的软件。至于它是否实现了你真正想要的结果，行业才刚开始定义。</p>
+<p>Bret Taylor的Sierra，以及我们投资的Gong，已经在定义什么叫好结果。完成一通客服来电，客户给出正向的净推荐评分，这是结果。一次销售电话带来采购订单，也是结果。应用公司能够量化这些结果，就有空间收更高的价，因为它们能替代相应的人工支出。任务成功做完，客户愿意多付钱，几乎不会在乎花了多少token。</p>
+<p>前沿模型在编程上已经做得很好，因而能向一位开发者收两万到三万美元的席位费。嵌入客服或销售流程的开放权重模型，也有一批开始做到这一点。两类都有机会，服务的任务各有不同。能把token变成成果的公司会胜出。</p>
+<h4 id="chapter-2">03:30｜编程还能增长多久</h4>
+<p><strong>Bosa</strong>　编程是今年主要用途。它会变成同质化服务吗？明年竞争会往哪走？</p>
+<p><strong>Thakker</strong>　编程是杀手级用途。很长时间里，卖开发者软件很难赚钱，GitHub一个席位才收100美元。现在编程给Anthropic带来800亿美元收入，市场规模据估算有3000亿美元。全球约3000万开发者的人力成本大概是3万亿美元，能够支付至多5000亿美元购买能让任务自动化的软件。我认为编程还有两到三倍空间。</p>
+<p>市场现在问，下一个是什么？是药物发现这种成果还很难定义的高难任务，还是会计、金融、销售、客服这些另外约40万亿美元的白领劳动支出？眼下还不清楚其中哪一项能达到编程市场的体量。我觉得编程至少还能跑12到18个月。</p>
+<p><strong>Bosa</strong>　在一般企业里，我们与Databricks的人聊，听到很多公司仍希望AI能做到草拟邮件以外的事。公开市场也紧张，想看到回报从工程团队扩大到其他部门。你觉得会在哪里出现？网络安全好像已有人花很多钱。</p>
+<p><strong>Thakker</strong>　搜索和网络安全都很近了。从Palo Alto和CrowdStrike能看出来，处理大量问题有积压需求。编程、网络安全、药物发现偏向超高智能。一般智能对应的是美国大部分白领支出。企业端我认同Databricks的Ali和Arsalan，大企业要把任务自动化，很多部门需要协调，要改变人员流程和管理方法。</p>
+<p>先把数据准备好，再改工作流程。能把这些配在一起，企业才会真正受益。销售、客服、会计已出现一些早期产品。希望未来三到五年，我们会看到其他像编程一样有1000亿到5000亿美元的市场。</p>
+<p><strong>Bosa</strong>　有人叫它AI里比较乏味的部分。</p>
+<p><strong>Thakker</strong>　乏味的地方钱不少。</p>
+<p><strong>Bosa</strong>　乏味但关键。这正是投资人越来越想看到的。</p>
+<h4 id="chapter-3">06:16｜OpenAI增长传闻暂未压低租金</h4>
+<p><strong>Bosa</strong>　请你看Silicon Data的图，它跟踪AI芯片租赁成本。按《华尔街日报》的报道，OpenAI年化收入从9月起在约500亿美元徘徊，另一边还签了数千亿美元的算力合同。但租金仍上涨。自Anthropic提交招股书以来，H100租金涨约10%，Blackwell涨约15%。H100指数反而在OpenAI报道当天创新高。</p>
+<p>有个条件，OpenAI还没放弃算力，可以拿这些芯片继续训练。若停滞拖很久，租金会是最早显出变化的地方。你觉得谁的算力策略比较对？</p>
+<p><strong>Thakker</strong>　现在算力看起来还是缺，现货和预订价格都涨。这只是一块拼图。第一，需要资金和算力。按我的看法，Anthropic当前约有2000亿美元现金，占些优势。OpenAI可能稍落后，但还有数百亿美元。第二，需要智能和模型。Anthropic还没在这一项胜出，前几个月Codex表现很好，最近又听说Google的编程模型很强。前沿竞争仍激烈。</p>
+<p>第三，需要客户。OpenAI的市场比编程广，它从搜索起步，现在有面向消费者的Dots，也在拓展别的产品，有机会接触更广的客户。Google、OpenAI、Anthropic相互竞争，对客户有好处。胜负还早。近期Anthropic有能力锁定算力、签长期合同，尤其在给这些合同提供信用支持和筹资的成本都在走高时。</p>
+<h4 id="chapter-4">08:30｜训练支出、推理效率和芯片定价</h4>
+<p><strong>Bosa</strong>　今年一个意外是仍有这么多钱、这么多GPU用在训练。原来以为很多会转推理。但竞争太接近，谁也不肯放弃下一代训练。即使暂时拉开了差距，Google也可能拿着Gemini一下追上。我昨晚参加活动，有人说推理端不少算力利用得不够有效，也有一些可以转移到终端设备。GPU远期租价最终会因什么下跌？</p>
+<p><strong>Thakker</strong>　这里有几层。我们这周发的报告提到，更强的前沿模型可以获得客户更多预算。Anthropic每个开发者席位对应的收费水平已经增加近五到十倍。有了更高的付费意愿，实验室就有动力继续训练。同时推理引擎和计算内核的优化在降成本，同样硬件可以产出更多token。我们有投资企业做这件事。能把更多token转成价值并按成果收溢价，前沿投资才算得过账。</p>
+<p>反过来，开放权重模型与前沿的差距正在缩小，我认为最好的开放模型可能只差三到六个月。实验室也很难停下训练。Anthropic、OpenAI等在用模型加快下一轮训练，同时利用推理成本下行。</p>
+<p>至于GPU价格，竞争会更强。按我的口径，英伟达营业利润率接近或超过50%。Google TPU、Cerebras、我们投资的SambaNova、AMD等有更多机会。很多开放权重模型也更能适配这些硬件。如果一部分原有芯片需求无法实现，再加上替代供应，GPU价格会承压；未来两三年，租用或使用GPU的经济性反而可能改善。</p>
+<p>我估算，一个数据中心按每兆瓦计约需1200万到1300万美元，其中约1000万美元是GPU。若GPU成本降10%到20%，对GPU价格、token价格和前沿模型利润率都会有明显影响。</p>
+<p><strong>Bosa</strong>　你提到英伟达和黄仁勋遇到的问题。竞争对手因此占了上风吗？</p>
+<p><strong>Thakker</strong>　至少更多客户开始考虑替代方案。英伟达长期靠芯片和CUDA占据主导。过去30到60天，市场对替代平台了解更多。AMD和Google带着各自的支持方案走到台前，也有前沿模型被用来重写计算内核。过去CUDA把迁移门槛抬得很高，内核能重写后，其他芯片也会进入供应商名单。我觉得这对行业是好事。</p>
+<p><strong>Bosa</strong>　再加上出口管制，压力可能更多。Dharmesh，谢谢你来，也谢谢你带来报告。有很多我们还没说到，比如低利率时期与AI时期的独角兽图，下次再聊。</p>
+<p><strong>Thakker</strong>　谢谢。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
