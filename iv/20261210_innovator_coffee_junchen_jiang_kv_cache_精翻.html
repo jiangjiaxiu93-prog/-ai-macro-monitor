@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Junchen Jiang谈推理成本、KV缓存与企业自部署（Innovator Coffee全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=3482018888d5"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=3482018888d5" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-10<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Junchen Jiang谈推理成本、KV缓存与企业自部署（Innovator Coffee全文精翻）</h2>
+<div class="metaline">Innovator Coffee · Wickey Wang 对谈 Tensormesh 联合创始人兼首席执行官 Junchen Jiang · 2026-12-10 · <a href="https://www.youtube.com/watch?v=ixk09hW5JhY" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：推理成本；KV缓存；显存；CacheGen；CacheBlend；LMCache；主权AI</p>
+<ul><li>Jiang解释推理成本和延迟怎样受缓存影响，并讲从研究论文到生产部署为什么隔着一套数据移动基础设施。</li><li>他讨论缓存能否成为独立数据服务，什么样的推理设施能穿越行业调整，以及企业自部署带来的市场变化。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜推理的瓶颈为什么会来回移动</a></li><li><a href="#chapter-2">08:25｜视频流、模型可读数据与系统规模</a></li><li><a href="#chapter-3">17:00｜为什么先写了论文，才发现缺一个基础库</a></li><li><a href="#chapter-4">24:03｜大模型需要内容分发网络吗</a></li><li><a href="#chapter-5">29:03｜为什么底层会围绕Transformer优化</a></li><li><a href="#chapter-6">34:19｜谁来经营独立的缓存数据服务</a></li><li><a href="#chapter-7">41:58｜企业自部署与结尾</a></li></ul></details>
+<h4 id="chapter-1">00:00｜推理的瓶颈为什么会来回移动</h4>
+<p><strong>Wickey Wang</strong>　欢迎收听Innovator Coffee。今天请到Junchen Jiang博士。先介绍一下你的背景。</p>
+<p><strong>Junchen Jiang</strong>　谢谢邀请。我是Tensormesh的联合创始人兼首席执行官，此前在芝加哥大学计算机科学系任教。我带的研究组研究计算机系统和AI交叉领域。四年前开始关注KV缓存，从学术研究角度做了不少早期技术，也有开源项目。近两年前创办Tensormesh，在加州福斯特城。团队做的是KV缓存优化。这还不是每个AI从业者都熟悉的术语，简单说，它关乎怎样让推理更快、更便宜。我觉得市场低估了它。</p>
+<p><strong>Wang</strong>　一年前到处在讲大模型和更多GPU，今天大家在讲内存和定制模型。变了什么？</p>
+<p><strong>Jiang</strong>　行业一直在用更多推理创新降低成本，并在不增加成本的情况下增强能力。重心明显从训练往推理移。对学界和业界来说，推理研究都比训练年轻。大家认真优化推理效率大约才两年，正在快速有成果，还会冒出更多。</p>
+<p>初代Transformer普及时碰到的第一个瓶颈就是内存。一两年前，大多数推理引擎GPU运算周期没有用满，因为系统受内存限制。很多创新试图把瓶颈解掉，充分使用显存和CPU内存，瓶颈又回到计算。模型越来越大，把算力用满后，内存又会成为瓶颈。两者反复切换。内存是长期约束。</p>
+<p><strong>Wang</strong>　把KV缓存只理解成一种优化，是不是太窄？</p>
+<p><strong>Jiang</strong>　推理中用显存和CPU内存的东西非常多。KV缓存是其中占用很大的一项。它有几层用途。第一，作为缓存，保存模型此前已做的计算，直接提速。第二，是可重复使用的状态，让推理从无状态变成有状态，模型或代理可在GPU或CPU内存里留有自己的记忆。第三，是模型可直接读取的语义记忆。共同点是省掉重复计算，模型无需把那部分再做一遍。</p>
+<p><strong>Wang</strong>　能展开其他作用吗？</p>
+<p><strong>Jiang</strong>　大家看推理常用三项指标，质量或准确率、成本、延迟。刚才讲的是节约成本和延迟。它也可能改善质量，或者让我们更了解推理过程内部怎么运作。某种意义上，缓存承载了注意力计算所需的信息。模型通过注意力处理词元之间、图像元素之间的关系，内部会更关注某些信息。用KV缓存观察模型内部对信息的表达，有研究价值。我估计行业和学界绝大多数人还没这么看，但已有研究和项目尝试。了解模型在做什么之后，还可能改动缓存来改变模型表现。</p>
+<h4 id="chapter-2">08:25｜视频流、模型可读数据与系统规模</h4>
+<p><strong>Wang</strong>　你在做AI基础设施之前，长期研究网络和分布式系统。两个世界有什么东西始终没变？</p>
+<p><strong>Jiang</strong>　我的博士论文研究怎样改进互联网规模的视频流。接着研究视频分析系统，也就是给计算机视觉模型建系统。一路从为人做视频流，到为模型做视频流。现在KV缓存像一种模型可直接消费的三维张量视频。这三件事有一条线，把那个时代最重要的数据定义清楚、优化好。2010年前后，是YouTube、Netflix。后来视觉模型流行，给模型看的仍是人也能看的视频。现在代理普及，会互相通信，它们未必要使用人类语言或人能看的视频，可以用它们内部生成、也内部消费的张量，比如KV缓存。我的工作一直是围绕当时最重要的数据建系统。</p>
+<p><strong>Wang</strong>　有没有哪个时刻让你认识到，AI系统是系统研究的下一片天地？</p>
+<p><strong>Jiang</strong>　有两个。从卡内基梅隆毕业到芝加哥大学任教时，大约2017年，我意识到过去五十年，大家主要为人管理和传输数据。AI可能变成数据最大的消费者，该为模型读的数据建系统。我那时转了方向。</p>
+<p>第二次是四年前ChatGPT走红。此前AI最常见的用途也许是翻译或摄像头分析，没有人人都在用的应用。我第一次在餐馆听到旁边完全没计算机背景的人聊ChatGPT。我想，现在一个应用、一种工作负载可以把AI推到几乎全世界。问学生要对生成式AI做什么，是他们推动我去做KV缓存。他们说，这像视频，你们都做了这么多年。那时候我就觉得，接下来最重要的数据该在这里。它后来确实成了推理里的重要数据。</p>
+<p><strong>Wang</strong>　很多人都能听到建议，选中方向并做下去很不容易。</p>
+<p><strong>Jiang</strong>　是学生的功劳。我当时对Transformer几乎什么都不懂，是他们判断得好。</p>
+<p><strong>Wang</strong>　很多人把AI视为机器学习问题，你从系统出发。系统研究者看到了什么？</p>
+<p><strong>Jiang</strong>　学界往往先看算法、原理和数学。这当然是AI的机器学习和统计面。AI什么时候成了真正的产业问题？我认为是ChatGPT形成普遍需求时。有人说是《Attention Is All You Need》，有人说是AlexNet或发明神经网络。真正的转折，是工作负载从一间实验室、一个监控分析应用，扩展到人人在电脑、手机甚至手表上运行的服务。算法仍会改，但规模大到需要让所有人顺畅访问，这就必须建系统。算法问题在产业中让位给能不能扩大的问题。</p>
+<h4 id="chapter-3">17:00｜为什么先写了论文，才发现缺一个基础库</h4>
+<p><strong>Wang</strong>　你的研究涉及CacheGen、CacheBlend和LMCache。它们背后是不是有同一个问题？</p>
+<p><strong>Jiang</strong>　可以讲一个正常答案和一个好笑的答案。KV缓存是Transformer内置的概念，我们没有发明它。我们研究它效率时，发现缓存太大，于是做CacheGen，想压缩并流式传输。后来发现缓存通常只在前缀位置能复用，做了CacheBlend，让复用也能发生在提示词其他位置。第三，既有缓存只能供生成它的模型用，我们还写论文探索跨模型共享。做了不少早期论文。</p>
+<p>好笑的是，我们当时误会了行业。这些论文在2024年春以前写，当时没有生产系统能用。没有人能把缓存移出GPU显存。我们想的一批问题，在生产里根本还没来到。我们知道他们迟早需要移出去、存下来、压缩，再用更灵活的方式重复使用。谁来弥合差距？我们自己开源了LMCache。现在很多公司在用，至少在用同一个思路。一个朴素的做法是把KV缓存从GPU显存挪到CPU内存、磁盘或网络，并在CUDA内核与传输路径上优化。这听着很简单，当时却没有成熟做法。我们写完论文才发现还得有一个基础库。产业界一再说，我们没有办法用你们的技术，甚至OpenAI两年前也没有我们设想的系统。基础库流行以后，反而很多人觉得我们就是做CPU卸载的，不知道此前已做过这些研究。</p>
+<p><strong>Wang</strong>　论文出来时有人来问吗？</p>
+<p><strong>Jiang</strong>　很多，但主要是学界。他们以为一定已有产业用例，想在论文上再改进。后来才明白，当时落地不了，从第一步就过不去。</p>
+<p><strong>Wang</strong>　当时业界为什么会顾虑？</p>
+<p><strong>Jiang</strong>　做推理的第一件事是让语言模型先跑起来，关键是怎样利用GPU运算和显存。两三年间，TensorRT、Hugging Face Transformers，以及后来的vLLM、SGLang这些项目很热门。大家花这么多时间优化GPU内部，难免忽视怎么把数据移出来形成持久状态。理由也很合理，引擎太复杂，以为把数据搬出去会拖慢推理。我们拿实际的开源项目演示，经内核优化后，移动可以快很多，也可以避免干扰推理。看到东西之后，说服并不难。大家就可以拿去做。Apache 2.0下，这样的复用是允许的。</p>
+<h4 id="chapter-4">24:03｜大模型需要内容分发网络吗</h4>
+<p><strong>Wang</strong>　你们论文问，大语言模型需不需要CDN。怎么想到的？</p>
+<p><strong>Jiang</strong>　我印象中，两年半前就写了。想法是缓存会存在各类存储里，需要重复使用。AI是互联网规模的应用，所以可能有一张交换这类数据的网。有了远距离通信，自然会想到用内容分发网络提高效率。我们仍高估了产业的进度，当时多数情况下甚至不把KV缓存留在CPU内存。开源以后大家发现可以取出来，在多个模型实例之间，甚至不同模型之间共享。部分模型的缓存表示现在越来越小，可以像网络视频那样传。几个月前我看到有人宣传首先想到了这个，我们三年前就想过了。</p>
+<p>CDN重要，是因为数据源离消费者很远，需要把数据搬到用户附近。代理之间要沟通，也面临类似问题。相关的数据未必在正需要它的代理旁边。今天有开源库、有产品，也有研究积累，模型每个token产生的缓存还在变小，有些体积接近视频数据。有可能出现像给人流式送Netflix视频一样给模型流式送KV缓存的服务。</p>
+<p><strong>Wang</strong>　还有哪些容易被忽略？</p>
+<p><strong>Jiang</strong>　一点是缓存既是可复用状态，也是模型能理解的语义数据。我们一直在推动观察并编辑缓存来影响模型行为，三年前有相关论文，但还没得到广泛认同。多数人看到的是一团浮点数，人读不出，模型却能用。改动缓存有机会得到类似修改模型权重的效果。这里谈的是一种研究方向。</p>
+<h4 id="chapter-5">29:03｜为什么底层会围绕Transformer优化</h4>
+<p><strong>Wang</strong>　今天AI基础设施里，还没被看到的下一个瓶颈是什么？</p>
+<p><strong>Jiang</strong>　基础设施可以概括成硬件加一层软件。以往系统多半与应用无关，比如macOS、Ubuntu或Android。系统一造，各类应用都能跑，不会每个浏览器和游戏各调一个栈。AI工作负载却高度集中，基本是不同版本的Transformer。代理会把不少事委派给传统系统，但AI的部分主要还是Transformer。如果大部分算力负载是同一种应用，就可以把一部分优化下推到底层，也就是pushdown optimization。你可以围绕共同的行为把系统深度优化。对我而言，这是第一次见到同一类应用贡献约90%的负载、行为又足够统一，可以专为它做一套系统。</p>
+<p><strong>Wang</strong>　以后有架构接过Transformer吗？</p>
+<p><strong>Jiang</strong>　业界、学界、初创公司都有不同意见。有人觉得Transformer无所不能，有人觉得会消失。我认为技术深入产业之后，要从基础层替换就非常难，创新会发生，但大多有延续性。互联网IPv4有不少问题，网络界说要替换谈了很久，但还在用，到处一点点改。彻底换掉，要改路由器、操作系统、服务器、交换机。在软硬件协同设计后，Transformer可能有类似的惯性。</p>
+<p><strong>Wang</strong>　毕竟投进来的钱、配套的生态都很多。</p>
+<p><strong>Jiang</strong>　还有时间和学习投入。学生准备面试按这种技术是未来来学。入职后这就是他们的专长，无论好坏，都会继续使用。</p>
+<h4 id="chapter-6">34:19｜谁来经营独立的缓存数据服务</h4>
+<p><strong>Wang</strong>　你说缓存有机会走出模型，成为独立管理的数据层。未来架构是什么样？</p>
+<p><strong>Jiang</strong>　Tensormesh的看法是，它可能成为下一类大数据。首先是代理会传输、复用、共享的互联网数据。代理互相交谈不必一直用自然语言，也可以共享模型可读的表示。第二，企业会保存和分析它以获取价值。举例说，一些信息也许可以用这种数据组织，而不只用向量数据库。第三，有服务为代理生成并分发缓存。文件或新闻写出来后，服务可以把文字转成模型可直接理解的表示，再分给所有代理。我说它也像内容，是因为这个过程有点像视频流，甚至像CNBC给人分发内容。</p>
+<p><strong>Wang</strong>　如果变成独立一层，应用、推理引擎、云厂商，还是全新的一层来管？</p>
+<p><strong>Jiang</strong>　不少人把缓存看成推理副产品，理所当然归推理栈管。要实现刚说的用途，就需要一套平行系统来生成、管理、优化和分发它。负责推理的公司和管KV缓存服务的公司未必相同。后一类也可以叫AI原生数据服务。我们认为Tensormesh走在这条路上。现在产品的直接价值，是让客户把GPU用好、改善推理。最终愿景是，当缓存足够重要且独立时，能提供专门的服务。</p>
+<p><strong>Wang</strong>　五年后回看，2026年对AI推理最可能看错什么？</p>
+<p><strong>Jiang</strong>　到时候大家或许说Jun猜对了。[笑] 现在五年太长。资本市场容易对有周期起伏的技术寄予单边上升的预期，所以我预计市场会有某种调整。互联网泡沫后留下什么？搜索、浏览器、支撑上层应用的基本功能。未来AI的基础是推理服务，做出什么AI都得在某个推理系统上跑。推理生成的KV缓存或类似数据会是今后几年的基础，应用会变，这一层会比今天很多应用活得长。</p>
+<p><strong>Wang</strong>　我也同意，希望五年后看得到。</p>
+<p><strong>Jiang</strong>　我敢打个赌。</p>
+<h4 id="chapter-7">41:58｜企业自部署与结尾</h4>
+<p><strong>Wang</strong>　有没有曾想放弃但熬过去的困难？</p>
+<p><strong>Jiang</strong>　有好多。过去两年学到的比以前二十年还多。很感谢认识的人介绍优秀的市场拓展同事，让他们和研究人员、工程师搭配。没有这些帮助，团队不会这样成长。我们避开了不少同类初创企业遇到的坑。</p>
+<p><strong>Wang</strong>　还有什么该问却没问？</p>
+<p><strong>Jiang</strong>　还可以问市场里哪块最让人兴奋。两年前可能是OpenAI，一年前可能是新型算力云。大家都要用AI，开放模型又多，新型云做中间桥梁。如今我看到很多企业想从第三方API或新型云的通用服务，转到自己建、自己跑。AI于是变成每一家企业的系统问题。可以叫自建，可以叫主权AI。无论出于什么原因，都会推动行业为这种环境做产品。我们也已同客户合作，提供能一起设计、放进企业环境里的系统，早期效果不错。</p>
+<p><strong>Wang</strong>　推荐一本书？</p>
+<p><strong>Jiang</strong>　有点老套，硅谷从业者可以读读乔布斯传。好也罢坏也罢，我觉得还需要多一点那样有些疯狂的人。</p>
+<p><strong>Wang</strong>　最后送听众一两句话。</p>
+<p><strong>Jiang</strong>　人们老想预测未来，是因为怕今天做的明天过时。先读自己领域的历史。做网络就读互联网早期，做AI读AI的早期史。看已知结局之外的东西：一开始有许多选项，人们为什么选择其中一条，主流技术怎样变成主流。历史会帮助你理解现在。第二，图灵奖得主Alan Kay说过，预测未来最好的方式就是创造它。读过历史，出去做。别总跟着别人的判断，他们不一定知道得比你多。</p>
+<p><strong>Wang</strong>　谢谢你来聊。</p>
+<p><strong>Jiang</strong>　谢谢。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
