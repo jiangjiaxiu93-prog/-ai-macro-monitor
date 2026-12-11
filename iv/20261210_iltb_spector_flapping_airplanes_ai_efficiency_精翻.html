@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ben 与 Asher Spector：数据效率、GPU 巨型内核与美国 AI 实验室</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=c26ce85dfd27"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=c26ce85dfd27" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-12<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>Ben 与 Asher Spector：数据效率、GPU 巨型内核与美国 AI 实验室</h2>
+<div class="metaline">Invest Like the Best · Patrick O’Shaughnessy 对谈 Flapping Airplanes 联合创始人 Ben Spector、Asher Spector · 2026-12-10 · <a href="https://www.youtube.com/watch?v=IMz8Y8AfAt8" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：推理成本；研发效率；开放权重；AI资本开支；Flapping Airplanes；Ben Spector；Asher Spector</p>
+<ul><li>两人用人类学习接触的数据量与前沿模型相比，解释为什么机器人等缺少互联网规模数据的方向需要新的训练方法。他们也谈到，模型在部分评测上已超过人类，但能力仍有明显缺口。</li><li>Ben 用 H100 白板示意解释合并 GPU 操作、减少单元空等的巨型内核，并在特定硬件市场和利用率假设下估算效率收益。他们希望探索类似 DeepSeek 的软硬件协同，软件围绕美国市场使用的硬件设计。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜一家实验室为什么叫「扑翼飞机」</a></li><li><a href="#chapter-2">02:11｜规模定律来自哪里，推理为何成了新维度</a></li><li><a href="#chapter-3">12:28｜大实验室的秘密，与从第一性原理入手</a></li><li><a href="#chapter-4">18:45｜效率到达门槛，会出现哪些新用途</a></li><li><a href="#chapter-5">22:57｜人脑用多少计算，人类又看过多少数据</a></li><li><a href="#chapter-6">31:17｜在白板上解释巨型内核</a></li><li><a href="#chapter-7">39:50｜多拿 10% 的价值，和软硬件协同的空间</a></li><li><a href="#chapter-8">51:13｜23 人怎么做全栈，公司内部怎样协作</a></li><li><a href="#chapter-9">57:12｜AI 投入、美国的公众感受，以及算力周期</a></li><li><a href="#chapter-10">1:04:09｜兄弟二人的来路，Cursor 与 Prod</a></li><li><a href="#chapter-11">1:09:30｜辩论训练与寻找有抱负的学生</a></li><li><a href="#chapter-12">1:17:20｜融资与基本面是否在同一条路上</a></li><li><a href="#chapter-13">1:22:55｜身边的同学，和人才聚集的意义</a></li><li><a href="#chapter-14">1:25:31｜给创始人的建议，与父母教的一堂课</a></li><li><a href="#chapter-15">1:29:45｜结语</a></li></ul></details>
+<p>节目中部分英文字幕未标注说话人。根据主持人提问、谈话中的称呼与上下文标注，无法确定是哪位兄弟时用「嘉宾」。节目中的估算与评价均为各自观点。</p>
+<h4 id="chapter-1">00:00｜一家实验室为什么叫「扑翼飞机」</h4>
+<p><strong>Ben Spector：</strong> 专注，我觉得这其实是我们最大的优势。我常开玩笑说，按人均算，我们大概是世界上垂直整合程度最高的公司。总量上当然有规模更大、整合更多环节的公司。但我们现在有多少人？23 个。23 个人，我们有土地、有数据中心，从芯片底层往上，整个内核栈是自己的，预训练、后训练、推理也是，基本上除了芯片，其他环节我们都自己做。</p>
+<p><strong>Patrick O’Shaughnessy：</strong> Flapping Airplanes 是什么？</p>
+<p><strong>Ben：</strong> 我们是一个想从各个方面提高 AI 效率的实验室。最中心的问题是数据效率：能不能用更少的数据做更多事，从很少的输入里学出智能？还有算力效率。世界上 GPU 数量就那么多，需要的智能却会多得多。要满足这个需求，重要的一部分就是用这些 GPU 尽可能多地产出智能。</p>
+<p><strong>Asher Spector：</strong> 容易觉得 AI 正在接管世界，因为这的确在发生。不过我认为最大的市场还没到来。机器人这个市场会比我们迄今在搜索和编程上看到的还大。还有各种各样的事：低延迟推理、生成式用户界面、全新的消费应用，以及即时……</p>
+<p><strong>Patrick：</strong> 交易。</p>
+<p><strong>Asher：</strong> 对，还有交易。AI 的需求会多到输入跟不上。特别是在本来就缺数据的场景，你不会凭空得到 100 倍的数据，肯定也不会多出 100 倍的算力。我们想解决这个问题。长远看，谁能从这些输入中榨出最多东西，谁就会创造最多价值，也会获得最多价值。</p>
+<p><strong>Patrick：</strong> 为什么取这个名字？</p>
+<p><strong>嘉宾：</strong> 可以把智能系统类比成飞行器。现在的前沿模型像波音 787，机身流线，用复合材料，飞得快，还能坐很多人。人类倒更像鸟，种类很多、动作灵活，会以有趣的方式结群，当然未必还能像客机那样运载，但仍然有用。我们想造一架会稍稍扑动翅膀的飞机。名字就取自这个想法。</p>
+<h4 id="chapter-2">02:11｜规模定律来自哪里，推理为何成了新维度</h4>
+<p><strong>Patrick：</strong> 进入你们具体做的各层创新前，我正好想请两位为听众解释一下今天的模型到了什么阶段。我们经常用各种术语，有时回到基本定义反而有帮助。你们从一开始就盯着数据效率，能不能从规模定律、算力和数据出发，解释我们是怎样一步步把模型做好，到底走到了哪一步？然后再谈你们做的各层，包括巨型内核。</p>
+<p><strong>嘉宾：</strong> 规模定律的基本意思是，随着你在模型上投入更多算力、拿更多数据训练，你希望模型擅长的东西会持续做得更好。但为什么一开始就该预期这种关系存在？这事还有争论，我觉得有一个大体成立的直观解释：世界的复杂性有点像分形。高层规律中，有些只理解一次就能解释很多东西。物体会下落，因为有重力。这让你一下就能解释很多现象。可世界又有许多细节，比如巴黎是法国首都。你要全面了解世界，就要接着了解更细、更细的细节。把越来越多的数据放到模型里，也花越来越多算力在这些数据上训练，就能让模型分辨越来越细的细节。它分辨得越多，对世界是什么、怎样运转的刻画就越准确。</p>
+<p>这就是预训练的基本思路。尽量把能找到的数据都收来，顺序大致随机，一股脑送进模型，模型慢慢就会理解世界。大致到 2023 年，光靠这就足以解释行业总体表现。过去几年变了，大家开始扩大后训练。现在除了想让模型广泛了解世界，还要把某项具体能力引出来。通常用强化学习。比如要它修理代码库里的漏洞，就让它反复试。做得好就让它多做此类行为，做得差就减少那类行为，逐步把能力推上去。近来许多超人类成绩，比如 OpenAI 的数学工作，源于在数学上做了大量强化学习。模型在数学上这么好，正是因为它能花大量时间在这些考题上反复较量。现在大家一直在找还有什么新维度可扩大。预训练和后训练都能扩大，还有别的吗？这些问题是开放的。</p>
+<p><strong>Patrick：</strong> 推理模型在这些维度里处于什么位置？</p>
+<p><strong>嘉宾：</strong> 我认为推理是过去五六年找到的最重要的新维度。过去六年的进步，很多用更多算力和数据就解释得通。一个非常重要的发现是，除了扩大训练中的算力和数据，扩大推理时的算力也是提高模型智能的一个关键杠杆。所谓推理，就是先让模型花许多计算思考答案，再把答案给出来。</p>
+<p><strong>嘉宾：</strong> 我也把这算作扩大规模的一种。现在还出现了循环模型这样的趋势，我们知道多家大实验室都做。按一种方式训练模型，在内部针对同一个 token 重复运行几次，它也会继续变好。这是扩大测试时计算量的另一条路。</p>
+<p><strong>Patrick：</strong> 极限在哪儿？我们快碰到什么约束？假设没有你们，行业接下来会怎样，帮我们把后面的电影放一放。</p>
+<p><strong>嘉宾：</strong> 规模定律有一项用途，是衡量算法改进。不同算法用更少的数据和算力，能揭示世界更多层次的结构。过去五六年出了 Muon 和 SOAP 这样的新优化器，还有混合专家 MoE 之类的架构。但人的长处正是拿到很少的数据，仍然比模型了解得多。现在模型做得好的编码、搜索类任务，互联网能供给近乎无尽的数据。机器人却是我们非常看重的经济用途，又没有互联网规模的数据。大致有两条路。第一，在所有这样的领域，尽力采到接近互联网规模的数据。机器人要花大量钱采集，企业各个细分领域也要，比如 Mercor 这些公司做的事情。数据供应者到处去收能收的数据，只要发现模型还有一个盲区，就用大量数据把它填上。</p>
+<p>我认为这实实在在限制了 AI 向经济各处扩散的速度。主要限制是可用能力仍没到位，模型还没从见过的数据里泛化到那个程度。我们希望能让规模定律的曲线弯过去或平移。用差不多像人能接触到的数据量，模型就能理解足够多的世界和物理规律，那你训练机器人或其他想训练的东西就会容易。</p>
+<p><strong>嘉宾：</strong> 我还想补两点。到处拿互联网规模数据，这条路的风险比很多人以为的大，而且很容易误以为有进展。近几年模型毫无疑问聪明了很多，但能力长得有高有低。一大原因是模型商知道，采用在相当程度上由评测决定，模型跑分高人们就会用，所以它们在乎基准成绩。数据供应商又知道，能提高基准成绩的东西会有人买，于是专门琢磨该生产什么数据。这样绕了一圈，大家无意中就有点像在测试集上训练，统计上当然很不好。</p>
+<p>评测成绩真提高了，模型在那些领域也确实有相当程度的泛化。但不能照着新分数推想，它们在一切领域都该超过人类。我们关心的许多事情，它仍远不如人；另一些同样重要、也被我们测到的事情上，它已经远超人。我拿数学举例。大家仿佛觉得，把前沿数学从 50% 推到 80% 或 99% 就能解决问题。前沿数学测验上，人类中位数是 0%，连 1% 都没有。人在现实世界的大部分价值又不来自做这些题。行业若专注模型的泛化，就不容易过拟合，也不太会拿某些重要性有限的成绩骗自己，以为模型的广泛能力已经到位。</p>
+<p>至于照现在这条路走下去，我觉得有点虚无。这也是我很高兴现在做 Flapping Airplanes 的原因。看行业，差不多十家机构，也许六七家美国的、三四家中国的，都在相近的尺度上，用基本一样的架构，甚至同样的数据。我看 Kimi 好像把 Anthropic 的数据全买了，在这种情况下就真是同样的数据。它们为同样的应用和同样的客户训练，最后这些模型相当像，没什么奇怪的。行业仿佛只剩谁能凑到最多算力。大家抢着买光算力，因为以为再没有别的事可做，历史已经结束，谁的算力最多谁挣钱最多。我一方面觉得这很让人沮丧，一方面很开心能押相反的那边。仿佛整个世界都凑巧给了我们机会，去押历史还没结束，人们还能做有意思的事。</p>
+<p>大实验室做了件超大规模云厂商过去很擅长的事。Google 很长一段时间让谁都打消做搜索引擎的念头，大家觉得「试都别试，Google 会把你干掉」。现在实验室也非常有效地说服别人别做有意思的东西：「历史结束了，你做我们就会照着做，最后全看谁的 GPU 最多。」我们当然也想要很多 GPU，也相信算力、数据以及扩大规模很重要。我高兴的是我们可以押注：游戏还没结束，你仍然完全可以做出一些新东西。</p>
+<h4 id="chapter-3">12:28｜大实验室的秘密，与从第一性原理入手</h4>
+<p><strong>Patrick：</strong> 我很想听你们是怎么下注的。我听你说过像「无神论」的做法，把东西拆成关键步骤，一点点累积成某个程度的进步或质量。能不能讲讲这个比喻，接着我们逐层谈你们在技术栈里做什么？</p>
+<p><strong>Asher：</strong> 模型训练有许多神话。我们有个既是优势也是劣势的地方：很多人进公司前没训练过大模型。我们没得选，只好假定神话是假的，用第一性原理把问题拆开，要不就没法做。过去一年，这办法很管用。我们的看法是系统可以理解。当然还有迷雾，比如我不能准确解释为什么某个优化器比另一个泛化得好。但有些研究员常说，把自己锁在房间里，逼自己从最基本的原理把事情想清楚，真能取得很多进展。我们从大实验室招人后，陆续听到以前他们用过的一些训练技巧，说实话，大部分没有多玄乎，是可以从第一性原理重新想出来的。</p>
+<p><strong>Ben：</strong> 起初我们决定这么押，有一部分是因为刚创业时很焦虑：我们没在大实验室练过模型。我是做系统的，博士期间基本没训过什么模型，数量很少。Asher 是统计学家，做纯数学，用玩笑说法就是对现实世界没有什么实用理解。要找一对最不合适搭伙做这件事的人，可能就是我们俩。我们原本觉得一定要从大实验室请一个人来一起做，告诉我们怎么做、什么重要。我们花了差不多一个月尝试找这个人，也琢磨什么样的人合适。去了很多聚会，到处问到底有什么窍门。</p>
+<p>愿意分享的朋友说的东西，坦白讲都很平常。比如要赢编程比赛，就在模型解题时把编程教科书放进上下文。好嘛，我也能想出这个。给模型一点额外信息，让它在编程题上表现更好，这是合理的办法。差不多一个月后，我们想，至今没有人能给我们讲出只有他才会做的一招。有可能我们根本没听到真正独到的办法，这完全可能。这时我们决定干脆赌一把……</p>
+<p>这就像皇帝没穿衣服。没有什么在暗中发生的神奇事情。那些我们知道怎么训的开放模型，与前沿没有差很远。我们可能漏掉了一些东西，但没有什么难到迈不过去。可以直接动手做。所以我们要做。这也是请 Aidan 做第三位联合创始人的一大原因。他是我们认识的人里最会从第一性原理想问题的。我们想押基本原理。我们说公司是「无神论」的，说的不是宗教，是相信脚踏实地就行。超级智能没有神职人员，一步步做好科学，模型会变好，问题也可以解决。到目前为止，我们很满意当时的选择。</p>
+<p><strong>Patrick：</strong> 我想问你在 Hazy Research 跟 Chris Ré 学到什么，尤其是怎样做好实验。Dan Fu 有篇很好的文章。我的理解是，你有机会做 Cursor 那类公司，却选择跟 Chris 学习。这是一个人生大抉择。你为什么那样选？那段经历在做实验上教会你什么？</p>
+<p><strong>Ben：</strong> Chris 了不起的一点是他很关注基本原理。我从他那学到，进去一定要追到底，没搞明白就别停。尤其机器学习有种诱惑：世界就这样，各种不讲道理也没关系，扔上算力照样扩大就行。Chris 还是很相信前辈的智慧。所谓前辈，其实就是上世纪 60 年代有些有意思的多项式插值想法的苏联数学家之类的。在我做系统时，这种态度非常必要。英伟达对很多我们要用的特性没有文档。我记得为了弄懂它文档写错的内存布局，顶着问题逆向研究了几个星期。一旦明白了，比大多数人更会用芯片，也能从中榨出更多性能。这很值。</p>
+<p>没有真正理解世界怎样运行，就只能做模式匹配，比如「我这么做，好像就会发生这个」。事情一复杂，这种模型很快就不好预测了，你要很多数据才开始看懂发生了什么。相比我了解的大多数实验室，我们确实试着多往前走几步、多往深处挖。我们会把自己人折磨到不把问题弄明白不罢休。Chris 过去老跟我讲，弄懂它是结束痛苦的唯一办法。你觉得现在很痛苦？没关系，继续痛苦，直到解出来。在 Flapping Airplanes，我们也对大家这么说。</p>
+<h4 id="chapter-4">18:45｜效率到达门槛，会出现哪些新用途</h4>
+<p><strong>Patrick：</strong> 最朴素的理解是，你们把每一层做好，比如马上要讲的巨型内核，最终做出一个我能通过 API 调用、你们能把智能卖给我的模型。我觉得你们想得比这更大。能不能解释为什么这个理解不对？你们层层提效、提高数据效率，最后想做的并不只是一个更便宜的 Opus。</p>
+<p><strong>Asher：</strong> 是。相对于这个领域，我们有点像你前面说的无神论者。很多同行专注于发展智能，说目标是超级智能、是一座装满天才的数据中心。我们真正想创造会产生实际价值的新体验和新产品。这比「智能」更能指引我们。我们重视效率，就是因为它能催生更多需求、更多新体验。最简单的例子还是机器人。机器人进步非常大，但到现在都不太会叠衣服。这个问题说不定比黎曼猜想还难，因为没有互联网规模的数据。要是学会高效利用数据来训练，你可以打开一个 10 万亿美元的潜在市场。设想有了能制造其他机器人也能造房子的机器人，你能给全世界每个人造座房子。世界到达那一步，未必需要等超过几年。这是生活质量的根本变化。</p>
+<p>杰文斯悖论会以这样的形式出现。一种情形是 Opus 便宜了，用户从一个编码代理变成两个。更大的变化有时需要过某个效率临界点。一过线，就能以新的方式创造价值。我们想做的是后者。</p>
+<p><strong>Ben：</strong> Asher 讲得很实际。我完全同意，再往上提一层说说。想世界怎么走，你想自上而下做，还是自下而上？拿 Anthropic 举例，我觉得它的态度很自上而下，好比七位联合创始人组成的小委员会认真思考，得出世界积极未来的样子，然后照计划把世界做成那样。我认为世界太复杂了，试图自上而下做，多数时候结局会是灾难。我相信资本主义优于更威权的制度，一部分原因就在这里。威权主义者对国家往往也是好心。但用自上而下的框架强行覆盖会错过细节，而那些细节正是世界的分形特征。市场擅长自下而上，能自己组织起来。在各地做一笔笔交易，人们尽力改善彼此的生活，也自己判断有没有变好，于是繁荣能逐步扩大。</p>
+<p>研究上相信自下而上，即使愿景很长期、很宏大，比如让美国人都富足，这也真是我们想要的，你也不能在最上面定个方案就算结束。应该问：瓶颈是什么？沿途能在哪些地方增加价值、拉齐大家的激励？怎样持续累积更多资源和效率，把改进一层层叠起来？这就是从研究角度说的无神论，也体现在我们对市场的态度上。我们不会靠「有经验就知道正确答案」来规定世界怎么走。应该往基础里挖，逐个解基础问题，让世界不断好一点。</p>
+<p><strong>Asher：</strong> 效率让这件事成为可能。模型容易训、容易部署，每个人才都能参与进来。</p>
+<h4 id="chapter-5">22:57｜人脑用多少计算，人类又看过多少数据</h4>
+<p><strong>Patrick：</strong> 该讲数据效率了。如果能以更好的样本效率训练，每份数据里学出更多智能，一直是个大目标。你们从开始就在做。能不能类比人怎样从数据中学习，谈谈可能的上下界，以及怎样提高效率？</p>
+<p><strong>Ben：</strong> 我们当初放心去做数据效率，有一部分是因为机器在数据上的效率远低于它可能达到的水平，证据比算力那边强。给几个具体数，我个人估计人脑约有 10 petaFLOPS 的计算能力。我解释一下。大脑有大概 1,000 亿个神经元，更有用的数字可能是成人大约有 300 万亿个突触。三岁儿童大约有 1,000 万亿个。出生后先增加，后来剪掉很多，突触总数在三岁左右到顶。平均每个突触一秒放电约四次。拿 300 万亿算，大约是每秒 1,000 万亿次放电。</p>
+<p>接着问，一次放电等价于多少浮点操作？我认为这是争议最大的地方。你可以说，如果真要模拟所有神经化学细节，每个突触得用几百万次浮点操作。我觉得没那么复杂。也可以说连一次都不到。我个人估的是约 10 次，大致当成乘加。于是每秒 1,000 万亿次放电，乘以 10，就是 10 petaFLOPS 量级。我提它是因为，30 年大约是 10 亿秒，假设用这么长时间到成年，10 petaFLOPS 乘以 10 亿秒，得到约 10 的 25 次方次浮点操作，和今天做一次不错的预训练大体同一个量级。所以我没看到很有力的证据，证明你可以把操作效率做到比人脑强 1,000 倍甚至 10 万倍。</p>
+<p>数据就完全不同。我估计大实验室一次大型预训练实际大约用 100 万亿到 1,000 万亿 token。再加后训练，可能还要乘好几倍。进去的数据极多。人则不同。即使给个偏高的边界，假设每时每刻每秒能接收 10 个 token，有些人可能会争论这个假设，我马上再说——</p>
+<p><strong>Patrick：</strong> 拿我读书的速度算，比这低。</p>
+<p><strong>Ben：</strong> 对，大多数人读不到这么快。从儿童到成年，接触的自然语言量大致是 10 亿到 100 亿 token，比现在的模型小得多。</p>
+<p><strong>Asher：</strong> 我们自己做过实验。用世界上质量最高的数据，拿 10 亿到 100 亿 token 去训，训出的模型跟石头差不多笨。这说明模型算法跟人用的办法，有什么地方不同。</p>
+<p><strong>Ben：</strong> 对。在这个问题上，还有些真正不理解的事。我们的效率比本应达到的低几千倍，我个人觉得可能是几万倍，大约是那个数量级。我也解释一下为什么用自然语言比较合理。你可能说人有别的感官，有身体，有脚踝的触觉神经元，视觉、听觉输入那么多。最重要的理由是，看失去部分感官的人怎样学习，多数人都可以正常学。比如先天盲人与能看见的人一样聪明。若视觉对智能真有决定性作用，你会预期他们发育上有障碍；可事实并非如此。我据此判断，大多数被我们当作智能的事不太依赖视觉，广义的智能看起来更贴近语言。</p>
+<p><strong>Asher：</strong> Flapping Airplanes 有个叫 Disagree 的邮箱，会收到对我们做法的各种异议。最常见的就是为什么人其实没那么高的数据效率。通常提视觉，其次是进化。</p>
+<p><strong>Ben：</strong> 进化是我还想回应的一条。有人说，人的预训练应该算作进化，儿童阶段只是在微调。这样人没你以为的高效，因为受益于前人留下的几十万亿 token，或者几千万亿，反正是一个非常大的量。对我来说，最有力的反驳是 DNA 的信息瓶颈。整个基因组大约 32 亿碱基对，约 800 MB，压缩后可能是 400 MB 或再小一点。那是编码所有东西的总量。想估计人类高智能那部分是多少，可以看我们和其他动物的基因差异。比如你我与猫大约 92% 一样，差别就只有几十 MB。这里面还有不少大概是决定你没一身毛、不用四条腿走路这种事情。让人类比其他动物聪明的那些遗传差异，信息量很小。预训练后再做后训练，你要让一个大模型带着数十亿、数百万亿或更大数量级的训练所承载的信息。那些信息装不进 DNA。与其把 DNA 比成整个预训练的结果、童年以后只是后训练，我觉得更合理的比喻是，它像一个模型几十 MB 的源代码。</p>
+<p>我想说这些，是因为我们有理由相信，更高的数据效率可以做到。最初就是因此才专门开辟这条路线。回到一月份，可以看出公司最早讨论的大部分事都围着它转。我们至今非常在乎它，投入很多。但我们做公司，买数据也买算力，算力实际比数据贵得多。我不赞成没理由跟市场作对。市场说世界目前受约束的是算力，你要特别确信才可以说它恰好反了。所以我们也得关心算力。把两边合在一起，我们意识到自己做的是整个技术栈的效率：有限资源放进来，怎么拿到最多。从 AI 规模定律看，只要资源可继续扩大，就还会有需求。所以某种程度上，裁定一切的是资本效率。算力和数据是护城河，大家都想要，资源应该流到最会用它的人那里。如果我们最会用，市场就会以更多算力和数据奖励我们。</p>
+<p><strong>Patrick：</strong> 能把这连到具体的数字系统吗？怎样做能高效很多？最开始怎么着手，到今天学到什么？</p>
+<p><strong>Asher：</strong> 我们试过很多做法。公司盯的是那枚钉子，工具都可以换。只要能提高数据效率，无论是合成数据、新目标函数、不同架构或优化器，我们会多头尝试。最有效的大体是拿已经站得住脚的原理，把它们推得更远。</p>
+<p>比如稀疏化、做得更细、优化技巧，这些东西经常受系统限制。你想在一个方向上继续推，GPU 却跑不出效率。巨型内核和我们做的其他系统工作，就是处理这种限制。</p>
+<h4 id="chapter-6">31:17｜在白板上解释巨型内核</h4>
+<p><strong>Patrick：</strong> 巨型内核是什么？讲一下吧。</p>
+<p><strong>Ben：</strong> 上白板画吗？我画数据载入和计算给大家看。[调整机位] 先理解 GPU 是什么、通常怎么编程。我用 H100 做简化，H200 复杂一些。这是 H100，周围几摞是高带宽存储器 HBM，现在很贵。好玩的是，其中有一块硅只用于填充，封装很复杂才把它们装起来，而且也要花钱。还有很大的 L2 缓存。眼下最重要的是流式多处理器 SM，芯片计算都在那儿发生。每个 SM 有张量核心、CUDA 核心、共享内存等。先不用细说怎么运作，暂且把它当作芯片核心。每枚 H100 有 132 个 SM。制造时是 144 个，出于良率考虑禁用 12 个。</p>
+<p>想象画出每个 SM 在一段时间里进行某项操作的情况，有 132 个这样的单元，比如整个 GPU 在做矩阵乘法。传统 GPU 编程方式把工作拆成很多相对独立的操作。这一次矩阵乘法单独做，操作之间有一个全局屏障：这批一起开始，必须等所有部分完成，然后再让下一批做注意力，再等做完开始下一批。大概自 2006 年以来，标准 GPU 编程就是这个样子。</p>
+<p>巨型内核的做法是擦掉各操作间的边界，把整个过程定义成一次大操作。里面自然要包含所有子操作，但现在你完全控制它了。比如，这组注意力运算不依赖这里的矩阵乘法结果，可以把二者穿插。其中矩阵乘法受算力限制，注意力解码受内存限制，两件事同时做，可能更能用上 GPU。有些 SM 先做注意力再做矩阵乘法，另一些反过来。这样每次用电少一点，不会把时钟推得那么高，后面的部分也不那么容易卡在内存上，整体跑得比以前快。这是一种优化。</p>
+<p>另一种是处理全局屏障前的空等。各部分并不同步，拖慢的 SM 仍在工作，做完的 SM 闲着等下一件事。英伟达的 PDL 等机制也有办法解决一部分。巨型内核则让你在一个框架内提前启动操作，甚至真的组成流水线，一项操作还在做，就在后台提前把下一项需要的数据载入内存。用其他方法很难做到这个程度。</p>
+<p>退一步看，这个有什么意义？我博士期间在 GPU 上做系统，把它比作挤湿沙子。你挤得越用力，挤出水越多，水就是白白浪费掉的性能。等沙子变得很干了，系统就跑得很快。GPU 很复杂，沙里的水远比你想象的多，却不是很好挤，因为有许多限制。比如有那条内核边界，我就不能同时做受计算限制和受内存限制的任务，做不了刚才那种优化。巨型内核真正值得投入的地方就在于，把所有东西控制住之后，想挤多用力都行，一直挤，还能从 GPU 里挤出来更多。这些小改进会积累。</p>
+<p>给个具体例子。前面说可以把不同计算操作重叠，也可以顺带做受网络限制的事，比如在 GPU 之间传数据。我们的大部分机队用 B200，它有两颗独立的裸片。图上，上下是 HBM，PCIe 在一侧，NVLink 在芯片边上另一侧。GPU 之间的通信通常通过 NVLink。两颗裸片上分别有很多 SM。把网络操作安排在靠近 NVLink 的裸片上，每做一次大约可以节省一微秒延迟，因为任务总是尽量靠近 NVLink。其他方式实现起来很烦，巨型内核能做得比较自然。</p>
+<p>我也不会说，特定负载离了我们这套就拿不到性能。你真有耐心把英伟达给的功能都叠起来，PDL、CUDA Graph，还有 CUDA 13.4 好像新给了一个 NUMA 内存分配器，让你在指定一侧分配。你也可以逆向推断 SM 的编号、自己调度。能做成一些优化，可能也能接近我们框架的性能。我们还留着一些没在这里谈的优化余地，但对方是可以接近的。</p>
+<p>我们格外不一样的地方，是沿着编译器的思路做。我们用 Python 指定想要什么，编译到 GPU 上运行的一套自己的虚拟指令集架构，刚才那些行为自动就有了。这样工作效率高，也能把多类复杂负载重叠起来。</p>
+<p>顺带问一个问题，在 AI 的时代，好的软件还有价值吗？这真是个问题。像我前面说的虚无论，很多人觉得好软件不再重要，代理什么都能写，所以不用费事。来了一个负载，就叫代理为它写代码。很多时候这么做确实还不错。但我们的经验是，给代理好软件，效率会高很多。代理按人类的方式训练，人会受益于好软件，代理也一样。再说，你让代理做越来越复杂的东西，它也有应付复杂性的上限。好软件已经在那里，它就能用更低的成本、更高的效率做更复杂的事。</p>
+<p>我们在推特上展示过一个做法的趣味版，没展示有用的那一版：一边训练模型，一边跑推理，同时还能玩《毁灭战士》Doom。玩 Doom 无非是说明我们的预训练栈足够灵活，能拿来玩游戏，我们觉得有趣。让代理专为这个负载写代码，也许也能做到，但会很费劲。在我们这，编译器一两下，一分钟左右就能给你做出来。这让有趣的研究和新实验都变得可行。</p>
+<p>实用版更接近白板上的场景。假如有一批 GPU 在做推理，做解码时主要受内存限制。GPU 还有很多闲着的地方，完全可能后台做些训练。我们能让这些事很容易同时做。有人只看我去年的巨型内核博客，以为关注它只是为了处理边界上的拖尾。这个确实有用，有百分之几的性能，已经算有意义的优化。更深一层是你还能继续挤出空间：在时间和位置两方面安排任务，避免 GPU 因功耗降频，控制每一刻 L2 缓存里有什么、让不同负载重叠。所有这些加起来，才是我们技术不一样的地方。我这段独白可以先到这儿，希望大家大致明白我们在做什么。</p>
+<h4 id="chapter-7">39:50｜多拿 10% 的价值，和软硬件协同的空间</h4>
+<p><strong>Patrick：</strong> 太好了，有白板就是好。这样挤湿沙子到底能带来多大的回报？现在影响什么，将来又可能是什么样？</p>
+<p><strong>Ben：</strong> 我想到两个方面。宏观上，英伟达目前一年能卖大约 5,000 亿美元的这类 GPU，是这个量级。就算你只让大家多拿到 10% 的价值，我认为实际上能拿到更多，但暂按 10% 算，假定市场比较有效，GPU 的价值确实相当于买方愿付的钱，那就是每年为世界多创造约 500 亿美元。这已经是个很好的起点。</p>
+<p>做协同优化，空间会再大。你对硬件理解足够深入，能围绕巨型内核需要的东西来设计模型，体系也就更硬件友好。比如 Kimi 的模型很漂亮，多方面效果很好，却没那么适合硬件。利用率偏低有技术原因，它们显然没有按理想的推理方式做协同设计。DeepSeek 在这方面特别好，做得比它们好得多。站在对美国有利的角度，我希望这些系统跑在美国的软硬件基础上。我认为系统能围绕这类硬件做协同优化，对国家很重要。如果这些工作由中国实验室来做，它们会为华为芯片而不是英伟达优化。美国这头英伟达占主要地位，所以我觉得值得深入到底层，搞明白英伟达芯片到底怎么工作，把细节做对，再逐层设计和优化。直接看模型效率，可能是好几倍的收益。</p>
+<p>再进一步，这会不会使以往做不了的架构变得可做？大家习惯按单条内核顺序运行，于是模型为巨大且同质的操作而设计。硬件实际并不要求这样。以 H100 为例，它在告诉你，我能同时做 132 件不同的事，也适合做不同的事。现在的模型没好好用到这一点。要是 GPU 每块都能同时做自己的不同操作，有多少额外表达能力？模型的能力也许还能多 10 倍，或者在那相近的量级。这才是真正乐观的情形，因为打开了平时很别扭、很难做的新架构。</p>
+<p><strong>Patrick：</strong> 这种协同上下可以延伸到哪里？数据中心的运行、机架装多少芯片也要设计在一起吗？芯片本身的设计呢？东西应该互相配合的想法能推多远？当然，我说现在什么都不互相配合是简化了。</p>
+<p><strong>Ben：</strong> 总体我觉得你没说错。大多数公司没把协同设计做好。历史看，在较大的美国实验室里，Google 大概做得最好，单论协同设计的话。</p>
+<p><strong>Patrick：</strong> 就是模型和底层 TPU 硬件之间的协同？</p>
+<p><strong>Ben：</strong> 对。Google 有最成熟的非英伟达软件栈，又训练自己的模型。所以它的模型历来和 TPU 优化得比较契合。看模型的变化，也能看到 TPU 架构怎么演进。我举个具体例子。以前 Google 的 TPU 采用环面拓扑，连成一个很大的环面。历史上大家做大的稠密模型，这样很合适。大稠密模型最主要的是全收集 all-gather 和归约散播 reduce-scatter，环形拓扑跑它们很快。环面拓扑也是环形的一种，是稍微更一般的形式。用一个大环面就能省不少网络支出，性能却完全够，因为这些通信操作恰好就需要这种拓扑。</p>
+<p>现在混合专家多了。MoE 要做大量全互联路由，数据更经常要明确从这块芯片送那一块。因此 Google 投更多在光交换上。它还是有一个个小的 TPU pod，但这些 pod 之间能切换连接，部分是为了支持这种动态路由。协同能做得越多越好。我们建数据中心时也算过这个。我们还是决定上完整的胖树拓扑，这是有点省事的做法。[译注：英文字幕此处将 fat tree 转写成 factory，根据所对照的网络拓扑订正。] 如果愿意做更针对轨道连接优化的拓扑，网络栈本身本来可以省大约三分之二的钱。但网络相对 GPU 并不贵，所以总账影响也没那么大。完整胖树更利于后续融资和转售等，这次我们就没有改拓扑，但我们想过很深。原则上协同仍然越多越好。</p>
+<p><strong>Patrick：</strong> 一年后你们会建成什么？上下做到多深，又能得到什么？</p>
+<p><strong>Asher：</strong> 一年内我们基本会把整个栈做通。说整个栈，是指真正大规模建数据中心——</p>
+<p><strong>Patrick：</strong> 说清楚点，芯片不自己造。</p>
+<p><strong>Asher：</strong> 我们已经训过万亿参数模型，但要做到真正的前沿尺度，预训练、后训练、有定制内核栈、能提供推理，从最基础一层做起。这些事说实话还在六个月可以做到的进度上。这里也许正好可以讲你说的 DeepSeek。</p>
+<p><strong>Ben：</strong> 对。最近想到很多公司想争「美国 DeepSeek」的称号。Reflection 一度想要，Thinky 也谈过。我觉得两件事它们都理解偏了，一是 DeepSeek 是什么，二是在这里「美国」意味着什么。DeepSeek 不同在哪里？是作为开源供应商，还是软硬件的共同优化？许多人似乎认为是前者，我认为是后者。中国有很多公司能提供开放模型，阿里、Kimi 的月之暗面、DeepSeek、智谱的 GLM，它们都很棒。我觉得 DeepSeek 特别在于系统和架构做到很深的协同。看它的论文很像真懂系统的人在做 AI 的论文，往往不像普通 AI 论文。目标具体，比如在规模扩大时平衡专家负载，DualPipe 式流水线并行，用 MLA 降低注意力对内存的依赖，这些办法非常聪明。现在还有稀疏注意力。你没试过给极稀疏混合专家模型做解码，可能都意识不到需要它。一试就发现，必须把批量做得非常大，而把注意力高度压缩才能把批量提上去。在这些环节他们确实做得很对，我十分尊敬他们。</p>
+<p>「美国 DeepSeek」也不只是到美国做一个开源模型。那样没有抓到 DeepSeek 的内核。而「在美国做」也不只是把这套东西原样搬到美国。可以搬，出于主权方面的原因也有点用，但我觉得这又误解了应用在美国的意义。我想做的是带美国特点的 DeepSeek：非常深入地共同设计，用美国的方式做。最后我们自己也可能开放模型，我还不知道。更关键的是不计方式，提供能给用户的最好的体验。我看美国的做法不会那样紧盯成本，中国通常更擅长在成本上胜过我们，我们比较擅长靠品质取胜。我希望成为一家协同优化很到位的实验室，把系统、数据中心、优化器和研究的各种技巧一起用起来，最后提供真正好的品质。</p>
+<p><strong>Patrick：</strong> 你希望谁来用你们的模型？</p>
+<p><strong>Asher：</strong> 最希望最终能瞄准科学发现、机器人这样尚未开发的巨大市场。我们开始阶段也花了很多时间做语言。我觉得 AI 的美妙之处是，想象一个非常快的模型，即使它很贵，速度和智能好到能做原来做不到的新事。生成式界面就是有意思的例子。可以给模型跑分，检验它写代码、做数学好不好。但还有一个品质维度，用户会觉得，真有那种要求，就只能到这个地方来。一开始我们花很多时间做语言，我觉得 OpenAI、Anthropic 等实验室当时也没想好放出的模型将用于哪一群人。它足够普遍有用，很多人自己从下往上找到了怎么用。</p>
+<p>这也是我们愿景的一部分。</p>
+<p><strong>Patrick：</strong> 有没有可能一年后，你们也出现在那些著名排行榜和帕累托曲线对比里，和 OpenAI、Anthropic、Google 排在一起？</p>
+<p><strong>Asher：</strong> 有可能，但我并不希望那样。目标是做不同的领域，带来不同的体验。我们想创造一个新的类别。</p>
+<p><strong>Ben：</strong> 我也同意。就我自己做得好、做得成功的事，很少是跑进一个竞争极其激烈的市场，大家互相打得要死，我也进去拼。可以这样做，可熟悉我的人都知道，我性格不太适合这个。我想去做些更有意思的事，感觉很不一样。我成功的地方，是能比别人发挥更多创造力、按自己的方式竞争的地方。我们想做真正有创意、真正不同的东西，不想成为排行榜上又一个没有什么特色的名字，大家说「太好了，今天又出了一个模型」，这种事现在每天都有。我们会拿出什么，让每个人都能说「咦，我从没玩过这种东西」？</p>
+<h4 id="chapter-8">51:13｜23 人怎么做全栈，公司内部怎样协作</h4>
+<p><strong>Patrick：</strong> 我进来看到这个房间里的黑板，连白板都不是，用的是传统粉笔。这里平时是什么样的工作流程？我一直对康威定律很感兴趣，大意是公司的产品映照其内部沟通方式。这里怎么运作？</p>
+<p><strong>Asher：</strong> 相当自下而上。几个团队各盯技术栈的不同部分。有做规模的，工作主要是预训练、后训练，把事情放大。有做特别大胆的前沿研究的，做很疯狂的事。有系统组，做内核和一系列系统工作。当然也有数据中心。公司的规则是，你要在某个组，但可以自己选去哪个组，也可以换组。我认为这很重要，因为……</p>
+<p><strong>Patrick：</strong> 听上去像 Valve。</p>
+<p><strong>Asher：</strong> 对，有好多人这么说过。</p>
+<p><strong>Patrick：</strong> 合弄制。</p>
+<p><strong>Asher：</strong> 对。这样才能协同优化。若一批人整天只看内核，另一批整天只看预训练，双方从不说话、从不参加彼此的会，怎么能掌握足够的知识，把架构和最终部署模型的系统一起优化？做不到。</p>
+<p><strong>Ben：</strong> 我甚至觉得这是我们最大优势。我会开玩笑说，按人均看我们是世界上垂直整合程度最高的公司。总量上肯定有体量更大、整合度更高的。但我们只有 23 个人，土地、数据中心、芯片底层以上整个内核栈、预训练、后训练、推理都可以自己做。大体说芯片不做，其他都做。这样小的公司很少这样做。你可以提出看空理由：太不专心，怎么能每样都做好？我觉得坚持做对基本的事，就可以。单看每个问题，用不了太多人。我们非常集中在基本功上。我们没有隔着好几层楼，系统组就在预训练组旁边。为某一层做成什么形状起了争论，不用约个正式会议，直接找间会议室在黑板上推清楚，再回去做就行。</p>
+<p><strong>Patrick：</strong> 多久会有人换一次团队？</p>
+<p><strong>Ben：</strong> 很常见。我对分散注意力和垂直整合有个明确区分：团队彼此帮上忙，就是整合；互相帮不上忙，就是分散注意力。可以说我们到四月份前有点分散。从那以后，看内核组、推测式解码、架构组干的事，许多想法都会跨到另一个组，能彼此帮忙。一个人在同一组待超过一个季度，还完全没有换过一点工作、没有做过明显不同的事，挺罕见。我觉得这一点很重要。</p>
+<p><strong>Patrick：</strong> 假如我把大实验室里最厉害的研究和系统人员喊过来，约十个人围着桌，请他们尽力讲这件事为什么会失败，为什么办法不够好，为什么在他们眼下做的事面前无足轻重，他们会怎么说？</p>
+<p><strong>Ben：</strong> 最大的批评是规模太小。实验室明年要上极大规模的算力，有投资级资产负债表，或在争取成为投资级，可以加很多杠杆、借许多钱、早早承诺投入。我们并没有把杠杆加到能做的极限。总体看，这大概是我也会给自己的最大批评。按我的计算，我们的 A 轮在这一类公司里算历史上最大的之一。好笑的是，融到这个程度，仍然比对手小两到三个数量级。那确实挺糟。</p>
+<p><strong>Asher：</strong> 大实验室还会说，他们也真心认同我们讲的很多理念，也在努力做。大公司做基本功有些结构性不利。要重写公司栈的一部分，光那部分就有 200 人写过，你想重写还要上生产，会很难，何况已经每天服务十亿人。实验室的人说他们真想做同样的东西，这是我们常听到也很合理的指摘。我们的优势不只在脑子好，还有组织结构。初创公司能快速行动，能很快丢掉一套东西，能比在位者更快去做新的市场。这是我们的优势。</p>
+<p><strong>Patrick：</strong> 对规模的另一种批评怎么看？大实验室靠自我改进拉开差距，把更大资源投在让系统每块都变好上，这只有算力更多才能做。因此规模领先会自己强化，差距难免越拉越开。</p>
+<p><strong>Asher：</strong> Anthropic 就是反例。如果规模必然带来越来越大的优势，OpenAI 应该早就甩开了，Anthropic 根本赶不上。实际执行和战略是有作用的。就算真有速度极快、不断加速的递归自我改进，Anthropic 做过，也可能有别人再做一次。就算落后六个月，也没关系。总有一刻模型对很多任务已经足够好，落后六个月仍富有经济价值。世界不会希望只剩两家，优势越拉越开。假设训练一个模型要花 1,000 亿美元，两家公司不愿把技术跟世界分享，那世界有 1,000 亿美元可以支持一个开放模型。实验室能领先一段时间吗？可以。永远领先也有可能。但我不认为它们会永远有经济上有意义的优势，因为世界不乐见这种格局。</p>
+<h4 id="chapter-9">57:12｜AI 投入、美国的公众感受，以及算力周期</h4>
+<p><strong>Patrick：</strong> 我喜欢听系统怎么提高的细节。拉到最远，大家在意的是技术能否改善自己的生活。聊聊你们想产生的影响，和你们怎么看美国的 AI 吧。</p>
+<p><strong>Asher：</strong> 我看美国现在的处境有点奇怪。我们一年花一万亿美元资本开支建设，这项技术很棒，感觉要接管世界。可公众从这场革命的领头人 Sam 和 Dario 那里听到的主要信息，却是它会把所有工作自动化，也可能让人类灭绝。听到这些，美国人反对建数据中心，不意外。真在乎 AI 和机器学习、在乎继续扩大计算基础设施，就该在乎这个问题。我们跟许多人不同的地方是，有些人把智能本身当目标。实验室是真信的，往善意说就是只要造出超级智能，其他事情就都会解决，癌症也能治，你想要的一切都能做到。但有个装在盒子里的神很吓人，这也让人理解安全运动为何出现。它能力极强，可能解决所有问题，也可能做很糟的事。</p>
+<p>我们的愿景具体得多。成立时没说要去竞速造出盒子里的神。我想让全世界每个人有房住。可能最容易的途径是发展机器人。也许我们想让推理更便宜、延迟更低。这些目标是具体的。如果做好，可能像二战后美国那样经济复兴、欣欣向荣，很短时间里许多人的富足远超想象。我认为 AI 真正能为美国做这件事，也是我们正在尝试的。有人问我是否在意超级智能竞赛，通常我的回答是不在意。ASI 的价值取决于它对世界的影响，我们专注的是这部分。</p>
+<p><strong>Patrick：</strong> 大规模建设和技术发展中，还有什么我们没谈、你们觉得有意思或者很关心的？</p>
+<p><strong>Ben：</strong> 今年资本市场很有意思。过去几周 CoreWeave 的公开市场反应，我确实一直在看。我们也建数据中心，也想杠杆要加多大，从纽约那边离资本市场近的人问我最多的是，效率是不是利空 CoreWeave？能从英伟达或其他 GPU 里再多挤出性能，是不是 GPU 需求减少，值得害怕？回到前面的问题，我不觉得技术历史上是照这个路数走的。GPU 越能干，能挤出的经济价值越多，人会找到办法用起来。</p>
+<p>我真相信杰文斯悖论。除了抽象上价格低了，大家就买得更多，效率也有些临界点，一旦过线会突然打开完全不同的新市场，有非常巨大的需求。过去 20 年半导体就在重复这件事，我想还会继续。效率这个东西对每个人都有好处。芯片若比人预期的更有价值、更灵活、更高效，模型也比预期容易训练，就会产生很多用途。新型云、做推理的公司、实验室都会迎来一波波新需求，对世界很好。</p>
+<p><strong>Ben：</strong> 这也是公司必须常想的问题，因为最大一项开支便是算力。觉得算力价格要大涨还是大跌，你会做不同的事。我在脑子里来回想了很多遍，整体上净看多算力。倒也不到愿意上一百倍杠杆的程度，因为途中会有波折，但总体我还是相当看多。来回想的原因是，按传统半导体规律，2028 年应当像算力寒冬。历史上半导体是有周期的。每次有人告诉你这次没周期，就该打起精神，记得它确实有周期。原因很实在，供应链很深，扩大需要一段时间。预测 2027 年底到 2028 年初有寒冬的道理，是全世界差不多到 2025 年中才意识到还需要多很多芯片，才让供应链机器开起来。上量得两年。现在市场热，是因为那批 GPU 还没有落下来，仍活在 2024 年的供应状况，并没到 2025 年需求推动出的新供应。</p>
+<p>2027 年下半年新一代卡会大量到货，供应多很多，市场可能会松下来，这是从历史经验出发的解释。然后关键就是需求在不在。需求如果不继续增长，可能像疫情时那样，芯片需求一度很强，人们加了很多产能，后来却接不上。别忘了晶圆厂为什么很慢才愿意建产能。2023 年它们被打得很惨。ChatGPT 那一年对芯片制造商并不是好年，意外地差。所以厂商保守一点，有它的道理：这事可能再来一次，这回过度建产能会很痛。</p>
+<p>即便如此，我最终还是倾向于看多算力。我现在自愿、其实根本不必把这话公开说出来，两年后也许显得很傻，我做好准备了。我看多是因为认为需求会跟到那里。模型已经让我们瞥见它们能多出色、能产生多少价值。数学已远超人类，很了不起。论整体经济价值，数学当然没有那么高。但如果在被视作人类智力巅峰的领域都能领先这么多，有理由看好它们也能做很多人觉得实用的别的事。机器人最明显。世界大部分仍是物理的，解决那部分会有巨大经济价值。路上有波折，晶体管的杰文斯悖论却跨过了大概 14 个数量级，具体看怎么算。我认为它会继续成立。</p>
+<h4 id="chapter-10">1:04:09｜兄弟二人的来路，Cursor 与 Prod</h4>
+<p><strong>Patrick：</strong> 我想聊聊起源。你们是怎么最初想到这门生意的，很重要。你们是兄弟，又有非常棒的共同创始人，怎样走到一起很有意思。你们各自说说把自己带到公司创立那一步的关键经历吧。</p>
+<p><strong>Ben：</strong> 先说我的。我在纽约长大，是 Asher 的弟弟，如果大家没看出来的话。我从小对各种技术问题感兴趣，做过机器人、火箭，在高中把一个通风橱炸了，办过编程比赛，什么都试。大一开始在 MIT 做的是等离子体物理。本科有个夏天，我用模型研究 Commonwealth Fusion 正在建的 SPARC 托卡马克。我很快发现自己骨子里是电脑人，本科大部分时候上了很多系统课。毕业前也做过一些有意思的事。一个小故事是，我很早就参与 Cursor，帮着把公司注册起来——</p>
+<p><strong>Patrick：</strong> 你还是第一任 CEO。</p>
+<p><strong>Ben：</strong> 按技术意义说，确实如此。要说得很清楚，Cursor 的成功并非因为我，Michael、Aman、Arvid、Sualeh 完全该为自己的成绩得到认可。我可能在早期对公司有些用，顶多说到这里。和它有点关系的另一件事，我创了个叫 Prod 的孵化器，孵化了 Cursor，还有 Etched、Mercor、Decart、Mach Industries、General Atomics 等许多公司。[译注：最后一家公司的名称按节目转写保留，未获进一步确认。] 这段经历对我价值很大。看到实际创办公司是什么样子，更重要的，发现年轻人可以很有雄心。那些貌似一定要更多资历、更多资金才做得了的不同领域，年轻人也是可以去闯的。</p>
+<p>完全可以拿去和最高水平的人竞争。后来我到斯坦福跟 Chris Ré 教授做了三年博士，做底层 GPU 系统。写了一个叫 ThunderKittens 的内核库，据我所知现在仍然用得很广，微软的内核栈有很大部分在用。博士阶段我也写了一些最早的巨型内核。三年后，我觉得想学的东西已经学到了，外面的环境又很令人兴奋，就休学和 Asher 一起创办公司。干了过去这一年，现在很开心。</p>
+<p><strong>Asher：</strong> 和 Ben 一样，我也做过很多不同的事。我做数学，参加辩论比赛，拿过美国辩论冠军。</p>
+<p><strong>Patrick：</strong> 你拿过美国辩论冠军？</p>
+<p><strong>Asher：</strong> 准确说是北美冠军。</p>
+<p><strong>Patrick：</strong> 把加拿大也算进来了。</p>
+<p><strong>Asher：</strong> 对，加拿大也参加那个比赛。我在斯坦福做统计学博士。相当长一段时间我其实打算当教授。我对技术非常感兴趣，想用机器学习推动社会进步。博士期间理论和应用都做，跟 BlackRock、Novartis 还有很多公司合作。后来很让我兴奋的一件事是跟创业公司一起工作，也在 Coursera、Mercor 待过。我发现公司是造技术的很好载体，这个办法真的行。人们在做有意义的事，进展很多，活力能感染你。我就想，这真棒，我一定也要做。Ben 和我花了很多时间想要创哪类公司。</p>
+<p><strong>Ben：</strong> 七八个月才真正知道想做什么，挺久的。</p>
+<p><strong>Asher：</strong> 所以 2025 年夏天我女朋友都有点着急。她说「你说要创业，但我根本没看见公司。这到底会怎么着？」</p>
+<p><strong>Ben：</strong> 这也是 Prod 对我很重要的一部分。看了许多公司，会对不同事情的节奏有个判断。举例说，有些应该非常快。一轮顺利的融资会有一定势头，投资人一个个加进来，大家兴奋起来，越推越快。另一些事情其实就该慢些。弄清自己到底在做什么，就是急不得的一件。至少我没见过有人找得到有用的办法把它赶快。通常知道时，你就知道了。我们用了好几个月。</p>
+<p><strong>Asher：</strong> 我们记了所有想过又没做的点子，几乎全很糟。越多时间待在一起，越明确要承担技术风险，别承担市场有没有的风险。想找的是技术如果做成，就显然能为世界创造非常大价值，公司也能拿到合理的一部分。想怎么用 AI 做到时，反复碰到数据不够、算力不够。我想是在某一刻突然明白，主题是效率。有了这个答案，再想我们是谁：我们认真做过博士，有商业直觉，同时是研究人员。很自然就该创一个实验室。</p>
+<p><strong>Ben：</strong> 还有一点，我们不想让注意力分成两头。我们的确想做商业，也想做技术。技术真困难，没有全身心投入，恐怕做不好，所以就该全力以赴。我们觉得，相比纯产品人，我们做研究有更鲜明的长处，这应该是真的。我们还看到一些存在性证据，证明有些东西确实应该做得成。这件事也重要，因为要把一生押给什么之前，最好先知道那件事可能实现。</p>
+<h4 id="chapter-11">1:09:30｜辩论训练与寻找有抱负的学生</h4>
+<p><strong>Patrick：</strong> 你们两人各说了一件特别勾起我兴趣的事。Prod 怎么成立、教会你什么，我想公开资料还不太完整，很想听一听。另一件事是北美辩论冠军，我也忍不住要追问。先问这个吧。那是什么样的世界？怎么塑造了你？冠军往往有什么共同点？怎样才算特别出色的辩手？</p>
+<p><strong>Asher：</strong> 我一直被教导，最好的辩手会听。听起来老套，但真是这样。我的教练里有些现在也在硅谷，他们教的是，善待对手、把他的论证理解为最有力的版本，然后击败这个版本，你就会赢。如果你没这么做，裁判或对面的人，或许会比你更善意地理解对手，你就可能输。</p>
+<p><strong>Ben：</strong> 他根本不听我的，所以我不知道他讲什么。</p>
+<p><strong>Asher：</strong> 那是他觉得。</p>
+<p><strong>Patrick：</strong> 这是辩论最可以带到生活其他地方的一课吗？</p>
+<p><strong>Asher：</strong> 辩论最有用的是思考清楚。人们用十分复杂、谈不上清楚的方式说了一个或两个小时，各种论点一大堆。你要能在两分钟里消化掉，指出这一条才重要，这轮比赛的其余事情都受这个论点支配。这是我每天最用得上的。公司同时有内核、预训练、后训练、建数据中心、潜在的商业合作等各种事。要能往下追到「做这件事就能过去下一个阶段，未来两周做完它，一切都会向前」。顺带说，我的幕僚长也拿过美国辩论冠军，有类似技能。</p>
+<p><strong>Patrick：</strong> 这真有意思。光它就能说几个小时。但我很想听 Prod 是如何来的，也想听它是个什么东西。哈佛和 MIT 在近五年好像特别集中地出了你们这样的创业者，甚至相对于斯坦福也是。你又在斯坦福读过。说说 Prod 为什么会成立吧。</p>
+<p><strong>Ben：</strong> 一个起因是，当时波士顿本科生其实没办出多少伟大的公司，里面缺了点什么。非常聪明的学生跑去做咨询、量化金融和大科技公司，差不多在 2020、2021 年。那些工作完全合理，我对此没有意见。不过在我看来，我们没有把那些不可思议地聪明、有创造力的人才投入世界上大的难题。当时并没有发生这样的事。</p>
+<p><strong>Asher：</strong> 得给 Ben 一点功劳。我当时就在，Ben 说这就是人们所认定的抱负。这对我很重要，我没有想到他想的那一点。当时有抱负就是去 Jane Street。</p>
+<p><strong>Ben：</strong> 是的。</p>
+<p><strong>Asher：</strong> 他却觉得这还不够有抱负。</p>
+<p><strong>Ben：</strong> 是。我发现形成这种局面的原因其实挺平常。你大学第一年进校园，有招聘会。你去了，聪明的朋友收到实习机会，你第一年可能拿不到，因为还是大一生。于是你觉得这就是应该争取的东西。实习做好就有正式录用，然后去那里、挣很多钱，想来这就是很有抱负的事业。整套激励都被这个想法推动。想想在大四之前的夏天。再拿 Jane Street 说，你已经在那儿，他们会请你吃很贵的牛排，说「你真聪明，这里有很多聪明人，我们想付你很多钱，让你跟他们解决很有意思的问题。怎么样？」大部分人当然会觉得挺好，我去吧。我却觉得，没有人会请你吃这样一顿好牛排，告诉你去为自己做事。</p>
+<p>第一年，我作为一个本科生掏了自己的 5 万美元，都是实习挣的钱，只拿来请人吃饭。秋季和春季学期都在做，让人坐在一起听进去。第一期出了 Cursor，其实是两支队伍合并。一边是 Cursor，一边是 Anysphere，后来成为现在的 Cursor，法律实体叫 Anysphere。</p>
+<p><strong>Patrick：</strong> 饭桌上你怎么劝大家？</p>
+<p><strong>Ben：</strong> 大致是「你大四了，有工作等着你，那很好。先用这一年试试自己做什么。如果成了，就继续做；失败了也没关系，已经有工作。」后来改了一件初期做错的事。一开始我们觉得，要说服那些还不知道自己有抱负的人变得有抱负。后来意识到，我们做的是发现本就想放胆做事的人。经验上，第二类人的成功率比第一类高很多。很聪明又相当避险的人，我们真的很努力培养过，也劝他们去承担风险，发现很难让他们真的跨过线。在这方面人变得很慢。后来几年，其中也有人开始做事情，只是我们没法短时间办到。相反，拿 Etched 的 Gavin 举例，他们知道自己有抱负，想做有意思的事，也知道自己很聪明，需要的只是帮忙弄明白还缺哪些原料、怎么拼在一起。这类人是我们真的能帮到的。</p>
+<p><strong>Patrick：</strong> 怎么描述这个东西本身？它是学生办的加速器，有点像非营利的学生加速器。Rob 常跟我讲他早期一口气看了大约 50 家公司，一期或几期里一家公司怎样形成、构思、组团队、融资。快速看过这么多遍，教他很多创业的事。它对你呢？融资、选点子、团队怎样相处，或者其他？想创业的人很多。你有这么一段紧张密集的观察期，从里面带走什么？</p>
+<p><strong>Ben：</strong> 诚实说，以上都有。Prod 确实可能特别擅长帮公司融资。Flapping Airplanes 融得很好，能凑到这批投资人我很骄傲，这是其中一部分。但我不想缩成一两项。经验有很多维度，有点像机器学习。大量价值来自你需要了解的那些事长长的尾部。我有时会开玩笑说，Prod 产出的运营者带来的价值甚至超过创始人，当然创始人很棒。任何做过 Prod 运营的人都获益多，因为过去不会有机会和这么多家公司反复做这些事。Rob 很厉害。在镜头前我也公开讲，Rob 太出色了。至少一部分原因是他也经历了那么多次。</p>
+<h4 id="chapter-12">1:17:20｜融资与基本面是否在同一条路上</h4>
+<p><strong>Patrick：</strong> 看那些团队融资，自己又融过，你们两人学到什么？</p>
+<p><strong>Asher：</strong> 对宏观的感觉很重要。这不只关融资，也是公司生死的问题，二者一起走。能感到有哪些顺风，整体经济朝什么方向、你身边或者背后有多少资金正涌向哪里，把公司定位在其中又能拿下一大部分价值，这特别有用。我们也学了很多风险投资人怎么看自己的事业、怎么看基金回报。有些公司的最好结果只是三倍或四倍，大家就不太愿意投，特别是很早期。说实话，Ben 有一种非常强的直觉，是我没那么强的，即世界会往哪里去，这个领域可以做的最有雄心的事情是什么，怎样围着它来建立公司。Flapping Airplanes 讲效率、数据效率，我认为讲对了。既让我们的定位好说清，也确实可以追求 10 万亿美元大的潜在市场。若一开始试图挑一个稍容易处理的问题，后来反倒会难很多。</p>
+<p><strong>Ben：</strong> 对。我喜欢的一点是我们能把资本想要的东西和基本面真正需要的东西对齐。它们经常不一样。有时你有动力站出来说「我要做这件疯狂的事」。实际上讲不通，但全世界觉得兴奋，投资者不知道所有细节，仍觉得好看。我们经历过几回，知道那最后会演变成怎样，很糟，不值得。我们会努力让公司的公开面貌和真实情况一致，讲清自己在做什么、认为哪件事重要。这样不至于为了推销自己而分散，激励也就在于把基本面做好。这是好状态。我的结论是，唯一办法是别让自己掉到相反的局面。一旦激励你不要追求最深、最扎实的基本面，事情就糟了。我们得把自己放在可以追求基本面的状态。我们在这件事上做了很大努力。</p>
+<p><strong>Patrick：</strong> 你见过这么多回，公司成立才不久，也在试着调整帆的方向，接上最好的风。最好的风是什么感觉？</p>
+<p><strong>Ben：</strong> 我对现在的这件事看法很强烈。</p>
+<p>你已经确信这件事重要，而其他人最恰当的反应是困惑。我比喜欢他们赞同或反对，更喜欢他们困惑。要找一件别人甚至不理解为什么重要、你却知道它显然重要的事。我在做内核时常遇上这种情形。你真正深入到硬件、理解 GPU 怎样运作，很容易看出，保持 HBM 带宽饱和，任何时候都需要这么多尚在传输中的数据。一下就有了这幅图，也就知道该重视什么。于是和硬件没贴那么近的人走过来，建议你做这项优化。你说为什么做这个，应该做另一个。他们又问为什么。你就知道，好，自己知道在做什么，因为看到了底层，对方没有，也不知道哪条重要。这是一种领先的迹象。大家赞成或反对得特别强烈，你做的事可能对也可能错，但就算做对了，也难以保持优势，因为别人会说「当然这该做」，你最多早一个月，其他人就会把这个办法复制过去。AI 里的复制极快。</p>
+<p>我对我们巨型内核的位置满意，一部分就是因为我觉得几乎没人挖得够深，能真明白它为什么奏效。这里面很微妙，涉及 GPU 中比我以前一些博客讲的还要深得多的东西。于是大家很迷惑，「为什么要关心这？真能拿到值得做的收益吗？」我心想，太好了，继续不知道我们为什么做。我们会接着做。</p>
+<p><strong>Patrick：</strong> 在当下创立这样的公司，识别顺风尤其重要，你还有什么想加上？</p>
+<p><strong>Asher：</strong> 我学到一课。试图产生很大的经济影响时，尤其读博那会儿，我觉得就该下非常大的工夫才行。我学统计，花很多小时，也许好几个月证明那些数学定理。到头来它们可能有一点经济影响，但挺小。你会以为经济影响要很大，投在技术上的工作量就得相应更大。实际并不一定。公司里我们感觉事情走通的时候，好比「接下来要做好这个，大概三个星期，而这一件事就很有可能给经济增加几百亿美元的价值」。当然，并不是每件事都成功。但发现这两边的比率原来可以这么好，并持续寻找更多这样的事，会让你感觉自己搭上了大的趋势。</p>
+<h4 id="chapter-13">1:22:55｜身边的同学，和人才聚集的意义</h4>
+<p><strong>Patrick：</strong> 有个快到结尾的问题问人才密度。你可以数数在 Horace Mann 的同学是谁。现在离我们坐的地方几个街区内，就有非常惊人的人才密度，好像还在加强。跟优秀的人住得很近，力量在哪里？对想做同类事情的人，能不能说说为什么应该考虑搬到这个领域人才聚集的地方？</p>
+<p><strong>Ben：</strong> 我们读的是纽约一所挺贵的私立高中 Horace Mann。我是那时认识 Cursor 那几个人的。Michael Truell 和我是高中最要好的朋友。我开头说的编程比赛，就是和 Michael 一起办的。Aman Sanger 初中就认识了，一起去过夏令营。做 Tudor Intelligence 的 Josh Gruenstein 在 Horace Mann 跟 Asher 同届。深度参与和共同创办 Prod 的 Arul Kapoor 比我低一届，接我做了机器人队队长，Josh 是在我之前的队长。Ben Harp 做 Distributed Spectrum，是一家软件定义无线电、射频软件的创业公司。真是人才扎堆的一届。</p>
+<p>人才密度重要是人会向彼此学。具体技术知识当然也很有用，你还会学怎样看世界、怎样找自己的位置、承担风险，承担哪一种风险，怎么让别人认同你看到的方向。我想把 Flapping Airplanes 的大赌注能下出去的原因，很大一部分归功于 Cursor 的伙伴们。能看着从初中、高中起最亲近的一群朋友，走出去、做成一家一代人才能有的公司，对我们帮助特别大。看他们做到了，才知道这种事情有可能，这对愿不愿意自己押上去至关重要。原则上你大概也能自己得出这些结论，生活在圈子外也下同样的决定。但那难多了。身边很多人都比你懂的时候，你会向他们学，容易得多。所以我觉得，人应该去人才多的地方，首要理由不只是学技术，还能学怎么过自己的一生。</p>
+<h4 id="chapter-14">1:25:31｜给创始人的建议，与父母教的一堂课</h4>
+<p><strong>Patrick：</strong> 听众里一定有一大群人在考虑做点什么。你们办过 Prod，现在做这家公司，也做了这么多研究。想对他们说什么？</p>
+<p><strong>Ben：</strong> 动手做。世界上有太多理由，让你想「我做不了，太难了，别人比我大太多，我没机会」。Flapping Airplanes 有些方面开始时也看似完全不可能。我想 Asher 比我还觉得不可能。但你一步步走，解决一个问题，好了一点，接着下一个。就这么往前走，会比你想的远、也比你想的快。如果从 Flapping Airplanes 或 Prod 的故事里只带走一句，就是你真的可以去做，也该去做。很好玩。</p>
+<p><strong>Asher：</strong> 创业时还有件事帮了我：我有意识地决定相信自己。刚开始事情有些吓人，到现在也一样。我就想，手里有相当多资源，又被逼到墙角，我相信自己能想出个办法。不知道能不能造一家万亿美元公司，谁知道呢。但我会做出经济上有用、对世界有意义的事。我相信自己能想明白。一路一直记得那是我有意识作的选择，很能激励我。所以我的建议像 Ben 说的，动手，把自己逼到背水一战，让自己只剩成功这个选项，然后对自己有很高的标准。冒冒失失把自己逼到角落容易，进去了就真的要很努力。</p>
+<p><strong>Ben：</strong> 我喜欢一句话，傻到把自己弄进麻烦里，又聪明到能把自己弄出来。我觉得说的就是我们。</p>
+<p><strong>Patrick：</strong> 我最近因为 Tudor 见了你们妹妹，我们和 Tudor 聊得很开心。你们三兄妹我都见过了，就很想知道你们的父母怎么做到的。他们肯定是有意思的人，能说几句吗？</p>
+<p><strong>Asher：</strong> 父亲早时读计算机科学博士，在卡内基梅隆当过教授。创过公司，公司被强行收购，后来在 Google、Two Sigma 等工作。母亲是洛克菲勒大学的教授，也是一位医生。说件有趣的事。我印象里我们在纽约州 Pelham 长大，没去 Scarsdale，因为父母不知道我们会不会聪明到能去 Scarsdale 高中。他们觉得就住 Pelham 吧，压力轻点，看看孩子学得怎么样。我觉得后来是 Ben 力推，咱们该去一个机会尽可能多的地方。</p>
+<p><strong>Ben：</strong> 我觉得数学课无聊，闹得挺厉害。一两年不肯放过他们。他们才说，好吧，你可以去私校。</p>
+<p><strong>Asher：</strong> 我觉得父母接受孩子本来的样子。他们爱我们，愿意接纳我们最终长成什么样。同时又挺把我们当大人。课外活动自己选，想做怎样的人也自己选。他们基本从出生起就鼓励我们，在安全和能力所及的范围内自己做决定。</p>
+<p><strong>Ben：</strong> 还有一些很好的家规。只要会读，什么书都可以买。电子游戏、电影不能随便要，书只要会读就可以。</p>
+<p><strong>Asher：</strong> 我记得五岁的时候父母让我坐下来讲一件事。我们祖上有十八代犹太拉比。五六个世纪，家族在欧洲不断辗转，对犹太人宽容和不宽容的地方一直在变，所以家人得搬来搬去，经历过歧视、针对犹太人的暴力袭击和各种可怕的事情。那时我很小，父母说，「我们家现在还算富裕，但重要的是，就算只有现在百分之一的钱，祖先也会觉得这是天堂。」我记得他们用了「天堂」这个词。「他们会觉得天下没有比这更好的地方。美国有这么多机会，这么能接纳人。Asher，这就意味着，你一生应该努力做出点成就，试着做一些伟大的事。」这激励了我一生。「做出点成就」到底是什么？我最后觉得对我而言，正确的事是造技术。这段话对我影响很深。</p>
+<h4 id="chapter-15">1:29:45｜结语</h4>
+<p><strong>Patrick：</strong> 我的结束提问总是一样，这回能听两次回答。各自经历过别人为你做过最善意的事是什么？</p>
+<p><strong>Asher：</strong> 最善意的是 Sarah 给我的支持。2024 和 2025 年间，对我挑战挺大的，是决定不当教授，不走也许是世界上最稳的一条职业路，只要做好根本不会被解雇，转而做我能想到的最有野心的公司。Sarah 特别好。讲大的，融到种子轮时她就相信我，还说我就算把钱全赔掉，她也还是爱我。我很感激。我可不打算把钱都赔了，但这句话对我分量很重。我焦虑时，她也会做许多小事帮我。这种支持是别人对我做过最善意的事。</p>
+<p><strong>Ben：</strong> 这实在难接。我总觉得得到各种各样许多人的支持，好得不得了。Prod 圈里的朋友、我的导师、博士导师 Chris、年少时候的老师，还有投资我们的人，都特别支持。相信我们可以几乎从零出发，做些疯狂的事情。我对这个世界有一股涌起的感激。世界让我们下这种赌注，把信任和资源放在我们背后，让我们去做。可能不如 Asher 说得精辟，我真的很感激有机会努力做一件大的事情。</p>
+<p><strong>Patrick：</strong> 我列过一个特别想看他们创业的名单，一开始是打给身边的人，问他们的名单上有谁，然后汇总。你们的名字出现得可能比任何人都多，于是我们结识，也来到这里。认识你们、听你们做的事，很有趣。迫不及待想看它变成什么，看后面整个过程。</p>
+<p><strong>嘉宾：</strong> 我也是。</p>
+<p><strong>Patrick：</strong> 非常感谢你们今天的时间。</p>
+<p><strong>Ben、Asher：</strong> 谢谢。谢谢。</p>
+<p>节目说明注明，主持人是 Positive Sum 首席执行官，主持人与嘉宾的言论代表各自意见。节目仅供信息参考。Positive Sum 的客户可能持有节目提到的证券。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
