@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Gary Gensler 谈 AI 投资泡沫、信用分层与金融监管（全文精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=f480904fecc5"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=f480904fecc5" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-12<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Gary Gensler 谈 AI 投资泡沫、信用分层与金融监管（全文精翻）</h2>
+<div class="metaline">Masters in Business · Bloomberg Radio · Gary Gensler、Barry Ritholtz · 2026-12-11 · <a href="https://www.youtube.com/watch?v=Dnrwe6Ym3CM" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Gary Gensler；AI资本开支；CoreWeave；私募信贷；保险机构；分层融资；比特币ETF；预测市场</p>
+<h3>要点</h3>
+<ul><li>Gensler 将约 7,500 亿美元 AI 资本开支与约 32 万亿美元美国经济相比，认为当前已处在投资泡沫中，同时指出一部分开支发生在海外。</li><li>他把风险追踪到养老金、主权基金、保险公司和分层证券，区分大云厂商的偿债能力与股价重估。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00　从巴尔的摩到沃顿</a></li><li><a href="#chapter-2">07:50　财政部的邀请与华盛顿如何建立共识</a></li><li><a href="#chapter-3">18:36　克林顿政府、家庭与出任 CFTC 主席</a></li><li><a href="#chapter-4">25:13　互换交易怎样走出监管阴影</a></li><li><a href="#chapter-5">31:23　从铁路过度建设到 AI 市场重定价</a></li><li><a href="#chapter-6">38:16　CoreWeave、保险资金与投资级分层</a></li><li><a href="#chapter-7">44:04　比特币 ETF 与预测市场</a></li></ul></details>
+<h4 id="chapter-1">00:00　从巴尔的摩到沃顿</h4>
+<p><strong>Barry Ritholtz</strong>　本周又有一场精彩的对话。Gary Gensler 做过证监会和商品期货交易委员会主席，在财政部任过职，在高盛工作了十八年，现在是 MIT 教授。我们从金融危机谈到加密资产，也花了大量时间谈人工智能。我觉得特别有意思，相信你也会这样想。下面是我与前证监会主席 Gary Gensler 的对话。我还能接着念你的履历，但时间怕是会用完。欢迎来彭博。</p>
+<p><strong>Gary Gensler</strong>　很高兴和你聊天。我这些年一直听你的播客，来这里很荣幸。</p>
+<p><strong>Ritholtz</strong>　从你的背景说起吧。沃顿本科读经济学，后来又拿了 MBA。金融一直是你的职业计划吗？</p>
+<p><strong>Gensler</strong>　我在巴尔的摩长大，家里五个孩子。我父母都没上过大学，祖辈在东欧出生长大，没读到高中。我有一个同卵双胞胎弟弟 Rob。我们俩都喜欢数学，可以说是数学迷。要么去读理工，要么读商科。Rob 提前被沃顿录取。我收到了 MIT 和沃顿的录取，得作一个会改变人生的选择。我去了我弟弟去的地方。</p>
+<p><strong>Ritholtz</strong>　结果你后来还是去了 MIT。</p>
+<p><strong>Gensler</strong>　对，四十多年之后。</p>
+<p><strong>Ritholtz</strong>　从沃顿怎么去了高盛？是本科之后、MBA 之前开始工作的吗？</p>
+<p><strong>Gensler</strong>　我走了个快一点的路线。一方面是我喜欢数学，另一方面我和院长的秘书 Ellie 交上了朋友，她帮我把不少文件拿去签了。我四年拿到本科和研究生学位，离开沃顿时 21 岁。有一位高年级 MBA 学生，我才 19 岁时她就说，你真该去华尔街。Barry，我当时连华尔街是什么都不清楚。我想，我是巴尔的摩一个犹太孩子，要去读法学院，做些公共服务的事。这是我真正在想的。她一直劝，她谈这事时刚在高盛实习过一个暑假，也去向高盛推荐我。</p>
+<p>她说，这人不会穿衣服，连套西装都没有，但他擅长数字，你们可以看一眼，把他收拾收拾。那可花了很久。我不确定在高盛十八年，他们最后真把我收拾好了。Austin 是对我很重要的导师。</p>
+<p><strong>Ritholtz</strong>　她也只比你大两岁，高两届？</p>
+<p><strong>Gensler</strong>　她年龄比我大约八岁，在商学院的研究生阶段大致比我早一年。我 19 岁时她大约 28 岁。她几乎是揪着领子把我拉上去的。就是这么起步的。Steve Friedman 当时管高盛的并购部门，还有即将接手的 Jeff。他们在我身上冒了很大风险，可能也想过，怎么就招了这个小孩？</p>
+<p><strong>Ritholtz</strong>　从沃顿出来，四年修完本科和 MBA，这笔交易看着没那么冒险。</p>
+<p><strong>Gensler</strong>　每一次雇用都是冒险。像我这种人擅长数字，做客户关系的本事差些，也缺一些人生经历。他们原本更喜欢招 28 到 30 岁的人。</p>
+<p><strong>Ritholtz</strong>　但你到 30 岁成了那时最年轻的高盛合伙人之一。看来他们很会招人。</p>
+<p><strong>Gensler</strong>　我从高盛的并购部开始。那地方在投行顾问机构里就像绿色贝雷帽，当时我们还不是第一，后来在很好的领导下才做到第一。有 Peter Sachs、Mike 等出色的投行家，他们很用心服务客户。公司还是由 John Whitehead、John Weinberg 掌舵，是真正的合伙制。我 1988 年有幸被邀请加入合伙时，还是完整的合伙制。我离职时，大概算公司上市前最后一批走的。在高盛十八年很愉快，从顾问工作开始学到很多。我一直对交易着迷，第四年到了股票交易大厅，当时由 Bob Rubin 领导。</p>
+<p><strong>Ritholtz</strong>　不是 Stephen，是他的父亲 Bob？真的？</p>
+<p><strong>Gensler</strong>　Bob 手底下是一群很出色的人。我后来又回到并购。有一天 Jon Corzine 想出一个高风险的主意，让一位年轻合伙人去固定收益。我去了亚洲，带着家人在东京住了几年。每一段经历都很好。</p>
+<p><strong>Ritholtz</strong>　你还管过媒体业务？</p>
+<p><strong>Gensler</strong>　是的。那会儿我们帮大型媒体公司做并购，包括 Newhouse 家族、Jack Kent Cooke，以及那些做报纸的家族。</p>
+<p><strong>Ritholtz</strong>　在东京，你管固定收益和外汇？</p>
+<p><strong>Gensler</strong>　固定收益、外汇和衍生品。当时这块收入大约 3 亿美元。</p>
+<p><strong>Ritholtz</strong>　90 年代中期，这成绩不错了。你的经历跨度真大。</p>
+<p><strong>Gensler</strong>　后来他们让我和 David Viniar 一起管一部分所谓的后台。财务控制和司库职能，大约五百位很棒的同事。那时有 2,500 亿美元资产负债表，700 个法律实体。日常包括记账、筹资、控制和风险管理，也参加管理委员会处理这些事。那确实是很特别的经历。</p>
+<h4 id="chapter-2">07:50　财政部的邀请与华盛顿如何建立共识</h4>
+<p><strong>Ritholtz</strong>　你在那里将近二十年，按你说的十八年。1997 年转去财政部。离开高盛难不难？还是你已经准备好迎接新挑战了？</p>
+<p><strong>Gensler</strong>　我常跟学生说，导师的意义很大。要做别人的导师，也要找到自己的导师。前面说的那位把我领进高盛，另外一位很重要的就是 Bob Rubin。他离开高盛后在克林顿政府为国家服务，做了财政部长，也在白宫有过其他职务。我一直跟他联系，他知道我很想以某种方式做一点公共服务。我十六七岁就当班里的司库，喜欢把自己会的东西用到更有公共价值的地方。我经常说，有机会服务的话，无论是在社区、教会、犹太会堂还是清真寺，无论是在地方、州还是全国，付出会很多，挑战也很多，但能回馈社区非常有价值。</p>
+<p>克林顿赢得第二任期后，我在五月接到电话。来电的不是部长，也不是他的办公室主任，是白宫联络人员。我还记得拿起话筒的情景。她说，部长想问你是否愿意被考虑担任助理部长。如果愿意，请你来见几个人。当时还有别的人选。</p>
+<p><strong>Ritholtz</strong>　还要做背景调查，不知道你有没有什么见不得人的事。</p>
+<p><strong>Gensler</strong>　不止这些，还要和白宫协调。我和部长相当熟，但我还是和 Larry Summers、Bob 的办公室主任 Mike Froman 谈了。Mike 如今主持美国外交关系协会，那时是那个职务。我又见了四五个人，然后等消息。一两周后有人告诉我，打算把我的名字先报给白宫，还要花一段时间。九至十个月后，才走到参议院确认。</p>
+<p><strong>Ritholtz</strong>　那么久？</p>
+<p><strong>Gensler</strong>　差不多十个月才正式宣誓。讲个趣事。我到财政部一间华丽的厅里，五十到一百人，有我家里人。Rubin 部长在特勤局人员陪同下进来，直奔我的双胞胎弟弟 Rob，握住他的手，说，能请到你实在太好了。Rob 说，不是我，他在那儿。Bob 转向特勤人员说，我们这儿出现了安全漏洞。他很有幽默感。</p>
+<p><strong>Ritholtz</strong>　好笑。到了华盛顿以后，转变有多难？肯定和高盛很不一样。</p>
+<p><strong>Gensler</strong>　不同，也有不少相似之处。高盛的训练非常好，团队协作在那儿很重要，到华盛顿则涉及更多人。没有很多人协作协调，什么事都干不成。人们说的是，怎么形成共识？即使在同一届政府里，白宫和财政部也要达成一致。高盛的训练在这一点上很管用。还有些事我以前没做过，比如在电视上发言、做公开演说。得找感觉，慢慢学会这一行的窍门。</p>
+<p><strong>Ritholtz</strong>　能把话说明白还不够，专业知识和胜任力才难。</p>
+<p><strong>Gensler</strong>　为国家服务是件好事，但光做政策分析或看数据还不够。我也跟学生说，无论看布鲁塞尔、美国联储还是国会，要有分析成果，首先得弄清政治，组织起一个联盟，拿到某种多数。比如最高法院五票、证监会三票。但要组成联盟，又得先把信息表达好。这里有个顺序，信息表达、政治、分析。你的播客当然很重视分析，但你也很会表达。</p>
+<p><strong>Ritholtz</strong>　做了七百期，多少会点。接下来这个问题把私营部门和公共服务连起来。在高盛这样的大机构，你很清楚激励、利益冲突和盈亏。可到了政府这边，从外面看，大机构对利益冲突极敏感，却似乎没像私营部门那样理解激励结构。私营部门的背景给你做监管者带来了什么？</p>
+<p><strong>Gensler</strong>　我稍微反驳一下。公共部门和政策主管有复杂的激励系统，衡量标准可能和你熟悉的不一样。求连任和追求利润不同，虽然也可能涉及钱或权力。对民选官员，肯定要考虑连任。在很多国家还有球队之分，有穿红球衣的、穿蓝球衣的，或保守派和自由派。还有争取新闻关注的战术性激励。民选领袖得想，我怎么把话讲出去？我跟 Hillary Clinton 共事多年，她有一次说，做公共服务，就得愿意走到公共广场和人辩论各种想法。归根结底是在辩论观点。</p>
+<p>高盛作为一家重视团队的合伙机构，确实给我做了很好的准备。并购训练让我更懂得谈判，和国会谈、和政府里的人谈，找一个能让政策前进、又不至于因反对过大而垮掉的点。金融训练也有用，像债券和股票的区别、市场怎么上下波动。还要看穿新闻周期。你做长形式的播客，一部分也是为了越过每天的新闻，问未来半年到六年，真正有价值的东西是什么。</p>
+<p><strong>Ritholtz</strong>　正是。</p>
+<p><strong>Gensler</strong>　我在高盛学到很多这方面的事，在华盛顿也特别重要。每天都有消息会把你带偏，对手也有动机让你乱了阵脚。回到激励，在高盛时，摩根士丹利可能天天有动力扰乱我们的打法。你早上在众议长办公室上班，不管共和党还是民主党，也知道少数党领导人每天都在想怎么扰乱你，那是他们领薪水干的活。Simon Johnson 和我春季给商学院学生上一门公共政策课。为什么商科学生要学这个？如果你投资的企业受税收、预算或监管政策影响，就要学会辨别首府传出的消息，哪些是信号，哪些是噪音。</p>
+<p><strong>Ritholtz</strong>　接下来，我们继续与 MIT 教授 Gary Gensler 谈领导美国证监会的经历。这里是彭博电台《Masters in Business》，我是 Barry Ritholtz。</p>
+<h4 id="chapter-3">18:36　克林顿政府、家庭与出任 CFTC 主席</h4>
+<p><strong>Ritholtz</strong>　这周的特别嘉宾是 Gary Gensler，美国证监会第 33 任主席，还在政府内外担任过其他重要角色。先说说你怎么去了证监会。你 1997 至 1999 年是负责金融市场的助理部长，之后到 2001 年是负责国内金融的副部长，给 Rubin 和后来接任的 Larry Summers 工作。</p>
+<p><strong>Gensler</strong>　我更愿意说 Bob 决定继续走他的路。</p>
+<p><strong>Ritholtz</strong>　你们很想留住他，他做得出色。你是怎么经历这次交接的？接下来应该就是 CFTC 了？</p>
+<p><strong>Gensler</strong>　在克林顿政府工作很愉快，同事很有才华。还有两点。第一，财政部和白宫配合得很好，这不能想当然。</p>
+<p><strong>Ritholtz</strong>　尽管财政部长和很多政治任命由白宫决定，办公地点就在隔壁，好像还有一条隧道。</p>
+<p><strong>Gensler</strong>　不怎么秘密的那条。不过确实不是每届政府的财政部、白宫和国务院都那么协调。Bob 以及后来的 Larry Summers 用心维护这种合作。Clinton 本人很关心，白宫办公厅主任 Erskine Bowles 和之后的 John Podesta 也在推动，所以那段时间很好。第二，我们能跨党合作。就算在弹劾和 Lewinsky 风波当中，也能跨过党派界线。后来交接时，还记得最高法院对 Gore 和佛罗里达那件事的裁决吧？到 2001 年 1 月 20 日，我们都离开了。</p>
+<p>我记得在安德鲁斯空军基地，我有张小票，送总统和 Hillary 离开，挥手时就在想接下来做什么。我写了一本书。我太太 Francesca 不幸得过两次癌症，是不同的情况。我就逐渐从职业生活里退下来一些。我与参议员 Paul Sarbanes 密切合作，在安然事件后处理后来成为《萨班斯—奥克斯利法案》的立法。和他工作很愉快。他是很好的公职人员，也很聪明，私底下有趣。后来 Francesca 的癌症复发，我当了几年全职爸爸。2006 年，二十年前，我们因癌症失去了她。三个女儿当时九岁、十四岁和十六岁。不论做得好不好，当时我就做了这些。你要请她们来，她们大概各有说法。</p>
+<p>失去 Francesca 大约一年后，大女儿十七岁了，老跟我说，爸爸，你真该找份工作，该出门了。我开始和 Hillary 聊，大概每两三个月打一次电话，说我是不是可以到总统竞选团队帮你做点什么？她就问，那几个女孩呢？每次先想孩子，这个人的价值观很了不起。后来我大概说动她了，她终于说，那你来吧。我给竞选当了高级顾问。后来我们输给了另一位很出色的候选人，参议员 Barack Obama。</p>
+<p><strong>Ritholtz</strong>　然后到 2009 年你成了……</p>
+<p><strong>Gensler</strong>　我就像被另一队从弃用名单里捡走了。2002 年和 Paul Sarbanes 做事时，我认识了当时的参议院多数党领袖 Tom Daschle。他在 Obama 的竞选里担任主席，是个荣誉性但重要的位置。他说，怎么让你也加入？我说，我们输给你们了，我明白。他说，不不，能不能让你参与？Pete Rouse 也在那里。我在 2008 年八九月参与进来，后来他们想请我管一个重要机构。Mike Froman 和 Obama 一起读过法学院，他在十二月的一个星期六给我打电话，说刚见了当选总统，我们想请你管这个小机构，期货交易委员会。</p>
+<p><strong>Ritholtz</strong>　可没有那么小、那么无足轻重。</p>
+<p><strong>Gensler</strong>　身处金融危机，几乎透不过那片混乱看清局势。那是 2008 年 12 月。我答应了。后来与 SEC 的 Mary Schapiro、财政部的 Tim Geithner、白宫和国会一起工作。这对我来说是少有的经历。内阁官员或国会议员很少有机会遭逢一场政策危机，设计应对办法，把它通过立法，再在四五年里实施。相对于整个市场它是一个细分领域，其实也不小，涉及约 400 万亿美元的利率互换市场和信用违约互换市场。接下来五年我们做的就是这些。</p>
+<h4 id="chapter-4">25:13　互换交易怎样走出监管阴影</h4>
+<p><strong>Ritholtz</strong>　我想用《Bailout Nation》里说过的一点追问。我不把金融危机归咎于 2000 年的《商品期货现代化法》，但我的论点是，它让问题比原本可能发生的更失控，尤其是对 AIG 这样的公司。这项法律当初通过，可以说是为了让安然做各种互换，却不用留准备金。我认为那是保险产品，就应该有准备金。AIG 当年做了巨量互换，没留准备金。哪怕估错 1%，也是很大的敞口。〔这段原字幕分别写 30 万亿和 300 亿美元，两个数字与所说的 1% 无法相互推出。〕</p>
+<p><strong>Gensler</strong>　2008 年 12 月宣布当选总统 Obama 提名我去 CFTC 时，你大概还在写书。你可能觉得这人选不好，Gensler 之前不就是财政部那一群人里的一员吗？</p>
+<p><strong>Ritholtz</strong>　很多人的判断都会出错，但这不能说明他们全错了。</p>
+<p><strong>Gensler</strong>　我理解。那几个月我和很多怀疑的人谈过，在中间偏左的政府任过职，又赶上了 2000 年通过这项法律的人，怎么能当这个角色？它实质上确认互换合同不受监管，之前也没监管，这次则用法律定了下来。我那时在参议院听证，主席 Tom Harkin 问的第一个问题，就和你今天、十七年后问的一样。你当时就是问题的一部分，对吧？</p>
+<p>我说，参议员，现在回头看，我们那些在政府服务的人，没为公众做得足够多，没能防住这场危机。但如果你要做这件事，我就是合适的人。我们必须把互换从监管阴影中带出来，因为它们处在这场危机的中心。要把它们带到中央清算、透明交易平台上，还要有交易后的透明度。有趣的是，当时有六位民主党参议员投票反对确认我。</p>
+<p><strong>Ritholtz</strong>　真的？克林顿财政部与其说中左，或许更偏中间。它采纳了很多自由市场原则。也可以说这是克林顿总统任期成功的一大因素。</p>
+<p><strong>Gensler</strong>　我记得和 Maria Cantwell 参议员见过一次，很愉快。她的工作人员可能会有点惊讶我这么说。那是 2009 年一二月的礼节性会面。她也问我这些问题。我说，这就是我认为必须做的事，参议员，我非常认真。她问，你的意思是你会做这个时代的 Joe Kennedy 吗？意思是转变以往立场。Joe Kennedy 是 1934 年美国证监会首任主席。Franklin Roosevelt 请这位以前拍电影、私酒生意也做过、还经营过资金池的人出山。资金池就是不受监管、汇集资本做投资的池子。看 Andrew Ross Sorkin 的《1929》可以体会那个背景。</p>
+<p>我对 Cantwell 说，我不知道我是不是 Joe Kennedy，但我在高盛做了十八年，懂一些衍生品。我和你的一致之处比你想的多。她还是扣住了我的确认，也投了反对票。可后来我们形成了伙伴关系。四年后，我要离开时，她说，Paul Sarbanes 当时对你说得对，你人其实挺好。这是很好的经历。大约十八年过去，让人高兴的是，让互换走出阴影、全面纳入监管、进入清算所的法律大体上保住了。国会没试图废掉它，两党的政府来来去去，制度仍然维持。</p>
+<p><strong>Ritholtz</strong>　接下来，我们和 Gary Gensler 讨论人工智能和泡沫的可能性。这里是彭博电台《Masters in Business》，我是 Barry Ritholtz。</p>
+<h4 id="chapter-5">31:23　从铁路过度建设到 AI 市场重定价</h4>
+<p><strong>Ritholtz</strong>　我记得危机后一个很有意思的转折。Alan Greenspan 说过，他原以为金融机构出于自身的声誉和利益，不会做过于鲁莽或愚蠢的事。他承认自己错了，假设不成立。危机之后还有哪些重要假设，让很多人改了主意？</p>
+<p><strong>Gensler</strong>　那个确实是核心假设，认为金融机构的自身利益足以压住风险。Barry，我想把它一直连到 2026 年。我认为眼下市场那笔规模很大的 AI 交易，快要经历重定价。可以肯定的是，从铁路到 AI，每一次新技术都伴随着巨大的资本错配。</p>
+<p><strong>Ritholtz</strong>　途中也可以看电报、电脑、宽带……</p>
+<p><strong>Gensler</strong>　当然。甚至能往回追六百年。容易想起运河，19 世纪 30 年代有过繁荣和崩溃，70 年代则是铁路。顺便说，《1873》也是本好书。</p>
+<p><strong>Ritholtz</strong>　就在我的床头柜上，往下两本，我得读。</p>
+<p><strong>Gensler</strong>　讲债券市场的，Robin Wigglesworth 那本，很精彩。</p>
+<p><strong>Ritholtz</strong>　有趣的是，直到过去五十年之前，多数泡沫是信贷和债券泡沫，股票泡沫反而没那么多。</p>
+<p><strong>Gensler</strong>　很多人这么说。我知道这可能让你偏离准备好的问题。不过听我说，我们会经历一轮收缩。任选一种通用技术。过去两百年，我们厉害的资本市场会提前投入，铁路的轨道、互联网的轨道还没充分用起来，钱就可能投过了头。买太多车辆、太多机车，或者建太多搜索引擎。到头来你只需要一个好用的。顺带一提，AI 推理或许也没必要人人都开法拉利。大众、福特，甚至中国比亚迪，也可能够用，就是更朴素、更简单、成本更低的东西。</p>
+<p><strong>Ritholtz</strong>　还不用说开源。</p>
+<p><strong>Gensler</strong>　当然，中国和美国竞争得很激烈。像钢、铝、稀土、汽车那样，更低的价位、商品化、质量也还不错。但你刚提出的问题是，体系里有多少债，这些债有多大的系统性。</p>
+<p><strong>Ritholtz</strong>　是只限少数公司，还是像证券化房贷一样进了每一家机构？</p>
+<p><strong>Gensler</strong>　好问题。这要回到你 2009 年的书。你写过，住房泡沫的债务范围更广，被分割包装，又加上信用违约互换，已经流进整个经济的血液。有人用金融炼金术这个词，就像把稻草变成金子。问题是有多少债、又有多少炼金术。债务规模上，摩根士丹利等说今年超过 5,000 亿美元，和 2024、2025 年很不一样。我们都知道资本开支已经大幅增到约 7,500 亿美元，逼近万亿，美国经济约 32 万亿美元。三年里从 1,420 亿增加到 7,500 亿，大概五倍。当然一部分在海外。公平说，可能只有约 6,000 亿美元在美国。</p>
+<p><strong>Ritholtz</strong>　开支有那么多，其中 5,000 亿美元是债务。</p>
+<p><strong>Gensler</strong>　接着就要问有多少金融炼金术。相当一部分债是规模很大、现金流强的公司借的，微软、Alphabet、Meta 等等。</p>
+<p><strong>Ritholtz</strong>　意味着即使是最坏情形，这几家公司也问题不大。</p>
+<p><strong>Gensler</strong>　公司可能没事，但股价可以跌下去。之后对经济也会有很大影响。</p>
+<p><strong>Ritholtz</strong>　经济有多少建立在这轮 AI 交易之上？很多。现在是 2026 年第四季度，你怎么定义？接近泡沫、可能是泡沫，还是已经在消退的泡沫？</p>
+<p><strong>Gensler</strong>　我觉得现在就在泡沫里。我看的是资本开支和经济规模的比例，以及过去两百年大约八到十次类似的情况。这一轮已超过 GDP 的 2%，除了 19 世纪 70 年代的铁路，很少到过这个水平。我也看股市估值，已经下来一些，市盈率在压缩。走到牛市尾段时，价格出现这种压缩可不是好事。部分原因是按毛利率看盈利能力上升了。我说的是科技公司，个股各有不同。</p>
+<p><strong>Ritholtz</strong>　盈利还在增长，却不如前几个季度快，也是你说的繁荣趋平的迹象。</p>
+<p><strong>Gensler</strong>　对。世界各地还有很多不确定性。在债券市场，相对股票来说，有许多理由认为收益率还可能上升。</p>
+<h4 id="chapter-6">38:16　CoreWeave、保险资金与投资级分层</h4>
+<p><strong>Ritholtz</strong>　问一个尖一点的问题。刚提到 CoreWeave，它是硅谷银行，还是雷曼兄弟？</p>
+<p><strong>Gensler</strong>　我曾在不同岗位上经历这两件事。按我记得，它们都倒了。</p>
+<p><strong>Ritholtz</strong>　一个在 2008 年 9 月似乎迅速加剧了连锁问题。硅谷银行，我知道「控制住了」这种说法有人不爱听，但它得到处置，至少存款人获得了救助，有些债权人也……我记得债券持有人都得到了偿付。感觉问题被及早压住了。〔债券持有人一说为主持人的回忆。〕</p>
+<p><strong>Gensler</strong>　美国地区银行的问题是在加息中发生的。有些银行风险管理差，确实有些倒闭银行又和加密行业有联系。</p>
+<p><strong>Ritholtz</strong>　或者对科技业高度集中。</p>
+<p><strong>Gensler</strong>　完全是这样。那个问题更局部，尽管仍需要非同寻常的公共政策应对。2008 年是经济各处都加了杠杆，抵押在价格高涨的住房上。我认为我们现在还没到那个光景，但已有值得留意的征兆。</p>
+<p><strong>Ritholtz</strong>　不只是住房价格虚高，传统放贷标准也被抛弃了。不再查借款人收入和是否有工作，就容易出问题。</p>
+<p><strong>Gensler</strong>　还有一点，大型商业银行并非这个资产类别的主要债权人。主要放钱的是养老金、主权财富基金，还包括保险公司，他们买大云厂商的债，也买新云商的债。回到 CoreWeave 之类，它的表上有 770 亿美元资产，公开数字。Barry，你猜权益有多少？</p>
+<p><strong>Ritholtz</strong>　公开数据？100 亿美元？</p>
+<p><strong>Gensler</strong>　50 亿。杠杆大约十五倍，或是你刚才说的接近二十倍那一档。〔节目中数字带有即兴估算。〕</p>
+<p><strong>Ritholtz</strong>　说到保险公司把钱放进去，我都想起以前的事。保险公司不是该买投资级吗？我就等有人说，不用担心，这是穆迪和标普给的评级。它们在金融危机时可没帮上我们。</p>
+<p><strong>Gensler</strong>　美国寿险和年金业务发生了一些变化。你作为受托人，也许会为客户卖其中一些产品。</p>
+<p><strong>Ritholtz</strong>　年金我们不做。有人需要第二位被保险人身故时给付的保险，或长期护理保险，我会帮忙。至少我的经验是，年金偏贵，也往往不合适。</p>
+<p><strong>Gensler</strong>　听起来你给了客户很好的建议，至少在这点上。这里不推荐产品。在另类资产管理行业里，寿险和年金提供商这个渠道正在增长。比如规模很大、很成功的 Apollo，管理超过万亿美元，关联了一家名叫 Athene 的保险公司。Blackstone、Blue Owl 也能看见。基本上最大的五家或七家另类资产管理人，现在我想都和保险公司有关联。寿险机构想买久期长的债，最好是投资级。很多金融结构，有时可以叫炼金术，把数据中心的一部分债变成投资级债。</p>
+<p><strong>Ritholtz</strong>　听上去很熟悉吧？</p>
+<p><strong>Gensler</strong>　正是。CoreWeave 以及另外二三十家新云商，有时有芯片厂商的担保，比如英伟达、博通，有时有超大云厂商担保。另外越来越常见的是，设一个特殊目的法律实体，在里面按优先顺序把债分层，像以前的按揭业务一样。比如 A 级那层，能卖多少卖多少，它仍属投资级，保险公司可以买。希望一切顺利，也可能不会。</p>
+<h4 id="chapter-7">44:04　比特币 ETF 与预测市场</h4>
+<p><strong>Ritholtz</strong>　还有两个领域特别想问，一个是加密资产，一个是预测市场。先说加密。你并不怎么支持给加密投资正名。可以说，比特币的实际用途有疑问。多年以来证监会都拒绝比特币 ETF，终于在 2024 年 1 月批准，有人觉得动作太慢。批准的思路是什么？为什么用了那么久？</p>
+<p><strong>Gensler</strong>　任何投资都同时有基本面和情绪，听你节目的人都知道。得确认有足够的基本面，光说我们只会发行这么多枚，并不足以让人兴奋。无论中本聪是谁，是男是女，2008 年那篇把比特币建立起来的白皮书，确实是创新。区块链技术在其下，上面交易的代币有成千上万种。对投资者来说，它的价值主张是什么？没有股息、没有盈利，很少有真正的使用场景。</p>
+<p><strong>Ritholtz</strong>　洗钱、敲诈……用途可不少。</p>
+<p><strong>Gensler</strong>　勒索软件，我明白。东欧做 LockBit 的那些团伙之类。回到证监会，我 2021 年 4 月到任。前任 Jay Clayton 现在又任了别的职。他任期最后一周，我记得提了八十或八十五宗案子。Ripple 那宗是他的案子。他所在的委员会大概也拒绝过十二到十五次比特币 ETF 申请，具体次数我不记得。到任时我想，或许能和这个行业合作，找到合规、登记的路径。这没有成功，我承认。ETF 则是另一件事。2021 年夏天，我们批准了比特币期货 ETF，增长并没有很快。我想，我们有黄金、白银等各种 ETF。比特币不是证券，在我去之前就决定了。它是按商品看待的，期货 ETF 基于芝加哥商品交易所的期货交易。</p>
+<p>2024 年 1 月批准所谓现货 ETF，是在一些诉讼之后。我和两位共和党委员投票赞成，两位民主党委员反对。我认为法院已经表明态度。华盛顿特区的法院基本说，Jay Clayton 那时的做法也无法维持，我们于是调整了。Barry，我当时也想，期货 ETF 已经存在，现在有现货 ETF，BlackRock 和 Fidelity 都会推产品。和自己放在钱包、或在加密交易所直接持有相比，投资者可能成本更低、价差或保证金方面负担更少，也不必处理那么多安全问题。在纳斯达克或纽交所作为 ETF 交易，监管或许也更好。</p>
+<p><strong>Ritholtz</strong>　这个说得通。</p>
+<p><strong>Gensler</strong>　那就是当时的情况。你还想说预测市场。我 2018 年开了区块链与货币课，现在还可以在网上看到，有几百万人看过。我很高兴当时是免费放出来的。2018 到 2020 年在 MIT，我问任何一个班，有多少人在交易加密资产，三分之一到一半会举手。班里有本科生、金融硕士和 MBA。离开 SEC 回来后，我开了金融科技、AI 与货币、公共政策等课，也重开了一门上半学期的区块链、加密货币与货币短课。我又问各班，有多少人交易加密资产？现在人数少了。在专门那门课或许还有 30%。</p>
+<p><strong>Ritholtz</strong>　我还以为会往相反方向。那些人转去预测市场了吗？</p>
+<p><strong>Gensler</strong>　大概两周前，我在一个班里问，还有一个问题，有多少人在用预测市场？现在举手的比加密资产还多。</p>
+<p><strong>Ritholtz</strong>　你认为预测市场有多少算可信的金融对冲工具，又有多少只是裸露的投机和体育博彩？</p>
+<p><strong>Gensler</strong>　这可以自己上网查。有很好的网站跟踪。Kalshi 的成交量和收入大约有 80% 至 85% 来自体育博彩。这个数字能回答你的问题。我关注的一个网站显示，2026 年九、十月，这些合约一半以上是串关或组合投注。什么是串关？就是特别愚蠢、风险特别高、胜算很低的多项连押。看过《乌云背后的幸福线》的话，也许记得 Jennifer Lawrence 和片中男友 Bradley Cooper，要一块押费城老鹰队，同时押他们在舞蹈比赛里能不能表现好。这就是组合串关。九月成交有 55% 是串关，可见有多投机。</p>
+<p>我应该披露一下，我就这些事向联邦最高法院递交过法庭之友意见书，也向俄亥俄一带的联邦上诉法院提交过。我很自豪，该法院站在田纳西州和俄亥俄州这边，裁定政府一方败诉，我觉得判得对。还有一个与金融危机后《多德—弗兰克法案》有关的法律问题。我当时就在起草工作的核心。我们写法条时，是否把体育博彩写进了互换的定义？是否写了法律来排除各州和部落当局监管体育博彩？这与我们的立法意图完全相反。</p>
+<p><strong>Ritholtz</strong>　Gary，谢谢你这么慷慨地给时间。我还有够问九个小时的问题、好多页笔记，改天请再来。</p>
+<p><strong>Gensler</strong>　Barry，来这里很荣幸。等下我也还有问题想和你聊。</p>
+<p><strong>Ritholtz</strong>　太好了。谢谢。刚才对话的是 Gary Gensler，证监会前主席、现在在 MIT Sloan 任教。过去十二年我们已经做了 681 期，可以在 iTunes、Spotify、彭博、YouTube 或你平时听播客的地方找到。也感谢每周把节目做起来的团队，视频工程师 Noah Friedman、制作人 Anna Luk 和研究助理 Sean Russo。我是 Barry Ritholtz，你收听的是彭博电台《Masters in Business》。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
