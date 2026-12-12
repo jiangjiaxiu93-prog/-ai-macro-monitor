@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ben Thompson 谈 AI 手机入口、苹果的 Siri 选择与对华芯片限制（节选精翻）</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=a6af7b0f23c1"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=a6af7b0f23c1" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-12<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Ben Thompson 谈 AI 手机入口、苹果的 Siri 选择与对华芯片限制（节选精翻）</h2>
+<div class="metaline">Sharp Tech · Ben Thompson、Andrew Sharp · 2026-12-11 · <a href="https://www.youtube.com/watch?v=BG-Qv5yVgLs" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文节选精翻</div>
+<p class="kw">关键词：Ben Thompson；苹果；iOS；Siri；AI代理；Muse；英伟达；Mellanox；中美AI竞争；芯片出口管制</p>
+<h3>要点</h3>
+<ul><li>Thompson 把云端 AI 视为跨设备延续的交互层，并用 Muse 挂件和自己组装的设备说明，软件上的需求如何先于新硬件出现。</li><li>两人从苹果应用经济和 Siri 谈到英伟达的网络能力，以及全面扩大对华芯片限制可能怎样改变供需和替代动力。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">02:35　Gurman 的提议：为 AI 重做 iOS</a></li><li><a href="#chapter-2">05:04　从大型机到 iPhone，软件先把下一代硬件引出来</a></li><li><a href="#chapter-3">19:27　云端 AI 是薄客户端，苹果擅长的是厚客户端</a></li><li><a href="#chapter-4">28:40　为什么 Siri 比其他代理更难做</a></li><li><a href="#chapter-5">39:44　内存涨价之后，企业开始重写程序</a></li><li><a href="#chapter-6">44:46　如果给 Siri 换一条路</a></li><li><a href="#chapter-7">47:57　谁先做出以代理为中心的手机</a></li><li><a href="#chapter-8">55:22　一人公司的扩张</a></li><li><a href="#chapter-9">59:43　英伟达买 Mellanox，争议具体是什么</a></li><li><a href="#chapter-10">1:11:02　芯片管制扩大后的成本与不确定性</a></li><li><a href="#chapter-11">1:21:10　Alexa、Amazon 与代理购物</a></li><li><a href="#chapter-12">1:23:51　AI 当导师，以及以前规模太小的应用</a></li><li><a href="#chapter-13">1:34:01　谁算普通 AI 用户</a></li></ul></details>
+<p>本期周播由 Stripe 赞助。译文按原顺序保留手机、AI、芯片竞争与商业讨论；略去开场赛车闲谈、纯广告及末尾生活话题。</p>
+<h4 id="chapter-1">02:35　Gurman 的提议：为 AI 重做 iOS</h4>
+<p><strong>Andrew Sharp</strong>　Gurman 的文章标题是「苹果需要为 AI 重新发明 iOS，无需替换 iPhone」。他说，我们在如今称为 iOS 的世界里生活了二十年。现在又到一个拐点，浏览和应用的地位逐渐让给主动提供的信息、人工智能和 AI 代理。2007 年苹果为移动计算重新设计了软件，这一次公司里似乎没有多大动力为新时代重建 iOS 架构。过去几年一直把 AI 和 Siri 能力叠加到现有应用里。你和 John Gruber 对这篇文章看法不一样。</p>
+<p><strong>Ben Thompson</strong>　这话说得很客气。</p>
+<p><strong>Sharp</strong>　你跟 Gruber 说文章切中要害，你还嫉妒他先讲出来了。能解释一下吗？苹果漏掉了什么？另一个切入点，为什么大家都对 Gurman 这么不客气？我看了三四个反应，口气都很冲。</p>
+<p><strong>Thompson</strong>　反应挺怪。今天录 Dithering，你还没听，Gruber 说，我感觉你没读我写的东西。我要说的是，他们也没好好读别人的东西。根本没有人在说要扔掉 iOS。但这番争论让我把想法弄清楚了。这是我这星期第三次或第四次讲这篇。Dithering 做过两次，我自己写过，还和 Mark 谈了。首先得夸他，提出的看法能引起这么多讨论，确实有分量。科技圈需要有人提供这种讨论的材料。我喜欢那篇专栏、也嫉妒的是，我想过其中很多部分，分散在不同文章里，他一下把那些部分合起来了。</p>
+<h4 id="chapter-2">05:04　从大型机到 iPhone，软件先把下一代硬件引出来</h4>
+<p><strong>Thompson</strong>　两三年前我写过《生成式 AI 通往未来的桥》。理解科技的长期变化，可以看两类进步怎么交替。最早的计算机是完全确定性的，不能交互。拿张打孔卡，把要做的事全部写定，相当于大号计算器，在大型机系统上跑。后来大型机的软件有了某种交互能力，你有终端，可能在机器旁边，也可能在远处。它给你一个答案，你可以答回去，程序运行就会变。先有完全确定的打孔卡，再叠上交互层。</p>
+<p><strong>Sharp</strong>　到什么年代，70 年代末？</p>
+<p><strong>Thompson</strong>　60 和 70 年代。到 70 年代末，开始有这种交互能力，你能操纵这台大型机，就有人想，我要是可以直接操纵一台就在跟前的电脑，该多好。这里我跳过了很多演变。</p>
+<p><strong>Sharp</strong>　请继续跳过，不然我们整天都在讲这个。远程录的话你已经能讲成四十五分钟独白了。</p>
+<p><strong>Thompson</strong>　这种与程序交互的想法带来了 PC，桌上有一台可以亲自操作的电脑。一屋子 PC，又想把它们连起来，就有了互联网的基础，能把不同地方的设备连起来。80、90 年代的 PC 是件大事，举例总是，你能在自家电脑管电子表格，能给孩子的生日派对做邀请函。就像现在说让代理帮你订机票，什么场合延伸到最后都是那个例子。</p>
+<p><strong>Sharp</strong>　迷人的是，AI 公司今天也还举生日聚会的例子，帮你想点子之类。好，进入 PC 时代。</p>
+<p><strong>Thompson</strong>　关键是大量装机带来了万维网的市场和空间。互联网某种形式早就有，可以远程登录大型机，但我们现在说的是互联网能交互的层。这个层一出现，智能手机突然更吸引人，光有浏览器就拥有大量功能。早期手机有 WAP 浏览器，要专门做网站或应用，日本有些酷东西，但普遍用途不大。iPhone 出来时，整个 Web 和上面的应用都在那儿了，譬如 Facebook 才刚起步。你现在有了随时连网的理由。我们一直待在 Web 和手机的时代，AI 显然是新的东西。大部分人在哪儿和 AI 交互？</p>
+<p><strong>Sharp</strong>　在手机上。</p>
+<p><strong>Thompson</strong>　对，手机是新范式的基础。想想 AI 提供什么。我大概 2024 年前后写时，输出多半还只有图像和文本。可其中很多结果，在上一个时代要通过一个应用才能拿到。你得去找专用应用，或者现在用通用 AI 生成一个结果，接过原来某个应用的工作。两者进一步合起来了。比如刚才我给你演示了可能下周讲的东西，不在这里完全展开。我叫代理做演示，它按需要生成了图片等东西。</p>
+<p><strong>Sharp</strong>　八步，两分钟。</p>
+<p><strong>Thompson</strong>　例子越来越多。适当提示后，AI 有时会给你一个菜单，说选这个还是那个，有时会画个图来说明。一个我谈了一阵子、现在开始变成现实的东西，就是按需生成界面，需要什么、何时需要，届时就显示出来。全新的体验。然后消失，你也许再也看不到这界面。</p>
+<p><strong>Sharp</strong>　它消失也无所谓，因为当初做出来没花多少力气。</p>
+<p><strong>Thompson</strong>　就是 token。那接下来是什么？大型机本来只能按预定步骤算，然后软件上有了交互，由此有了 PC 的条件。PC 创造了互联网的条件，互联网创造了移动手机的条件，手机创造了 AI 的条件。用了 AI，下一步是什么？</p>
+<p><strong>Sharp</strong>　AI 会不会创造一批新设备的条件？</p>
+<p><strong>Thompson</strong>　新设备，正是。Gurman 的文章隐含了这一点。他有一部分是说 iPhone 本身应该成为那个设备，我也同意，等会儿回来谈。首先是现在正在形成一类新设备的条件。这说法不新鲜。Meta 现在说，我们的眼镜原来就是 AI 眼镜，早就这么想的吧。其实这恰恰是 Meta 意外到了有利位置的好例子。原来直接想跳到下一类硬件，得先创造能把这批设备拉出来的软件条件。回头看 Meta 2013 年收购 Oculus 时，我之所以批评，是因为 Meta 是服务公司，应该能在每个设备上运作，偏偏走去做专用设备，和公司该做的事有冲突。〔受访者记为 2013 年。Facebook 于 2014 年宣布收购。〕</p>
+<p><strong>Sharp</strong>　对，和核心业务不合。</p>
+<p><strong>Thompson</strong>　当时条件还没到。长期看，也许 Mark Zuckerberg 真能证明那样做最后都很好。我把 Meta 的眼镜类比为 General Magic。这公司很了不起，大部分来自 Apple。Tony Fadell 毕业后不久就是从那里起步的。它基本做了有触摸功能的互联网通信设备。</p>
+<p><strong>Sharp</strong>　相当于 iPhone 之前先有了 iPhone。</p>
+<p><strong>Thompson</strong>　对，但彻底失败。传感器、设备、很多东西都要自己发明。如果你需要独自发明的东西太多，这本身就是一个信号。</p>
+<p><strong>Sharp</strong>　早了一点。</p>
+<p><strong>Thompson</strong>　可能太早。那时候没有一个软件层在呼唤设备，就是想象一个好酷的设备。Oculus 第一个十年有点那样。</p>
+<p><strong>Sharp</strong>　为了让产品运行，得亲自发明各种东西。</p>
+<p><strong>Thompson</strong>　游戏方向大概看得出来，可以在上面玩游戏，但原本没多少人在要求它。把今天拿来对照，会看出关键是时间。一旦把 AI 理解成环绕着你、可以用多种方式交互的一层，很多设备就变得很显然。多数人已经在这么做，还没意识到。你最常用的是 ChatGPT？在手机上用吗？</p>
+<p><strong>Sharp</strong>　主要在手机，也有一部分在电脑。我的怪癖就是还会打开 ChatGPT 的网站。</p>
+<p><strong>Thompson</strong>　天哪，不用原生 app？</p>
+<p><strong>Sharp</strong>　我就知道你嫌弃。写东西、做研究，我会开 chatgpt.com。</p>
+<p><strong>Thompson</strong>　你索性换 Windows，全放浏览器里，你当律师时就自在了。</p>
+<p><strong>Sharp</strong>　我用的还是 Firefox。大概手机七成，电脑三成。</p>
+<p><strong>Thompson</strong>　从手机开始的对话接到电脑，或反过来试过没？感觉像换了个对话吗？</p>
+<p><strong>Sharp</strong>　不会，是同一条对话。</p>
+<p><strong>Thompson</strong>　因为和器材无关。AI 是一直持续的。像我会想办法做到极致，我现在会一直跨多个设备跟代理交流。我随手拿桌上的 Mac、笔记本、这只手机、另一只手机，都能接着做。这周我也换了 Duo，屏幕出故障了。店里的人一开始就以为是折叠铰链那个已知的问题，我说其实是在屏幕另一面。他说之前见过许多另一种，这是第一次见这边出故障。换手机真的很烦。现在有两部手机，接续功能已经弄好了，可能就这样保留。</p>
+<p><strong>Sharp</strong>　两部都当日常主机？</p>
+<p><strong>Thompson</strong>　我喜欢 Duo，真的惊人。我去看高中篮球赛，周三晚上还想把一个项目赶完，大概是在弄 Heroes 的工作室，也可能是某个配额要刷新。用小屏幕想多看一点，打开折叠屏，一下变得很大，坐在那儿觉得自己有点招摇。Air 尺寸刚好，换 Duo 的时候我把它找出来才又觉得，真是好手机。</p>
+<p><strong>Sharp</strong>　我说一下 Muse 挂件。Gurman 上周也写，Meta 的 Muse Charm 显示 AI 设备有机会与手机竞争。我把它带在身上，很喜欢这个形态，特别喜欢语音。我把 Muse 的声音改成了一位说话舒服的英国女士。</p>
+<p><strong>Thompson</strong>　一听见那个声线，我对这个可爱角色的想象就被打破了。原来那个声音和玩偶更配。</p>
+<p><strong>Sharp</strong>　是有点机器人的声音。没有键盘，这是我第一次真得用语音和代理打交道。我原本就相信你说的，语音会很好用，但直到实际被迫用，才体会到了提升。问题是屏幕太小，跟你的 Duo 有关。如果它没念回来，在那儿滚动看 Muse 的回复非常难受。我要它去网上做某件事，至少一半时候得我介入，于是我又把手机掏出来。我喜欢这个东西，就是暂时没找到太多用途。</p>
+<p><strong>Thompson</strong>　关键是，掏出手机之后，体验有变成别的东西吗？</p>
+<p><strong>Sharp</strong>　一点没有。</p>
+<p><strong>Thompson</strong>　一样，只是设备更大。你也可以用 Mac 上的 Muse 应用，或者 muse.ai。</p>
+<p><strong>Sharp</strong>　如果少点摩擦，我叫它去报名或者取消一个东西，它自己办到了，就可以完全绕过手机。</p>
+<p><strong>Thompson</strong>　这就是眼下有意思的地方，已经能看到它们怎么跑通的边缘了。十年后也许都跑得通，反倒有点无聊。现在看到变化挺好玩。</p>
+<h4 id="chapter-3">19:27　云端 AI 是薄客户端，苹果擅长的是厚客户端</h4>
+<p><strong>Thompson</strong>　要害在于，会有一个共同的层。在电脑、手机、挂件上都只是同一个 Muse。体验并不是各台设备分别开始再同步，而是一直延续。这和早前的《Thin Is In》那篇有关。厚客户端是计算和应用在本地，笔记本、手机、浏览器之间同步。通常是在这里用，保存或自动保存，再打开手机上的相应应用，数据一样，但体验各自独立。薄客户端则是计算集中发生，你通过不同地方去访问。AI 的这些体验都是薄的，AI 是连贯的，你可以用不同方式进入。</p>
+<p>Apple 是一家厚客户端公司。iPhone 本身是厚客户端，跑应用，有很强的处理器，Mac 也一样。有 iCloud 把东西同步，但公司的运作方式没把这些硬件看作单纯的访问点。</p>
+<p><strong>Sharp</strong>　我对 Apple 的体验是，家里有苹果生态，Mac、iPhone，甚至 Apple TV 上都觉得熟悉，这几个东西同步得那么好。那不是刚好让他们有条件受益吗？</p>
+<p><strong>Thompson</strong>　他们确实做得好。iCloud 刚出来很粗糙，今天则有点被低估了。我也在自己的应用里使用它。</p>
+<p><strong>Sharp</strong>　新买一部手机，十分钟像是恢复以前那台，厉害。</p>
+<p><strong>Thompson</strong>　肯定不只十分钟。还有之后十天，打开那个忘了重新登录的 app，像在雷区，隔几天绊一下。但 AI 仍然处在更高一层，完全不绑设备，不只是同步做得特别好。回到硬件，这就是我为什么对正在发生的变化这么有信心。和 General Magic、十年前的眼镜是反过来的。我已经用普通现成零件装出了几个很有用的硬件，多半是 Raspberry Pi。聊过那些显示器，还有专门与代理交互的布置。我有传感器，也用旧 iPhone。生成式 AI 对新硬件品类的牵引太清楚了，我其实不必发明任何零部件。</p>
+<p><strong>Sharp</strong>　现成东西买来，凑起来就行。</p>
+<p><strong>Thompson</strong>　凑起来就有实际用途，而且是手机给不了的用途。和那种要先发明四十七件东西，才可能给一个新硬件品类找到用途的情况不一样。用途本身正在要求新的硬件。</p>
+<p><strong>Sharp</strong>　同样也在要求新的 iOS 软件。</p>
+<p><strong>Thompson</strong>　所以又回到苹果和 Gurman。我始终觉得那次 iPhone 发布会哪里不对，远不只是我原本怀疑 Duo。现在你看，我还成了 Duo 的布道者。苹果现在的硬件，从上到下都特别棒。</p>
+<p><strong>Sharp</strong>　你和另外几个人说过，它是史上最好的手机，该买一台。你没推荐我买，别人推荐了。有个在苹果工作过的朋友就这么说。</p>
+<p><strong>Thompson</strong>　我没叫你买。有人原本就非常支持 Duo，可能夸自己观点猜中了的成分多一点。我本来不支持，后来承认很多事他说对了。John Ternus 在台上说，理想的 AI 设备会是什么样，列了一堆特性，基本就是 iPhone。两点让我不舒服。第一，他把手机说成 AI 的中心。</p>
+<p><strong>Sharp</strong>　他们很希望是那样。</p>
+<p><strong>Thompson</strong>　但实际没有。第二，一如既往大谈应用。应用原是苹果最大优势、最深的护城河，我越来越觉得，它成了脖子上最沉的磨盘。</p>
+<p><strong>Sharp</strong>　怎么讲？</p>
+<p><strong>Thompson</strong>　首先，没人想再用应用。好，是我不想再用新应用了。遇到麻烦我可以自己造原生 iOS 应用。我现在做得停不下来，都是小东西。有时只要一两个小时。我有转录服务，也受够了苹果的键盘，于是做了个说话的应用。我一说，它就把文字放到可以粘贴的地方，随处都能贴。可以用第三方键盘，没错，不过我也完全可以自己做。</p>
+<p>第二，iOS 出色就在于应用多，很多做得很好。要有选择、要有质量，体验由应用决定。所以我希望用应用最多的平台，最好世界上某个开发者做出了我要的东西。去试一堆，没有一个完全合身。也许一个适合七成，另一个适合七成半，重合的地方又不一样。我每次要一个 app，就在这个和那个之间取舍，没有人做出我完全想要的样子。今天我能做了。我主要还是在 ChatGPT 里做，能得到我想要的。就算不完全一样，做起来也好玩。我没说自己是普通用户，可多数人也已开始这样获得结果，并不需要自己做 app。他们去 ChatGPT 问菜谱，原来这要靠菜谱应用。</p>
+<p><strong>Sharp</strong>　你说模型直接给答案、接过应用工作时，我还在想什么是以前用应用、现在只找 ChatGPT 的例子。菜谱很好。</p>
+<p><strong>Thompson</strong>　App Store 过去有、现在可能还有什么？室内设计应用。你谈过 Alice 把家里每个角落重新设计。做完一遍还可以从头开始。</p>
+<p><strong>Sharp</strong>　可以做后院、前院，有很多活。她也是个动手的人。</p>
+<p><strong>Thompson</strong>　这就是我要说的。大家已经发现可以从 AI 直接得到想要的东西。以前想到的是去应用商店找，现在连这个念头都消失了。越用功能越多，真的像个什么都能干的应用。</p>
+<h4 id="chapter-4">28:40　为什么 Siri 比其他代理更难做</h4>
+<p><strong>Sharp</strong>　所以 iOS 应该更多地支持代理这一层吗？</p>
+<p><strong>Thompson</strong>　我对第三方应用的长期地位持怀疑态度。有些常用应用已经嵌进我的流程，就继续用。但每次在新事情上作决定，无论企业还是别的地方，都会问，我们为什么不干脆做个完全符合自己要求的？然后第二点是 Siri。问题不只是 Siri 做得糟，也不只是技术很难。Apple 给自己派了比 Muse、OpenAI、Claude 或其他同行难得多的任务。它要 Siri 和手机上所有应用都能配合。</p>
+<p>Muse 只要能在三点提醒我，就可以了。它不用想，你用哪一个提醒应用？要不要和它集成？这会有多复杂。集成一直就难。按 Clayton Christensen 的颠覆理论，起步时同一家会全部整合，因为要用模块化接口把零件接起来非常难，成熟之后才会发生。Apple 面前有一个个独立应用组成的模块化图景。AI 本身已经很难，还要把一层 AI 放上去，建接口通往每个应用。Siri 搞成这样就不奇怪了。</p>
+<p>Apple 也许根本不擅长 AI，它可能是最讲究确定性的公司。现在要应付不确定、系统可能做错。还记得它把 BBC 的通知总结错了吗？现在设 iPhone，就跳一个很大的警告，说摘要可能错。我这周就见了好几遍，他们非常害怕。从企业文化看，AI 就已经很难，再去集成老应用层，把难度放大了一百倍。</p>
+<p><strong>Sharp</strong>　他们做不好，我也不认为他们能靠专有技术做到足够好。</p>
+<p><strong>Thompson</strong>　Anthropic 来做 Apple 想做的事，大概也会做得很差。这是要把按旧范式设计出来的几十万个应用，拿来直接和 AI 配合。</p>
+<p><strong>Sharp</strong>　这就是颠覆会发生的地方，公司依赖让 iPhone 成为史上最成功产品的那套商业模式。</p>
+<p><strong>Thompson</strong>　看 Muse 就知道，什么都不用顾虑，在自己的地方把活做好就行。叫它做一个 app，就放在自己的小标签页里。你会得到一整列表，也许再不打开其中任何一个，可那又有什么关系？</p>
+<p><strong>Sharp</strong>　不过用 Muse 时我也在想，要是都发生在 Duo 上就好了。同样的功能，屏幕大一点，想要时能展开到更大。苹果仍有最好的硬件。</p>
+<p><strong>Thompson</strong>　对，我想完全控制它。我做的一台设备还在开发，下周再细谈。是个手持设备，能说话、能拍照，有一块小屏幕显示手头项目的东西。它又厚又笨、续航一般、只有 Wi‑Fi。各方面都会比 iPhone 差得可笑。但我要做的事，用它会好得多。我只想按一下，拍下东西，代理立刻知道这是什么并能处理。iPhone 上，我得解锁，验 Touch ID，开 app，找对话，点加号，再找相机。</p>
+<p><strong>Sharp</strong>　天哪，太繁琐了。这种摩擦把吸引力磨掉了。</p>
+<p><strong>Thompson</strong>　平时世界上最方便的设备，一下成了最不方便的一台。</p>
+<p><strong>Sharp</strong>　那理想的 iOS 你会怎么做？重定向整个平台，让它支持其他代理？我觉得 Apple 做不出够好的模型。</p>
+<p><strong>Thompson</strong>　我最想要的版本不会发生。这就是 Gurman 在专栏里试着绕过去的张力。我刚提了四件不同的事，他把它们都放进一篇文章。理想的方案是，这基本就是一台代理设备。</p>
+<p><strong>Sharp</strong>　可是如果 Apple 不提供代理……</p>
+<p><strong>Thompson</strong>　我还要一些应用，比如 Instagram、WhatsApp。你会听见不少 Meta 的东西，也说明它们仍处于好位置。我真想继续用的 app 里，有不少是它们的。肯定还会有 app，应用范式本身不会消失。问题是它在正中央。说到这，又有个 Mark Zuckerberg 当年完全错、长期可能对的地方。2013 年，Meta 做了一种东西，可以彻底改 Android 的工作方式，还出了一款 HTC 手机，出厂就是那样。Zuckerberg 说，没人想按应用来安排生活，应该围绕人来组织。我当时按「手机需要替人办的事」列了一长串。最重要的当然是和人交谈，比如通信软件，可这只占三分之一。手机都围着人来排，其他需要的功能反而难找。我今天也可能在十三年后重复他当年的错误，说不要以 app 为中心、换成别的。不过我真觉得 AI 有根本差异。</p>
+<p><strong>Sharp</strong>　怎么说？</p>
+<p><strong>Thompson</strong>　记得上周听众来信问，电商真的有什么不同吗？你还是先决定买什么，然后去一个网站。那个人说得好，完全能用于这里。Gruber 说，大家当年以为手机一出 Mac 就死了，Mac 今天还好好的。这当然正确。但 iPhone 和 Mac 的工作方式真不同吗？不管哪一个，都是打开、启动、进应用、工作。你知道要办什么，找个第三方程序，希望它是你要的，然后开始干。范式一样，都以程序很难造为前提。得另找专业人员做。他们必须尽量吸引广泛用户，才能把投入摊开。我找到那些程序，用它办事。</p>
+<p>电商也是一样。先知道要买什么，再选去哪家。可以开车去店里，或者上 Amazon 买。代理就不同。我想解决一个问题，比如做这台 AI 手持设备。我不在意零件从哪儿买，我在做一样东西。它算我比较复杂的项目，各个东西从七家左右的零售商买，有电池、不同接头、按钮等。代理把购物车凑好，我挨个买，没必要知道每个零件在哪里找到的。我在更高的抽象层操作。用手机相对于 Mac 的变化来理解 AI 相对于手机的变化，会看错。那一次是把个人计算移到移动设备上。现在是 AI 计算与个人计算，是不同的计算范式。Mac 和手机都是个人计算的分支。今天这一层，你要的是办成一件事，办法和软件是即时产生的，可用完就丢，不再需要有人花大量工夫事先做出来。做了就扔，为什么不行？</p>
+<p><strong>Sharp</strong>　当然，我们没说所有计算、所有移动计算都会这样。像 Lorenzo 指出的，今天人们通过应用或网站做的很多事情，需要与其他人、组织一起完成，依赖系统记录、网络效应、市场等。将来这些会继续存在，但我们在电脑上做的许多事，会通过一个仿佛什么都知道的代理来做。</p>
+<p><strong>Thompson</strong>　每次都这样。新东西出来，大家说旧的死了。其实是一层叠一层。今天还有大型机，还在终端里打字。算上 AI 代理，甚至比之前更多。还有一个能看出差别的地方。代理和电脑交互，最适合的界面是什么？命令行。整个图形界面主要是替人造的。编程语言也是，最适合代理的语言可能和最适合人的完全不同。很多设计为了让人易写，程序执行效率反而低一些。Bret Taylor 感恩节在手机上发了自己的语言，因为他是 Bret Taylor。传说他也能在一个周末搞出 Google Maps 或 Docs 那种级别的东西。硅谷传奇。</p>
+<p>如果代理写程序，是不是还需要人容易写的语言？能不能用极难写、很复杂、但保证更安全的语言？人只想让该死的程序工作，不可能做那么多前置计算。代理可以一直跑，一直迭代让它正确，长期拿到更安全、更快、性能更好的程序，那当然值得那样做。</p>
+<h4 id="chapter-5">39:44　内存涨价之后，企业开始重写程序</h4>
+<p><strong>Thompson</strong>　现在有很多重写。Amazon 刚谈过，我本来想写，算是又一个我说中了的例子。大约一年前我们谈内存，我说价格会下来，招了很多反对。我列的原因有产能会增加，价格也会重新筛选市场，比如 PC 太贵，需求就少些。还有一点，以往没人真把优化内存当作目标。</p>
+<p><strong>Sharp</strong>　这条我当时觉得特别说得通。</p>
+<p><strong>Thompson</strong>　这周《The Information》采访 AWS 一位高管，说过去几乎都用 Java 写，现在在用 Rust 重写。Java，不是 JavaScript，是主要跑服务器，为了让人相对好写的语言。Rust 难一些，注重内存安全，既希望性能高，也希望内存用得安全。过去用 C 之类的语言，人要自己管内存，容易弄错。很多严重漏洞就是有内存没正确处理、越界等。Rust 想做到接近 C 的性能、但更好的内存安全；人写起来难，通常用于弄错代价高、又讲性能的任务。</p>
+<p><strong>Sharp</strong>　对。</p>
+<p><strong>Thompson</strong>　给代理用就很好。而且比 Java 省内存。对 AWS 来说，一来用 Rust 写东西本身更适合，二来内存贵得厉害。他说，重写相关程序省了大约 30% 的内存。这一块需求就少了三成。当然，他们还在买更多服务器，会抵消一些。我要说的是，以前没认真优化内存，现在贵了，就认真来做。代理让过去做不成的规模的程序重写变得可行，需求曲线会因此变化，还给别人空出更多内存。</p>
+<p>再大规模想一想。Shopify 好像刚说，它把整个前端的一部分从原来的 Ruby 重写成 Rust。Ruby 的效率低得多。市场是动态的，内存市场不会永远照旧。放回到苹果，整个世界越来越会重新想这些东西，而你的锚还在 app 范式上。</p>
+<p><strong>Sharp</strong>　问题是，苹果会主动重新想吗？</p>
+<p><strong>Thompson</strong>　那就谈它应该做什么，以及现实中可能做什么。还有个看法。我最近翻了很多 iPhone 菜单。换机得先备份到另一台，再从备份机到新机。在 Apple 店里直接机对机不安全，万一忘了东西又抹掉机器就麻烦。在翻菜单时，我对欧盟、对一些监管者很恼火。例如「信息」被埋得很深。在设置滚到靠下，在所有应用里再往下找，理由是苹果偏袒过自家的应用。现在位置降了，可以改默认、把应用从主屏删掉，说是促进竞争。用起来很烦。我就是希望默认应用留在过去最上层。让 Ben 星期三下午在 Apple 店里找不到信息设置，好像世界因此更公平了。</p>
+<p><strong>Sharp</strong>　大概就有六个核心应用，大家每天都会开，放最前面就行。</p>
+<h4 id="chapter-6">44:46　如果给 Siri 换一条路</h4>
+<p><strong>Thompson</strong>　说点可行的。我第一次公开这样讲，Apple 该放弃「Siri 跟你所有应用配合」这件事。没证据说它能跑通、或跑通了有用。即使做成，也会让它更锚在旧范式上。Siri 需要本身就很好用。要有个目标，让 Siri 能直接做那些事，大家就不需要那么多应用了。如果要开放接口，也在自家能全盘控制的应用里开放，少做那些奇怪的集成和模块接口。新时代起步时，需要端到端的整合体验，Apple 应控制从头到尾的体验。所谓 Siri 可配合 App Store 所有应用，理论上是优势，我认为实际上是它最大的劣势。</p>
+<p><strong>Sharp</strong>　你这么说，我担心 Apple 没有实现愿景、往那方向走需要的能力。</p>
+<p><strong>Thompson</strong>　那为什么要给自己选现在这条更难的路？</p>
+<p><strong>Sharp</strong>　我觉得他们是在尽可能维护商业模式。如果你问 Apple 的人，他们会说很多人不知道拿手机干什么，应用让人容易上手，而且还会是一门很大的生意。</p>
+<p><strong>Thompson</strong>　可以啊，应用可以留着。Siri 不用去集成第三方应用。</p>
+<p><strong>Sharp</strong>　这个我理解。就算这么做，我还是觉得他们做不到让人宁可选 Siri，也不选 ChatGPT 或 Claude。</p>
+<p><strong>Thompson</strong>　也许，也许不。知道的是，Apple 想把 Siri 接进所有东西，给自己找了最难的问题。单独把 Siri 做得很好，先做好 Siri。</p>
+<p><strong>Sharp</strong>　做好后再往外扩？</p>
+<p><strong>Thompson</strong>　不再做那种集成。在你能控制的条件下接，而不是做一个 API，大家都来插 App Intents，以为它神奇地知道去哪家应用订票、然后再开另一家。我认为追求那些东西会让他们更难做成。这是我觉得 Apple 该做的。至于我自己，回到几周前听众问为什么要去 Android。我根本不想要 app 范式，Google 版也好，Apple 版也好。我就想把自己的代理装上去。要是我能用自己的 Claude 那一层，连起旧设备，按一个键，不弹 Siri 而是叫出自己的代理来讲话，那就太好了。我觉得迟早有一款不预设你要用哪个代理的手机。</p>
+<h4 id="chapter-7">47:57　谁先做出以代理为中心的手机</h4>
+<p><strong>Sharp</strong>　念一下 Nick 的来信。Ben，我完全同意你对 Gurman 文章的看法。同时也懂 Gruber 的意思，对大多数人，iOS 没有要消失。这带来有意思的竞争不对称。Apple 用了近二十年完善手机，造出很强的应用生态，但基础是一个代理可能颠覆的计算模式。OpenAI 可以从相反方向做手机。以智能为起点，逐步补齐用户希望手机有的基本能力。John Ternus 很清楚地讲了硬件要素，常在线、尺寸够大的屏幕、一流相机和麦克风、好续航。智能手机硬件已经很强，真正需要重新想象的是软件。操作系统只要开放一小组主要能力，文本输入、视频播放、电话、视频通话、语音识别和合成，以及连接第三方服务的框架。剩下的由智能代理来组织。那么谁先到，OpenAI 先做自己的 FaceTime，还是 Apple 先造真正为代理设计的计算平台？</p>
+<p><strong>Thompson</strong>　令人扫兴的地方就在这里。也是为什么 Muse Charm 特别有意思。它会是最后你想要的设备吗？不会，但提示了有这样一类东西。</p>
+<p><strong>Sharp</strong>　它做好一点，能按我说的去办事，就有空间。我刚才是说，想要在 Duo 上有一个 Charm 的体验，到时一定是台很棒的设备。</p>
+<p><strong>Thompson</strong>　我觉得 Meta 在不太久的将来显然会再做手机，条件现在对了。老问题是应用从哪来。假如多数应用不需要，或者只在一部分场景需要，主要是大家已经在用的社交应用，那 Meta 恰好拥有它们。</p>
+<p><strong>Sharp</strong>　你本来就是社交网络公司。社交软件、DoorDash、Uber，我就差不多够用了。</p>
+<p><strong>Thompson</strong>　OpenAI 类似。看起来很清楚，它们的东西预计叫 Dot，围绕 Dot 来做。令人沮丧的是，别看我说想有自己的手机，现在反而非常开放。我把全部东西跑在 Mac Mini 上，很容易在代理之间换。</p>
+<p><strong>Sharp</strong>　一旦做成手机，你就被锁在那个代理里。</p>
+<p><strong>Thompson</strong>　就是锁定的问题，所有公司都争着当锁住你的那一家。我们真会有一台开放手机，允许你装任意代理吗？这是理想状态，可谁给它做应用？仍需要一些应用，社交的、Uber、DoorDash、Spotify，都还需要。</p>
+<p><strong>Sharp</strong>　像 Uber、DoorDash，如果我没说错，恰好没动力与代理合作，还会想办法增加难度。</p>
+<p><strong>Thompson</strong>　有广告模式的都没动力跟代理合作，这就是麻烦的一部分。</p>
+<p><strong>Sharp</strong>　于是理想上很惊人的计算体验，现实里会碰上各式各样的阻力。</p>
+<p><strong>Thompson</strong>　这才特别有意思。受威胁的不止 Apple 或 Amazon，过去十年从中获益的很多人都在里面。同时，这个计算方式明显更好。是不可阻挡的力量遇上不可移动的物体，正在眼前发生。</p>
+<p><strong>Sharp</strong>　对这个未来我很兴奋。像是高二物理课那句话。你采访 Gurman 的时候，他说 HomeView 硬件太好了，一开机却像在看过时的计算方式。我一下明白。听众现在拿起 iPhone，翻一页又一页应用。这种组织生活的方式想想很离谱。可以想象一块大屏，上面有几项简单功能，其他全交给一个代理。那似乎是迟早的事。不知道是五年还是十年，但我敢打赌，造出这个产品的不会是 Apple。</p>
+<p><strong>Thompson</strong>　也许。讽刺的是，我们还花了那么多力气要 Apple 把应用从菜单中挪开、让它做这个做那个。真正的竞争会通过范式变化出现，没看到这种变化就会漏掉很大一块。HomeView 很有意思。屋里各处放显示器，我觉得现在与 AI 交互最好的方式就是讲话，加上屏幕。Duo 的好处是屏幕大，但不必是 Duo，也可以是电视、工作台上的小屏幕或 Mac。因为 AI 不绑在屏幕上，可以出现在很多地方。在那样的世界，HomeView 是个刚好赶上的好产品。应该能显示有用信息，你跟它讲话，它了解情况，能帮忙，能显示菜谱。</p>
+<p><strong>Sharp</strong>　实际用起来却像一台 2019 年的 iPad。</p>
+<p><strong>Thompson</strong>　小组件、显示器应用，混在一起，搞得很奇怪。Gurman 说两年前就设计了，因为 Siri 没准备好才晚到。现在还是一团乱，因为 Siri 还没弄对。它该是一台 Siri 设备。这里连 app 的概念都该拿掉，这就是 Siri 设备。Apple 可以在 HomeView 上先试，积累了勇气，再往 iPhone 做。</p>
+<p><strong>Sharp</strong>　就看他们会不会走这条路。</p>
+<h4 id="chapter-8">55:22　一人公司的扩张</h4>
+<p><strong>Sharp</strong>　节目由 Stripe 赞助。按 Stripe Economics 的数据，2025 年营收高于一百万美元的一人创业者人数，是 2023 年的两倍多。超过五百万、一千万美元的，都增至约三倍。代理可以做许多从前要雇人做的活。Stripe 样本里，2025 年初以来，AI 采用高的行业无雇员企业增长通常更快。</p>
+<p><strong>Thompson</strong>　Stripe 当赞助方很自然，十五年前就是它让我能做一个人的生意。说 AI 让更多人创业、还能把生意做得更大，对我的情形并不完全适用，因为我做的是互联网原生格式的生意，文字。写给十个人和一千人，工夫一样，后端可以扩，因为可以无限复制。</p>
+<p>我几年前写过《MKBHD 适合所有人》，说 Marques Brownlee 在 YouTube 上做视频，怎样越做越大。文章的重点也是这段广告想讲的。互联网先让几个小领域变得极易扩张，一个人或一个小团队就能做出很大的东西，特别是媒体。整个 Substack、YouTube 创作者生态都是这样。AI 的含义，是这种动力可以让更多人参加，大机构就有麻烦了。报纸靠的是你得拥有印刷机、送报车，这些原来就是护城河。如果要让城市里一个无关的人看到招聘广告，只能上报纸分类广告栏，没有别的途径。</p>
+<p><strong>Sharp</strong>　很多生意原来想增收，就得多雇人、扩张覆盖范围。</p>
+<p><strong>Thompson</strong>　对。我的生意能靠自己做得不小，是因为它生来在网上。AI 把这个概念推到多得多的地方。你需要的不光是一套内容管理系统，现在还能写程序，可以做各种东西。以前我和 Marques Brownlee 受益的那种动力，会适用于更多行业、更多机会。</p>
+<h4 id="chapter-9">59:43　英伟达买 Mellanox，争议具体是什么</h4>
+<p><strong>Sharp</strong>　聊了四五十分钟手机未来，接下来聊芯片。CBS 报道英伟达 2020 年收购 Mellanox 时，按它查看的中国企业和政府文件，英伟达与中国政府达成一项秘密协议，帮助一些中国国有控股企业绕过美国出口限制，买了数千块英伟达芯片。它说三年多后英伟达才向投资人披露协议，而且至今没披露全部。其中一条承诺，是不把所收购的那家以色列公司的关键技术迁到美国，也就是 Mellanox。你周二写得很有意思。英伟达如果不妥协，可能丢掉中国业务，或者并购本身做不成。</p>
+<p><strong>Thompson</strong>　而且对同意了什么的描述很离谱。文章的写法像是在说，由于中国的要求，美国现在拿不到 Mellanox 技术。这类报道已经一篇接一篇。一方面，把 2022 年以前的事写成违反芯片管制，那一轮管制到 2022 年才出来。另一方面，有人可能根本不懂，也可能有人把一套说法喂给了他们。把这事说成有秘密协议导致美国拿不到关键技术，太离谱了。</p>
+<p>Mellanox 为高速计算提供网络技术，最有名的产品是 InfiniBand。这是英伟达关键的一次收购。原先芯片越做越大，内存越来越多。随后要把多块芯片用网络连到一个机柜，再把多个机柜接到整个数据中心。这才可以训练越来越大的大语言模型。</p>
+<p><strong>Sharp</strong>　没有 Mellanox，很难有我们所经历的 AI 革命。</p>
+<p><strong>Thompson</strong>　把芯片讲得像铀一样，你口袋里有铀吗？我口袋里按各种定义都可以算一台超级计算机。这屋子里就有一颗 Blackwell。回到具体这笔买卖，它是大模型发展的组成部分，令英伟达从芯片商变成系统商，系统可以扩到足够大，能拿来训练模型。听起来这个技术就是在美国使用了。美国在算力、在模型上还领先很多。要说我们拿不到 Mellanox、中国拿得到，这说不通。英伟达能领先离不开这项技术，而美国的领先又依赖英伟达的领先。</p>
+<p><strong>Sharp</strong>　没有发生的是 Mellanox 这家公司整体搬到美国。</p>
+<p><strong>Thompson</strong>　它是一家在以色列的以色列公司，没把公司连人带物搬走。</p>
+<p><strong>Sharp</strong>　中国政府担心此前已经有过 2019 年的出口管制。如果 Mellanox 迁到美国或者把公司注册地改过去，会给美国政府管辖权。</p>
+<p><strong>Thompson</strong>　是的。例如美国能够影响 ASML 的一些出口，因为最难做的部件之一光源，有源自圣迭戈的技术。美国会说，任何含有美国技术的东西都可能受影响。而几乎所有技术都有美国成分，这个解释可以拉得很长，包括 Mellanox。我看这件事，中国那边有点像在问，还能要一个什么条件？英伟达自己就是美国公司。美国可以叫英伟达别卖给中国，即使相关技术在以色列，它也必须服从。公司总法律顾问说当然可以同意，大概就是因为这个条件对他们并没什么实质性负担。拿到今天讲成对美国的背叛，让我感觉很侮辱人，偏偏又很多人买账。</p>
+<p><strong>Sharp</strong>　我提到它，一是你的报道有助于弄清原事，二是这也是个例子，说明历史上双方联系有多深。中国提供各种英伟达依赖的组件，2020 年英伟达不能随便得罪中国政府。Mellanox 本身在中国有许多业务，同时它的技术带来了我们今天的计算时代。</p>
+<p><strong>Thompson</strong>　我把它和 Intel 想买 Tower Semiconductor 放在一起看。Tower 也是以色列的代工厂。没有明显竞争问题，Intel 做数字芯片，Tower 做模拟芯片。模拟芯片像传感器，把现实信号转换成数字，或反向转换。相机传感器、无线电波，就是例子。Intel 本来做纯数字。Tower 生意不错，能给 Intel 加些东西，但我认为 Intel 真想买的是如何做代工厂，它自己此前不懂。</p>
+<p><strong>Sharp</strong>　它需要 Tower 的文化。</p>
+<p><strong>Thompson</strong>　怎么和客户打交道，怎么建销售团队，Tower 也有有用的知识产权。我觉得最重要的是，让它沿着代工厂这条路走，而原来公司一直是反着做的。宣布时我觉得合理。我想过 Intel 买 GlobalFoundries，Tower 作为替代也说得通。我记得和 Pat Gelsinger 说过，他好像说让 Tower 来站到代工业务前台，负责那个部门。后来什么都没发生，中国没有批准。</p>
+<p><strong>Sharp</strong>　对各种芯片政策的反制。</p>
+<p><strong>Thompson</strong>　我认为是对 2022 年禁令的反制。这就带来两个问题。第一，华盛顿激进的人已经损害了美国国家安全，让 Intel 要成为可信的台积电替代这一条路变难。台积电在距中国大陆海岸大约七十英里的地方。第二，他们说要保护整个产业。黄仁勋去国会，有一个议员说过谢谢吗？</p>
+<p><strong>Sharp</strong>　我想没有。</p>
+<p><strong>Thompson</strong>　国会那些人做过什么？黄仁勋把这个关键业务做出来了，面对过董事会、管理层自己的反对。一路下来持有美股的人都大幅得益。</p>
+<p><strong>Sharp</strong>　包括退休金账户。</p>
+<p><strong>Thompson</strong>　华盛顿有人为别人做过这些事吗？现在质问他仿佛他在对中国卖铀一样。这很让人受辱。</p>
+<p><strong>Sharp</strong>　你就这么直勾勾看着我，把华盛顿的人都骂了一遍。回到 Mellanox，我觉得有意思是因为……</p>
+<p><strong>Thompson</strong>　现在有人引用报道说，当时签协议违背国家安全，做错了。那你宁可不签，不收购 Mellanox，也不让 AI 产业以现在的方式诞生？你想要什么？你为什么说卖芯片就是叛徒？芯片重要是因为 AI 行业，AI 行业为什么存在？部分就是因为 Mellanox 并购，而你又说批准那项协议是背叛。绕了一个圈，说不通。</p>
+<p><strong>Sharp</strong>　多数人可能根本不知道有这种取舍。从更大的角度，美国科技生态、中国市场和中国制造体系之间长期有共生关系，都是我们转变的一部分。现在要拆开它就会有成本。有人读错了 Mellanox 这种故事，我们却部分由于这种误读开始拆它。</p>
+<p><strong>Thompson</strong>　人只看当下，很少想怎么走到今天的 AI 时刻，怎么到了如此看重芯片的地步。Mellanox 协议就是其中一个原因。</p>
+<p><strong>Sharp</strong>　所以当我看到你终于认同我这周写的文章，还挺欣慰。给大家概括一下这次争议吧。</p>
+<h4 id="chapter-10">1:11:02　芯片管制扩大后的成本与不确定性</h4>
+<p><strong>Sharp</strong>　背景是，除了堵上这几年存在的远程访问漏洞，国会这周准备通过加强芯片限制的新立法。有进一步限制芯片制造设备出口的 MATCH Act，这个很有争议，还有可制裁从事模型蒸馏的中国公司的法案。美国芯片政策在多条战线上升级。关于黄仁勋的争论掩盖了三个问题。首先，这比过去三四年美国走过的路激进得多。</p>
+<p><strong>Thompson</strong>　黄仁勋遵守法律还被骂是叛徒。现在连比 Biden 政府原先的措辞只稍微严一点的立场也卷入争论。前商务部长 Gina Raimondo 这周批评一些共和党人的立场比她离任时还激进。</p>
+<p><strong>Sharp</strong>　过去人们说 Biden 的商务部被行业完全俘获了。想想就觉得很混乱。</p>
+<p><strong>Thompson</strong>　Trump 任内实际上比 Biden 时进一步收紧。</p>
+<p><strong>Sharp</strong>　文章里的观点是，原来的状态对美国利益其实还挺有利。过去四年黄仁勋没有事事如愿，鹰派也没有事事如愿。</p>
+<p><strong>Thompson</strong>　陈词滥调是，各方都不全满意，也许证明点找得对。</p>
+<p><strong>Sharp</strong>　是个好交易的信号。美国的优势当时在强化，我们有最强的模型，最多的算力，在若干方面也没有在萌芽阶段就掐死中国 AI。</p>
+<p><strong>Thompson</strong>　有人说，看中国的开源，正在追赶。中国政府也可以说我们正在追赶，进展真好。实际美国的领先当时在扩大。</p>
+<p><strong>Sharp</strong>　确实是在扩大。华盛顿很多人没意识到的是，当然还要看将来怎么执法，但中国现在无法造出足量芯片满足自己的 AI 需求。中芯离台积电还很远，这可能在未来几年严重伤害中国 AI 生态。长远我不担心它们做不到。但 AI 进步加快时，接下来的三四年格外关键，华盛顿这个月做的事可能给中国带来很大限制。重创中国 AI 的安全收益，未必抵得过中国因此采取反应的成本。</p>
+<p><strong>Thompson</strong>　华盛顿最让我受不了的就是把中国当成游戏里的非玩家角色。好像只有美国会作决定，别人只会按我们的动作作反应。这种想法本身让人不快。苏联解体后的 90 年代，或许还可以得过且过。回到 AI，一个 NVL72 机柜我记得大概有七成在中国制造。稀土、大量高端光纤东西也来自中国。〔占比为 Thompson 的口头估计，节目没有提供计算口径。〕</p>
+<p><strong>Sharp</strong>　对方有很多能影响我们的途径。而一些参议员直接问黄仁勋，是不是觉得应该把芯片卖给中国，然后把他对这个立场的辩护说成背叛，这就让人觉得大家都失去判断了。</p>
+<p><strong>Thompson</strong>　到底希望实现什么？我认为中国不想直接发动台海战争。它当然想要台湾，但我也认为它不希望破坏台积电或禁止稀土出口。问题是这些法案指向主动损害中国经济。一旦经济已经在受损，人家避免自己受到损失的激励就变了，有人可能会说，既然已经受损，不妨也让对方受损。我觉得原来的判断太傲慢、太短视。很多华盛顿的人不懂中美实力的相对位置。我希望美国赢，是亲美国的，所以也必须理解世界现在是什么样。</p>
+<p><strong>Sharp</strong>　中国也是个大国。也许 AI 的力量如此之大，确实值得把所有可能的方式都用上去限制它。我在这件事上没有下定论。但在政策辩论里，往往少了对另一方也会决策的考虑。</p>
+<p><strong>Thompson</strong>　如果要把问题推到最极端，美国高度依赖台湾先进制造，保护产业的同时，也要看到供应最集中的地方可能受到严重冲击。Anthropic 和 Dario Amodei 一再提这种竞争。我两年都想问，他当然是聪明人，他怎么想过这些把中国和供应切开的博弈后果？也许他想过。以前有人主张用极端方式放慢前沿发展，我们还拿那话开过玩笑。那就得问，把局势推到更危险的地方，真会带来想要的结果吗？</p>
+<p><strong>Sharp</strong>　尤其如果美国的领先滚到二十四个月、三十六个月，并开始转化成真正的军事优势，可能促使中国用多种方式升级。我希望台积电不要受冲击，也希望不会发生台海战争。但只要有一位华盛顿领导人认真面对这些可能，作为美国人我就会感觉好些。既然谈国家安全，就得全面谈，我现在听到的很少，感到不安。</p>
+<p><strong>Thompson</strong>　相反，有人把主张继续卖芯片给中国的人叫叛徒。我的意思是，让对方的主要公司仍有动力用英伟达芯片，这样用户的反馈不会全部流回华为去改进产品。真要把技术做出来，既需要供给侧，也需要需求侧。有人想它会凭空变出来。华盛顿不愿感谢黄仁勋，和它以为中国只要决定造芯片，就能凭空造出来，是同样的错误。不是下了决心就能做到，整套条件都得具备。这个事情有多难、多复杂、多了不起，他们没有真正给足重视。</p>
+<p><strong>Sharp</strong>　过去一个月已经发生的没法撤回。听众听到时，国防授权法案可能已经通过，也可能还没，这是影响里面收敛过的条款最后能否成法的一个变数。我写那篇文章，是为了说接下来让我不安，不确定性很高。事情走到哪还要再看。</p>
+<p><strong>Thompson</strong>　连潜在代价都不承认，这个态度最让人担心。</p>
+<h4 id="chapter-11">1:21:10　Alexa、Amazon 与代理购物</h4>
+<p><strong>Sharp</strong>　没人考虑可能的代价，确实不能让人放心。最后读几封来信。Michael 说，如果我的代理给 Alexa 写提示，这算代理式电商吗？Amazon 阻止别的代理，我对此不高兴。我让自己的代理先研究想买什么，叫它生成一段话，我复制进 Alexa 购物助手，再在 Amazon 上找商品。多一步，能用 Prime 送货，还会看到 Alexa 本来就会显示的赞助结果。Amazon 怎样都要拿走自己那一份。我觉得这当然属于代理式购物。</p>
+<p><strong>Thompson</strong>　然后 Amazon 还可以对外说，看 Alexa 购物给我们带来这么多成果。它有点像 Apple，也许已经作了决定。反正值得指出的是，它是有意把事情搞得不好用。又回到无法移走的物体和不可阻挡的力量，这可能是接下来十年的主题。行业里太多人会碰上。</p>
+<p><strong>Sharp</strong>　已经能感觉到，很恼火。如果 Muse 没有在网页上不停被挡住，会好用十倍。</p>
+<p><strong>Thompson</strong>　多数人第一反应是，真倒霉，那也不会发生什么改变。我越来越倾向于另一种看法。当然，我是在极端的一头，跟自己拼硬件一样，这套范式差别大到 Raspberry Pi 和传感器拼出来的东西都很有用。它在我家里把对硬件的需求拉出来了。我觉得很多领域都会出现这种事。新的方法好太多，长期看，为了保护生意而故意弄得难用，会被真正按顾客所需做东西的人克服。我相信市场。</p>
+<p><strong>Sharp</strong>　希望你说对了。我愿意相信那种未来，好过一遍遍被各种挡 Muse 的网站搞得不耐烦。</p>
+<h4 id="chapter-12">1:23:51　AI 当导师，以及以前规模太小的应用</h4>
+<p><strong>Sharp</strong>　Mark 说，他喜欢这些 AI 的故事，也自己做了个应用，托管起来记录锻炼，只要自己想看的分析，接进 Strava 等其他应用，但重点不在这里。</p>
+<p><strong>Thompson</strong>　这个就已经很重要。</p>
+<p><strong>Sharp</strong>　你一个小时前的意思正是，大众市场应用只能满足你七成半的需求，现在不必将就。</p>
+<p><strong>Thompson</strong>　我想说说我健身房里显示练习的那台电视。</p>
+<p><strong>Sharp</strong>　我忘了你已经给自己做了这个。过去十二个月你做的项目太多，我数不清了。Mark 接着说，很多讨论聚焦让 AI 替我干一件事，把工作交给它，一般是给我做个东西，这点我完全赞同。另一种「替我做事」特别打动我，就是教我一件事。AI 是他用过最好的导师。第一，极有耐心。第二，每个时刻都能针对我当下那一个问题。过去看 YouTube 视频，只能希望它接着回答我的疑问。有 AI 导师，随时暂停，说等等，我没弄明白，这是怎么运作的？它会耐心解释，告诉你下一步。立刻补上知识缺口，学过的东西也记得更牢。他用它学过造操作系统，也学过非技术事情，比如人体线粒体怎样利用乳酸。对这种边演示边教有什么看法？</p>
+<p><strong>Thompson</strong>　很了不起。我有几条想法。先前给你演示的那个装置就是一种。我想发几张照片，否则不好用话讲清。</p>
+<p><strong>Sharp</strong>　先不要剧透，但基本是一步一步教你怎么做东西。</p>
+<p><strong>Thompson</strong>　对。一般来说，有人问怎么开始造 app。我们同事 Xander 给你演示了吗？他做完了自己的一个网络。</p>
+<p><strong>Sharp</strong>　没有。谢谢你没有演示给我看，Xander。为你高兴。</p>
+<p><strong>Thompson</strong>　这件事说了很久，他终于做了。一个微型社交网络，可以给邻居推荐修理工、水管工之类。不是有 Angi、Yelp 吗？有，可上面都是陌生人。我只想要邻居的推荐，那对我更有价值。可五个人的社交网络怎么养得活一家公司？他想要这东西很久了。我们说，问 AI 怎么做。他说放哪托管，就问它。这也是为什么我们老谈面向代理的产品分发，比如 Vercel 和 Supabase。他果然用的就是 Vercel 和 Supabase，跑得很好。第二天他就回来告诉我，天哪，真的搞定了。之前我和同事反复告诉他，AI 真会教你。你不知道下一步，截屏丢给它，问这是啥。如果它说要做一件事、填一份表，你再截一张，问这里填什么。它就会告诉你怎么做。没有问题会蠢到不能问。</p>
+<p><strong>Sharp</strong>　我喜欢。日常买到新科技产品，我完全就是这样用 ChatGPT，问特定的技术事情。在我看来已经不用看说明，哪里管用、哪里不管用，拍给它看。</p>
+<p><strong>Thompson</strong>　人会问我，为什么好像知道不少东西。我一直习惯不懂就查。听见一个词查字典，听见一个概念找百科，把文章读完，接着好奇再看十篇。用 Google 查、用 ChatGPT 问，都是这个习惯。另一点是，我动手能力还可以，很多东西能自己琢磨。可我认识的人里，好像只有我一定会看说明。别人不看说明就在那儿装东西。</p>
+<p><strong>Sharp</strong>　你了不起。我以后不会再看说明了，哪儿有问题就找 ChatGPT，它会按步骤告诉我。这也许不是写信人在说的那一类教学。</p>
+<p><strong>Thompson</strong>　圣诞节给孩子装玩具非常合适。没怎么用过搜索以外的 AI 的人，可以在每一步拍张照问 ChatGPT 或 Claude，接下来干什么。让它看，比硬用文字描述好得多。图像值千言万语，在 AI 上特别明显。手机好用就好在能拍。不要费劲说自己此刻尝试做什么，直接拍下来发给它。</p>
+<p><strong>Sharp</strong>　就昨晚，真的。儿子 Charles 凌晨两点醒来，我前几天还病了。他晚上要听 Toniebox 放故事，否则睡不着。结果两点钟盒子坏了。我给 ChatGPT 拍了张照，让它教我怎么修。</p>
+<p><strong>Thompson</strong>　我小时候凌晨两点还看书会挨骂，你这是鼓励他。</p>
+<p><strong>Sharp</strong>　没有 ChatGPT 凌晨两点来救我，我肯定更恼火。三分钟解决，不是三十分钟。每天都可能发生这种事。我也会用 ChatGPT 学些世界上的东西，就像 Mark 说的，对某个主题先做个比较宽的知识扫盲。</p>
+<p><strong>Thompson</strong>　还有来信碰到的另一个方面。我知道这个星期同一个话题讲五回了，但有些争论让我泄气。和我辩的人大概是说，我高估了人。人不知道自己想做什么，只想待着寻开心。顺带说我自己也说过，人只想娱乐，不想生产，这个错误我也会犯。未必全错，但那种对人的看法很悲观，说你自己用用可以，别人不会想这么做。我们怎么知道呢？有多少人原来有想法，只是当时的条件没法实现？</p>
+<p>我刚做 Stratechery 时，清楚记得有位风投很自信地说，Ben，我喜欢你，可这绝不会成，没人为网上内容付钱。然后有了整个 Substack 生态，事实是有人愿意付钱。当时是对人、对创作者能做什么太悲观。再说 YouTube，谁能做出人们愿意看的视频？今天 Netflix 眼看 YouTube 一路扩张，开始担心。几百万创作者在做想象力非凡的东西。每一个新社交网络出来，都有一波创造力爆发。可我们收到不同意的邮件，我这周和人争论，仍然总听到那些话。</p>
+<p><strong>Sharp</strong>　你是你，大多数人没有东西可做，得靠应用教他们怎么生活。</p>
+<p><strong>Thompson</strong>　Gurman 和我在两个不同的地方引用 Steve Jobs。我说 Jobs 曾讲，新的用户界面会要求新的产品，或者引出革命性产品。自然语言显然是新界面。想打字可以打，不必打，也不必用鼠标，讲话就好。拍照也是天然交互。传感器多一点，能感知更多。Gurman 提到 Jobs 最后一场发布会，以 iCloud 为中心。今天 John Ternus 说 iPhone 在中心。Jobs 可能早就还有一个对的比喻，电脑是心智的自行车。计算机让人更能干、更高效、做得更多。</p>
+<p>我很喜欢 Jobs 倒数第二场发布会，介绍 iPad 2 和 GarageBand。演示太棒了，完了能看出他的兴奋。现在任何人都能做音乐了。这意味着大家做的音乐都会好吗？当然不会，我在 iPad 上就用 GarageBand 做过很糟的音乐。但能做的人多了。</p>
+<p><strong>Sharp</strong>　值得提倡的理想。</p>
+<p><strong>Thompson</strong>　很值得。我不会假借 Jobs 说他会同意我。只不过，难以想象耗费一生普及计算、让人能做更多事的人，最后会退回「人很笨，需要一个应用告诉他该怎么办」。我同意写来信的人，可来信也顺带提了那个说法，大家不懂该做什么、没有兴趣、要你告诉他。那是个挺令人难过的看法，而且不只出现在媒体。</p>
+<h4 id="chapter-13">1:34:01　谁算普通 AI 用户</h4>
+<p><strong>Sharp</strong>　这种观点也不怎么符合现实。我念 Jonathan 的来信。他问，不重度用 AI 的「普通人」到底指谁？我知道 Ben 有点不好意思，因为他爱折腾的倾向快失控了。</p>
+<p><strong>Thompson</strong>　可能是这周听众说得最准的一句。</p>
+<p><strong>Sharp</strong>　信里说，这让 Ben 觉得凡是用代理的人都只是少数，他也许是对的。但如果代理式搜索，不管最后谁点按钮，都可以算代理式电商范围的一部分，就该承认 AI 和代理已经进入普通人的使用范围。说几个身边的例子。我爸 65 岁，在卫生部门做经理，用 Claude 管团队。岳母 70 岁退休，用 ChatGPT 研究室内装潢并购物。</p>
+<p><strong>Thompson</strong>　听着真熟悉。</p>
+<p><strong>Sharp</strong>　我妻子的弟弟 27 岁，自雇，瓷砖铺设业务许多事用 ChatGPT 管。37 岁的牧师朋友拿 Claude 备讲道、做研究。34 岁的自由职业朋友做照明定制项目，用 Claude 帮忙查电气安装的问题。走出他的圈子，在纽约地铁、餐馆、影院，各类人都在用 ChatGPT、Claude、Gemini。他不觉得这是少部分怪极客的文化。找 AI 问事、查资料、闲聊、创造，已经很普通。更有意思的是人们还觉得不好意思。在假日聚会，有人压低声音承认使用 AI，仿佛在说什么不想让人知道的癖好，周围人总会说我也是，Claude 现在都替我工作了。</p>
+<p>我对他的经验非常有共鸣。我是这个节目里的普通用户，用 ChatGPT。现在这个阶段真还算普通吗？也许不算。上周末和五个朋友抽雪茄，听他们对黄仁勋那事的意见很主流，我不太喜欢那场谈话。可多少说明他们离讨论的前沿有多远。他们全都习惯性地用 AI，我觉得现在多数人就是这样接触工具的。</p>
+<p><strong>Thompson</strong>　两年前拿 AI 做研究、做这些任务，被看成怪人。如今我乐意承认自己在前面，也认为这不是怪异的前沿。以后人们会这样做。会不会都像我一样自己拼硬件？未必。但我在做的正是公司迟早会做的设备，因为用途很明显，应该有人做。把今天的争论往回推两三年，一模一样。你拿 AI 做研究、做这个那个，别人问你不知道它会胡编吗？这是采用有时间差。回到 Amazon、DoorDash 那些障碍，实用性太强了。最终需求会赢。</p>
+<p><strong>Sharp</strong>　绝对。就像 1998 年的 Google。</p>
+<p><strong>Thompson</strong>　那些看似挪不动的东西会移动，因为这股力量不可阻挡。</p>
+<p><strong>Sharp</strong>　也还有一种让人抗拒不了的吸引力。</p>
+<p><strong>Thompson</strong>　对。好不容易把那个词说出来了。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
