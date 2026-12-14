@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Big Technology｜AI 园区融资退潮，模型公司和大云厂商如何应对</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=e0e5d255028a"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=e0e5d255028a" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-14<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Big Technology｜AI 园区融资退潮，模型公司和大云厂商如何应对</h2>
+<div class="metaline">Big Technology Podcast · Alex Kantrowitz 与 Ranjan Roy · 2026-12-12 · <a href="https://www.youtube.com/watch?v=cgodUSz-Bm8" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：算力采购；AI资本开支；融资结构；Nscale；Anthropic；OpenAI</p>
+<h2>Big Technology｜AI 园区融资退潮，模型公司和大云厂商如何应对</h2>
+<p><strong>Source</strong>: Big Technology Podcast · Alex Kantrowitz 与 Ranjan Roy   <strong>Tag</strong>: 回报与泡沫   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-12   <strong>URL</strong>: https://www.youtube.com/watch?v=cgodUSz-Bm8   <strong>Keywords</strong>: 算力采购；AI资本开支；融资结构；Nscale；Anthropic；OpenAI   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Nscale 园区暂停后，主持人逐一拆解算力采购承诺、芯片商担保、项目贷款、地方审批与最终交付。Roy 认为，融资能力和施工资源可能推动订单向大云厂商集中。</li><li>两人用甲骨文和 CoreWeave 的 CDS 讨论融资压力如何传递，也追问谁还对新增算力有真实需求。</li><li>后半段讨论英伟达海外业务、OpenAI 的领导层报道，以及 Dario Amodei 对竞争对手和行业治理的批评。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 开场</a></li><li><a href="#chapter-2">02:40 Nscale 停工与英伟达担保</a></li><li><a href="#chapter-3">06:35 高利率、许可和算力分配</a></li><li><a href="#chapter-4">14:10 CDS 扩大与债市压力</a></li><li><a href="#chapter-5">20:22 资本开支放慢，会不会反而改善现金流</a></li><li><a href="#chapter-6">22:25 英伟达海外整机业务与终端核验</a></li><li><a href="#chapter-7">27:12 对华芯片供应的边界</a></li><li><a href="#chapter-8">30:43 网络安全风险还有多少看不见</a></li><li><a href="#chapter-9">35:18 OpenAI 的接班报道究竟说了什么</a></li><li><a href="#chapter-10">43:32 Dario Amodei 获选年度人物</a></li><li><a href="#chapter-11">47:58 对黄仁勋、扎克伯格的批评</a></li><li><a href="#chapter-12">52:03 收尾</a></li></ul></details>
+<h4 id="chapter-1">00:00 开场</h4>
+<p><strong>Alex Kantrowitz</strong>：AI 建设碰到一连串麻烦。利率在升、英伟达遇到问题、政治也来掺一脚。接下来会怎样？Sam Altman 的未来如何？Dario Amodei 当选《时代》年度人物，讲起话来也毫无顾忌。欢迎收听 Big Technology 的周五版。今天我们会像往常一样，冷静一点，把细节讲清楚。</p>
+<p>AI 这边现在发生了许多让人摸不着头脑的事。建数据中心、把芯片装进去，可能比以往任何时候都困难。接下来我们还要谈 Greg Brockman 被描绘成可能接班的人，这会不会改变 Altman 在 OpenAI 的未来。最后谈 Dario 成为《时代》年度人物后密集接受采访，从科技界右翼到中国，各方都被他说到了。像每周五一样，Margins 的 Ranjan Roy 和我们一起讨论。很高兴见到你。</p>
+<p><strong>Ranjan Roy</strong>：很高兴回来。Dario 彻底放开了，黄仁勋、扎克伯格，还有许多人都被他点名。</p>
+<p><strong>Kantrowitz</strong>：还有中国。我没见过科技公司负责人像他这样谈中国。我们后半段再聊。先谈眼下 AI 最大的故事。《华尔街日报》说，美国这场前所未有的 AI 押注亮起了红灯。文章提到，西弗吉尼亚州为 Anthropic 建的一座大型园区已经暂停。此前为许多 AI 项目提供担保的英伟达，现在对支持谁更挑剔。部分热门公司推迟上市，一些指标还显示 CoreWeave 之类风险相对较高的新型算力云商可能出现违约。过去数年，数万亿美元的建设投资支撑着美国经济，还推动了科技公司的 AI 竞赛。现在股权和债务融资都出现压力，这列货运火车看起来有脱轨风险。</p>
+<p>Ranjan，你怎么看？一些数据中心建设出现了很明显的延误，Nscale 尤其突出。现在要筹钱建 AI 基础设施很难。这是一个暂时的波动，还是更大、更持久的变化？</p>
+<h4 id="chapter-2">02:40 Nscale 停工与英伟达担保</h4>
+<p><strong>Roy</strong>：对我来说，好的一面是，目前最直接的原因是融资，还没有出现需求下滑。但问题并不会因此变轻。黄仁勋的新闻出来后，我们一直在问，英伟达会继续给项目兜底吗？过去它推动了那么多交易，接下来还会这样做吗？现在看到了部分后果。这套融资靠的与其说是英伟达有无穷尽的钱，不如说是所有环节都要执行得很顺。一个环节出问题，就可能破坏整套安排。我的时间线上已经到处是 CDS、信用违约掉期的图，这通常不是好事。</p>
+<p><strong>Kantrowitz</strong>：把 Nscale 说清楚。它是一家新型算力云商，要在西弗吉尼亚州给 Anthropic 建园区。《华尔街日报》说，Anthropic 承诺为获得该项目的英伟达算力支付 450 亿美元。项目暂停，报道给出的理由是 Nscale 还要完成融资。文章也指向一个关键因素，英伟达可能变得不愿为这类建设贷款兜底或提供担保。这是非常大的项目。Anthropic 在 IPO 募了 900 亿美元，这个项目就要用 450 亿美元。</p>
+<p><strong>Roy</strong>：等一下，他们还没有把钱花出去，是承诺花这笔钱。</p>
+<p><strong>Kantrowitz</strong>：对，承诺。这个区别很重要，过会儿细说。问题是，至今的一切预测都假设这些设施能建成，中途不会停。我担心的是停工一个接一个。此前能顺利推进，可能靠利率低，也可能靠英伟达说“放心，有我们”。接下来利率更高了，英伟达说这句话的次数会减少。至少对新型算力云商和必须拿到这些算力的 AI 公司，后果严重是完全可能的。</p>
+<p><strong>Roy</strong>：这两类公司要分开看。对新型云商，这是很早的一次警报。还要说清楚，他们的融资成本恰恰是在缺少英伟达兜底的情形下升高。不给债务作担保，自然要付更高的利息。它们没有经过完整周期的财务记录，有的商业模式没验证过、也没有现金流，单靠自己借钱就足够让人担心。你说会连锁反应，你觉得是怎么传递的？</p>
+<h4 id="chapter-3">06:35 高利率、许可和算力分配</h4>
+<p><strong>Kantrowitz</strong>：先看几件同时发生的事。本来筹钱就难，黄仁勋的事又让依赖英伟达担保的公司更难筹资。然后是美联储。看到不少这类股票已经有明显调整，我不意外。这周联储将利率目标上限由 4% 提高到 4.25%。按 CNBC 报道，联储对 2027 年还指向两次加息。CoreWeave 发债本来就很贵，接下来可能更难。最后还有政治反弹，建站许可更难拿，有些地方可能根本拿不到。俄亥俄州中期选举时，有十个辖区投票限制或者彻底叫停当地的数据中心建设。</p>
+<p>后果是什么？OpenAI、Anthropic 这类公司要拿算力就更难了。Nscale 项目原本服务 Anthropic。模型公司需要算力来提供服务、研究下一代模型，也要用它来确保模型安全。研究、部署和安全，这三块都要资源，必须做艰难取舍。新型云商自己也更难维持。很多需求可能转往亚马逊、谷歌、微软这样的大厂。我刚访过 Matt Garman，这些公司有更大的团队做许可、政府关系和社区沟通，发债的风险也更低。</p>
+<p><strong>Roy</strong>：Matt Garman 的访谈里直接谈到这件事了吗？</p>
+<p><strong>Kantrowitz</strong>：谈了。他说，市场会变成什么样，他不知道。但如果把亚马逊和一家新型云商的风险放在一起看，看看亚马逊有多少客户、有怎样的履约记录，公司的融资应该会比没有这些记录的人容易得多。我觉得他说得对。</p>
+<p><strong>Roy</strong>：许可这边也一样。你有基础设施、关系和能推进项目的团队，当然更有优势。我想问，Anthropic 会不会干脆做英伟达原来做的事，给项目兜底？如果它确实需要 Nscale 项目来满足增长预测，拿不到财务模型里假定的规模，就是大问题。它上市前有多少现金来着？我记得是 1,000 亿美元左右。</p>
+<p><strong>Kantrowitz</strong>：超过 1,000 亿。</p>
+<p><strong>Roy</strong>：是，然后又募了 900 亿美元。到什么时候 Anthropic 会决定自己做？我记得 OpenAI 有人说过芯片，也许是 Brockman，说也想做这门生意。</p>
+<p><strong>Kantrowitz</strong>：OpenAI 已经在做芯片了，项目叫 Jalapeño。谷歌早就在做，Anthropic 也在参与。很多公司都在设计芯片。有好的 AI，设计起来也能有所帮助。可是芯片设计解决不了把整个数据中心建起来的问题。</p>
+<p><strong>Roy</strong>：所以在整个供应链上，什么时候 Anthropic 会主动进入这门生意？我觉得这可能是不多的出路之一。让它去找既是伙伴、又有业务竞争的微软和亚马逊要算力，可能比自己推动新型云商项目更麻烦。话说回来，它与 SpaceX 达成的那项协议目前似乎各方都能接受，也还没有取消。</p>
+<p><strong>Kantrowitz</strong>：亚马逊是它的投资人，但算力一共只有那么多。用谷歌举例，你得决定给研究部门，还是给云业务。Sundar 来上节目时说，研究部门先拿。那亚马逊即使投资了 Anthropic，也可以说，算力先给我们做研究、做开放模型，Anthropic 得和其他客户一起排队。</p>
+<p><strong>Roy</strong>：你觉得亚马逊会让研究部门先拿吗？我怎么觉得最像亚马逊的做法，其实是先顾云业务？</p>
+<p><strong>Kantrowitz</strong>：它当然不一定先给研究。我也可以把租金定高，对 Anthropic 说，我以前出资让你起步，现在市场可以付我更多。你要是不接受，我可以卖给下一个出价最高的买家，或者把资源交给自己的开源团队。OpenRouter 最近流传一张图。那只是一个渠道，但开放模型的 token 用量已经超过闭源前沿模型，说的是用量，和美元支出不是同一个口径。亚马逊放出开放模型，别人用起来，也可以向亚马逊付算力费。所以它完全能从中受益。</p>
+<p><strong>Roy</strong>：今年年初我们说 Meta 会强势回来。2027 年我会特别看亚马逊。之前它在整个 AI 竞争中的存在感，有点停留在 Alexa+ 还可以、拿来购物挺好。我觉得 2027 年亚马逊在这一轮有条件做出更多事。</p>
+<h4 id="chapter-4">14:10 CDS 扩大与债市压力</h4>
+<p><strong>Kantrowitz</strong>：Ranjan，听你的问题和评论，你不特别担心这里会冲击整个经济。那我先把另一种看法说出来，你可以反驳。先谈债券。《华尔街日报》说，超大规模云厂商过去一个月的发债几乎停了。通常临近假期是忙的时候，这么安静不寻常。市场担心甲骨文债务过高、利润不确定。自 11 月初起，投资者持有它十年期债券要求的额外收益上升了 20%。报道还配了一张五年期 CDS 图，看起来让人有点害怕，价格差不多快涨到三倍了。你给听众解释一下？</p>
+<p><strong>Roy</strong>：先提醒一下，信用违约掉期就是为一个信用工具的违约买保险，这里说的是甲骨文五年期债务的信用保护。图确实往右上方走。以利差看，从 150 个基点升到约 325、375 个基点，违约保险成本翻了一倍以上。市场对可能发生的事件要求付更多钱，相当于开始认为它更可能发生。CoreWeave 也值得看，它的 CDS 从约 400 个基点到 1,400 个基点，几个月内涨到三倍多。</p>
+<p>从 7、8 月以来，这个趋势持续了几个月，逐渐往上爬。人们常说债市比股票更早看到未来。债市对这些公司一直越来越担心。我不想表现得过于放心，这些威胁存在一阵子了。真正要讨论的是它对整个经济有多危险，怎样才会发生连锁效应。比如 CoreWeave 违约，实际会伤到谁？</p>
+<p><strong>Kantrowitz</strong>：我也不知道。你说，是谁？当然包括借钱给它的人。这家公司规模也没大到不可替代。CoreWeave 市值大约 250 亿美元。要是它归零，恕我直言，英伟达半小时打个喷嚏就少了这么多。</p>
+<p><strong>Roy</strong>：我脑海里已经有英伟达一个喷嚏飞出 250 亿美元的画面了。说正经的，我觉得数据中心这一边的困难可以被控制在局部。Anthropic 的股价会怎样，当然是个问题。但按刚才那套分析，超大规模云厂商倒可能过得去。大家的 401(k) 退休金里大量配置的也是那些公司，它们在经济里影响更大。英伟达要把此前那么多融资关系拆开梳理，可能有些问题，不过按我们现在的分析，冲击还是有可能被控制住。</p>
+<p><strong>Kantrowitz</strong>：有些人当然会受到损失。我认为最容易被低估的受损方是 OpenAI 和 Anthropic。算力是它们的命脉。即便最后必须亲自给一些项目兜底，它们也不会愿意把钱用在这里，因为提供担保就……</p>
+<p><strong>Roy</strong>：尤其是眼下的 OpenAI。</p>
+<p><strong>Kantrowitz</strong>：对，处境不太好。前沿实验室会最受伤。况且模型已经出现同质化，这些实验室本来就有一堆麻烦。我读一组彭博的数据，新型算力云商因为数据中心遇到困难，支出预估下调了 40%。那些向微软、Meta、Anthropic 供应 AI 算力的新型云商，受融资、许可和施工影响，到 2030 年预计支出比原来少 40%。它们也给大科技公司供算力，这点很重要。</p>
+<p>CoreWeave、Nebius、Nscale、IREN 等公司 2027 到 2030 年的总支出，目前预计 7,540 亿美元，此前是 1.27 万亿美元。也就是说市场上能买到的算力会少很多。从供求看，OpenAI 和 Anthropic 都需要这部分资源，情况不妙。</p>
+<p><strong>Roy</strong>：等一下，要准确点。是算力的<strong>增长</strong>比预计少很多。这个区别很重要。我们今天已经有相当一批算力，差别在于接下来的增量，以前的增长预测非常激进。我不一定说原来的预测不合理，但确实激进。这些公司又都是高增长假设的受益方。预计的增长下调，本身并不必然是灾难。</p>
+<h4 id="chapter-5">20:22 资本开支放慢，会不会反而改善现金流</h4>
+<p><strong>Kantrowitz</strong>：也可能有几种结果。一是开发真的放慢，虽然这些制约似乎有些办法可以克服，至少部分 AI 开发会变慢。也许还有人会庆祝这一点。</p>
+<p><strong>Roy</strong>：没准还会……</p>
+<p><strong>Kantrowitz</strong>：成了一个好政策，交给纳税人和电费账单执行的“AI 减速”。</p>
+<p><strong>Roy</strong>：基本上就是市场说了算，市场把 AI 管住了。新型算力云商也可以把速度放慢怪到公众抵制数据中心上，说我们只是配合社区要求，2027 年皆大欢喜。</p>
+<p><strong>Kantrowitz</strong>：你的话可能还真有一点道理。还有一个有意思的后续结果。谷歌、亚马逊、Meta 想建却建不了那么多设施，一下子自由现金流反而上去了。</p>
+<p><strong>Roy</strong>：你描述的简直是恰到好处的情景。</p>
+<p><strong>Kantrowitz</strong>：当然中间一定会很颠簸。这些生意还在起步。很多应用方向没明确，AI 投资回报还不知道怎么领到手。现在又加上新的障碍。但也可能误打误撞，进了一个各项条件都不错的区间。要不要把这期节目改名叫“AI 迎来好运”？一切都会好起来，只不过和我们之前想的样子稍微不同。</p>
+<h4 id="chapter-6">22:25 英伟达海外整机业务与终端核验</h4>
+<p><strong>Kantrowitz</strong>：刚才谈到英伟达。黄仁勋这周还在应对国会，在众议院情报委员会作证。Howard Lutnick 下周会到参议院。这周英伟达对业务做了个看起来小、也许影响很大的调整。按《华尔街日报》的报道，黄仁勋周四在准备好的证词中说，英伟达在改变产品供应给海外大客户的方式。提供境外算力的区域云商要遵守更严格的要求。以往先把芯片卖给服务器厂，再由它们把整机给 Megaspeed 这样的开发商。按新方案，英伟达计划保留处理器的所有权，并要求合作云商披露终端用户身份。</p>
+<p>我很喜欢这个想法。英伟达仍能在那里做生意，也能知道到底是谁在用产品。之前供应链有太多环节不透明，最后给自己造成了麻烦。你怎么看？对我们刚才聊的难题，这像是个不错的办法。</p>
+<p><strong>Roy</strong>：有意思的是，黄仁勋试着在国会解释过。说芯片装进电脑，整机再卖给别人，整条供应链很复杂，那段话现场没起作用。现在如果说我们自己持有处理器，要求披露最终用户，大家一听就清楚些。看起来英伟达开始配合了。但这样够不够？今后它即便遵守所有规则，过去的事会就此翻篇吗？会不会继续追究？</p>
+<p><strong>Kantrowitz</strong>：过去的事还会追究。我也不想低估这类调整的重要性。议员刚走出听证会时说，这太糟糕了，简直不敢相信。等记者问英伟达新做的改动，事情发展这么快，很难一句“太晚了”就把它否定。你还是可能认同这个方案。英伟达原先只能防守，没有主动提出办法。我在节目里批评过黄仁勋，没有疑问。但我的主张一直是要改革，这算一个好的起步，我认可。几项实在的改动加起来，才能让公司回到正确方向。</p>
+<p><strong>Roy</strong>：我同意，这是个开头，接下来还需要什么值得看。现在说着说着也明白，为什么那段国会视频不好懂。芯片和服务器的差别，在一般公众听来未必立刻清楚。什么又算云合作方？许多概念门槛还是挺高。政治上或许能帮助议员理解，公众的印象可能不会因此改变。</p>
+<p><strong>Kantrowitz</strong>：整件事应该是找出好的规则。朝着坐在国会面前的那个人喊，并不能解决问题，即使有些人很想这么做。哪怕最初是英伟达自愿执行，由此找到一个起点也很好。</p>
+<h4 id="chapter-7">27:12 对华芯片供应的边界</h4>
+<p><strong>Roy</strong>：我直接问你，你觉得中国应该能买到英伟达芯片吗？</p>
+<p><strong>Kantrowitz</strong>：我觉得黄仁勋在国会提出的原则有道理。美国和盟友拿到最先进的芯片，中国可以拿低一两档的产品。比如我们用 Rubin，他们可以用 Blackwell。两边不必同档。我这样讲是因为这些产品所支撑的能力，确实能造成严重的网络安全损害。把这视作安全问题，就得小心谁能取得相关资源。能让美国和盟友保持领先的方法，我赞成。但中国也不该被完全排除，要找一个平衡。</p>
+<p>我去过中国，很喜欢那个国家的很多地方。人非常好，工作勤奋。和中国合作给我们带来了很大价值。看看家里吧，许多东西在那里做，他们有很多经验。技术的下一章里，他们也会像别的国家一样发挥作用。如果关系弄得太僵，就真的会出现两套阵营。问题是你愿意让中国拿到哪一档半导体。我觉得在这件事上必须谨慎。</p>
+<p><strong>Roy</strong>：我希望公众和政界能讲得有层次一点。我也明白黄仁勋为什么会沮丧。一定程度的往来是必要的，也是有益的。算力和技术不会变成东西方完全隔绝的两个世界。我最近常想汽车业。今年夏天我在西班牙租了一辆比亚迪，非常好。我查了一下，售价 3.5 万欧元，开起来像辆豪华 SUV。在美国买接近的车可能要七八万美元。美国车企希望进中国市场时，中国通过合资等方式仔细选择开放的条件，并借此推动自己的产业。这个例子提醒我，我们确实需要想清楚该怎么办。</p>
+<p>AI 涉及国防和网络安全，风险就更高。我觉得目前的讨论太容易走向非此即彼，好像要彻底隔离、切断往来，这种做法在许多方面到现在并不成功。但我也能理解另一边的担忧，如果对手能力大幅超过美国，确实有风险。</p>
+<h4 id="chapter-8">30:43 网络安全风险还有多少看不见</h4>
+<p><strong>Kantrowitz</strong>：我们见到过所谓的“黑色十月”“补丁十一月”，也不知道十二月还会传出什么攻击。</p>
+<p><strong>Roy</strong>：后来那些事怎样了？全修好了吗？已经过了几周了。</p>
+<p><strong>Kantrowitz</strong>：你真觉得修完了？如果我没记错，美国空军在一个遭入侵的软件系统里发现了来自中国的代码。Alex Stamos 跟我们讲过，即使有人在你的系统里，你也可能不知道，对方才不会举手承认入侵。还有 Principal Bank。我从以前那份工作留下的一点退休储蓄好像还在那家机构。它的系统据我了解停了一周，甚至更久。</p>
+<p><strong>Roy</strong>：吓人的在于，如果美国空军都可能受到影响，而我甚至没在新闻流里看到这件事，那大家恐怕已经对网络安全新闻疲倦了，几周后就不再注意。</p>
+<p><strong>Kantrowitz</strong>：路透社的报道是，美国空军发现来自中国的代码后，限制使用一个软件交付平台。这就是我一再强调这件事的理由。</p>
+<p><strong>Roy</strong>：这具体是什么意思？难道是打开代码文件，在几行里看到中文？</p>
+<p><strong>Kantrowitz</strong>：我不知道。报道说，有些程序里存在来自中国的代码。这是一个很严肃的平台，用来追踪武器，我们有理由希望它得到隔离和保护。</p>
+<p><strong>Roy</strong>：想想要靠人登录软件平台来追踪这些武器，就挺让人不安。当然可能总比手写账簿好。</p>
+<p><strong>Kantrowitz</strong>：这些东西本应很安全，但眼下看到的网络攻击规模前所未有。密码技术曾传出快被打破，甚至可能已经被打破，谁知道呢。</p>
+<p><strong>Roy</strong>：上周密码学的新闻到底有什么结论？一会儿说所有东西都被解了，又一会儿否认，来来回回。</p>
+<p><strong>Kantrowitz</strong>：整件事太不透明了。我这周录了和 Hugging Face 首席执行官 Clem Delangue 的对谈，可能下周或再下一周发。其中有个好笑的时刻。我说，闭源的一个好处是公司可以暂停发布。比如 OpenAI 和 Anthropic 发现自己可能快要破解某种加密技术，就暂停。他问，你怎么知道？我说，他们自己说的。他说，我不信。我说，好吧，被你问住了。我们大概还不知道事情的全貌。</p>
+<p><strong>Roy</strong>：我很高兴有人把这个问题说出来。Palantir 的 Alex Karp 也说过类似的话。你怎么知道？他们自己说的。</p>
+<p><strong>Kantrowitz</strong>：Clem 很适合做嘉宾，我们也谈了开源争论，挺有意思。不久就会上线。先休息一下，回来谈 Sam Altman 的未来。</p>
+<h4 id="chapter-9">35:18 OpenAI 的接班报道究竟说了什么</h4>
+<p><strong>Kantrowitz</strong>：我们回来继续和 Ranjan Roy 聊。想讨论一下 OpenAI 那篇关于 Sam Altman 的奇怪报道。《金融时报》的题目是《Greg Brockman，OpenAI 等待接班的领袖》。报道从过去讲到未来，把 Brockman 放在可能接替 Altman 的位置。类似报道偶尔会出现。说 Sam 可能不再是首席执行官，是记者听到了什么想写出来，还是想引发一些讨论？</p>
+<p>文章说，两年前 Brockman 和领导层同意临时休假，他当时的位置看起来不稳。如今他强势回来，成了事实上的二号人物，也是最有可能接 Sam Altman 的人。报道同时说，Altman 对是否计划卸下领导了约十年的公司没有过任何暗示，但他曾说，自己对经营一家上市公司的兴奋程度是零。于是报道说，Brockman 目前的位置让他像是接班人。Ranjan，你怎么看？报道很奇怪。</p>
+<p><strong>Roy</strong>：是挺奇怪。我也忍不住猜，是谁把这件事告诉《金融时报》的，有没有可能是 Brockman 身边的人。Altman 没有暗示过计划离开，说过不想做上市公司 CEO，这两件事此前都知道。然后报道说 Altman 关注大方向、不抓具体，而 Brockman 在管日常细节。读起来有点可疑。另一方面，确实可以探讨，谁最适合带 OpenAI 上市，谁最能胜任上市公司 CEO。会是 Greg Brockman 吗？他是不是在把自己放到稳住全局的位置上？但这一切还是很奇怪。</p>
+<p><strong>Kantrowitz</strong>：顺带一提，“对经营上市公司有 0% 的兴奋”那句话，其实是去年 12 月他在我们 Big Technology 节目里说的。文章有注明吗？没有，但就是他对我说的。《金融时报》不用操心，这次我们认了。</p>
+<p><strong>Roy</strong>：小心，Big Technology 要追上你了。</p>
+<p><strong>Kantrowitz</strong>：接下来才是最怪的。到《财富》会议上，Brockman 应该早知道会有人问，答案还真有点奇怪。我不想给事情火上浇油，可聊这个也是我们的工作。主编 Alyson Shontell 问 Greg，我今天早上看到你是候任领导人的报道。到公司上市的时候，会不会已有新任 CEO？你是否准备好接班？</p>
+<p>他没有直接说自己不会做 CEO、大家对 Sam 充满信心，希望不要再问这个问题。他是这样说的：“从 OpenAI 一开始，Sam 和我就一直紧密合作，已经 11 年了。有趣的是，今天的合作方式和一开始非常像。记得 OpenAI 成立第一天，我们一天要通六次电话，一次大概两分钟。现在大体还是这样。大约一小时前我们就聊了两分钟。我们沟通的密度很高，做事的风格也互补。”最后他说：“这是我们的一项超能力，别人看不见，但它对 OpenAI 一直非常关键，以后也会是。”我是不是想多了？你怎么看这个回答？</p>
+<p><strong>Roy</strong>：我觉得我们确实想多了。回看《金融时报》，还有一处提到前首席营收官 Denise Dresser。和她接近的人说，OpenAI 被 Anthropic 抢走市场份额，她成了不公平的替罪羊，而且几乎没机会把事情扭转过来。她在那里一共八个月。那一段写进来后，又让你觉得会不会不是 Brockman 身边的人递的话，而是处境艰难的前营收官。不过，在 IPO 以前搞那么剧烈的变化，风险太大。要是找来一位像 Sheryl Sandberg，或者当年谷歌的 Eric Schmidt 那样更传统、能给技术创始人提供成熟管理经验的人，还有一种逻辑。Greg Brockman 和 Sam Altman 基本是出自同一路的，我觉得现在换他不太说得通。</p>
+<p><strong>Kantrowitz</strong>：Futurism 曾经用了一个类似“OpenAI 正在寻找新 CEO”的标题，后来更正成了“如果有人接替 Sam Altman，会是这个人”。所以我同意你的看法。</p>
+<p><strong>Roy</strong>：假如 Altman 真被换了，你觉得接替者会是 Greg 吗？在我看来，只有公司遇到很大的问题才会真要换人。到那一刻，就会需要经历、风格完全不同的人。助手和创始人的性格、技能当然有不同，可两人从一开始就在这儿了。可能要找一个外部的人，或者至少一个非常不同的人。</p>
+<p><strong>Kantrowitz</strong>：如果 Sam 自己退下来，说这个角色已不适合我，我觉得会是 Greg 来接。我同意，要是公司主动换掉他，情况大概会像你说的。</p>
+<p><strong>Roy</strong>：Altman 现在也没有退出。</p>
+<p><strong>Kantrowitz</strong>：各方面消息都显示他还很投入公司。说不定下周 Greg 真换掉了 Sam，我就得把今天说的话吞回去。但有时候媒体就是想做一个有冲击的标题，问谁才是接班人。也许编辑看到黄仁勋没有明确接班人，想顺手给 OpenAI 做一期。至少它有个看起来能接班的人。</p>
+<p><strong>Roy</strong>：或者从我们这家虚构公关公司的角度看，他们是有意告诉市场：你看，我们有接班方案，英伟达可没有。</p>
+<p><strong>Kantrowitz</strong>：我们有方案。越离谱的解释，听着居然越有可能。</p>
+<p><strong>Roy</strong>：公关解释现在就是这样了。</p>
+<h4 id="chapter-10">43:32 Dario Amodei 获选年度人物</h4>
+<p><strong>Kantrowitz</strong>：既然说到模型实验室，来聊 Dario。他成了《时代》年度人物。杂志说，43 岁的 Amodei 依然是个令人费解的矛盾体。他是一位不情愿的商人，掌管全球增长最快的公司之一，是不喜欢科技大亨的科技大亨，还是在训练全球最强一批系统的科学家，同时又警告这些系统可能带来人类灭绝的风险。</p>
+<p>我不相信他是不情愿的商人，其他几项听起来不错。我认为这个选择也对。看 Anthropic 过去一年的增长，再看企业界谁产生过更大的影响力，恐怕不好找出比他更合适的人。你怎么看？</p>
+<p><strong>Roy</strong>：我还卡在“令人费解的矛盾体”上。有哪种矛盾体不会令人费解？这个短语是谁写的？太多余、太用力了，读着有点像 AI 写的。</p>
+<p><strong>Kantrowitz</strong>：它押了头韵，可以加分。Perplexing paradox，试着连说七遍。</p>
+<p><strong>Roy</strong>：正因为这样，我仿佛看见作者坐在那里想，啊，找到了一个好短语，还有头韵。</p>
+<p><strong>Kantrowitz</strong>：Ranjan 总能为了一个小小但重要的细节大为光火，这回果然又找到了一个。</p>
+<p><strong>Roy</strong>：先撇开这个，你真的同意选 Dario 吗？</p>
+<p><strong>Kantrowitz</strong>：我同意。不过有人指出，投资 Anthropic、请 Dario 去 Dreamforce 的 Marc Benioff，同时也是《时代》的所有者。我没有说是他决定的人选。</p>
+<p><strong>Roy</strong>：观感有点奇怪。我完全不觉得 Marc 会打给编辑说“你们看，选 Dario 如何？”我也希望没有。但特别是在那次活动之后，还是挺微妙的。</p>
+<p><strong>Kantrowitz</strong>：观感确实不理想，不过《时代》团队和 Dario 的访谈做得很好，《60 分钟》也有一期对他。最近几周我们很少看见 Sam。Dario 倒经常出现，尤其在 IPO 以后，感觉许多话憋了很久，终于可以说了。他说话没什么过滤，我挺喜欢。《时代》采访还谈到《周六夜现场》模仿他。他说你是公众人物，讽刺、取笑、讨厌你的人都会有，这就是这份处境的一部分，你得成熟面对。我觉得说得很好。</p>
+<p>他还谈到中国。他说，要防止的是威权政府对数十亿个人实施深度压制和严重侵犯人权。他提到香港和维吾尔人的处境，追问有了强大 AI 后，这些行为会怎样被放大。把它和黄仁勋在证词里对维吾尔问题的回答放一起看，就很有意思。</p>
+<p><strong>Roy</strong>：黄仁勋当时说什么？</p>
+<p><strong>Kantrowitz</strong>：有人问他是否属于种族灭绝。他说，看过一些报道，有些报道是这么说的。这是科技界常见的说法，因为不想惹怒中国。Dario 看起来不太在乎这一点。</p>
+<p><strong>Roy</strong>：Anthropic 在中国没有生意，事情有这层关系。回到开放与封闭权重的竞争，他们也有自身利益去把中国当成对手。所以我觉得讲那句话不一定需要太大勇气。</p>
+<p><strong>Kantrowitz</strong>：那亚马逊也做开放模型以后，他又会怎么谈 Andy Jassy？</p>
+<p><strong>Roy</strong>：这才是我想听的。还有他谈黄仁勋和扎克伯格那段，我最喜欢。</p>
+<h4 id="chapter-11">47:58 对黄仁勋、扎克伯格的批评</h4>
+<p><strong>Kantrowitz</strong>：这来自《60 分钟》，我本来也要说。他说：“我觉得他们没有理解这类系统的性质。问题不是某个具体的缺陷。它是一种复杂得多、也更不可预测的技术。”</p>
+<p><strong>Roy</strong>：我太喜欢这一段。想象你是黄仁勋，或者 Mark Zuckerberg，而他在外面讲你们不懂 AI，不懂这个东西有多复杂。大意好像是，你们的脑子不如我，这是复杂而且不可预测的技术。你想象他们坐在那里会怎么想？“开什么玩笑，我可是黄仁勋，我可是 Mark Zuckerberg。”还是说“Dario，你说对了，你懂，我不懂”？</p>
+<p><strong>Kantrowitz</strong>：你不觉得他某种程度上说对了吗？黄仁勋有时会说，如果有问题，就别做出那个问题。扎克伯格也倾向加速，虽然他谈过安全。如果你没那么把通用人工智能当真，就没那么担心 AI 会失控，于是容易把 Dario 叫成末日派，黄仁勋就这么说过。今年技术走得很快，Dario 因此上了《时代》封面。我觉得现在应该认真对待他提的问题。有没有一点道理？</p>
+<p><strong>Roy</strong>：安全这一部分，我同意。我常觉得奇怪的是，末日派已经这么说了好几年，甚至 GPT‑2 的时候就在讲。但技术加速的速度和幅度确实像他们说的那么大。这点他们是判断对的。我想问的仍是：Dario，如果你真的理解 AI 安全，现在为什么还在做自己做的事？</p>
+<p><strong>Kantrowitz</strong>：他会说，如果自己没在前沿做，就不会有人听他的。</p>
+<p><strong>Roy</strong>：我知道。可最后又成了“只有我能救你，所以你得把控制权都交给我”。</p>
+<p><strong>Kantrowitz</strong>：我不喜欢这种想法，这点你说得对。</p>
+<p><strong>Roy</strong>：这就是他的论点和信念。但这又能说明他比谁都懂安全吗？</p>
+<p><strong>Kantrowitz</strong>：我说的是他比其他人更认真地看待这个问题。</p>
+<p><strong>Roy</strong>：再想一想，他那句话也确实算合理。扎克伯格和黄仁勋的世界观本来就不同。如果 Dario 是对的，他就会比他们更了解相关风险。我还是觉得，公开这么说，把两个很有权势的人都压了一头，很有意思。他们会回应他吗？还记得铁笼格斗那阵子吗？</p>
+<p><strong>Kantrowitz</strong>：我想这恐怕是黄仁勋最不需要担心的一件事。也许和 UFC 有联系、以前和 Elon 说要打铁笼赛的扎克伯格会再提。真打起来他大概能轻松赢 Dario。</p>
+<p><strong>Roy</strong>：当时是 Elon 挑战 Zuck，还是 Zuck 挑战 Elon？</p>
+<p><strong>Kantrowitz</strong>：我忘了。我记得是 Elon 先挑战 Zuck，后来发现自己会吃亏，就退了。</p>
+<p><strong>Roy</strong>：那阵子扎克伯格刚开始建立新的公众形象。他从国会听证和剑桥分析那些年的状态里走出来，第一次参与这种有点调皮、让大家都很震惊的事。新冠、铁笼赛，时间过得真快。</p>
+<h4 id="chapter-12">52:03 收尾</h4>
+<p><strong>Kantrowitz</strong>：看看政治风向转变后，他们的公众形象又会如何。最后预告一下，Anthony Scaramucci 会来谈这类事。我们这周录了他和 Clem 两期，一期下周三发，另一期再下周三发，希望各位都喜欢。Ranjan，照例很高兴与你聊天，谢谢你来。</p>
+<p><strong>Roy</strong>：很高兴和你聊。</p>
+<p><strong>Kantrowitz</strong>：谢谢大家收听和观看。Big Technology Podcast 下期见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
