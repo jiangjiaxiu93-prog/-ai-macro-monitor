@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Tobias Lütke 与 DHH 谈 Web 2.0、编程代理与产品竞争</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4e40816e2324"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4e40816e2324" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-14<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Tobias Lütke 与 DHH 谈 Web 2.0、编程代理与产品竞争</h2>
+<div class="metaline">David Senra · Tobias Lütke 与 David Heinemeier Hansson · 2026-12-13 · <a href="https://www.youtube.com/watch?v=AabK-NTWK5s" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：编程代理；企业采用；技术范式；开源生态；Shopify；Ruby on Rails</p>
+<h2>Tobias Lütke 与 DHH 谈 Web 2.0、编程代理与产品竞争</h2>
+<p><strong>Source</strong>: David Senra · Tobias Lütke 与 David Heinemeier Hansson   <strong>Tag</strong>: 应用层探讨   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-13   <strong>URL</strong>: https://www.youtube.com/watch?v=AabK-NTWK5s   <strong>Keywords</strong>: 编程代理；企业采用；技术范式；开源生态；Shopify；Ruby on Rails   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>两位创始人把泡沫破裂后的 Web 2.0 与今天的 AI 并置。从竞争格局尚未确定的时期，到少数平台取得主导地位，谁先定义工具和产品能改变后来的分工。</li><li>编程代理让提想法、制作原型和正式承诺之间的关系发生变化。他们也讨论如何衡量质量、团队规模以及开放权重在以后是否仍能构成竞争选择。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 Web 2.0 如何为 AI 积累资本和人才</a></li><li><a href="#chapter-2">05:39 平台重新开放的窗口</a></li><li><a href="#chapter-3">12:58 从每周四十小时到一天二十小时</a></li><li><a href="#chapter-4">16:32 最早的提示工程师</a></li><li><a href="#chapter-5">23:26 Shopify 能用 300 人运转吗</a></li><li><a href="#chapter-6">30:46 假如明天一切从零开始</a></li><li><a href="#chapter-7">33:20 生产率上升后，能做的事情也会变多</a></li><li><a href="#chapter-8">36:08 独立性的价值与早期创业者社区</a></li><li><a href="#chapter-9">41:58 从“点子先生”到亲手把原型做出来</a></li><li><a href="#chapter-10">46:48 为什么许多日常软件仍然难用</a></li><li><a href="#chapter-11">50:00 让细节变好，需要跨过怎样的组织阻力</a></li><li><a href="#chapter-12">54:32 中国汽车与软件体验</a></li><li><a href="#chapter-13">1:00:34 怎样才不会再次只剩两家平台</a></li><li><a href="#chapter-14">1:07:40 硅谷舆论和“浸礼会信徒与私酒商”</a></li><li><a href="#chapter-15">1:13:12 开源曾经赢过，开放权重能不能留下来</a></li><li><a href="#chapter-16">1:22:37 为什么亲手试一次，比听故事更容易改观</a></li><li><a href="#chapter-17">1:26:24 最聪明的人也不知道社会会变成什么样</a></li></ul></details>
+<h4 id="chapter-1">00:00 Web 2.0 如何为 AI 积累资本和人才</h4>
+<p><strong>David Senra</strong>：几周前我和你在多伦多。我说想做几期节目，一次请两位我想聊的创始人。你提了个好主意，不如趁你和 DHH 赛车的时候过来，一起回顾 Web 2.0 的历史，再谈谈为什么 AI 让那个时代结束了。你们想从哪里开始？</p>
+<p><strong>David Heinemeier Hansson（DHH）</strong>：Web 2.0 的诞生有个有意思的地方，它是从废墟里长出来的。现在大家容易把历史想得很浪漫，好像先有过一次互联网泡沫，然后就顺顺当当进了 Web 2.0。根本没有那么顺。到处都是一片废墟。从 2001 年整个行业垮掉，到 2003、2004 年重新醒过来，有至少三年，或许四年，满眼都是破败。如果你年龄够大，当时就在那里，回头看现在的 AI，会觉得我们连废墟都还没有，抱怨什么呢？至少目前还没有人普遍地被赶到街上找另一份工作。2001 年我认识一堆程序员，他们真的只好去当洗碗工，或者去干别的、原本根本没想做的职业，因为行业塌了，没活干。如今这是一段很特别的时期，我们似乎正在经历一次转换，也会使一些人的生活发生变化。但至少眼下和 Web 2.0 开始时完全不同。</p>
+<p><strong>Tobias Lütke</strong>：我这么兴奋，是因为很少有人从这个角度聊。这可能也和你的节目平日选择的题目不太一样。David 和我在互联网上有很长一段异步往来的历史，甚至说不上合作。我更像是搭了他的车，真的可以说是 David 把我带上了 Rails。我们认识很久，有个相似之处，很早就知道自己这辈子想做什么。互联网泡沫炸了，科技行业像过了一场核冬天，好像大家以为有盼头的事情突然没了。但对我来说，和电脑打交道这件事，即使没人付钱，我也忍不住去做，实在太有意思了。在那个阶段还留下来动手做东西的人，往往就是那些非做不可的人。</p>
+<p>如果职业生涯比较顺，碰到过特别值得解决的问题，幸运的话可能有两个二十年。二十多岁入行，然后有前二十年和后二十年。也可以别的办法划分，可你读那么多传记应该有同感，前后二十年往往有很实质的差别。</p>
+<p><strong>Senra</strong>：年轻创业者有时对我说“太晚了”，我总说，人做出最好的东西的时候，往往已经在这一行几十年了。Steve Jobs 21 岁时还没做出他最好的产品。</p>
+<p><strong>Lütke</strong>：对。两段经历当然互有关系。但这里不只是在讲职业。我们入行时非常幸运，没人想教别人怎么做。当时大家觉得科技没得做了，互联网泡沫把资本都赔掉了。差不多也在这个时候，计算机变得很好用，只有最喜欢它的人还来参与。企业里有些人拿很高的工资写 Java、Enterprise Beans 之类，日子却很苦闷。我们这些反叛者于是有机会做出自己想要的互联网，最后就成了大家认识的互联网。差不多从 2002 到 2004 年开始的。</p>
+<p><strong>Senra</strong>：你们当时在哪里？你还在丹麦，他在加拿大？</p>
+<p><strong>Lütke</strong>：我 2002 年刚到加拿大。你呢？</p>
+<p><strong>DHH</strong>：我还在德国，到 2005 年才搬到美国。</p>
+<p><strong>Lütke</strong>：还有另一面，那段时间现在结束了。我们成功做出了 Web 2.0，当时看着这会是整个科技行业的未来。我们创业、做东西，非常开心。回过头看，它大概也为训练 AI 积累了大量资本，让足够多的人学会用这些工具、探索能用它们做什么。我们手工一点点雕出来的代码，最后帮忙启动了 AI 时代。现在聊这些很合适。既能记录一路走来的经历，也能看见 AI 起点和二十年前 Web 2.0 起点之间的许多相似之处。我们才刚刚开头。</p>
+<h4 id="chapter-2">05:39 平台重新开放的窗口</h4>
+<p><strong>Senra</strong>：两个时代的起点有哪些相似之处？两位都说说吧。</p>
+<p><strong>DHH</strong>：对我来说最像的是，技术范式一变，竞争场地就重新开放。当年做 SaaS、搭技术平台，一开始是早期的 Web。后来出现 Meta 和谷歌，最后基本就是它们两家控制 Web 的许多入口。再后来到了移动平台，谷歌又靠 Android 进来，另一边是苹果。慢慢也固定下来了。Web 如此，移动也是如此。</p>
+<p>我很喜欢最早那个谁也不知道赢家是谁的时刻。赛场重置，新玩家进来，投入大量资本，下很大的注，谁会赢都不知道。那个时候更像在前沿，有更多事情可能发生，一个人的影响力也更大。Rails 在第一轮 Web 2.0 兴起时正好出现，因此影响了许多早期公司。后来其中一些做成了延续几十年的好企业。Rails 要是晚十年、十二年，局面已定型，影响完全不会一样。</p>
+<p><strong>Lütke</strong>：那它甚至不会长成今天这个样子。我还记得你在 IRC 聊天室开始分享 Rails 时，搭网站的方法和旧办法很不一样。有些词虽然相同，用法我当时都不觉得很标准。那套东西严格说并不是大家原来理解的模型、视图、控制器。</p>
+<p><strong>DHH</strong>：对。</p>
+<p><strong>Lütke</strong>：可现在还是算 MVC 了，因为它太成功，最后是你对术语的定义赢了。</p>
+<p><strong>DHH</strong>：我们定义了这些词。所以最后你就“对了”。</p>
+<p><strong>Lütke</strong>：如果出现在后来，它会被太多既有东西影响。早期最美妙的是，你翻过山脊，看见下面有机会，可到处都是雾。你看不清哪里有价值，哪里有湖、哪里适合在水边定居、哪里能勘探矿藏，只能让很多人往不同方向探索。有发现就回来告诉大家。整张地图总得有人走一遍。最好的情形是，去的人有眼光、也会主动做事，他们带回来的不只是故事，还会带回解决问题的办法。因此这个行业高度依赖发展路径。谁在恰当的时候做了什么，谁又在那个东西之上继续做，这些事情在很大程度上决定后来软件是怎么写的。</p>
+<p><strong>Senra</strong>：现在也这样吗？是 Web 2.0 时更明显，还是今天更明显？</p>
+<p><strong>DHH</strong>：今天更明显。</p>
+<p><strong>Lütke</strong>：某种意义上，今天更明显得多。</p>
+<p><strong>DHH</strong>：一个有想法的人，现在可以产生大得多的影响。Web 2.0 早期我认识很多点子丰富的人，既没有钱也没有技能，结果哪儿也没去。那一轮，你要么练成程序员、设计师，有自己的技能投入，要么就得筹到资本。现在，一下子点子更值钱了，至少成为第一个做出来的人这件事更值钱。往往第一个人就能影响后面怎么竞争，定义大家用什么词。</p>
+<p>看看 OpenClaw。现在已经有一大堆相似的东西，还有一堆新名字，可 Steinberger 早期提出的定义影响了整个类别。对我这种喜欢挑最恰当的词和概念、给产品搭出一整套世界观的人来说，这部分最好玩。Rails 做了二十年，最好的阶段还是最初九个月。地形全是新的，什么都看不见，地图还没有被切好。你可以想象那里放几条龙，那边放一些挖金子的矮人，给整个世界写设定，连词儿怎么用、边界怎么划都能一起设计。之前我真以为职业生涯结束前再也遇不到这种机会了。在同一套范式里待得越久，就越多东西已被定下来，地图早已画满。</p>
+<h4 id="chapter-3">12:58 从每周四十小时到一天二十小时</h4>
+<p><strong>Senra</strong>：我第一次跟 Tobi 谈话时，他说过一件很有意思的事。你们做了二十年，如果没有 AI，他都不觉得自己会继续当 Shopify 首席执行官。你提到自己可能没有第二次这样的机会了。你会从 Basecamp 等事情里退下来吗？你觉得会发生什么？</p>
+<p><strong>DHH</strong>：我当时真觉得自己快干完了，指的是用技术去做一家企业、做产品。我一直喜欢电脑，哪怕没有 AI，也还是会玩。只是行业有起落，你能感觉到节奏。现在越做越快，我比职业生涯任何时候都用力，也是四十年来和电脑打交道最开心的时候。</p>
+<p><strong>Senra</strong>：你以前可是每周工作四十小时的人。现在呢？</p>
+<p><strong>DHH</strong>：许多日子一天十六小时。我真有过一天二十小时的。自己都想，这怎么回事？这人是谁？根本不符合我对自己的认识。赛场重新开放时，你可以重新选择自己想成为什么样的人。既有主动选的一面，也有时势选中你的一面。我觉得这个时刻像专门为我挑出来的。我好像为 AI 加速练了四十年。IRC、《龙与地下城》、在闲置卧室里经营电子公告板、Web 2.0、Rails，还有我运营的那些东西，脉络都能接上。现在它们为什么对我有用，我为什么如此开心，都说得通。一年半以前，想也想不到。我当时甚至觉得，种土豆也挺有意思。如果行业的未来就是在 Visual Studio 里按 Tab 自动补全，那我走人，不干了。</p>
+<p>结果完全变了，代理让事情大大加速，智能无处不在。我脑子里的每个点子都可以变成一个提示，代理去做点什么、拿结果回来，我再出下一个主意。可以一整天待在决定做什么、看结果、再决定的循环里。对于有主动性、点子太多的人，这很上瘾。以前你必须先挑一个想法，才有机会看执行结果。现在仍得选最终留下什么，但可以先看到做出来是什么样。这是最令我兴奋的部分。</p>
+<p>倒回二十年，我喜欢的也是这件事，当时只能挑很小的一块，把野心限制在自己能敲出来的代码上。然后有了社区，Tobi 和其他人出现在 IRC 上，人多了就能写更多。这下有意思了。今天好像从马车一下子换成了能在赛道上跑到每小时两百英里的赛车。那时候的好东西都在，速度却完全不一样。</p>
+<h4 id="chapter-4">16:32 最早的提示工程师</h4>
+<p><strong>Lütke</strong>：讲个好玩的故事。2004、2005 年，我在 Rails 核心团队。我们在各种 IRC 频道上讨论它应该是什么样。真的有人提过，要不要干脆不把 Rails 开源，自己用，因为它太好用了。我当时决定做电商软件，一个人在写，生产率却胜过其他团队。Yahoo Stores 可能有一百个人，我一个人就比他们转得快。这也是眼下的一个相似之处，范式的变化往往伴随生产率大幅跳升，好像这个领域的基本规律变了。</p>
+<p>幸好 David 当时决定把它做大，让很多人用。然后我们才想办法怎么实现。我们会谈很深的数据库问题，也会聊其他技术。David 可能是最早的提示工程师。你提出一个听起来相当可行的东西，他会先加一点自己的理解，再写一句“请务必去研究一下”，英文是 Please Do Investigate，我们简称 PDI。核心团队的人会比较自己各自收到什么 PDI。那些就是给智能代理的提示，让大家去探索，然后可能给开源代码带点新东西回来。</p>
+<p><strong>DHH</strong>：刚说到今天为什么在加速，这正是原因。我一年半以前看 AI，没把这条线接上。那时它看着像项目做到末尾，还要不停管进度，我一点都不感兴趣。现在发现，其实是 PDI。你把一点直觉、一个念头和大方向委托出去，拿回来的东西多得多。我可能给 Tobi 稍微指出一个角度，他回来的答案超过我问的。</p>
+<p>我对那种项目管理没耐心：一个人把要什么说得非常精确，最后拿到一模一样的东西。天哪，我一开始就能想象它长什么样，还要等三个月，真够离谱。PDI 是我给一点想法的种子，你去弄清它实际上有什么含义，带回来的远远超过那一点种子。今天的提示就有这种效果。</p>
+<p>我的提示词用法有点像本杰明·巴顿倒着长。开始用 Opus 4 或 5 那会儿，我想把二十年经验带给它，告诉它怎么办、该调查哪个工具。用久了，我的提示越来越像小孩子，越来越开放，譬如“这个应该更快”。它去想，真能带个好主意回来。我若说先看这个缓存数据库、在那一层加什么，那是在做项目管理。我要的是 PDI。</p>
+<p><strong>Lütke</strong>：“这个应该更快”真的有用。你的听众好像很喜欢听我说具体提示。有人把上一期逐字稿塞给自己的代理，代码库真的变好了。</p>
+<p><strong>DHH</strong>：看来我的话能治你的技术债。</p>
+<p><strong>Lütke</strong>：还有个类似的好玩的提示：“我一个很厉害的工程师朋友看了这套代码，说这里有把运行速度提高十倍的机会，可我怎么都找不到。能帮我看看吗？”过一会儿它回来：“对不起，没找到十倍，我只做到六倍。”而且这已经是高度优化过、原先以为没多少余地的代码。有时问题出在给它的目标不够有野心。我真正想说的是，明确让人做某一件事，大概会拿到那件事。请他们解决问题，再给他们空间，你可能拿到本来想象不出的东西。做公司就盼着偶尔发生这样的突破，每家公司都会流传某个人忽然找到新办法的故事。如今和 AI 一起做事，这样的体验可以来得很密集。</p>
+<p><strong>DHH</strong>：这一点包含了我最喜欢的人际合作。我对还没达到要求的人很没耐心。这在某些时候是缺点，因为一部分人的能力是可以培养出来的。愿意多投入一点耐心，也许能有回报。我没那个天分，做不了很好的老师，等不到人家慢慢弄明白。但要是对方一下明白了，那种共同创造的感觉太好了。要是没明白，就让他先去和别人做。一个人可能很可爱，迟早也会学会，到时候我会很愿意合作，但中间那段我没有耐心等。</p>
+<p>代理走到现在这个阶段，我常常反过来从它身上学。我的提示越像是说明使命，越容易拿到出人意料的洞察。前一阵还有人说，这些系统会做实现了，但永远不会有创意，不能把事情往外推演。我就想，你到底在和什么系统讲话，又在用什么糟糕的提示？眼前就能看到，它可以做战略、计划项目、分析竞争，有时能力不亚于写代码。老天，这就是 PDI，就是和能力非常高的人工作。</p>
+<p>它也有一种未必好的成瘾性。你习惯于这么高的能力，反馈又只要十秒、十五秒、三十秒，和人交往时就容易受不了比较慢的沟通。至少我有时会这样，哪怕对方其实相当能干。</p>
+<p><strong>Lütke</strong>：哥们，你以后会一个人待在你已经买了的山上那栋房子里，拿瓶子接尿。</p>
+<p><strong>DHH</strong>：我可不觉得这样好。事实上，每当我发现自己有这种倾向……</p>
+<h4 id="chapter-5">23:26 Shopify 能用 300 人运转吗</h4>
+<p><strong>DHH</strong>：我沿着那种感觉往下想，会觉得 Shopify 难道不能用 300 人运转吗？我们聊过这个，三百斯巴达人。Tobi 会说，也许吧，可为什么要那样做？和其他有血有肉、能相处的聪明人一起做一件事，本来就很开心。我就会想到，对，这也有道理。所以也许可以，但未必应该。我本能上还是偏向另一端，对那种效率上瘾。怎么只凭原先一小部分资源，把想做的事全做了？这也是我们两个最后走到不同地方的原因之一。Tobi 经营的是七千人的公司。</p>
+<p><strong>Senra</strong>：开始录之前，你们说互相很有共鸣，想法相近，却从截然不同的地方走来。你们还用了公司人和海盗之类的说法。</p>
+<p><strong>Lütke</strong>：未必是最准确的叫法。起点其实惊人地相似。连孩子的年龄都差不多。我们是到了北美的欧洲人，年龄相差不超过一年，用相似方式看过行业发展，也都是喜欢 Ruby 的程序员。我先做 Snowdevil，才有 Shopify。Shopify 有很长一段时间很像 37signals。</p>
+<p><strong>Senra</strong>：具体哪里像？</p>
+<p><strong>Lütke</strong>：赚钱、消耗小、产品收费，总体能盈利。我开始做了六年，才七个人。我做天使投资，有时创始人跟我说进展太慢、增长已经见顶。我就想，你们的位置比当时的 Shopify 好多了。听到这话通常大家都挺高兴。Shopify 很长时间非常小，没那么有野心，只是想在做的每件事上悄悄做到合格。到后来我不得不把它变成一家需要扩张融资的创业公司。业务快要溢出来，要求管理层真正去开拓市场、做国际化、招更多人，给它提供成长所需的资本。</p>
+<p>你完全也可以这么做。肯定有风投敲过你的门。你没有接受，原因你说过不少，我们也可以继续聊。我知道自己是在做取舍，切到这种模式就不能整天摆弄技术了，什么都不是免费的。</p>
+<p><strong>Senra</strong>：刚才你说，David 倒一直能写代码。</p>
+<p><strong>Lütke</strong>：我试着两件事都做，白天工作，晚上写。最后把自己耗尽了。工程本身一直没让我倦怠，同时做两份工作才会。我不得不退开，学怎么当上市公司 CEO，学习许多看起来完全不像工程的技能。上回谈的基本就是这个。我那时觉得这些领域应该有成熟理论，我是外行，就得从头到尾理解，学到严谨公理为止。试了几年，最后觉得天哪，这许多东西全凭感觉，似乎没人真知道自己在做什么。最有严谨方法的好像还是工程师。于是切回工程模式，舒服得多。人力资源本身就是一个复杂适应系统。如果能搭办法去求解黎曼猜想，好歹也能想清楚人力部门该怎么定薪。这是条好玩的支线。</p>
+<p><strong>Senra</strong>：你们一位更职业化、更公司化，一位更像独立海盗。你们还说，现在一个人能干这么多，其实不用那么职业化。这是什么意思？</p>
+<p><strong>DHH</strong>：总体想法也在变得接近。我很长时间都很看不上风险投资。</p>
+<p><strong>Senra</strong>：这真是新闻，从没人听你说过这话。展开说说？</p>
+<p><strong>DHH</strong>：我在互联网泡沫里受的伤可能比你深。那时候我在哥本哈根做过几家初创，见到的一些事让我特别怀疑投资人和商业计划。我在做一个游戏项目，被要求写一份为投资服务的商业计划。我问，这些数字怎么往后三年推，才能得出他们想要的数？对方叫我坐好，说你没懂，整件事都是胡扯。你知我知，他们也知道，那就照编。我说什么？我不想这样做。</p>
+<p><strong>Lütke</strong>：很像《硅谷》里的笑话，最好你还没有收入。</p>
+<p><strong>DHH</strong>：是啊，那些笑话之所以好笑，是因为我能从自己生活里认出来。我对那套东西的印象就很差。第二个原因是我看过大组织做事有多慢。我们用 Ruby、Rails 和当时造出来的工具，感觉可以把一个问题上放了一百倍工程师的公司甩开好几圈。我就想，为什么非要一千人？为什么要一百人、五百人？七个人难道不行？我现在的公司约六十人，在我眼里已经是中量级，甚至有点超重。奠定基础的许多事，是七到九个人时做的。</p>
+<p>但我也逐渐承认，看到 Tobi 实际做出来的结果后更是这样，如果一开始就坚持只自己做，不想建更大的东西，所能产生的影响力是有上限的。至少到现在以前是这样。</p>
+<p><strong>Senra</strong>：Web 2.0 那时是这样，现在呢？</p>
+<p><strong>DHH</strong>：还是个开放的问题，但已没那么成立。工具的生产率提高太多。也许 Tobi 更有感受。我职业生涯这么多年一直亲手刻代码，他过去在工程和管理之间进进出出。现在 Tobi 可以走进有大型团队参加的会议，团队还在讨论一个东西，他已经把它做出来了。这是以前没有的能力。于是就想，既然在这里可以这样做，还有什么可以做？</p>
+<h4 id="chapter-6">30:46 假如明天一切从零开始</h4>
+<p><strong>DHH</strong>：我经常作这种斯多葛式的负面想象。它影响我怎么发展职业、怎么变成更好的技术人员。我会问，假设今天一切归零，明天重来，我希望工具箱里有什么，脑袋里受过哪些影响？因为得再做一次，刚刚已经清零。</p>
+<p><strong>Senra</strong>：重来的时候还带着现在的技能？</p>
+<p><strong>DHH</strong>：当然要带。审美、手感、对一些事情的直觉，正是我已经攒下来的财富。</p>
+<p><strong>Lütke</strong>：就是你明天醒来没有失忆。</p>
+<p><strong>DHH</strong>：对。归零不涉及这些能力，可能归零的是经济上的东西。37signals 明天可能破产。我用了很长时间把这个问题当成动力。如果有哪个时间段，纯软件生意可能在十八个月内被清零，这事现在已经不那么抽象了。重要的是相信自己还有韧性，如果必须重新来一次，我真的会再来。兴奋感也来自这里。天哪，要是必须重来，诱惑大得很，可能特别有意思。</p>
+<p><strong>Lütke</strong>：我太同意了。我很享受 Shopify，但如果明天被赶走，我也会觉得很刺激。我觉得自己还算擅长经营它，也有那种德国式的责任感。这是我自己选的项目，我喜欢这个领域，也和一群很棒的人共事。如果 Shopify 的整体智能判断 Tobi 再也没有什么增量价值，明天我的安全密钥不管用了，那我一定能玩得很开心。我至少造过一件自己觉得很酷的东西。</p>
+<p><strong>DHH</strong>：这就是我们共享的乐观核心。也有许多人完全没有这种感觉。</p>
+<p><strong>Lütke</strong>：不少人搞错了自己的技能是什么。他们以为技能等于在某种很窄的工具上攒下来的知识。真正有价值的是学会并精通有用工具的能力。做成过一次，就可以再做。选择不做是另一件事。能力仍然在那里。</p>
+<h4 id="chapter-7">33:20 生产率上升后，能做的事情也会变多</h4>
+<p><strong>DHH</strong>：所以我没法和末日式情绪产生共鸣。有人担心 AI 把工作夺走，经济上的论证和恐惧我能理解。当然会有不少人失去工作。生产率是什么？做同样多的工作，需要的人少了。这是悲观的一面，你觉得总量固定，自己的份额会缩小。可我看见到处都在冒出新机会。很多现在才可能做的东西，一下可以做了。你得进入那种状态。也许不是每个人目前都有这种感觉。许多焦虑的人觉得，没法给自己开辟一块新业务。可现在要把自己喜欢做的事、擅长做的事，与原本缺的那些能力补起来，比以往容易很多。</p>
+<h4 id="chapter-8">36:08 独立性的价值与早期创业者社区</h4>
+<p><strong>Lütke</strong>：说回归零的想象。你从头做一套全新的 Linux 发行版时，并没有什么不公平优势。某种意义上你空手开始。现在就算拿钱让我用 Omarchy 以外的东西，我也不愿意。说明这办法确实奏效了。</p>
+<p><strong>DHH</strong>：我这么看好，也是因为自己经历过，哪里只是个理论。那次归零没有像真正破产那样痛苦，不用在危机里从头摸索。</p>
+<p><strong>Senra</strong>：Tobi，David 第一次上我的节目，前一晚我们一起吃饭，Rob 也在，就在摄影机外。David 在想着怎么超越一个又一个层次的独立。他不想要投资人，然后甚至说，怎么才能连顾客也不要？</p>
+<p><strong>DHH</strong>：这挺能说明我们之间的不同。我非常想要百分之百的独立。没有人能指挥我，我也不想觉得欠了谁。如果有人给我钱，我会觉得自己有义务把答应的事做完，这大概是北欧、德国、丹麦的那种感受。避免这种义务的一种办法，就是不拿别人的钱。</p>
+<p>今天这个时刻让人乐观，恰恰因为可以归零。我做了二十多年 Rails，有许多好回忆、友谊，也种下种子，其中之一长成 Shopify，我贡献了一点东西。这很好。也有人看着这事想，Rails 走到晚年，以后我是谁，我会不会只剩这个项目？你也可以选择不把自己和做过的一件事捆在一起，真的对归零感到兴奋。斯多葛派叫它负面想象，好像得逼自己去想。对我来说像个爱好，很好玩。能不能再做一次？能不能从白纸开始？读传记时你又真的会看到，有人遭遇破产，真的垮掉了。</p>
+<p><strong>Lütke</strong>：或者被自己创办的公司踢出去了。</p>
+<p><strong>DHH</strong>：有时我反而会想，为什么没轮到我？听起来肯定很有意思。</p>
+<p><strong>Lütke</strong>：太好笑了。我完全赞同。有时我的反应恰恰和故事该有的含义倒过来，这种感觉也怪有意思的。</p>
+<p>Web 2.0 的那段历史也许不会进你研究的那些历史书，但对我们的职业有很深的意义。早期互联网，什么都没加密，聊天室甚至不留聊天记录。可那个房间里有人后来成了世界上一批大公司的创始人。</p>
+<p><strong>Senra</strong>：你是说，你们在聊天室里才起步，有些人后来真的创办了大企业？</p>
+<p><strong>Lütke</strong>：GitHub 就是价值数十亿美元的一家，Airbnb 的 Joe 我记得也在，还有不少我都数不过来。Stripe 晚一些。很多聊天室的熟面孔后来成了创始人。David 和 37signals 提供了一份模板。你做得出框架，生产率很高，也就可能创业、把别人比下去。生产率最好的用法，是更快、更好地给人他们想要的东西，他们会很愿意付钱。这种寻找机会的劲头深深留在那个社群里，是应该留住的东西。</p>
+<p><strong>DHH</strong>：现在又能看到了。最用力投入这次变化的人有相同的特质。有人就待在聊天室里不断实验、玩各种东西。看着他们，想一想十年、二十年以后经营企业的人，会发现两群人重合度可能很高。这些就是会到现场动手的人。</p>
+<p><strong>Senra</strong>：二十年之后，人还会经营企业吗？</p>
+<p><strong>Lütke</strong>：我觉得会，很多方面会不同。但目前找到的一些最古老文字，就记在泥板上，谁去了别的村、欠谁多少，赚多少谷物。我们一直在交易、寻找机会、组织商队。人有自由时就会创业。你管它叫公司还是别的，每个社会都有某种形式，就连集中管理的社会也是。</p>
+<p><strong>Senra</strong>：我之所以问，是因为你刚才说，AI 肯定能搞清怎么运营人力部门、给所有人发工资。上回你来节目时就讲过“提示不够有野心”。刚刚也提了，你给太多指示，说我有二十年经验，你要这样做。现在你们基本上在让 AI 自己提出想法了。</p>
+<h4 id="chapter-9">41:58 从“点子先生”到亲手把原型做出来</h4>
+<p><strong>Senra</strong>：你在经营 Shopify 时也这样做吗？直接问代理，你来告诉我该做什么？</p>
+<p><strong>Lütke</strong>：当然。但做出来后我还是作者，取舍由我来做，它让我决策时掌握更多信息。假如 David 和我用同样的模型解决同一个难题，最后方案会差很多。可选方向太多，我们会引它往完全不同的地方。怎么引导、怎么设计来回迭代的过程，本身就含有大量知识，所以最后做出来的东西还是有自己的特点。我很难想象这一点会变。能做出值得拥有的东西的人会大幅增加，甚至整体的质量都可能涨很多。</p>
+<p>Web 2.0 令人遗憾的一面是，能真正下场的差不多只有工程师。我是工程师，那当然对我很好。可大家也同情那个只管出点子的人。他说的也许全对，但如果不会为了这个想法投入进去，有时要追好几年，那也没什么用。以前坐下来试做一个东西，就知道接下来一周不能做别的，很需要纪律。如果真被吸引住，一周就变成几个月、几年。点子多的人很多没有机会真正参与。</p>
+<p>我做 Snowdevil 时还有一种体会。我为什么做成？因为我是工程师，老实说一开始一点不懂零售。我认识的人里，有些家里四代都做小生意。经营百货商店、经营延续多年的服装品牌，家族里积累了许多很细的经验，我什么也带不来。可我在网上能卖东西，他们自己没有办法在网上卖。我们大量软件的做法就是一个工程师进入陌生行业，把东西做出来，然后给懂那个行业的人用。</p>
+<p>这个办法也有成功的一面。Web 2.0 完成了它的任务，我们想尽可能给每个人带来好软件。但用通用软件为所有人服务，质量到一定程度就很难再往前。现在可以调动每个人的能力。点子多的人能做出第一个原型，那个零售家族也有机会把自己的经验和愿景直接放进他们看重的工具里，不必迁就通用方案。</p>
+<p><strong>DHH</strong>：某种程度上，这也是一种迟来的公平。刚才那个时代里工程师掌握大权，因为人人想做个东西都要通过他们。现在中间关口突然不见了。工程师仍然可以创造，但掌握领域知识的人不再非找他们不可。我觉得，确实有不少工程师该体会一下，今天不是由自己决定世上应该出现什么软件。</p>
+<p>我自己有时也会这样。我的合伙人 Jason 来说，想在 Basecamp 或 HEY 里做个东西，我说好好好，下周看看。我不喜欢那个点子，就把它挡住。别人能怎么办呢，做不出来。这样当然没有让每个人发挥最大的自主性。我自己很喜欢拥有完整的自由和自主权，也知道原来这对别人不太公平。我很期待更多人知道那是什么感受。一些从前把关的从业者要难受一阵，再找新的位置。另一方面，会有远多于他们的人能做出产品、把事办好。</p>
+<h4 id="chapter-10">46:48 为什么许多日常软件仍然难用</h4>
+<p><strong>DHH</strong>：你刚才说我们做了不少好软件，但很多软件越来越难用。试过订旅行吗？我太太帮我订，我看她在电脑前操作，听她抱怨，明明只想买张机票。熵增到处都是。有些系统源自 1977 年的大型机，当时也许还不错，后来一层一层堆满无用的东西，今天难用极了。</p>
+<p><strong>Senra</strong>：打断一下，因为你一说订旅行，我刚好有件好玩的事。朋友用 68 亿美元做了笔私有化，买下原来从美国运通分拆出去上市的差旅公司。我在感恩节晚上碰巧和收购方的技术负责人聊了半小时，全程在谈里面怎么堆满了陈旧和难用的东西。最后我说我很喜欢你，但感恩节晚上实在不想一直聊这个。</p>
+<p><strong>DHH</strong>：我就喜欢聊这个。看到本来不该那么坏的系统坏成这样，我会特别在意。过去一年我最喜欢用的一项软件，如果不算 AI，是哥本哈根附近一家杂货店的自助结账。我走到能付款的那一步，比我掏出手机还快。想把它做得这么顺，需要有人真的下功夫。在机场试试，经过一堆屏幕，像是四套不同软件做的，界面之间交接来交接去，没有一致性，糟透了。为什么非要忍受这样的东西？为什么不把每一步做得即时、好看？现在一想，真的有可能做到。有不少人会为一个结账界面反复研究。我是其中之一，这里还有一位。</p>
+<p><strong>Lütke</strong>：碰巧我就负责世界上最大的一批结账系统之一。所以我觉得这个看法可以验证。</p>
+<p><strong>DHH</strong>：我也想知道你在网上有没有同感。前几天和合作伙伴在做一个项目，能把 Omarchy 跑在虚拟机上。他们已经要上线了，挺兴奋。我说让我试一下。结果光注册就一张表接一张表，最后还要我上传护照，为了证明买五美元虚拟机不是欺诈。我就想到为什么喜欢在 Shopify 买东西：打开页面，办完了。为什么每件事不能从有意愿直接走到行动？中间为什么塞了这一大堆东西？</p>
+<p><strong>Senra</strong>：在 Web 2.0，到底是什么隔在意愿和行动之间？</p>
+<h4 id="chapter-11">50:00 让细节变好，需要跨过怎样的组织阻力</h4>
+<p><strong>Lütke</strong>：每次遇到让人愉快的体验，你都该知道有人确实在意它、替它争取过。他要克服的是一层一层慢慢积起来的东西。软件太贵，每个人又都有想法，许多主意其实很糟。公司实现了这些想法也不会立即倒闭，就沿着已经做过的选择不断加层。几乎到处如此。</p>
+<p>工程师曾经是体系里的上层，大家默契地不说。工程师知道自己可以私下否决几乎所有方案，所以也不在乎别人嘴上不同意。一家公司如果认可这种现实，他们就待得下去。如果公司一时忘了，好工程师就去别的承认这一点的公司，最后人才去了同样的一批地方。留下的有些是看到行业赚钱、很快被送进来的人。结果就出现人才短缺，哥本哈根的大型超市集团通常招不到愿意为了每一毫秒较真的工程师。</p>
+<p><strong>Senra</strong>：你是说没有层层关口去阻止他们，情况才会好？</p>
+<p><strong>Lütke</strong>：真有人替一件事据理力争时，组织会有很强的排斥反应。因为做出来的成果越特殊，对别人职业处境的威胁越大。它让人看到，我们原本做得到更好，只是有这个人才做了，接下来他可能快成大家的上司了。那就设法让它发生不了，自己的日子也能照旧。这是许多公司很快会冒出来的政治。做过老牌科技公司的人并不陌生。有些公司成功留住了创造力和对细节的执着。Shopify 是七千人，都是仔细选的人。Shopify 想招人，对方几乎总会答应，工作环境很好，许多优势能叠加。即便如此，为了让人记住那几毫秒也要不断争取。整家公司都朝这个方向努力，非常罕见。但眼下每个人有 AI 这样一种对工程能力的增益。只要能清楚说自己在意什么，它就能帮你做下去。</p>
+<p><strong>DHH</strong>：对，而且阻挡不了了。这就是为什么我连最糟糕的公司也看好。在大公司里我一次次看到，有人为了避开不想让自己做成的人，偷偷把原型搭起来，然后真的有了一个东西。那个东西就是王牌。你原来隔着七层管理，到公司首席执行官那里根本没机会讲话，可他看到东西已经存在，这事就可能继续做。你同级的中层也许不高兴，但事已经发生。现在无论是改善某个地方、打磨一个细节，想法都越来越容易直接做出来。老是否决的人就不那么重要了，因为你无需去抢预算。过去大企业限制想做事的人，会说下个预算周期再讨论，看看能分配给你几个人。要是这些东西都不用呢？我很看好企业能去在意这些细节。以前他们没有预算、也没能力把它做成，因为只有少数地位特别高的工程师可以做。</p>
+<p><strong>Lütke</strong>：行业实际没那么大，工程师原本就没有大家想象得多。</p>
+<h4 id="chapter-12">54:32 中国汽车与软件体验</h4>
+<p><strong>DHH</strong>：所以美国一直占优势。按我的说法，全世界最好的开发者有 97% 被美国吸引了过来。我三周前刚去了中国，很惊艳，许多方面都令人难以置信，但不少软件用起来让我很失望。我发出来有人说这是文化差异。我觉得软件难用就是难用，和我懂不懂那些字没有太大关系。</p>
+<p><strong>Senra</strong>：为什么你觉得软件难用？</p>
+<p><strong>DHH</strong>：回到 Tobi 刚才说的，AI 之前的世界，能够耐着性子把一个结账字段打磨好的眼光和技能，只有少数人有。我又碰到过一家中国大公司，想买它的产品，试用了一下就想，这是什么东西？反过来，Shopify 结账看起来仿佛显而易见，怎么会有人提出不同做法？就几个输入框嘛。可真正做到这一步，一点都不明显。试着在世界各地买点什么就知道了。过去很需要人才的集中度，这点美国占了许多，加拿大也占一些。所以我觉得包括中国、欧洲在内，世界许多地方软件做得不好。</p>
+<p>我不知道这种集中被打散以后，对美国是否是利好。但让更多地方具备这些技能和审美，会提高全球产出。许多东西能变到更流畅、更好用，大量想法都能实现。哪怕这场变革正在美国发生，也可能给全球带来好处。</p>
+<p><strong>Senra</strong>：我看到你谈中国时还说了一个反差，软件让你觉得难用，硬件却很好，比如汽车。</p>
+<p><strong>DHH</strong>：汽车太出色了。与美国制造的车相比，很令人震惊。如果你是美国制造商，我觉得了解这一点会让你害怕。福特首席执行官也说过类似的话。他开过一阵中国车，不想还回去，因为之后又要开原来的福特探险者之类，感觉一下退了一大步。</p>
+<p><strong>Senra</strong>：为什么硬件和软件最后在不同地方做得那么好？当年的日本是不是也有点像？</p>
+<p><strong>DHH</strong>：日本软件的很多界面在我看来更难用。Ruby 当然很好，设计得很好，但日常的界面简直像回到八十年代。在东京坐出租车，车上的导航和 Google Maps 放在一起对照，看着像 Commodore 64 的画面。自动取款机、收银界面，好些地方都是这样。过去全球做软件的能力不那么多，好的人才又高度集中在北美。</p>
+<p><strong>Senra</strong>：这确实是个好问题。一边是好到这种地步的实体产品和汽车，一边是难用的软件。你有没有想过为什么？</p>
+<p><strong>Lütke</strong>：可能是硬件上某种效率循环更早启动，于是不断积累优势。也许软件真的很难。这样说倒能恭维一下写软件的人。</p>
+<p><strong>DHH</strong>：也可能是反过来。制造人才和工作从西方去了中国，在那里积累了几十年。与此同时，技术和软件工程人才却往这里集中。</p>
+<p><strong>Lütke</strong>：这也是。比较优势本来就是个很古老的经济学道理，每个地方不必都做一模一样的东西。法国擅长奶酪和法棍，让法国做。美国写一些软件，中国造电动车。这个说法可能简单了些，但分工本身可以是好事。</p>
+<p>它甚至比国家更局部。世界级软件人才集中在很小的一片硅谷，去堪萨斯州，情况就不一样。去中国，深圳有一套很强的电子制造体系，另一个城市就擅长别的。AI 让我乐观的地方是，这些能力可以分布到更多地方，地理位置不再那么重要。其他地方如果赶上，每个地方都能受益。</p>
+<h4 id="chapter-13">1:00:34 怎样才不会再次只剩两家平台</h4>
+<p><strong>Senra</strong>：你们现在都很激动，我真能感受到。可我想到一点。你们说 Web 2.0 初期也这样，后来两家大公司进来主导一切，把那种海盗式的独立空间压扁了。同样的事怎么才不会在 AI 时代再发生？</p>
+<p><strong>Lütke</strong>：我们才在写一本书的头几章，还不知道结尾会怎样。问题是对话常常卡在一种半宗教式的存亡讨论里，夸张得有点荒唐。</p>
+<p><strong>Senra</strong>：能展开吗？</p>
+<p><strong>Lütke</strong>：就是所谓的“末日概率”。各种研究乐观主义的历史书里，有个反复出现的现象，乐观的人当初总被嘲笑，事后看，他们相对现实还是太悲观了。部分原因在于，悲观的人发挥了很重要的作用。他们指出转角处真实存在的隐患，让大家绕过去。所以人们一边讨论哪里可能出错、哪里能做得更好，一边逐渐往较好的结果努力。创业者寻找机会，政府也可以维护能正常运作、竞争充分的市场。每一类人都有作用。</p>
+<p>AI 有几个不同点。首先，变化量级确实前所未有。每次都有自称前所未有的技术，听多了像套话，但把这些技术放在同一条曲线上看，还是不同。我的看法也许窄了些，技术的重要作用是增加有效生产率。生产率提高后，人们就有更多选择和自由。按全世界能够用于生产性活动的净效率来看，这次曲线确实变了。</p>
+<p>另一个不同点是，有一大批影响力很强、融资充足的人，尤其是最近那次 IPO 之后，只要有人聊 AI 的负面影响，就把话题改成生存危机。这有时让我对长期反倒有点悲观。因为乐观的人想讨论怎么避开真实的坑，真正能做这件事的谈话却进行不下去。</p>
+<p>比如，如果每个人的能力下限都被提高，会怎样？教育、童年，都要重想。现在按经过了几个小时、几年来衡量孩子的学习进度，因为过去老师稀缺，人数却不固定，希望所有人以同样速度往前。换了环境，这些假设值得重新检查。人需要实现自己的潜力，去攀登马斯洛那座金字塔。我的确很关心创业，也觉得 AI 是对创业特别有力的工具。但想认真讨论社会和就业，还没说两分钟，就有人说真正的问题是 AI 会为了制造回形针把地球变成一摊绿泥，大家都死了。这就很难聊下去。</p>
+<p><strong>DHH</strong>：以前每一种技术改进都有风险，也真造成了损害。美国一年约有 4.2 万人死于车祸，交通的代价很大。可是大家仍决定它值得。核能也是。发生过几次严重事故，但从那些暴露中死亡的人，和每年城市颗粒物污染、燃煤之类造成的死亡相比非常少。有损害这件事永远存在。</p>
+<p>我们做技术的、乐观的人，有时也进了一个陷阱，非要证明坏事不存在。然后就和别人争论车祸还会不会死人。有，当然会。可你还愿不愿意生活在一个可以真正去各种地方的社会？愿意，所以我们作了权衡。</p>
+<p>用 AI 也会出问题。说有风险都轻了，有些地方肯定会行不通。历史上人承受过更大的风险。成吉思汗的军队真出现在你的城外。某天醒来，黑死病席卷城市，人口死去一半。我也喜欢《终结者》，喜欢反乌托邦科幻，但评估这些事要有一点比例感。而且你只能积极面对。博弈本身决定它还是会发生。原子弹一旦是确立的科学事实，其他大国就会说我们也需要，靠说服拦不住。核能可以发许多电，也允许人类把世界毁掉不止一次。风险就摆在那里，想办法处理它，然后继续往前。人类是从成吉思汗和黑死病的时代一路活过来的。</p>
+<h4 id="chapter-14">1:07:40 硅谷舆论和“浸礼会信徒与私酒商”</h4>
+<p><strong>Senra</strong>：你们的想法和不住旧金山有没有关系？我得隔几周去录一次节目，基本拒绝所有晚饭邀请。偶尔去一次，大家只聊 AI 会把我们杀光。我昨天和 Daniel Ek 录节目，原本也不在聊 AI。他认为你在加拿大、他在斯德哥尔摩，做各自类别里的好产品就有一个优势，远离回音室。他说去那里可以，做完自己的事就出来，别住在那里。我在旧金山接触的科技界人士翻来覆去说我们都要死。你们俩就乐观得多。</p>
+<p><strong>Lütke</strong>：在硅谷，说未来其实会不错，似乎成了一件很没地位的事。大家进入一轮纯化循环，好像你必须特别、特别悲观。以前也有过类似现象，比如一套旧金山的文化审美和世界观，通过科技产品传播到世界各地。当地也许已开始走出来，我希望如此，可它已经输出去了。有些地方自己未必会发明那么极端的观点，也不一定能摆脱它，人们互相把信仰说得越来越坚定。每次这种事都有“浸礼会信徒和私酒商”。许多做事的人是真的信徒。</p>
+<p><strong>Senra</strong>：什么是真正的浸礼会信徒？</p>
+<p><strong>Lütke</strong>：说的是美国禁酒。有些人真心相信酒对人不好，甚至是魔鬼的饮料，所以主张禁酒。私酒商却发现，如果合法经营者都不准卖酒，他们就没有那批竞争对手。私酒商不用自己去说服所有人，找到禁酒的信徒，从后面推上一把就好。公开发声者是真的信，声音之所以被放大，还要看背后谁能获益。事情荒唐到一定地步，看看信徒背后有没有私酒商，往往有用。</p>
+<p>在 AI 这件事上，我觉得有效利他主义原先还没什么恶意，一部分信众后来把它变成围绕 AI 末日的现代宗教。资金充裕，组织也很成熟，还想在华盛顿、渥太华等地方影响决策。我觉得挺可悲的。</p>
+<p><strong>DHH</strong>：它也利用了人一种本能，希望显得不傻。说风凉话总是容易些。我自己职业生涯里也对很多事很刻薄，现在逐渐改回来一点。对未来认真乐观，再努力让好结果成为现实，是比较难的立场。你认真乐观，事情成了，大家说这不是当然的吗。要是没有成，就说你傻。David Foster Wallace 二十年前对文化怎样在讽刺和犬儒之间循环，就有非常好的分析。今天有点走到荒唐的地步。你们不是在做技术吗，怎么不为它乐观？我怎么比发布产品的人还看好他们的产品？</p>
+<p><strong>Lütke</strong>：我一直以为，要想在科技业工作，你至少得看好中期未来。因为你的工作相当于加速变化，就该相信加速后有个值得去的地方。否则自己在干吗？所以我也不明白如何走到现在。如果要写本书描述这种对 AI 的气氛，假如是小说，情节听起来都编得太过了，中间像漏了好几步。可这就是眼下的处境，我们会看它往哪走。</p>
+<h4 id="chapter-15">1:13:12 开源曾经赢过，开放权重能不能留下来</h4>
+<p><strong>DHH</strong>：争夺是真实的。经历过几轮范式变迁，我认为默认结果就是两家公司主导一切，以前的几轮都是这么走的。希望结果不同，你就得出力。开放权重、本地跑自己的智能，这些都让我非常兴奋。</p>
+<p><strong>Lütke</strong>：这一点应该特别强调。让 Web 2.0 能运作的还有开源。你说是人们互相送礼物，我很喜欢。大家一起探索，找到有用的东西就互相分享。我们用这些礼物做起了企业，也给下一步积累了资本基础。自由交流思想、相互送礼的做法今天还活着，在我看来，这也是整个 AI 行业里遭到攻击最强的一部分。</p>
+<p><strong>DHH</strong>：故事有意思就在这里。我记得过去为开源说话时，还没法看出后来整个互联网都会跑在开源软件上。有人觉得我傻，你为什么不多拿一点好处，为什么免费送人？不能收费多赚些吗？你得愿意冒一点险，相信自己有能力得到足够的回报，也相信如果提高人类的生产率，长期结果总会更好。就算贡献的只是很小、很基本的一个 Web 框架，只让多一些人更容易开办点东西、改善别人生活，也会有后续效应。</p>
+<p>别人还会来跟你说，免费很蠢，没有分到眼下看起来更大的一块蛋糕，很傻。我们还是做了。也许有一阵看起来确实有点傻，因为那时根本不确定开源会赢。微软当时是巨头，非常认真地想把它杀掉。</p>
+<p><strong>Lütke</strong>：连国会都听过该不该禁止它的意见。</p>
+<p><strong>DHH</strong>：和现在国会听到的说法很像，讨论该不该禁止或限制开放权重。</p>
+<p><strong>Senra</strong>：如果禁了，或者开源和开放权重的概念走不下去，会发生什么？</p>
+<p><strong>DHH</strong>：在美国境内会产生影响。国会的决定能管多远，要考虑范围和美国实际的影响力。一再有例子告诉我们，这个影响力有边界，其他地方会自己决定怎么做。眼下就有个例子。我记得昨天刚通过一项限制，中国车要到 2042 年才可能在美国出现。〔这是节目中嘉宾提到的时间。〕我能理解有些理由，要有本国工业基础等等。可这也意味着把自己和最好的产品隔开，不再和最好的对手竞争。技能没法跟最强的对手比，会退化。到限制结束，可能就落到更差的位置。我不是说这事很容易，有简单答案。但大原则是，相信自己能和最好的竞争。</p>
+<p>整个美国资本市场都在给前沿模型投入资源，美国若还觉得自己挡不住来自中国或其他地方的开放权重模型，那也太没自信了。Dario 和 Sam 应该说“我们当然会赢，背后有数万亿美元，整个经济都在等我们把事做成”。又何必这样怕开放权重模型？抬起头来吧。</p>
+<p><strong>Senra</strong>：Tobi，你怎么看？</p>
+<p><strong>Lütke</strong>：我希望人们彼此送礼物，也做产品和服务，相互启发、动手试试哪些是新的。做一些从未做过的东西，或者把原先很值得做、当时却没能力做得足够好的事，做到我们想要的程度。把成果分享出去，有时收费，有时免费。如果能让更多人参与，大家会玩得很开心。我不明白为什么要搬进半宗教的语言、监管者和各种只能阻缓交流的东西。我没见过比一群人在有价值的领域自由探索和交换想法更好的事。我眼下看到了这种交流，也看到有些人讨厌它、受它威胁，用更有技巧的办法让它消失。</p>
+<p>Web 2.0 刚开始时，我们不可能知道自己正在定义、参与的东西会变成什么样，所以没法像现在回头看那样乐观。今天更容易意识到，历史正在看着那些动手做东西的人。我以前也说过，一千年后的人，我觉得还和我们很像。他们有高度发达的知识、工具和我们想不到的哲学，也还是会有某些相近的社会组织方式和学习机构。博士学位如果还存在，或许会有人用它研究现在这个十年里某个特定年份，甚至某几个月。</p>
+<p>想想这个十年的开头，居家、新冠、全球大流行，某种程度像扮演角色，或者一次彩排。一度整个星球有同一个敌人。然后一路走来，我们发现工业时代开始的那一段可能已经彻底翻篇。过去从斯特林发动机等技术开始，把动能用于生产。现在我们用的是智能。这是很好的消息，地球上有很多严重问题等着解决，包括医学。持续把智能投入进去，直到找到办法，都能让这些问题得益。看上去像故事书，需求在这儿，解决问题的工具也在这儿。</p>
+<p>接下来要避免的是象牙塔，钥匙不该只在一两家公司的手上。越多人参与探索，越多不同的愿景越好。过去有些重要公司的领头人，愿景起码值得追求。比如整理全球的信息，Jobs 对电脑应该是什么也有一种非常鲜明的想法。他参与过的所有产品都能看出那条线。你未必同意每个细节，但它是完整的愿景，可以转化为产品，人们用购买作选择。如今一些愿景听起来让人沮丧，有时似乎只是在重复客户想要什么。我很想从这里走出去。站在 2026 年年底，我不理解我们怎么走到这一步的。</p>
+<p>实际上我们需要一些有原则的人，想想怎么避开那些能够预测的问题。对整个社会，AI 非常了不起。对个人，生活轨迹会被搅动，帮助他们调整很重要。这才是要做的。应当给他们职业的 B、C、D 方案，带来更多机会，不要一见面就告诉他们最大的机会已经没了。那才是很多人恐惧的东西。我们得谈到真正的问题上。</p>
+<h4 id="chapter-16">1:22:37 为什么亲手试一次，比听故事更容易改观</h4>
+<p><strong>DHH</strong>：叙事还没被决定。已经有很多人讲回形针、讲恐惧。可每次我带着热情和别人认真聊，都会发现看法可以变。对话的美妙就在这里。</p>
+<p><strong>Senra</strong>：你就是被他改变的。能不能给没看过我们第一次谈话的人简短讲讲？</p>
+<p><strong>DHH</strong>：是。去年夏天，AI 刚起来的时候，我还在考虑去种土豆，不喜欢当时人和 AI 打交道的方式。Tobi 已经在往下探索了，我就觉得奇怪，为什么差这么多？部分原因是他看得比我更远。我先看脚边，他抬头看更远。我们太多感受都很相近，在同一时期长大、见过同样的技术历史。</p>
+<p><strong>Lütke</strong>：爱好肯定也类似。</p>
+<p><strong>DHH</strong>：对。所以看法有差别时，我会觉得一定有什么我还没看见，得找一找。Tobi 那种不停地往好处看、又认真说理由的方式很有帮助。譬如他给 Shopify 写的几封内部信，谈这个时刻有什么好处。那让我先把叙事的框架搭起来，等事实出现，我就有地方把相应的拼图放进去。</p>
+<p>认真乐观的人有个义务，得和那些还拿不定主意的人聊，大多数人都在其中。几乎人人都可能被说服，说你会被变成回形针，所有人会丢工作，糟透了；也可能相信，未来会有许多东西、会非常丰富。后面这个说法需要一点直接体验。只有故事时，坏故事通常比好故事更让人信。所以得给人试一次的机会。我很想用 Omarchy 做到的事情之一，是让以为自己懂 AI 的人，有一次关于它能给自己带来什么的正面体验。哪怕只为了好看、无关紧要、纯粹好玩。突然发现，原来我也能创造东西，原先做不到，这个变化来自 AI。那就能乐观一点。</p>
+<p>我宁愿认真押在乐观上。就算真的要结束了，难道不也该开心到最后一天？</p>
+<p><strong>Lütke</strong>：不会结束的。</p>
+<p><strong>DHH</strong>：对，不会结束，这就是对叙事的及时纠正，别连那个门都打开。</p>
+<p><strong>Lütke</strong>：五年后，人们谈今天，可能就像我们说过去的人家里连自来水都没有。大家喜欢写反乌托邦，也总会拿今天和未来对照。写反乌托邦的人，经常是拿自己出生前三十年内某些曾经非常糟糕的事做参照。人类一路都在前进，适应能力非常强。给人的创造力施展机会，才会得到值得乐观的结果。</p>
+<h4 id="chapter-17">1:26:24 最聪明的人也不知道社会会变成什么样</h4>
+<p><strong>Senra</strong>：Marc Andreessen 之前来过节目，他知道许多历史，列过好几个例子。他说，要预测未来，千万别只问正在发明技术的人。你之前也暗示过，发明原子弹的人……</p>
+<p><strong>DHH</strong>：奥本海默，爱哭鬼，把他请出办公室。</p>
+<p><strong>Senra</strong>：对，你在 Rails 的演讲里讲过。如果倒回原子弹刚发明时，奥本海默去见杜鲁门，杜鲁门大意就是，把这个人请出我的办公室。我在书里还看到过更难听的说法。你讲得特别好的是，当时那些人如果要预测下一场战争，未必会预测到冷战，这场仗根本没像他们想的那样打起来。</p>
+<p><strong>DHH</strong>：对，这就是应该接受未来无法预测，得保持一点谦逊。想想 Web 2.0，估值最高的时候我看是 2021 年。就像五分钟前，大家还以为不会比现在更好，把二十年之后的现金流拿来算净现值，给公司三十倍估值。现在有人重新出价，成了两倍半。五年前明明还是三十倍。作那些判断的是一批本应、也确实很聪明的人，手上有最多的钱，照样不知道未来会怎样。</p>
+<p>今天的奥本海默们很擅长发明 AI，但没法因此预测社会的形状。总体上乐观一点，你会活得更好。事情会走通的，中间要是有一阵走不通，我们就修。人类已经修成许多事，所以今天才会坐在一个有空调、十七台摄像机和一堆灯的摄影棚里，外面还有赛车飞驰。以前还有石器时代、青铜工具，也有过第二次世界大战。我们解决了问题，走到了现在。把五千、一万年的历史放进来，你要下注，就押人类有办法，因为这结果已发生过了。你比一万年的历史还聪明吗？显然不是。</p>
+<p><strong>Senra</strong>：我觉得这正适合结束。谢谢你们抽时间。每次和你们聊天都很好玩，也谢谢各位听节目。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
