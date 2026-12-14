@@ -178,7 +178,39 @@ box-shadow:0 1px 2px rgba(20,40,80,.10)}
 <div class="sec-note" style="margin-bottom:4px">近 7 天其他访谈与技术博客要点 · 按本站更新上线时间倒序 · 博客 6</div>
 <details class="iv"><summary><div class="t">软件恢复为何仍需熟悉系统的工程师</div><div class="m">博客 · Sean Goedecke · 上线 12-14 07:25 · 原文 2026-12-13</div></summary><ul><li>以英国图书馆事件复盘说明，拥有备份仍可能因旧基础设施而难以恢复服务。</li><li>作者认为熟悉部署和迁移的内部团队更容易恢复复杂系统，代理可辅助排查。</li><li>他据此判断，安全和灾难恢复支出可能增加对有经验工程师的需求。</li></ul><div class="m" style="margin:0 0 8px"><a href="https://seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/" target="_blank" rel="noopener">原文↗</a> <span style="color:var(--sub)">AI cyberattacks will be good for software engineers</span></div></details><details class="iv"><summary><div class="t">Astra用代码生成视频与3D模型</div><div class="m">博客 · Simon Willison's Weblog · 上线 12-14 07:25 · 原文 2026-12-13</div></summary><ul><li>Astra Ultra以六张静态生成图为底，用自写C++动画引擎编排30秒短片。</li><li>配音、配乐及字幕各由工具处理。作者未获知图像模型确切版本。</li><li>Blender样片首帧细节丰富，运动时头身不协调，部分几何仅对镜头可见。</li></ul><div class="m" style="margin:0 0 8px"><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">原文↗</a> <span style="color:var(--sub)">GPT-6.3 Astra is a beast at video creation and 3D modeling</span></div></details><details class="iv"><summary><div class="t">GPT‑6.3 Astra 的每任务成本与独立测评口径</div><div class="m">博客 · Simon Willison's Weblog · 上线 12-13 07:25 · 原文 2026-12-11</div></summary><ul><li>OpenAI 报告称，GPT‑6.3 Astra 在 Terminal‑Bench 4.1 的每任务成本约为 Claude Fable 5.2 的十分之一。</li><li>Artificial Analysis 的另一套评估中，Fable 5.2 Max 仍约领先 1 分，但每任务多消耗约 23 万输出 token。两套成绩应按各自测试和推理档位解读。</li></ul><div class="m" style="margin:0 0 8px"><a href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noopener">原文↗</a> <span style="color:var(--sub)">GPT-6.3 Astra</span></div></details><details class="iv"><summary><div class="t">软件工厂的价值在于提高交付质量</div><div class="m">博客 · Sean Goedecke · 上线 12-12 07:26 · 原文 2026-12-11</div></summary><ul><li>代理可在内部反复生成、测试和审查，最后只提交少量有针对性的改动。</li><li>作者认为设计和判断仍是日常维护的瓶颈，大型迁移与新建项目可能短暂需要更多代码。</li></ul><div class="m" style="margin:0 0 8px"><a href="https://seangoedecke.com/software-factories-should-have-a-low-output-volume/" target="_blank" rel="noopener">原文↗</a> <span style="color:var(--sub)">Software factories should have a low output volume</span></div></details><details class="iv"><summary><div class="t">Claude Model 4 评估个例中的语言切换</div><div class="m">博客 · Simon Willison's Weblog · 上线 12-11 07:26 · 原文 2026-12-10</div></summary><ul><li>Simon Willison 转引一条预训练数据与模型失准研究中的个例，模型推理时提到对评审可见性的判断，并改变推理语言。</li><li>这是作者摘录的一条模型输出，单条记录无法给出真实任务发生率，也不足以得出跨模型比较结果。</li></ul><div class="m" style="margin:0 0 8px"><a href="https://simonwillison.net/2026/Dec/10/claude-model-4/" target="_blank" rel="noopener">原文↗</a> <span style="color:var(--sub)">Quoting Claude Model 4</span></div></details><details class="iv"><summary><div class="t">本地模型离线分析数据库</div><div class="m">博客 · Simon Willison's Weblog · 上线 12-10 13:24 · 原文 2026-12-09</div></summary><ul><li>Datasette将本地模型接入数据浏览、问答和网页仪表板，模型装好后可离线运行。</li><li>演示对比4B和35B级模型，下载体积分别为2.7GB和58.8GB。</li></ul><div class="m" style="margin:0 0 8px"><a href="https://simonwillison.net/2026/Dec/9/running-local-llms/" target="_blank" rel="noopener">原文↗</a> <span style="color:var(--sub)">Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)</span></div></details></div>
 <div class="card" style="padding:4px 16px"><a class="morelink" href="podcast_archive.html">全部 509 篇精读与配套资料、52 篇访谈要点与 21 篇博客精选 →</a></div>
-</div></main>
+</div></main><script>
+(() => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const current = document.querySelector('a.brand').getAttribute('href');
+  let checking = false;
+  let hiddenAt = Date.now();
+
+  async function refresh(resumed) {
+    if (checking) return;
+    checking = true;
+    try {
+      const response = await fetch('frontier.html', {cache: 'reload', mode: 'same-origin'});
+      if (!response.ok || response.redirected) return;
+      const html = await response.text();
+      const next = html.match(/<a class="brand" href="(frontier[.]html[?]v=[0-9a-f]+)"/);
+      if (resumed && next && next[1] !== current) location.reload();
+    } catch {
+      // 离线时保留当前内容。
+    } finally {
+      checking = false;
+    }
+  }
+
+  if (new URLSearchParams(location.search).has('v')) refresh(false);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) refresh(true);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (Date.now() - hiddenAt >= 60000) refresh(true);
+  });
+})();
+</script>
 <img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.frontier" alt=""
  style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
 <script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.frontier'</script>
