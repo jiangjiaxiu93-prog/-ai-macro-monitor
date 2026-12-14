@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>George Robertson 谈 AI 融资承诺、信用利差与美国经济</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=773342151147"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=773342151147" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-14<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>George Robertson 谈 AI 融资承诺、信用利差与美国经济</h2>
+<div class="metaline">The Monetary Matters Network · Jack Farley 对话 George Robertson · 2026-12-13 · <a href="https://www.youtube.com/watch?v=2p_f5eo8uv4" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：AI资本开支；信用利差；融资结构；美债收益率；George Robertson；OpenAI；Anthropic</p>
+<h2>George Robertson 谈 AI 融资承诺、信用利差与美国经济</h2>
+<p><strong>Source</strong>: The Monetary Matters Network · Jack Farley 对话 George Robertson   <strong>Tag</strong>: 回报与泡沫   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-13   <strong>URL</strong>: https://www.youtube.com/watch?v=2p_f5eo8uv4   <strong>Keywords</strong>: AI资本开支；信用利差；融资结构；美债收益率；George Robertson；OpenAI；Anthropic   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Robertson 认为 AI 相关融资掩盖了经济走弱，试图从收入、已投入资本、远期承诺和债权顺位解释模型公司的风险。Farley 对他关于破产的推演提出反驳。</li><li>后半段逐图讨论关税、财政现金流、银行信贷、小盘股波动和信用价差。Robertson 解释为什么持有长期美债看涨期权，Farley 在片尾复盘哪些结论他仍不认同。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 为什么从看多转为警告衰退</a></li><li><a href="#chapter-2">06:55 谁承担风险，谁在重组中有优先权</a></li><li><a href="#chapter-3">12:22 主持人追问，收入要达到多少才能反驳</a></li><li><a href="#chapter-4">23:38 “负债泡沫”与 FTX 的类比</a></li><li><a href="#chapter-5">32:38 把关税、劳动力和 AI 融资放进同一框架</a></li><li><a href="#chapter-6">38:03 关税现金流和财政冲量</a></li><li><a href="#chapter-7">46:25 H.8 银行贷款与 M2 的变化</a></li><li><a href="#chapter-8">48:29 BB 利差与违约距离模型</a></li><li><a href="#chapter-9">54:56 为什么小盘股和广义指数可能给出不同信号</a></li><li><a href="#chapter-10">58:23 经济总量和选民体感</a></li><li><a href="#chapter-11">1:02:41 英伟达、循环融资与数据中心能否投产</a></li><li><a href="#chapter-12">1:07:00 什么条件会让建设与融资停下来</a></li><li><a href="#chapter-13">1:12:37 为什么表达在长债期权上</a></li><li><a href="#chapter-14">1:15:56 Warsh 的规则思路和联储内部执行</a></li><li><a href="#chapter-15">1:23:34 主持人复盘，哪些能从模型推出，哪些不能</a></li></ul></details>
+<h4 id="chapter-1">00:00 为什么从看多转为警告衰退</h4>
+<p><strong>George Robertson（节目预告）</strong>：OpenAI 那边，我猜他们可能会走向美国破产法院史上最大的一宗破产。我是个固执的人，我说已经进入了衰退。现在再往火上扔个词，接下来人们会开始用“萧条”。</p>
+<p><strong>Jack Farley</strong>：破产、衰退、萧条，George，这几个词都很重。你是 Monetary Matters 听众点名最多的嘉宾，也是 X 上想法很有洞见、又不容易一下听懂的宏观人士之一。你 2023 年来节目时非常看好股票，已经转空一阵子了。我想知道为什么。访谈之后我会谈谈我怎么理解其中几项观点。我们开始。</p>
+<p><strong>Robertson</strong>：把 AI 剥掉，我还是那句话，去年已经开始衰退。AI 一进来，给市场带来大约 1 万亿到 1.5 万亿美元资金流，几乎是我们见过资金进场最快的一次。许多是循环融资、许多过了头，可资金确实在那里。我把它叫作私人部门的量化宽松。和美联储不同，联储买东西的传导要经过银行资产负债表，会有另一面的抵消。这里是各种信用和循环融资直接冲进来。没见过这种情况。有人拿当年的铁路作类比，那时的规模和眼下相比只是一小部分。</p>
+<p>经济里很大一块在监管视线以外，在国际范围内行动，不受证交会、美联储那类监督，竭尽所能去筹更多资金。承诺的资本支出远超实际需要，是否真正投入又是另一个问题。我估计真正投入 AI 的约 2,000 亿美元，也不算小，但只是 Anthropic、OpenAI 等估值和假设背后那 1 万亿至 1.5 万亿美元的一小部分。</p>
+<p>做 AI 的人非常聪明，比我聪明得多，能用全世界最强的投行和融资能力。或许他们极其冷静，也可能眼光放得很长。有人信有效利他主义，眼下发生什么不重要，想的是两百年后对社会有何贡献。这可以成为眼下想做什么就做什么的理由。我的猜测是，他们知道商业计划已经超出偿付能力的边界。我怀疑 Anthropic 和 OpenAI 最后会通过破产重组来完成再资本化。</p>
+<p><strong>Farley</strong>：到底是谁破产？哪些公司？</p>
+<p><strong>Robertson</strong>：基本上是眼下的独立 AI 组织。按 Anthropic 与 OpenAI 现在的做法，我想不出它们怎么能成。杠杆加得这么高，有些人像是在把筹码放上台面，好从桌上脱身。</p>
+<p><strong>Farley</strong>：你是说 OpenAI 和 Anthropic 两家都会破产？</p>
+<p><strong>Robertson</strong>：我猜都会。不可能达到那些数字，他们也知道。我知道大家觉得 AI 是个全新的时代，这次完全不同，但它终归是一门生意。看看对年化经常性收入，也就是 ARR 的假设，想做多少、必须做多少、现在往哪里走。增长略一放慢，整套数字就过不去，而放慢在我看来已经发生。公司仍然会很大，AI 肯定会留下来。我天天用，你大概也天天用。但按现在的结构，生意不可能持续。Amodei 他们在外面讲世界末日之类的事，但我觉得收入数字本身够不到。我当然不是天才，只是按常理推，想不出两家都能平安过关的情景。</p>
+<p><strong>Farley</strong>：两家都成功也许确实没那么可能。不过宏观人士和经济学家容易看得偏空。听过多少次“我们完了，这一回肯定走不出去，衰退没法结束”，后来结果有许多还好。我们看得过于悲观。Anthropic 二季度到三季度环比增长 42%，市场把它当成坏消息。单按这个速度年化，是约 3.8 倍，几乎四倍。我理解市场在交易增速放缓。如果真放慢至零，或者收入萎缩，当然是灾难。那时候可以谈破产。但还不到那个地步。</p>
+<p><strong>Robertson</strong>：2022、2023 年，一般人也用类似理由看空，我当时反而是建设性的。</p>
+<p><strong>Farley</strong>：你在 2022、2023、2024 年都非常高调看多股票，确实你对、空头错。现在怎么这么悲观？</p>
+<h4 id="chapter-2">06:55 谁承担风险，谁在重组中有优先权</h4>
+<p><strong>Robertson</strong>：用的还是当年那套方法，和前几十年一样。我擅长的东西有限，只能固执地继续做以前有效的事。教皇和 Amodei 坐在一起之类，并没有让我改变框架。AI 的确能做成很好的业务，但按现在这个安排，我怀疑参与的人在为失败做准备。把钱的规模放在桌上看。这回不是过去那样的 1,000 亿、5,000 亿美元，这次是 1 万亿、1.5 万亿。以前即使资金短缺超过 1,000 亿，也许多雇一点人、几个条件改善，数字就凑得上。眼下要填的规模大多了。</p>
+<p>我不把 OpenAI 和 Anthropic 想成两家互相独立的竞争对手。它们像绑在一根绳上的登山人。亚马逊、微软等放进市场的融资已经织成一张网，这头出事，另一头也会受影响。英伟达确实持有股权。但为什么亚马逊、微软那些出资人有那么多以贷款和债权出现，而不是只买股权？在破产法院，关键是债权能否得到承认。我觉得像二三十年前的重组。有些人愿意搭上两年自由现金流，换来在重组里比模型公司股东更优先的权利，届时就能接到资产。如果只买股权，股东可能已经全部归零。</p>
+<p><strong>Farley</strong>：我明白。比如亚马逊投 Anthropic，里头很大一部分是可转债。虽有股权敞口，法律形式还是债券，出现破产至少有资格提出请求。大型出资人投资时可能在想，如果不顺，能不能保护自己、拿到有价值的资产。但我不同意说 Sam Altman 或 Dario 现在已经知道自己会破产。George，你这么空有多少是因为觉得 AI 收入不会真正出现，或者芯片和硬件的巨额收入是在另一边被记为资本开支？</p>
+<p><strong>Robertson</strong>：收入肯定会来，可能是历史上很大的一股收入，真实、持续。我讨论的不是有没有收入，这一点我已经认定了。举例，1.2 亿人每人每月付 100 美元，企业还没算进去。这些收入会落到某个人手里。问题是融资远超为获得收入需要做的投资，即使照第一年 MBA 的分析，也远远超了。要么全球最聪明的四五家公司突然都不清醒了，要么背后有计划。我倾向后一种。我想到九十年代的重组，也可追溯到八十年代的 Milken。说纯粹利己可能太过，但我猜有人在准备有计划的重组。到了联邦破产法院，法官不会问你有多气愤，会问你拥有什么请求权。</p>
+<p>假如你贷款给 Anthropic 6,000 亿美元，你的地位和贷 1,000 亿的不同，也比拿了 500 亿美元股权的人有利。通过 IPO 入场的股东可能没什么能拿回。但真握有能得到承认的法律请求权，就比较有机会接手那批收入。收入本身没有异议。</p>
+<h4 id="chapter-3">12:22 主持人追问，收入要达到多少才能反驳</h4>
+<p><strong>Farley</strong>：我认为 OpenAI、尤其 Anthropic，除可转债外真正的金融债务很少，甚至可能为零，但有大额租赁、购买承诺和担保。你讲的主要是这一块。你隐含的假设是，即使收入极好，也覆盖不了开支和租约。如果华尔街估算 Anthropic 到 2027 年末的 ARR 是 2,000 亿美元，你觉得实际会是 1,700 亿，还是 2,500 亿？达到哪个数字说明 George Robertson 这个 AI 空头错了？</p>
+<p><strong>Robertson</strong>：我把它当法律过程来理解，和普通股票估值不一样。1,500 亿美元很多，3,000 亿也很多，连 1,000 亿都很多。重点在于，假设实现非常好的 2,000 亿收入，需要的资本开支也许是三倍、6,000 亿美元。可整个行业取得了这笔钱的三四倍，许多还趴在现金里。看美联储 H.8 报表，其他存款、贷款和租赁等有非常大的变动。一部分筹到的钱还没真正用。看就业、实际做出来的资本开支，今年也许是 600 亿到 900 亿美元，也可能是 700 亿，我没有准确数字。</p>
+<p>所以资金相对于实际投入，过头得离奇。过剩的部分又不主要表现为股权。如果是股权，后来损失会由股东承担。我猜有人在故意找这样的债务安排，也有人愿意给。听起来接近阴谋论，我知道，但这些人非常聪明，我要找个解释，想到的就是他们要在破产法院有受偿优先权，别的解释我还想不通。</p>
+<p><strong>Farley</strong>：我想这些公司自己预计 AI 收入会增到 5,000 亿美元，而且不仅是 OpenAI、Anthropic，也有 Grok、Gemini 和很多没算在正式收入里的开放权重用量，比如初创团队用开放模型，自己付钱跑。所以他们很看好行业。你的总体悲观里有多少是认为 AI 泡沫已经在破，或者马上会破？</p>
+<p><strong>Robertson</strong>：这个区别很重要，Jack。AI 技术是真实的，是很根本的技术发现，会提高生产率。现在说它全是泡沫，在我看来很蠢。十年后走到哪我不知道，收入或许到 1 万亿美元，有人觉得天网会毁灭世界，我也不知道。但它会长期存在。我要指出的是有太多钱被硬塞进去，像给鹅填玉米做鹅肝。这个融资量远超一个能成功的商业计划所需。参与者并非一群糊涂人，许多是资本市场和融资方面全球最强的人。我认为 Meta 没有走我说的那条路，它在内部做。苹果基本没加入这轮融资，它把资产负债表保留得相对干净，真出了问题以后还有能力去接手一些东西。</p>
+<p>亚马逊、微软、英伟达这些参与者，我怀疑选择把融资推到过量，是为了在潜在破产里拿到比竞争对手更好的权利。对我来说这是一种策略。</p>
+<p><strong>Farley</strong>：好。我觉得把大量资本往里塞，多到你要用填鹅肝来类比，这就近似于大家说的泡沫了。这个词我们用法可能不同，但听众明白你在说什么。</p>
+<p><strong>Robertson</strong>：我可能有点纠结措辞。如果套上明斯基时刻、郁金香这些我们给泡沫配的词，我觉得容易分析错。思科、光纤和互联网泡沫时，一些收入最后只有先前想象的三分之一。我不认为 AI 会发生一样的事。它确实有可持续收入。这里的核心，在我的假设中，是围绕控制权和债权的主动布局。我猜微软可能有人认真研究过旧铁路大亨，比如 Jay Gould、J.P. Morgan，然后回去看破产法院谁有资格，谁能接资产。铁路破产以后仍然一样有价值。重组的是资本结构，争的是谁控制它，谁赢谁输。此刻的量级可能十倍大，时间只有十分之一，主要参与者集中在四五家。</p>
+<p>做个思想实验。假设我的推断对了，几家公司都进了法院，接下来谁拿到优先债权？有人站起来说亚马逊，我排你前面，亚马逊又说你漏了一项约定。可以回去看 FTX 的破产怎么处理。我怀疑有人在给自己设计优先权。从形式上看像是合法的，但很大胆。</p>
+<p><strong>Farley</strong>：OpenAI 和 Anthropic 账上都有超过 1,000 亿美元。Anthropic 甚至可能有 2,500 亿。这明明资本非常充足。钱这么多怎么会破产？</p>
+<p><strong>Robertson</strong>：手里有现金、黄金、五十只山羊都可以。关键是另有一套负债，每周要付租金或者必须付的费用，同时收入是多少。负担太重，就算收入很大也盖不住。法律程序和街角洗衣店并没有本质区别。我借你五万美元，你没履约，我送达文书，然后法院见。以前我也说泡沫，但想不通这些聪明人为什么会主动走到这里，所以我才猜他们有计划。</p>
+<p>有些人从有效利他主义出发，想的是几代以后，也觉得自己难以替代。Anthropic 一些人据我所说已经各自取出约 2.8 亿美元。即便真的进了重组，他们可能以为没有自己业务就跑不了。我不确定。管理层未必不可替代，可能有人说谢谢各位，我们换人继续。但我觉得他们自己未必这么想。这是推断。</p>
+<h4 id="chapter-4">23:38 “负债泡沫”与 FTX 的类比</h4>
+<p><strong>Farley</strong>：George，你觉得这会怎么演变？即使长期不可持续，也可能延续很久。次贷泡沫撑了四年。有人说法币和债务周期不可持续，可从 1971 年到现在都没崩。有些人等了一辈子还没见到。</p>
+<p><strong>Robertson</strong>：你知道我一向不太为美国国债存量担心，这里是另一回事。通常说的是资产端狂热，郁金香或某种未来收入的现值。我的观点是，AI 业务将产生实质收入。在我看来，只辩论未来收入是一千亿还是一万亿，容易漏掉另一边。</p>
+<p><strong>Farley</strong>：当然有差别。如果还能保持过去一年的势头，收入再增长五到十倍，怎么会不可持续？如果收入不再长，当然就很难。收入增速最重要。至少对 Anthropic，今年某一段时间确实可以从推理和 token 服务赚钱。</p>
+<p><strong>Robertson</strong>：也许我们在说同一件事。收入是存在的，但门头上最后写什么名字可能变。异常的是负债。可以把它叫作罕见的一次“负债狂热”或“负债泡沫”。</p>
+<p><strong>Farley</strong>：负债哪里异常？</p>
+<p><strong>Robertson</strong>：我估计它比所需多了约 1 万亿美元。我怀疑这是蓄意的。大家争着提前进去说，我有 6,000 亿债权，有这项还有那项。总体可能达到 1.5 万亿美元。还是我说的，等于私人部门做了很大一轮量化宽松。它和联储买国债、准备金相应变化的传导机制不同，我认为这笔钱真实进来了。它大部分留在银行账户或现金里，实际部署的资本支出相对于一万亿到一万五千亿的数字很小。</p>
+<p>如果接受我把这种资金流称为私人部门 QE，也接受它不会被准备金或国债购买式的机制抵消，留在账上、暂时还没投入设备的钱也可以有某种类似 M2 的乘数效应。你会乐意多买一份 Chick-fil-A 或换一辆更大的车。我估计它对应当前约 4% 的名义 GDP。假如在破产中这笔表面上的资金一下被切掉，反向作用就相当于很猛烈的量化紧缩。有乘数时，方向也会反过去。如果我关于经济原本就很弱的判断成立，去年发生的事就会像海啸前退潮那样显出来。按我对美联储和财政应对的判断，到时可能开始有人说“萧条”。我先说衰退，现在又加上一种情景。</p>
+<p><strong>Farley</strong>：破产、衰退、萧条，这些都是非常严重的话。</p>
+<p><strong>Robertson</strong>：有个对比可以研究，看看 FTX 的破产。先不把 Sam Bankman-Fried、他和一些 Anthropic 创始人有的有效利他主义背景、以及他很早投 Anthropic 这几件事往阴谋论上解释。单看 FTX 的解体，撇开犯罪，它杠杆很重，最后走到了破产。</p>
+<p><strong>Farley</strong>：按我的理解，背景和早期投资这些是真的。但 FTX 那边，Bankman-Fried 用客户的钱去投机加密货币和私募股权。他的行为非常严重。我在庭审现场看了很不利于他的材料，有一些陪审团没有看到。我的意见是他应该被判终身监禁。庭审时我也看到有人原来支持他，后来很伤心，有人在哭、双手抱着头。我不认同为他的行为开脱。FTX 真的是靠无价值的代币投机，这和我们前面说的事有差别。</p>
+<p><strong>Robertson</strong>：说重点。我想让人看的是律所 Sullivan &amp; Cromwell、法院怎样处理债权，以及请来负责破产重组的资深专业人士怎么把企业拆开。已经有人见过这类承诺长期目标的机构如何失败，重整做法是什么。假如把 FTX 的犯罪问题拿掉，只想象一次普通破产，债权巨大，重组后也许还是会出现一家大的公司。</p>
+<p>这个类比并不完美。但假想 Anthropic 和 OpenAI 同时破产，一家在这个法院，一家在佛罗里达的另一个法院，就能理解我的猜测。假如我是微软或谷歌，认为这项技术独一无二、收入确定、自己必须成为重要参与者，我也会考虑如何布局。搜索业务已经受冲击。我现在用 Claude 代替 Google 搜索，还没有广告。那等于进了一场新的博弈。我可以牺牲一年半自由现金流，拿到一些有效债权。真的出现重组时，或许有权主张这门生意的 20%、30%，也可以决定现有管理层留不留。如果我是这些大公司，我会很快考虑这种策略。</p>
+<p><strong>Farley</strong>：这些交易有很多律师参与。我希望能访问一位参与给数据中心设计结构的头部律师。微软、谷歌、亚马逊在给 OpenAI 和 Anthropic 投钱时，一定会看它们的下行风险，也会看上行机会。这个我同意。但为什么认为衰退已经持续这么久了？你做了不少研究，也许可以把图放出来。我看名义 GDP 当时约增 6.5%、实际 GDP 增 2.3%，消费支出仍高，失业率下降，这不像衰退。非农就业增速下来了，和移民也有关，等会儿再聊。你 2022、2023 年很看好经济，为什么现在成了相反的判断？</p>
+<h4 id="chapter-5">32:38 把关税、劳动力和 AI 融资放进同一框架</h4>
+<p><strong>Robertson</strong>：特朗普的一系列政策，我觉得在量上很离谱。我的意思是现金流和劳动供给的影响。关税直接抽走相当于 GDP 约 1.5% 的钱。在我看来，如果没有 AI，就这一项足以造成衰退。它像消费开支被额外征收约一个百分点的税。移民方面，政府说要让很大规模的人离开劳动力市场，实际可能约有一百万人。再看联邦雇员，六七十万的岗位一下子砍掉。某些安排跨较长时间，所以没有立即出现在初次申领失业金之类的数据上。</p>
+<p>实际冲击在我看来存在。劳动力已经下降两年，过去一年还在加速，市场出现了不稳定，主要能从就业看出来。你喜欢今天的就业数字。重要的是非农在过去一年到一年半里反复波动，自从我判断衰退开始，趋势几乎横着走。用最基本的办法拆实际 GDP，劳动力和生产率是两个根本来源。通胀还在，我讲的这一项大约是 2%，劳动力增速已经接近零。除生产率外，没有明显的增长来源，剩下就是我所说私人部门 QE 的乘数作用。所以我坚持去年就开始衰退，AI 相关的融资一旦有了结果，所有人就看得见了。</p>
+<p>到时候想怎么办？新冠那时把能动用的东西用得差不多了，财政基本没空间。中期选举后国会看起来开始认真起来，可也未必不会重蹈 Newt Gingrich 那样的政治傲慢。质询英伟达至少说明国会醒过来一点。至于能不能拿出措施，我不看好。联储内部，原先的 FOMC 成员也在强烈抵抗 Warsh，这和 Warsh 是对是错还不是一回事。所以我觉得，不太会看到联储提供应对。如果我对了，情况可能黏住不走；等到明显起来，也没有什么及时的政策反应。</p>
+<p><strong>Farley</strong>：你拿什么数据证明经济已经疲弱？又有什么证据是特朗普的政策造成的？你说这是对政策的判断。我得再问直接一点，怎么知道你不是因为讨厌特朗普，才看空经济和股市？入侵伊朗时我请过许多自由派经济学家，我同意他们说那不是好政策，也确实出了问题。极少数时候我不介意表达立场，但平时分析市场应尽量不受政治倾向影响。说讨厌拜登，所以民主党执政一定衰退，或讨厌特朗普所以一定衰退，都不行。我没有指责你这样做，想听你证明不是这么推的。</p>
+<p><strong>Robertson</strong>：那我反问你，不光是伊朗，关税好还是坏？你承认它是税，对国家的财政来说有益吗？</p>
+<h4 id="chapter-6">38:03 关税现金流和财政冲量</h4>
+<p><strong>Farley</strong>：税率到 10% 我觉得尚可。Paul Krugman 这个著名的自由贸易派也说过，10% 或更低没有那么大的宏观影响，从 1%、2% 上去也可以。从公开威胁把对华关税提到 150%，结果四月市场恐慌的意义上，我觉得那个做法错了，后来他也改了。</p>
+<p><strong>Robertson</strong>：我只看钱进和钱出。</p>
+<p><strong>Farley</strong>：从征收角度，关税是对消费者征的税，有累退效应。</p>
+<p><strong>Robertson</strong>：原来没有的约 3,000 亿美元，现在从经济里抽走，相当于财政立场收紧。</p>
+<p><strong>Farley</strong>：撇开它好坏，征税抽走私人收入，少征税、政府赤字对私人部门有支持，我同意。约 3,000 亿美元是一个数字。可特朗普也给公司减税、延续原有优惠，《大而美法案》不是有很多减税吗？</p>
+<p><strong>Robertson</strong>：大家这么说，可我很意外，没人仔细核对实际发出了多少钱。联邦预扣看不到明显减税，退税也看不到；都差不多。对于我刚才说去买鸡肉三明治的人来说，他们没得到明显好处，却承受关税。往哪里分得很细，我不确定，但按我的计算，个人消费支出承受了约 3,000 亿美元冲击。更奇怪的是，最高法院裁决之后，退税又回来了约 1,500 亿。我在亚马逊购买了中国货，可没见他们明确退给消费者。我的理解是，原先关税打击被 AI 以及股市热情盖住了，现在法院要求把钱退回去，有人就把这个说成好的财政政策。从现金流看，它只是把此前的部分影响抵消。</p>
+<p>我开始真正把每天的关税收入加起来时，觉得过去三十年下来，经济恐怕承受不了这么一项变化。你看图。</p>
+<p><strong>Farley</strong>：图上滚动关税占 DSPI 的比重，DSPI 是什么？</p>
+<p><strong>Robertson</strong>：个人可支配收入。</p>
+<p><strong>Farley</strong>：最高约 1.5%。这并不小。</p>
+<p><strong>Robertson</strong>：很大。放到以往，大家可能会说这是最坏的财政举措。后来回落幅度也大，比原本上升还快。现在比重低于 1%，于是对经济的边际影响似乎成了一项刺激。先前的冲击被盖住，部分修复在 GDP 数字里又成为正贡献。这是算术。按 GDP 的比重，关税收入曾升到约 1%，现在从 1% 降到 0.5%，看起来就是 GDP 的半个百分点。个人可支配收入是 GDP 关联的一部分，机制类似。2025 年的减分被遮住，今天回补就显得增长率抬高。</p>
+<p>这是财政冲量，滚动、累计地看联邦政府收入和支出。特朗普任期开始时，按我的口径，联邦政府每年给经济的增量约 1 万亿美元。后来下去约 2,000 亿，幅度没有我一开始担心的那么大，和刚才的关税量级相近。随后又回去，大部分来自退税。放到从 2008 年至今的图上更清楚。它还在 1 万亿美元上下，近期上升主要也是退税。因此我说特朗普没有新的财政政策，只是在维持原来的状态，宣传却很热闹。我私人看法确实不喜欢他，认为他对美国有很大危险。但请看我给的数字来判断我的宏观分析。</p>
+<p><strong>Farley</strong>：我觉得政治立场或许还是会影响看法一点。</p>
+<p><strong>Robertson</strong>：在那样说以前，你得指出我给出的哪条数据里有偏见，哪条不是事实。</p>
+<p><strong>Farley</strong>：我意思是，特朗普可能通过公司减税和加速折旧来鼓励私人资本开支，其中一部分激励不会直接从财政冲量看出来。你又恰好认为私人资本开支很重要。</p>
+<p><strong>Robertson</strong>：我说那一块是私人部门的量化宽松，不是财政冲量本身。你打开图看实际的政府现金流，什么都没变。我看不见实际出现在这张图里的大规模减税刺激。</p>
+<p><strong>Farley</strong>：你说没有一套新计划，或者这套计划很差，我理解。可就算让 Elmo 玩偶当总统，后面没有人控制，国家实际的财政状态仍然是它的财政政策。不能因为不喜欢，就说没有。</p>
+<p><strong>Robertson</strong>：拜登的财政政策我也不喜欢，特朗普的也不太喜欢。我的判断是两者大体没变。今天还是继承了拜登留下的那一套。</p>
+<p><strong>Farley</strong>：那为什么是坏事？如果拜登那时的财政刺激对经济和股票是利好，今天政策相同，为什么是利空？</p>
+<p><strong>Robertson</strong>：我没有给它定性好坏，只是说它没有提供新的量。政府离开积极应对的桌子很多年了，国会也只想让游说机构的钱持续进来，不想制造波动。把所有现金流放在这里，包括你说的刺激和税改。我每天看财政部的每日财务报表，依法记录，很准确。这就是钱的来去，我没看到新的财政推动。</p>
+<h4 id="chapter-7">46:25 H.8 银行贷款与 M2 的变化</h4>
+<p><strong>Farley</strong>：可你为什么负面？2023 年看多、现在说进入衰退，最简单地讲，变的是哪一项？</p>
+<p><strong>Robertson</strong>：看货币这一块。这是我用美联储每周的 H.8 报表做的。</p>
+<p><strong>Farley</strong>：商业银行？</p>
+<p><strong>Robertson</strong>：对，银行体系。和 M2 或其他货币指标比较时，相关度足够高，可以拿来研究。</p>
+<p><strong>Farley</strong>：是贷款和租赁、银行信贷。</p>
+<p><strong>Robertson</strong>：用的是所有贷款和租赁，不只用总的银行信用，后者还包含和联储的活动。你看新冠开始附近，正负约 5,000 亿。我认为无论你怎么看新冠，政策应对总体还行。银行信贷曾缩约 5,000 亿，和那轮衰退相应，随后净额又是大约 1.25 万亿的增长。</p>
+<p>再看这一块，它突然出现，和我们刚看过的财政状态不同。所有贷款和租赁扩张了大约 7,500 亿美元，M2 也捕捉到了。M2 滚动变动冲到 1.5 万亿，有一波随 AI 出现的陡升，后面降到约 5,000 亿，变化是在 2026 年开始的。撇开 AI，我没看到货币经济上有什么大动作，美联储谈不上很松或很紧。可是私人部门这波资金流很大。压力现在在信用里显露，信用通常最早反映资金压力。假如我对重组的判断成立，信用是最先能察觉的地方。</p>
+<h4 id="chapter-8">48:29 BB 利差与违约距离模型</h4>
+<p><strong>Robertson</strong>：我倾向用 BB 信用去看 AI 相关压力最深的地方。这一条是 BB 五年利差，另一条是违约距离。</p>
+<p><strong>Farley</strong>：什么叫违约距离？你具体看的是哪几项，股票波动率，市值，还是别的？</p>
+<p><strong>Robertson</strong>：这里我用罗素 2000 构造一个假设性的 BB 公司。也可以把它想成甲骨文。按企业当前风险、权益水平、资本结构来推，模型在问离可能违约还有多远。我先用股权波动率倒推整个公司的资产波动率，因此把企业债务那边也算了进去。</p>
+<p>它像期权。你看这条曲线，类似卖出看跌期权的盈亏曲线；看涨期权会是相反方向。信用本质上是以整个企业价值为标的的期权问题，用会计表格逐项相加或只看股票解释不了。这里关键不是告诉你哪一天崩盘，而是识别压力。眼下 BB 利差大约 2 个百分点，过去有相似风险的时候，利差到过约 4.5 个百分点。</p>
+<p>这张图是放大的。蓝点对应过去几个月，这个点是一个月前。模型违约距离相当明显地缩了一截。按这张图的口径，缩了大约半年。他人说这是 AI 供求和融资的个别问题，我看是整个市场板块的风险在变。利差有人注意到有动静，但相对于过去周期，还没真正反应。〔此处“半年”沿用嘉宾对自有指标的表述。〕</p>
+<p><strong>Farley</strong>：所以你的意思是，这家假设的罗素 2000 小企业的股票波动大了很多？</p>
+<p><strong>Robertson</strong>：我讲的是企业总价值的波动。可以对一家公司一家地运算，这种定价过去有人赚不少钱。我这里把罗素 2000 对应到 BB 信用，当成整个市场板块来看。风险状态原先在这里，现在逼近这一档的上沿。波动率不像股价那样每天简单独立地加减一点，还能看双顶、三重底。它会在几个状态间跳跃，而且过去一段的高波动容易延续，有自回归的性质。</p>
+<p><strong>Farley</strong>：自相关。波动聚集。假设十一月第一周波动率特别高，第二周大概率还是高的。</p>
+<p><strong>Robertson</strong>：对。股票通常一格一格走，涨 1%、跌 1%，一段时间里这样走，再累积成涨 20%。崩盘时又是另一回事，相关性一下升到近 1，整个一起跌。信用比较像以波动率为基础的期权，跨状态时会跳。过去一年一直在图中这个颜色的区间，那个颜色叫……</p>
+<p><strong>Farley</strong>：青绿色。</p>
+<p><strong>Robertson</strong>：对，然后可能跳进另一个区间。出了大事会到更高的一档。在不同的市场阶段，点有时沿区间的下边界走，有时沿上边界。现在看着已经具备跨到很不一样的波动状态的条件。那样的变化可能伴随一次缺口式的下跌，股票会大跌。</p>
+<p><strong>Farley</strong>：我试着用自己的话讲。资产波动率已经大升，所以违约风险高了不少。信用利差虽然拓宽了一些，但可能还会跳升，市场是脆弱的。</p>
+<p><strong>Robertson</strong>：对，不稳定、脆弱。</p>
+<h4 id="chapter-9">54:56 为什么小盘股和广义指数可能给出不同信号</h4>
+<p><strong>Farley</strong>：你说的是全市场的资产波动都更高吗？比如 VIX，不光与个股自身波动有关，还与相互相关性有关。小盘股里有你说的 BB 借款人，可我看罗素 2000，指数跌了，但图上没到特别剧烈的程度。你为什么说我看错了？</p>
+<p><strong>Robertson</strong>：这是企业价值波动率的图。一个月间有相当大的变化，喂给违约距离模型就会形成显著跳跃。波动率不会找个 12% 的水平待下来，往往从一个状态往另一个走。开始动以后，尤其动得这么猛，可能继续往同一边走。这一两周有点缓下来，特朗普出面介入那些事，也有一定作用。但它可能继续往上。真发生时，违约距离会急降，作为期权定价的信用利差会跳高。信用先走，股票随后跟，就在数小时内或一两天。模型在提示罗素 2000 有跌 20%、30%、40% 甚至 50% 的可能。这是风险管理做的情景测试，不是在表达对特朗普的好恶。</p>
+<p><strong>Farley</strong>：这张图显示，从十月到十一月底、十二月初，罗素 2000 对应的资产波动率大幅冲高。这点能理解。</p>
+<p><strong>Robertson</strong>：看看四月，当时走到过这里。</p>
+<p><strong>Farley</strong>：今年四月还是 2025 年四月？</p>
+<p><strong>Robertson</strong>：对不起，你说得对，是 2025 年四月。这是“解放日”的那一轮。之前、以及后来夏末，微软等公司上涨时也有一些可对照的点。事情一变得古怪，就容易变得更古怪，像 Hunter S. Thompson 笔下那样。这轮基本面因素比一个季度前复杂。我倾向觉得会超过图上这里，超过后可能继续去下一个位置，对应企业价值跌约 20% 到 30%。</p>
+<h4 id="chapter-10">58:23 经济总量和选民体感</h4>
+<p><strong>Farley</strong>：这回答了市场。我的问题其实是，经济里哪条弱数据和 2023 年不同？</p>
+<p><strong>Robertson</strong>：得让我再讲一遍，这就是区别。以前没有单一变量强到这个地步。AI 的私人量化宽松带来乘数效应，其他数据看起来经济不错，甚至很热。真正弱的表现是非农就业下降。部分也许因为季节调整，但背后的劳动力本身是问题。实际 GDP 的增长来自劳动力变化和生产率变化。放在一起，我看不到它们支持 4%、5%、6% 的增长，反而指向衰退。</p>
+<p><strong>Farley</strong>：许多经济学家也用这个原则。如果把总量增长作为目标，理论上你会想尽快让人口增加，移民政策高度开放。特朗普收紧边境，在这个框架里就可能指向衰退。但人们更在意的也许是人均 GDP，而不是单纯总量。</p>
+<p><strong>Robertson</strong>：人均是个容易回答的口径。但这个国家有人投票。收入已经高度分层，看基尼系数，看顶部 1% 与底部 50% 的差别，平均数未必回答大多数人的问题。中期选举转向民主党就是我说的反应。还不知道他们会不会马上处理这个问题，不过压力最终会到他们那里。我关心的是多数选民实际感受到的产出与收入。按那个角度，我们处在衰退中。</p>
+<p><strong>Farley</strong>：你是说 AI 资本开支带来的巨大 GDP 贡献，大多数选民感受不到，这点我认为有道理。但看红皮书零售指数，同比增了 13%。它只是众多消费指标之一。2023 年你看多经济时，它是零。我知道这样只挑一个指标，不过也值得问。</p>
+<p><strong>Robertson</strong>：当然。2022、2023 年我可以在它是零时说它会到 12%、20%，后来我对了。那又怎样？现在这项指数看到的是已经发生的东西。政治叙事也会让人一边有恐惧，一边觉得应该照样买辆 F‑150。市场很不稳定，唯一巨大的看多因子是 AI。AI 的确是非凡发明，我没有异议。但我认为目前资金安排走不通。如果出了问题，最终还会回来，只是可能要通过法院，在现有法律和经济框架下重新确立各方权利。我看是一种可能走向破产重组的问题。</p>
+<h4 id="chapter-11">1:02:41 英伟达、循环融资与数据中心能否投产</h4>
+<p><strong>Farley</strong>：半导体和 AI 建设公司的巨额利润会怎样？电气设备商、公用事业的利润都预计还会增长。英伟达、博通、施耐德电气这样的公司，你怎么看？</p>
+<p><strong>Robertson</strong>：看循环融资，也看英伟达结构。我把它形容作台积电的销售代表。它招聘了很多聪明工程师，当然会做设计。但我的看法是，底层资源都在台积电。如果台积电想做，也有能力做很多那些设计。它现在选择让英伟达站在前面。</p>
+<p><strong>Farley</strong>：如果英伟达没有真正的设计能力，很难做到 75%、80% 的毛利率。台积电有很好的工程师，英伟达仍然是设计方。</p>
+<p><strong>Robertson</strong>：我认为台积电想做可以做。而且英伟达今天的位置很大程度来自同台积电之间的长期合同，把关键供给先拿到了手。</p>
+<p><strong>Farley</strong>：两家公司还有相当非正式的握手合作。所以黄仁勋本人确实非常重要，他辞职又回来。现在“黄仁勋银行”重新开张，循环融资能不能继续，我们能不能继续处在你觉得像幻想世界的高名义 GDP、高利润增速阶段？</p>
+<p><strong>Robertson</strong>：按我推演八九十年代式的重组准备，英伟达进破产法院未必有那么好的债权。它持许多股权，也通过一些别的主体参与。从市场风险看，我把大部分循环融资看作内部转了一个圈，整体的净增量近乎于零。英伟达销售里的 75% 毛利率，在我看来也应该放到两三年的期限里看。它把销售提前确认了。我不知道那些 Blackwell 到底在哪里。说不定还在墨西哥的装货区等着运走，我猜有不少没在数据中心里发挥作用。</p>
+<p><strong>Farley</strong>：为什么不在数据中心？你是指什么？</p>
+<p><strong>Robertson</strong>：我看到许多州，节目里我的估计约有四十州，对新增数据中心说不。先不说要关现有的，很多所谓的数据中心目前只是计划，要实际建出来才有用。许多负载还在既有的 AWS、微软园区上。按我看到的数字，今年建设约 900 亿美元、去年约 400 亿，加起来是 1,300 亿。</p>
+<p><strong>Farley</strong>：整个股市利润增长、尤其半导体的集中度，确实令人吃惊。英伟达、美光、博通几家贡献了很大比例。如果想让数据中心和 AI 建得更快，有个办法是让芯片更便宜、降低毛利率。但黄仁勋、英伟达并不想这样做。它可以以投资 CoreWeave、提供融资信用担保或残值担保等方式支持整个体系，芯片按很高的毛利率出售。这样表外承诺越来越大。什么东西会让他们不能继续下去？</p>
+<h4 id="chapter-12">1:07:00 什么条件会让建设与融资停下来</h4>
+<p><strong>Farley</strong>：设想我们到 2027 年 12 月还坐在这里，公司的表外敞口是今天三倍，利润翻倍，半导体股票再涨一倍，或者纳指又涨 70%。什么会阻止它发生？</p>
+<p><strong>Robertson</strong>：假设英伟达已经销售，季报确实这么记，也是真实交易。再脑补一下进入重组。到破产法院时，重要的不是我刚才打比方说堆在墨西哥装货区的 Blackwell，而是数据中心里实际有多少。现在的园区没那么大，不足以和英伟达账面的销售匹配。照我想象的剧烈变化走一遍，我会说，从有效投产的意义看，不少销售原来算过了头。</p>
+<p><strong>Farley</strong>：我想英伟达直接卖给 Anthropic 和 OpenAI 的芯片不多。它当然卖了几十亿美元又几十亿美元，但模型公司通常是通过大云或新型云商来用这些芯片。也许 CoreWeave 会出问题，按市场的隐含概率可能达到 60%。可微软又不会倒下。</p>
+<p><strong>Robertson</strong>：我没说黄仁勋要因欺诈入狱，销售是真实的。我的区分是核算已经交易和实际装在超大规模云厂商里通电工作的东西。我不知道实际比例是 10% 还是 30%，但和销售口径不是一回事。真正碰到剧变时，已经签约或者付款、以后几个月或一两年才交付的东西，要和今天就在机架里开机的芯片区分开。运营价值来自后者。</p>
+<p><strong>Farley</strong>：推动它发生的是选举、数据中心非常不受欢迎。所以你觉得接下来几年实际建成的机房会少于市场想象？</p>
+<p><strong>Robertson</strong>：我更看重的是，有人真能聚在一起说，我不想后院建这种东西，而且可以通过投票挡住。社区为什么会这么想？它看到山上多了一座大设施，自己没得到什么。如果能让他们分享一些收入，也许还会考虑。可是到现在，管理方更多通过法规、土地征收等办法处理，未必愿意和当地人分好处。第二，能投票不让它盖，本身就说明那东西还没存在。如果已经建成，那便是另一个讨论了。</p>
+<p>所以问题是怎么衡量英伟达真正的进度。我刚才讲的都是推算，我猜实际起作用的规模大约是市场以为的 20%。</p>
+<p><strong>Farley</strong>：你觉得卖出的芯片里只有两成已经能在机房跑，尤其今年卖的？</p>
+<p><strong>Robertson</strong>：我说销售已经发生、已经入账，也不违法。东西应该在，但不清楚在台湾还是别的地方。</p>
+<p><strong>Farley</strong>：我明白你的意思了。芯片还没进机房，很多拟建机房在你看来可能建不起来。</p>
+<p><strong>Robertson</strong>：对。也许有几间屋里全是 Blackwell。</p>
+<p><strong>Farley</strong>：那间屋子很值钱。</p>
+<p><strong>Robertson</strong>：确实值钱，但还没有部署，也有可能被卷进其他人的请求权。那会是整个 AI 行业重组的一部分，其他企业也会遇到。</p>
+<p><strong>Farley</strong>：给新型云商、数据中心开发商的贷款，很多有抵押，土地、机房、芯片都可以抵押。你怎么看这些资产的价值，怎么判断哪些是好贷款？</p>
+<p><strong>Robertson</strong>：假如给你的只是在爱荷华州一千英亩农田，外加几条刚挖的沟，接走的就是那张地契。说 Blackwell 当抵押，你拿的是取货单，实物或许还没进美国。现有大云厂商运行的设备，本来也不一定是这些新贷款可用的抵押。很可能债权人已经把那部分隔离开，以防真有麻烦。英伟达就算只按今天市场规模的两成来想，也是个非常大的公司，Blackwell 是了不起的东西，最后也会部署。只是他们在确认利润和订单时，也许比实际走得快了一些。</p>
+<h4 id="chapter-13">1:12:37 为什么表达在长债期权上</h4>
+<p><strong>Farley</strong>：George，你怎么在市场上表达这种看法？</p>
+<p><strong>Robertson</strong>：太反常了，没有先例，压力这么大，我不敢说自己完全理解。我只持有尾部的看涨期权。</p>
+<p><strong>Farley</strong>：债券，TLT？</p>
+<p><strong>Robertson</strong>：对。假如是在交易所场内，我会搭很不一样的结构。现在我能拿到的是 TLT 看涨。我会在行权价和期限上尽量让它在大幅波动时保有高 gamma，期限又别拖得太长，让凸性走掉。需要时就展期，其他时候画图等着。我自己想象的一段路是，TLT 现在 80，先到 90，大家会困惑。到 90 可能说看看技术分析，经济没问题。然后假如它冲到 120，才是我等的波动。这个路径只是我写的剧情。</p>
+<p><strong>Farley</strong>：我今年开始的模型组合里，应该也有一部分 2028 年 1 月到期、行权价 100 的 TLT 看涨。你的期限多长？</p>
+<p><strong>Robertson</strong>：这不展开。我不想长到价格一动，gamma 已经散掉；也不是下月到期，或只有两个月。</p>
+<p><strong>Farley</strong>：明白。那你的意思是，美联储不会像两年期债券或远期利率隐含的那样，再加几次？</p>
+<p><strong>Robertson</strong>：刚才说了，我没那么看重美联储。加还是降，人们炒得很热。看看海外市场，又如何？很长时间里，联储像是刻意在告诉大家，它已经不做真正的货币政策。</p>
+<p><strong>Farley</strong>：没什么重要的嘛，他们只控制货币价格。你认真，我这是开玩笑。</p>
+<p><strong>Robertson</strong>：我真觉得没那么重要，情绪反而会产生影响。我知道 99% 的人觉得我不着调。但我没见到有一套实证数据能让我相信联邦基金利率本身决定通胀或 GDP。</p>
+<p><strong>Farley</strong>：利率如何影响经济，是相当学术的问题。利率肯定也会受经济影响。如果你关于衰退或萧条的看法成立，两年期收益率自然会下降，反映市场预期联储转鸽，随后就该降息。</p>
+<p><strong>Robertson</strong>：他们会降，因为他们想保住办公室。我记得那里还有网球场呢。</p>
+<p><strong>Farley</strong>：我还想和 Kevin Warsh 打场网球。你怎么看他？</p>
+<h4 id="chapter-14">1:15:56 Warsh 的规则思路和联储内部执行</h4>
+<p><strong>Robertson</strong>：很多人没有细看他第一次离开美联储以后这十年说过什么。他和斯坦福那一群人往来。John Cochrane、John Taylor 发言比较直接，他在当主席前谨慎一些。看他发表的观点和身边的人，我觉得他相当严格地从货币框架看问题。假如跟他喝上两杯苏格兰威士忌，也许他会同意我的一部分观点，包括现在缺了一套真正的货币政策，他想把它找回来。他说希望重新做一份财政部和联储的协议，这是大事，关注的人却不多，应该是他的一大目标。</p>
+<p><strong>Farley</strong>：这话是他本人说的？怎么说的？</p>
+<p><strong>Robertson</strong>：是。他说想和财政部在公开场合坐下来，做出一份类似旧《财政部—美联储协议》的文件。节目里我口头说的是 1953 年。〔通常所称协议达成于 1951 年。〕他还在安排委员会，我记得大约三个，找不同的人看货币政策影响。一些人过去在斯坦福的研究里出现过，也有前英国央行的人等。就我看到的，这些委员会里没有现任联储人员，Williams 也不在。他是在试图打破 FOMC 的惯例。</p>
+<p><strong>Farley</strong>：工作组确实有很多外部人选。不过我认识的斯坦福人士没有一个获选，要是选了，对我个人倒挺好。</p>
+<p><strong>Robertson</strong>：要是真把 John Cochrane 放进去就有意思了。这些人像比较温和的斯坦福学派。方法是什么？核心是得有规则。常说泰勒规则，重点不只在具体的反应函数，而在制定政策的人得按规则行动。泰勒规则本身描述这样的关系，没有替政策制定者解决所有执行问题。</p>
+<p><strong>Farley</strong>：就是说用定量规则或算法。输入通胀 X、增长 Y，期限溢价或误差项，再计算利率，电脑也能做。你说 Warsh 是货币主义者，对你而言具体意味着什么？</p>
+<p><strong>Robertson</strong>：他会按法律赋予美联储的职责去做，不把沿用很多年的做法当成法律。国会授权做什么，就去做什么。所以我想他会重新讨论财政部协议。联储以前声称自己在做的一些事，他可能会放掉。他已经提出让市场判断 GDP 和通胀未来会怎样，少由联储向外预测。</p>
+<p><strong>Farley</strong>：就是说别预测一年、两年后的水平。这样点阵图可能最终停止，虽然现在还在发。</p>
+<p><strong>Robertson</strong>：前瞻预期这种框架也会被放下。我把它叫新维克塞尔思路。Warsh 看来已经拒绝它，但其他人像没听见，仍然继续讨论通胀和路径。假设一个 FOMC 委员真的认为通胀是 3%、必须回 2%，那他觉得联邦基金利率得加到哪？在我看来，按传统那套传导要迅速上到 6%。但他们不可能这么说；他们还在用渐进主义和前瞻预期，所以说 25 个基点。</p>
+<p><strong>Farley</strong>：但进入 FOMC 的地区联储主席，还有理事会怎么办？Christopher Waller 也公开谈自己的利率看法，仍在做前瞻指引。如果 FOMC 继续像过去一样投票，会怎么样？</p>
+<p><strong>Farley</strong>：我是说，如果委员会按 Bernanke、Yellen、Powell 那套做决定，而不是照 Warsh 的办法，会发生什么？</p>
+<p><strong>Robertson</strong>：我不觉得会有多数委员投票反对 Warsh。想想那样谁都得不到好处。假定他们坚持前瞻预期和渐进政策，确实想用投票表明立场。现在有多少票，十二张？</p>
+<p><strong>Farley</strong>：十二张。</p>
+<p><strong>Robertson</strong>：可能有五票反对，那就很罕见，也会使大家不安。但只要多数还在，Warsh 可以推进自己的方案。下一次议息再来一次相似的争论也有可能。我觉得他在试图表明，委员会的作用更多是机构治理。主席能力出问题，或者行事不当，委员应该监督，这是注意义务。但按我的观察，预算、汇报线和分析力量都直接归主席，没有哪一条独立预算由普通投票委员控制。我的理解是，他们在政策上的实质影响没想象那么大。</p>
+<p>Greenspan 也遇过类似问题。副主席 Alan Blinder 想通过在内部说服别人取得主动。有过约一年的拉扯，最后 Blinder 辞职，离开联储。如果 Williams 或其他几个人辞职，我不会吃惊。假如他们真相信自己的那套方法，需要考虑是否继续留任，但离开后工作也未必好找。</p>
+<p><strong>Farley</strong>：在非农已经走软的经济里吗，George？</p>
+<p><strong>Robertson</strong>：哈佛的终身职位、布鲁金斯之类的智库、Citadel 的经济研究主管，未必愿意招他们。可能就得想，我是个有原则的人，可还是该和 Warsh 坐下来谈谈。</p>
+<p><strong>Farley</strong>：我倒觉得布鲁金斯或者 Citadel，他们还有机会。今天就聊到这里。谢谢 George。各位可以在 X 上找 BickerinBrattle，他的通讯叫 The Monetary Frontier。下次见。</p>
+<p><strong>Robertson</strong>：非常谢谢你。谢谢邀请。</p>
+<h4 id="chapter-15">1:23:34 主持人复盘，哪些能从模型推出，哪些不能</h4>
+<p><strong>Farley（录后补充）</strong>：想再解释几个概念，希望你们喜欢访谈。首先是违约距离。坦白说，访谈前我自己也没完全弄懂。大意是股权和信用波动应该相关，因为做多一笔信用，就像卖出了企业价值的看跌期权。企业如果还不起，出借人吃损失，相当于空着那一段波动。因此资产波动率升高，包含在资产中的股权波动也升高，信用定价就应该更差，利差应该走阔。</p>
+<p>George 把这层关系放回历史。他是说，眼下股票实际已经发生的波动，与信用利差里隐含的波动并不匹配。股票位于风险最高那一层，价格变动的幅度在历史上曾对应债权层也大幅重定价，也就是贷款价格跌、收益率升。信用利差现在走阔了一些，他预期走得更远。有点像电影《利益风暴》里那个黑发量化研究员坐在电脑前发现的问题。实际是同一个原理，波动上升会迫使杠杆参与者减仓。</p>
+<p>我不怀疑 George 的量化能力。长期资本管理公司倒下时，他就在现场，参与接过其中的一些仓位。我会保留一条：债权人像是卖出违约看跌期权，这首先是基本面风险，公司到底会不会破产。现在市场的股票波动更多直接反映价格风险。要破产的公司股价通常波动很高，所以两者相关，但有差别。我会把他的看法理解成顺着金融条件的趋势观察。市场收紧时，注意信用市场的行动，有时是很好的方法。没说眼下就该恐慌。这种观察需要盯得很紧。</p>
+<p>我也直说，从那些图表里，我没完全明白他的宏观空头论证。我同意特朗普任内财政冲量与拜登任内大体接近。可 2023 年一起做访谈时，George 说财政冲量非常大，如今规模也差不多。关税可能使它缩了一点，退税又使它扩大。我们节目多次谈过关税是财政拖累。所以我只能把他的看法理解为，他预期 AI 融资出现很剧烈的倒退。他叫它私人部门量化宽松，我理解是说这直接刺激了经济。如果有一万亿美元信用增长，当然会推高 GDP。严格意义的 QE 是央行买入资产以降低利差，这和后者有区别，但信用扩张确实有刺激作用。许多有名的金融人士也用不完全符合联储定义的 QE。我接下来会和 Michael Howell 聊，他也会讲财政部活动。联储周五刚宣布买大约 100 亿美元证券用于准备金管理，刺激程度很小。</p>
+<p>Kevin Warsh 当然偏鹰。George 的意思大致是，Warsh 想按斯坦福那一派、按规则做。如果严格以某种泰勒规则计算，利率可能该在 6.5%、7%，那就相当偏鹰。</p>
+<p>George 一直说 OpenAI 和 Anthropic 不可能做出需要的收入。我认为会有一个前沿实验室收入水平，到那个点所有业务都说得通。还有一种收入高得多的情景，反而说明现在资本开支不够，还需加快。我理解两家公司达标的概率可能低，但说不可能，我觉得没道理。</p>
+<p>我最近采访了一位全球大型信用机构的投资者，和他谈违约距离，他也点了点头。市场剧烈波动时，机构会降低总敞口、减少头寸，这是在发生的事。用一个梗说，没有用杠杆的人，大概是“别慌”；加了杠杆的人，则要重视。同橡树资本一位董事总经理的访谈之后会发。最近还录了 Delphi Digital 团队的一期，谈宏观风险、美联储，以及 AI 在密码学上的进展会不会伤及比特币和加密货币。</p>
+<p>我会认真看待左尾风险，那就是 AI 没想象中那么强，收入达不到。同时也关注右尾风险，AI 强到政府要把它叫停。对投资而言，太强有时也可能成为坏消息。假如两年内 AI 真让现有加密技术变得无用，我不觉得政府任由它发生。这甚至可能比 Anthropic 环比收入“只”增 20% 更值得担忧，20% 本来仍是很高的增速。今天就到这里，谢谢观看。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
