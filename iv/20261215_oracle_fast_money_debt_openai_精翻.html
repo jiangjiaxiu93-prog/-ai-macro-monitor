@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CNBC Fast Money 圆桌谈甲骨文的 AI 债务、OpenAI 风险和美元突破</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=c72f9c35afe9"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=c72f9c35afe9" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-15<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>CNBC Fast Money 圆桌谈甲骨文的 AI 债务、OpenAI 风险和美元突破</h2>
+<div class="metaline">CNBC Fast Money · Melissa Lee 主持，Tim Seymour、Karen Finerman、Dan Nathan、Guy Adami 参加 · 2026-12-15 · <a href="https://podcasts.apple.com/us/podcast/oracle-ai-debt-openai-risk-and-dollar-breakout-cnbcs/id215529509?i=1000807530281" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Oracle；甲骨文；OpenAI；Anthropic；GPU抵押融资；信用利差；美股；美元；Gary Marcus</p>
+<h3>要点</h3>
+<ul><li>交易员争论，剩余履约义务下降、自由现金流缺口超预期和旧债再融资成本，哪一个更能解释甲骨文盘后的反应。</li><li>圆桌还讨论了 GPU 作抵押时的估值风险、Anthropic 解禁、美元和股票市场的关系，以及 Gary Marcus 对 OpenAI 上市前景的判断。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:02 今晚的看点</a></li><li><a href="#chapter-2">00:45 业绩刚公布，债券投资人可以松一口气吗</a></li><li><a href="#chapter-3">02:20 如果只看业绩和估值，股价该涨多少</a></li><li><a href="#chapter-4">04:03 凯伦和丹的分歧，在手订单多了就一定更好吗</a></li><li><a href="#chapter-5">06:17 “资金落实”能让信用保护的价格降下来吗</a></li><li><a href="#chapter-6">07:51 GPU 成了抵押品，折旧问题也就牵涉到债权人</a></li><li><a href="#chapter-7">09:56 Anthropic 解禁前，华尔街集中给出正面评级</a></li><li><a href="#chapter-8">13:57 Julian Emanuel 谈市场为什么开始担心增长</a></li><li><a href="#chapter-9">17:07 对冲基金真的减了仓吗</a></li><li><a href="#chapter-10">18:38 大型云厂商削减资本开支会怎样</a></li><li><a href="#chapter-11">20:29 甲骨文电话会传回新消息</a></li><li><a href="#chapter-12">22:07 百时美施贵宝的抗凝药试验受挫</a></li><li><a href="#chapter-13">24:56 波音再遇延期风险，Cloudflare 拿下七年合同</a></li><li><a href="#chapter-14">26:20 二十国集团峰会、芯片出口和晚宴</a></li><li><a href="#chapter-15">29:19 阿莫代伊谈风险，Gary Marcus 如何评价他的回答</a></li><li><a href="#chapter-16">31:02 OpenAI 能否上市，Anthropic 的估值有什么影响</a></li><li><a href="#chapter-17">32:03 英伟达如果自己出租算力，谁会受影响</a></li><li><a href="#chapter-18">33:26 花在 AI 上的钱多了，生产率和利润率呢</a></li><li><a href="#chapter-19">34:27 如果 OpenAI 遇到麻烦，谁会接手</a></li><li><a href="#chapter-20">36:44 美元创 21 个月新高，还该继续追吗</a></li><li><a href="#chapter-21">38:24 现在做多美元，还是买日元</a></li><li><a href="#chapter-22">39:03 二十周年和那件飞行夹克</a></li><li><a href="#chapter-23">40:33 RH 一个月腰斩，降级之后可以买吗</a></li><li><a href="#chapter-24">42:15 每人最后一笔交易</a></li><li><a href="#chapter-25">43:02 节目声明</a></li></ul></details>
+<blockquote>本期为美东 12 月 14 日盘后直播，播客于北京时间 12 月 15 日发布。按官方播客音频翻译，保留直播时点的信息。多人同时发言、无法确定具体身份处标为“现场”。</blockquote>
+<h4 id="chapter-1">00:02 今晚的看点</h4>
+<p><strong>Melissa Lee</strong>：这里是纽约时代广场中心的纳斯达克市场现场，欢迎收看《Fast Money》。今晚我们要看这些事。</p>
+<p>所有人的目光都在甲骨文身上。软件巨头发布业绩，股价随之波动。最新一个季度的各项数据，对数据中心建设面临的 AI 债务风险透露了什么？</p>
+<p>还有，百时美施贵宝股价大跌，新的延期消息让波音股票也飞不起来了，RH 在过去一个月里跌掉了一半。</p>
+<p>另外，有人为 AI 敲响警钟。人工智能领域的一位重要发声者，正在就安全、网络安全和 OpenAI 上市的希望发出警告。他为什么认为这家公司不会上市？到头来会是谁买下它？</p>
+<p>我是梅利莎·李，从纳斯达克 B 演播室为大家直播。今晚坐在桌边的是蒂姆·西摩、凯伦·费纳曼、丹·内森和盖伊·阿达米。</p>
+<h4 id="chapter-2">00:45 业绩刚公布，债券投资人可以松一口气吗</h4>
+<p><strong>Melissa Lee</strong>：先看甲骨文财报快讯。公司盈利和收入双双超过预期，又更新了融资安排，股价正在上涨。电话会刚开始，我们连线西玛·莫迪。西玛。</p>
+<p><strong>Seema Mody</strong>：梅利莎，对甲骨文来说，可能最重要的问题一直是它到底加了多少杠杆。所以公司现在重申，除现有债务的再融资之外，2027 至 2030 财年所需资金都已经落实，固定收益和信用市场的投资者应该可以松口气了。</p>
+<p>接下来的问题是，投资者愿意对眼前多少痛苦暂且不计较？这个季度自由现金流是负 240 亿美元，缺口大于原先预计的负 150 亿美元。第二财季剩余履约义务也低于预期，报 6,380 亿美元，预期是 6,910 亿。不过我想指出，营业利润率高于华尔街的一致预期。</p>
+<p>甲骨文还说，本季度跟谷歌、Meta 和另外几家客户新签了价值 420 亿美元的云基础设施合同。据报道，最大客户 OpenAI 的收入增速正在放慢。这是否说明甲骨文在优先争取新客户？投资者会希望公司把这件事讲得更清楚些。电话会刚开始，今年以来跌了大约 50% 的甲骨文，现在盘后小幅上涨。梅尔。</p>
+<p><strong>Melissa Lee</strong>：好的，谢谢西玛。还要提一下，业绩一上新闻终端，这只股票涨了超过 4%，随后从高位退下来，不过仍然涨了约 1%。你怎么看？要放在这样的背景下看，今年以来它已经跌了 50%，从高点算跌了约 70%。</p>
+<p><strong>Guy Adami</strong>：从历史最高点算。</p>
+<p><strong>Melissa Lee</strong>：现在涨了百分之一点几。</p>
+<h4 id="chapter-3">02:20 如果只看业绩和估值，股价该涨多少</h4>
+<p><strong>Guy Adami</strong>：我可能说错，我经常说错。问题从来没出在盈利上，没出在指引上，也没出在收入上。甚至未必出在增长上。出问题的是资产负债表。</p>
+<p>人们在意的是，买它基本上就是在做一笔加了杠杆的投资。大家有点担心。我不想说它现在就得靠生命支持系统维持，可它确实有点冲过头了。股价从历史高位，我记得在 300 美元以上，一路跌到今天这个价位，就是这个缘故。</p>
+<p>这种担心有道理。假如只看盈利、估值，或者只看这个季度和公司给的指引，今天这份财报出来股价应该涨 15%。很明显，它没有。</p>
+<p><strong>Dan Nathan</strong>：对，那差不多就是期权市场隐含的波幅，向上或者向下 14%。想想前几个季度财报出来之后它是怎么走的，这个幅度似乎有点大，尤其考虑到你刚才说的，它已经跌了大约七成。</p>
+<p>西玛好像提到了，RPO 环比下降。我觉得这有点麻烦。在这种情况下，他们怎么还能对外说从现在到 2030 年资金都已经落实了？这两件事放在一起，我想不通。</p>
+<p>没错，他们比预定时间更早完成了阿比林数据中心，这很好。不过放在整个算力需求的规模里看，我不觉得这一个项目特别大。</p>
+<p>大家看完这份财报，没有往前多看一步说“已经有很多坏消息反映在股价里了”。这个反应很能说明投资者究竟愿意把钱放在哪里。过去一年半里，很显然他们不想把钱放在这里。</p>
+<p><strong>Melissa Lee</strong>：“资金全部落实”这句话后面确实有个星号。它排除了现有债务的再融资，而他们的存量债务可不少，大约 1,300 亿美元。你会怎么看这样一种指引？显然，它多少还是个好消息。</p>
+<h4 id="chapter-4">04:03 凯伦和丹的分歧，在手订单多了就一定更好吗</h4>
+<p><strong>Tim Seymour</strong>：我觉得是好消息。他们又把这件事讲了一遍。关于那 1,100 亿美元的资本开支安排，他们告诉你，会有 450 亿美元的硬件，还有 400 亿美元的客户预付款。各个组成部分你都看到了。</p>
+<p>这事并不简单，把它们一项项列给你看，也不等于说钱已经全摆在那儿了。就像盖伊和丹都提到的，更重要的是，这究竟是一门什么样的生意，能不能持续下去。</p>
+<p>云收入同比增长 80%，非常好。收入同比增长 33%。顺便说一句，他们有几项核心业务仍在增长，而且利润率很高。</p>
+<p>所以，离走出困境还远得很。不过，这确实是你想听到的消息。现在整个市场交易都很乱，你要我说盘后市场会怎么消化这组数字，我说不了。</p>
+<blockquote>译注：西摩口述收入增长 33%。官方披露的总收入增速是 38%，剔除上年同期一次性收益后，调整后每股收益增长 33%。</blockquote>
+<p><strong>Karen Finerman</strong>：我觉得，自由现金流本来就预计为负，结果缺口还比预期大了那么多，这一定是最重要的单个原因。我倒不觉得剩余履约义务有那么大的问题。我没有像丹那样看得那么重。</p>
+<p><strong>现场</strong>：把他俩分开坐吧。</p>
+<p><strong>Karen Finerman</strong>：什么？</p>
+<p><strong>现场</strong>：把他俩分开。</p>
+<p><strong>Dan Nathan</strong>：可它们之前环比增长得太快了。</p>
+<p><strong>Karen Finerman</strong>：对。</p>
+<p><strong>Dan Nathan</strong>：风险不就在这儿吗？我们会不会从现在起开始看到这种变化？要论同比，他们面对的比较基数倒是很低。</p>
+<p><strong>Karen Finerman</strong>：可要是在手订单增长了呢？假设预期是 6,800 亿美元左右，最后报了 7,020 亿，超过预期，你会跟我说：“这里面根本就没有什么项目真能建出来。这不重要。”你准会这么跟我说。</p>
+<p><strong>Dan Nathan</strong>：我会说这样还不够。你明白我的意思吧？假如我们说的是超预期 5%，我们本来就在等它超这么多。过去一年半这只股票跌了 70%，现在交易表现还没有起色。要知道，那是 2025 年 9 月，他们拿到那笔 3,000 亿美元的合同，为……</p>
+<p><strong>Karen Finerman</strong>：OpenAI。</p>
+<p><strong>Dan Nathan</strong>：对，为 OpenAI 建这些设施。可要是加里·马库斯待会儿上节目告诉我们，OpenAI 做不下去了，那甲骨文肯定也做不下去。</p>
+<p><strong>Karen Finerman</strong>：还有，你刚才提到债务。就看一下它的债务是怎么分布的，哪几笔钱什么时候要还？他们年年都有债务到期，年年都是几十亿美元，一直往后排。</p>
+<p><strong>Melissa Lee</strong>：跟它最初融资时相比，现在借这些钱的成本是多少？</p>
+<p><strong>Karen Finerman</strong>：对。</p>
+<p><strong>Melissa Lee</strong>：更高了。</p>
+<p><strong>Karen Finerman</strong>：更高了。是。不过话又说回来，这份财报原本可能要糟得多。</p>
+<p><strong>Melissa Lee</strong>：当然。</p>
+<p><strong>Karen Finerman</strong>：我觉得之前股价跌成那样，里面反映的就是结果可能要糟得多。所以我也说不好。电话会一定、一定、一定得听。刚才说的这些问题肯定会有人问，我们看看他们怎么回答。</p>
+<h4 id="chapter-5">06:17 “资金落实”能让信用保护的价格降下来吗</h4>
+<p><strong>Melissa Lee</strong>：对。还得记得，他们也就是在 10 月底前后给的指引，离现在没有多久。</p>
+<p><strong>Karen Finerman</strong>：对，当时他们做了那两笔，一笔发债，一笔发股票。</p>
+<p><strong>Melissa Lee</strong>：对，还说不会再筹钱之类的。可从那以后，AI 这笔交易已经发生了很多变化，有民主党的选举胜势，还有市场看待这整个板块的情绪变化。</p>
+<p>我也说不好。照凯伦刚才的意思，这个结果甚至可以算赢了一回。如果你愿意当那个“总能看到好的一面”的丹的话。</p>
+<p><strong>现场</strong>：可他今晚显然不打算这么当。</p>
+<p><strong>Guy Adami</strong>：不，我觉得多少算松了口气，可股价没显示出来。</p>
+<p><strong>Melissa Lee</strong>：没有。</p>
+<p><strong>Guy Adami</strong>：我是说，数字摆出来，看上去让人松了口气。可看看盘后市场怎么交易这只股票，市场显然没有跟着松这口气。</p>
+<p><strong>Dan Nathan</strong>：我有个问题想问凯伦。</p>
+<p><strong>Karen Finerman</strong>：好。</p>
+<p><strong>Dan Nathan</strong>：你是我们这桌研究信用的行家。说说信用违约互换，也就是 CDS。2025 年 9 月他们从 OpenAI 那里拿到合同时，CDS 还不到 50 个基点。现在到了 400 个基点。</p>
+<p>他们拿下那笔合同，就得筹集那么多资金。显然很大一部分靠举债，自由现金流也转负，诸如此类。那你告诉我，到了 400 个基点，里面到底隐含了多高的违约概率？他们借钱的成本应该会往下走，应该会更便宜吧？毕竟他们刚刚告诉我们，从好几个方面看，钱都准备好了。</p>
+<p><strong>Karen Finerman</strong>：可他们并不是生活在真空里。看看这一整个行业。现在市场上跟 AI 有关的债务比以前多太多了，供求关系已经大变。</p>
+<p>你可以说，部分原因在于它自己的信用状况比不上另外一些公司。可还有一个原因，就是总体来说，现在要借到这类钱变得更难了。</p>
+<h4 id="chapter-6">07:51 GPU 成了抵押品，折旧问题也就牵涉到债权人</h4>
+<p><strong>Tim Seymour</strong>：有些问题又要回到他们接下来会上线多少算力。按说大概有 7 吉瓦。眼下，这些算力都有合同覆盖。归根结底就在这里。</p>
+<p>在我看来，这整件事会很慢地展开。沿途会有好几个时点，能让我们看清楚，后面的事情能不能像大家预期的那样一路兑现。即便我认为他们今天拿出的数字可能已经好到不能再好了，市场看完也不太愿意大举行动，我一点都不意外。</p>
+<p><strong>Dan Nathan</strong>：对，抱歉，我插一句。要谈债务的话，《金融时报》今天早上报道，光是今年，现在就有 2,000 亿美元的债务以 GPU 作担保。以前有那么一段时间，你不用把自己的 GPU 押上去。现在得押了。</p>
+<p>可我们连折旧到底该怎么算这笔账都还没算清。究竟有多少 Blackwell 芯片还摆在厂房里，甚至还没开始计提折旧？这些数我们也没弄清楚。</p>
+<p>所以你当然可以说，今天能松口气了。可是 GPU 这件事，后面可能埋着一颗雷。如果供过于求，如果库存比预计更多，那已经投放市场的设备，或者还在渠道里的设备，就得往下重估价值。偏偏这些设备又是 2,320 亿美元债务的抵押品。</p>
+<p><strong>Guy Adami</strong>：接下来这一点，我觉得他们自己当成了好消息，我可不这么看。还是那句话，我也没说自己一定对。他们还说，预计到 2028 年下半年自由现金流会转正，2029 财年将超过 300 亿美元。</p>
+<p>考虑到投进去这么多钱，考虑到现在发生的这些事，我觉得这几个目标理应大幅提前，数字也应该比“2029 年超过 300 亿”强得多。也许这就是市场现在给这么大折扣的原因，至少从眼下的交易价格看是这样。</p>
+<p><strong>Melissa Lee</strong>：对，我们现在已经……你说。</p>
+<p><strong>现场</strong>：这里说的是财年。他们的财年我记得是在年中结束。</p>
+<p><strong>Melissa Lee</strong>：他们刚公布的是第二财季。</p>
+<p><strong>现场</strong>：对，2027 财年。</p>
+<p><strong>Guy Adami</strong>：好，那就往前挪半年。我还是觉得没那么了不起。</p>
+<p><strong>Melissa Lee</strong>：好，电话会现在大约进行了 10 分钟。有新情况我们还会告诉大家。这一刻，股价涨了略多于 1%。</p>
+<h4 id="chapter-7">09:56 Anthropic 解禁前，华尔街集中给出正面评级</h4>
+<p><strong>Melissa Lee</strong>：再来看 Anthropic。公司股票在上市后的限售期届满之前得到了华尔街的青睐，今天收涨。解禁就在明天。</p>
+<p>多家机构给出看多意见。七家给了“买入”，目标价最高的是花旗，185 美元。五家首次覆盖给了“增持”，其中摩根大通和摩根士丹利给出了相同的 175 美元目标价。还有三家公司首次覆盖给了“跑赢大盘”。所以，意见基本上都很正面。</p>
+<p>下周一它要被纳入纳斯达克 100 指数，这应该会是个催化因素。现在一边是限售期届满，一边又要被纳入基准指数，你怎么看眼下这个时点？</p>
+<p><strong>Karen Finerman</strong>：对，纳入指数。我也说不好。这两件事各自主要就发生在某一天，所以我尽量不花太多精力去琢磨它们。大家给出那么多很乐观的评价，一点也不意外。</p>
+<p><strong>Melissa Lee</strong>：那当然，这些机构自己就参与了这单发行。</p>
+<p><strong>Karen Finerman</strong>：对，这一套本来就是连在一起的。IPO 市场就是这么玩的，你爱怎么称呼都行，这就是这门生意的运作方式。</p>
+<p>不过，话说回来，尤其是这家公司，交出来的数字实在惊人。所以我觉得事情没有那么疯狂，算出来的估值倍数也不至于那么离谱。先声明，我自己做多这只股票。</p>
+<p>我还觉得，OpenAI 那边发生的事很有意思。这对 OpenAI 自己是个问题，放在 Anthropic 身上，问题就小得多了。所以真要在两家里面选，现在明显更亮眼的是这一家。它手里还有很多现金。</p>
+<p><strong>Melissa Lee</strong>：对。你怎么看？</p>
+<p><strong>Guy Adami</strong>：我觉得他们把 OpenAI 卡在了外面，抢位置这件事做得非常漂亮。如果 OpenAI 肯说句实话，大概也会说：“你知道吗，他们确实干得很漂亮。”</p>
+<p>现在你要是想各种东西都用一点，这一家就能给你整套解决方案。看起来 Anthropic 什么都有。我想，这就是为什么从过去这两周的股价看，市场给了他们这么大的奖励。这个反应有道理。剩下要弄清楚的是估值，你对它有个数吧？</p>
+<p><strong>Tim Seymour</strong>：对，如果看到 2028 年，企业价值大约是收入的 13 倍。看现在这条收入增长曲线，至少按今天的收入规模和过去 12 个月的增长速度往前推，这个价钱很值得付。</p>
+<p>我们现在仍然非常不清楚的是，这条增长曲线究竟会是什么形状。说到云计算能力，毫无疑问，他们走在最前沿。谁来买单？我不知道。确实有人在付钱，问题是再往下走怎么办。</p>
+<p>我觉得关键在于主流企业客户。他们在哪些地方愿意多付那一笔钱？在哪些地方，我们实际上已经看到有些开源模型完全够用了？很多场合就是这样。</p>
+<p><strong>Karen Finerman</strong>：很多场合是够用，可他们做的是前沿模型，带来的收入好得多，利润率显然也好得多。还有，大家看好他们的一个前提，就在于他们要去争取企业客户。跟整个行业的支出规模相比，这一块现在还很小。所以这个空间非常……</p>
+<p><strong>Dan Nathan</strong>：可这不恰恰是问题吗？花出去的钱太多了。现在的收入基数确实也相当惊人，用不了太久就会到 1,000 亿美元。可增长的速度又在放慢。</p>
+<p>我就说一点，这一轮造势真够厉害。差不多 15 家银行一起出来喊买入，接着又有纳斯达克指数纳入。我有一点想不通，为什么不能把指数纳入的日期跟解禁带来的卖盘安排在一起？拿这次来说，总该有更合理的办法吧。</p>
+<p>你想想，假设因为解禁，这只股票跌了 7% 左右，到了下周，跟踪指数的资金进场，转眼又把它拉上去。你明白我的意思吧？这套安排造成了一些错位。更别说，现在流通盘非常小，距离 IPO 也就一个月。这里面让人觉得莫名其妙的地方可真不少。</p>
+<p><strong>现场</strong>：那个满腹牢骚的丹又回来了。</p>
+<p><strong>现场</strong>：今天节目开头他有开心过吗？</p>
+<p><strong>现场</strong>：据我所知没有。</p>
+<p><strong>Dan Nathan</strong>：听我说，我很喜欢这家公司，它的产品什么的我都喜欢。可喜欢一家公司，没规定市值到了 1.7 万亿美元你还得喜欢这个价钱。2025 年 9 月他们融资时，估值是 1,750 亿美元，现在市值 1.7 万亿。我们以前从没见过这样的事。</p>
+<h4 id="chapter-8">13:57 Julian Emanuel 谈市场为什么开始担心增长</h4>
+<p><strong>Melissa Lee</strong>：继续聊 AI 交易。下一位嘉宾警告，人工智能、后量子计算等领域一旦出现让人担心企业能否生存下去的事件，会影响明年的估值倍数，甚至可能是市场面临的最大风险。这是 Evercore 高级董事总经理朱利安·伊曼纽尔的判断。朱利安，很高兴请到你。</p>
+<p><strong>Julian Emanuel</strong>：很高兴来这里。</p>
+<p><strong>Melissa Lee</strong>：这项风险究竟有多大？</p>
+<p><strong>Julian Emanuel</strong>：相当大。今天我们一整天都在跟客户谈金融股。凯伦，我知道这是你特别关心的领域。我们谈网络攻击、后量子计算等问题可能带来的风险。这些担心肯定已经影响了投资者心理。这是负面的一面。</p>
+<p>往好处看，观察整个市场，有两件事同时在发生。今年年底会有很多人为了税务上的亏损抵扣而卖出股票。我认为，刚刚公布业绩的那家公司，接下来几个星期很可能就是这类卖盘最集中的地方。</p>
+<p>坦白说，市场对业绩反应平平也可以接受。尤其是，期权市场此前定价的波幅，在我们看来大得离谱。</p>
+<p>另一方面，真正的问号在 2028 年。大家都知道，现在所有的讨论都在问 2028 年会是什么样子。对 2027 年，我们看得还算清楚。我们认为估值倍数大概会停留在现在附近，盈利预期会往回收一些。没关系，毕竟盈利仍然能有两位数增长。</p>
+<p>把这些放在一起，再看整个科技板块，现在它的估值倍数比标普 500 低了一倍多。自从上世纪 90 年代中期“互联网”进入词典以来，这是第一次，准确地说是第二次。对我们来说，明年这个起点很有吸引力。</p>
+<blockquote>译注：这里的“一倍多”指市盈率相差超过一个倍数点。例如大盘为 20 倍，科技板块低于 19 倍。</blockquote>
+<p><strong>Melissa Lee</strong>：表面上听着是很有吸引力。可是如果科技股跌、银行股跌、油价跌、债券收益率也跌呢？把这几个点连起来，图景可不怎么好看。</p>
+<p><strong>Julian Emanuel</strong>：这就是那种压倒其他一切的、对经济增长的恐慌。基本上从中期选举以来，它就一直笼罩着市场。我这么说没有任何政治倾向，只是从交易表现看，市场显然就是这样走的。</p>
+<p>在我们看来，如果回顾过去某一方大胜的中期选举，之后的市场表现无一例外都是正的。如果从大家担心美联储加息这个角度来看，把时间拉到一年，市场表现其实也相对正面，只是回报有限。</p>
+<p>我们关注的第三件事是，今年盈利增速确实见顶了。这一点毫无疑问，谁也没有否认。它会带来波动，同时也会创造机会。在我们看来，现在越来越明显的，是大家开始感觉到疲弱。</p>
+<p>但退一步看，我们觉得，在这个位置承担持有股票的风险，你能得到相应的回报。此前 10 年期美债收益率在 5.30% 以上的时候，要这么说，你心里可能没那么踏实。</p>
+<h4 id="chapter-9">17:07 对冲基金真的减了仓吗</h4>
+<p><strong>Tim Seymour</strong>：可你跟客户交谈的时候，专业投资者愿意在这里承担这个风险吗？我想请你帮我们搞清楚一件事。你刚才谈了基本面，谈了纳斯达克指数跟自己的历史估值比、跟标普比有多便宜。可我们的总敞口降下来了吗？</p>
+<p>我经常谈风险。有时候降低风险，意味着多头、空头两边的仓位都要降。我的理解是，市场其实没怎么这么做。至少我看到的主经纪商数据显示，对冲基金的总敞口还在百分之三百多。相对来看，看不出他们减掉了多少仓位。</p>
+<p>所以我觉得，从仓位上看，调整得还不够，很难让我对这里的一些技术面因素兴奋起来。</p>
+<p><strong>Julian Emanuel</strong>：我们对这个问题的回答是，得看仓位的构成。</p>
+<p>拿必需消费品来说，这是我们低配的板块。它现在的估值倍数处于历史最高水平。我们刚才还在谈企业生存风险。你喜欢的那几家大型连锁零售商，市盈率是 45 倍、50 倍、60 倍。如果它们还能找到理由把估值倍数推得更高，那我们恐怕有更大的事要担心。</p>
+<p>所以，我们对明年的判断里，有一部分是这样的。整个市场会走得很吃力。在这个过程中，资金会重新轮动到科技股，重新回到风险所在的地方，更重要的是，回到真正具备盈利能力的地方。</p>
+<p>坦白讲，一般情况下，主要靠估值来判断市场方向，我们心里并不舒服。我们不喜欢这么做。不过这次恰好属于少数几种我们觉得说得通的情形。</p>
+<h4 id="chapter-10">18:38 大型云厂商削减资本开支会怎样</h4>
+<p><strong>Karen Finerman</strong>：那我想问问这一轮资本开支。假设几家超大规模云厂商缩减支出，算好事还是坏事？你觉得市场会怎么反应？</p>
+<p><strong>Julian Emanuel</strong>：总的来说，我们会把它看成坏事。</p>
+<p>几家超大规模云厂商的股价可能先涨一波，可接着还会跌回去。即便你现在能找到市盈率只有八倍、五倍的半导体股票，如果市场开始觉得，按这些云厂商的支出来看，半导体盈利周期往下走根本不知道底在哪儿，那麻烦就来了。</p>
+<p>我们和自己的半导体分析师、互联网分析师都做了很多研究。坦白说，两边的人都认为，2028 年的资本开支跟 2027 年相比，仍然会同比增长。</p>
+<p><strong>Melissa Lee</strong>：朱利安，很高兴见到你。谢谢你来。</p>
+<p><strong>Julian Emanuel</strong>：谢谢。</p>
+<p><strong>Melissa Lee</strong>：刚才是朱利安·伊曼纽尔。顺便说一下，他给标普 500 指数定的 2027 年底目标是 7,900 点。</p>
+<p><strong>Guy Adami</strong>：还是有可能到那里的。我这辈子见过比这更奇怪的事。还有，朱利安谈到了鹰派倾向可能已经见顶。蒂姆也常说，美联储的紧缩姿态可能到了顶点。</p>
+<p>你知道吗？他这点也许说中了。如果真是这样，美元就会掉头往下，过去几个月一直承压的一些大宗商品，看起来就有望重新活过来。</p>
+<p><strong>Melissa Lee</strong>：接下来，百时美施贵宝遭遇新药挫折。我们来看看导致股价下跌的临床试验结果，以及它会怎样影响公司的下一步行动。还有，二十国集团峰会上有哪些事值得关注？特朗普总统与中国国家主席习近平会面后，美中贸易将受何影响？别走开，《Fast Money》稍后回来。</p>
+<h4 id="chapter-11">20:29 甲骨文电话会传回新消息</h4>
+<p><strong>Melissa Lee</strong>：甲骨文电话会又传来一些细节。我们再连线西玛·莫迪。西玛。</p>
+<p><strong>Seema Mody</strong>：梅利莎，甲骨文补充解释了在手订单。公司高管说：“随着我们交付算力，相当一部分剩余履约义务转成了收入。我们也按照新的监管规定移除了部分合同。”</p>
+<p>梅利莎，这很可能是指与商务部有关的规定，也可能涉及中国。我已经向公司询问，希望了解更多细节。</p>
+<p>公司首席财务官还说：“我们知道，预付款和资本开支时间上的组合，再加上供应商融资，会让各位投资者更难预测我们的自由现金流。”不过公司仍然预计，2027 财年资本开支为 900 亿至 950 亿美元，用于资本开支的现金净支出约为 700 亿美元。</p>
+<p>联席首席执行官还补充说，本季度大部分 GPU 都比计划提前六周交付。从这里可以看出来，他们现在能多快把 GPU 交到客户手上。梅利莎。</p>
+<p><strong>Melissa Lee</strong>：好的，西玛，谢谢。有消息随时告诉我们。刚才是西玛·莫迪。目前股价上涨约 1.2%。之前 RPO 低于预期，是一个让人留心的信号。假如从 RPO 里把这部分拿出来，确认为收入，那 RPO 是不是就应该相应减少？</p>
+<p><strong>现场</strong>：减少？</p>
+<p><strong>Melissa Lee</strong>：挪过去，还是减少？对，从 RPO 里面减下来，转到收入里面。</p>
+<p><strong>Karen Finerman</strong>：我听到的意思有点不一样。我听到的是，有些 RPO 对应的东西实际上将不获准交付，也就是说，那些交易没法发生。</p>
+<p><strong>现场</strong>：没法发生。</p>
+<p><strong>Karen Finerman</strong>：也可能是我理解有误，可能我弄错了。</p>
+<p><strong>Karen Finerman</strong>：所以你的意思是，交付得更多了，RPO 就下来了？</p>
+<p><strong>Melissa Lee</strong>：下来了，对，因为确认进收入了。</p>
+<p><strong>Karen Finerman</strong>：那是好事。</p>
+<p><strong>现场</strong>：我觉得这说得通。</p>
+<p><strong>现场</strong>：我听到的是这个意思。</p>
+<p><strong>Karen Finerman</strong>：好，那就是我听岔了。</p>
+<blockquote>译注：记者转述了两种因素。管理层在电话会上同时提到了提前交付带来的收入确认和监管变化导致的合同移除，没有披露两项分别涉及的金额。</blockquote>
+<h4 id="chapter-12">22:07 百时美施贵宝的抗凝药试验受挫</h4>
+<p><strong>Melissa Lee</strong>：百时美施贵宝今天创下近八年来表现最差的一天。公司和强生共同开发的一款试验性抗凝药，临床试验结果令人失望，股价下跌了 8%。请 CNBC 的安妮卡·金·康斯坦蒂诺介绍详情。安妮卡。</p>
+<p><strong>Annika Kim Constantino</strong>：梅利莎，这是百时美施贵宝和强生共同开发的这款试验性抗凝药第二次遭遇重大挫折。两家公司今天宣布，一项有超过 1.2 万人参加的三期临床试验没有成功。入组患者近期都发生过卒中或短暂性脑缺血发作，也就是俗称的小中风。</p>
+<p>安全性数据没有出现问题，可试验没有达到主要目标，没能证明这种药在预防卒中复发方面优于安慰剂。就在一年前，百时美施贵宝还终止了这款药的另一项关键研究，针对的是一组统称为急性冠脉综合征的心脏疾病。</p>
+<p>这对百时美施贵宝是个重大打击。这个研发项目当初的定位，就是要接替公司最畅销的抗凝药 Eliquis。后者在美国一项关键专利将在 2028 年到期。在这两次试验失利之前，百时美施贵宝和强生几年前曾预计，这款新药的年销售峰值有望达到甚至超过 50 亿美元。</p>
+<p>现在，产品的命运要看第三项关键试验。这项试验针对心房颤动，也就是一种心律不齐，结果将在 2027 年第一季度公布。但蒙特利尔银行的分析师表示，今天的试验失利，让他们对明年那项研究成功的信心显著下降。梅利莎。</p>
+<p><strong>Melissa Lee</strong>：好的，谢谢安妮卡。刚才是安妮卡·金·康斯坦蒂诺。我们看到，强生的跌幅要小一些。当然，明天辉瑞也要公布业绩。</p>
+<p><strong>Tim Seymour</strong>：这得看你怎么权衡卒中二级预防这个适应证，跟整个房颤市场的机会相比，它究竟占多大分量。有些人，特别是分析师圈子里的一些人，觉得这件事没那么严重，也未必能用来预判另一项试验的结果。也有人会说，拜耳之前的一些结果多少是个不太妙的信号。</p>
+<p>不过，在那些市值最大的制药公司当中，尽管医疗保健整个板块表现极其出色，百时美施贵宝按估值看仍是最有吸引力的公司之一。所以市场今天有这个反应，我不惊讶。强生的业务丰富得多，今天跑赢它，我也不惊讶。</p>
+<p><strong>Guy Adami</strong>：按明年的盈利，又不到十倍了。听着，这件事的确是件大事，但我觉得没有股价跌幅暗示的那么严重。夏天快结束时，我记得这只股票还在 68 美元以上交易。</p>
+<p>我觉得蒂姆说得对。顺便说一下，这一跌又跌到了 6 月初差不多见底的那个位置。所以在这里，我觉得可以小仓位试一试百时美施贵宝，代码 BMY。</p>
+<p><strong>Melissa Lee</strong>：接下来是今天二十国集团峰会的详情。会议一开始，AI 风险就成了重要议题，多位领导人发出警告。我们将谈到这件事和总统新签的贸易协议。这里是从时代广场纳斯达克市场现场为您直播的《Fast Money》，稍后回来。</p>
+<h4 id="chapter-13">24:56 波音再遇延期风险，Cloudflare 拿下七年合同</h4>
+<p><strong>Melissa Lee</strong>：欢迎回到《Fast Money》。本周第一个交易日，美股下跌，收在日内低位。道指下跌近 500 点，标普和纳斯达克指数各跌超过 1%。</p>
+<p>波音今天股价下跌超过 5%。公司说，通用电气航空的一项发动机修复方案未能通过验证测试，可能让已经延期的 777X 客机项目再次遭遇挫折。2026 年到现在，波音累计跌幅超过 30%。</p>
+<p>Cloudflare 盘后股价上扬。公司宣布，与一家总部位于美国的大型 AI 企业签订七年期协议，总金额超过 86 亿美元。其中 79 亿美元用于 CPU 算力基础设施。受这笔合同推动，公司还上调了业绩展望。目前股价上涨 2.5%。今晚整点开始的《Mad Money》里，吉姆·克雷默将独家专访 Cloudflare 首席执行官。</p>
+<p>蒂姆，波音这件事我想先听听你的意见。</p>
+<p><strong>Tim Seymour</strong>：现在还不清楚，这会不会改变美国联邦航空管理局对后续步骤的正式时间安排。不过，这又是一次让人很难受的例证，说明你还是没法看清事情什么时候能解决。</p>
+<p>大家期待的那一大波自由现金流，到底从哪里来？波音真正能赚大钱的是 777，737 并不是那款飞机。所以这次很让人失望。迟早有一天，这件事会让想卖的人都卖得差不多。我觉得现在已经有很多人不抱希望了。我自己也差不多放弃了一半。</p>
+<h4 id="chapter-14">26:20 二十国集团峰会、芯片出口和晚宴</h4>
+<p><strong>Melissa Lee</strong>：特朗普总统正在自己的高尔夫度假村主持二十国集团峰会。从 AI、贸易到俄乌战争，都是焦点。CNBC 的梅根·卡塞拉正在佛罗里达州跟踪最新进展。梅根。</p>
+<p><strong>Megan Cassella</strong>：是的，梅利莎。特朗普国家多拉尔度假村正式日程的第一天，安排得满满当当。我们还在会场，各国领导人已经沿公路去了大约一小时车程以外的另一处总统产业海湖庄园，今晚在那里用餐。待会儿再说晚宴。</p>
+<p>今天先后出了很多消息。总统分别同越南和印度签了两项贸易协议。开幕全体会议上，到场的各国领导人围桌依次致辞。特朗普总统主要讲美国经济，其他多位领导人则对 AI 和网络攻击提出了相当强烈的警告。给大家举几个例子。</p>
+<p>芬兰总统警告，未来六个月内，世界将以某种形式经历一场 AI 灾难。英国首相安迪·伯纳姆说，他希望推动 AI 向善，不过一场灾难性事件一旦引发公众信任流失，就可能危及这些成果。他说，这越来越令人担心。</p>
+<p>加拿大的马克·卡尼则说：“我们所有人都时刻在遭受攻击，攻击次数已经增加到原来的十倍。我们必须赶在这场危机进一步发展之前采取行动。”</p>
+<p>梅利莎，这能让你感受到他们谈 AI 时的语气。稍后，我们还听到特朗普总统直接接受记者采访，谈到 AI 和半导体。说得具体点，他谈到自己赞成向中国出售更多这样的芯片。</p>
+<p>记者特别问到，本周晚些时候，商务部长霍华德·卢特尼克将在参议院银行委员会就芯片出口管制作证，总统是否打算放弃就其证词主张行政特权。听听他怎么回答。</p>
+<p><strong>特朗普（现场录音）</strong>：我想我会的，因为我不知道他会说些什么。他的看法可能跟别人不一样。有的人认为，无论什么情况，都永远、永远不该向中国出售一块芯片，也许对其他人也一样。另一些人觉得，什么芯片都应该卖给他们，因为如果你不卖，他们就会自己制造芯片，那样一来，你基本就没有什么芯片生意可做了。</p>
+<p><strong>Megan Cassella</strong>：梅利莎，刚才说到不远处马上开始的那场晚宴。几分钟前，我们看到总统的直升机降落在海湖庄园。除了二十国集团全体成员，我们还预计会有不少工商界和科技公司的首席执行官出席。</p>
+<p>据福克斯新闻报道，预计出席名单上有埃隆·马斯克、桑达尔·皮查伊、达里奥·阿莫代伊和萨姆·奥尔特曼。</p>
+<p>我和多位了解筹备情况的人谈过，能告诉大家的是，英伟达的黄仁勋也接到了邀请。上周晚些时候，他还在考虑，曾觉得自己或许能赶过来。不过他今晚不会专程到这里参加晚宴了。梅利莎。</p>
+<p><strong>Melissa Lee</strong>：好的，谢谢梅根。梅根·卡塞拉从迈阿密发回现场报道。接下来，AI 竞赛是不是已经走得太远了？下一位嘉宾看到了哪些日益清晰的安全风险？他为什么觉得 OpenAI 将来不会上市？</p>
+<h4 id="chapter-15">29:19 阿莫代伊谈风险，Gary Marcus 如何评价他的回答</h4>
+<p><strong>《60 分钟》采访者（节目片段）</strong>：未来十年内，AI 杀死全人类的概率有 10%？</p>
+<p><strong>Dario Amodei（节目片段）</strong>：不，我的看法是，概率远比那个低。第二，我认为用概率来想这件事，思路就不对。有一连串决定需要我们作出，行业里其他人也得作出决定。我们的职责是确保，每往前走一步，我们都相信这一步引发那样一场灾难的概率非常接近零。</p>
+<p><strong>Melissa Lee</strong>：刚才是上周末 CBS《60 分钟》对达里奥·阿莫代伊的采访。这位 Anthropic 首席执行官呼吁对 AI 开发实行更严格的监督。</p>
+<p>仅仅过去一周，就有亨廷顿银行、提供 401(k) 退休计划服务的信安金融、国防部以及州政府失业救济系统报告了与 AI 有关的重大安全事件。要求设立防护措施的呼声越来越高，可行业为防范威胁人类生存的风险所做的事足够吗？</p>
+<p>我们请出纽约大学荣休教授、Substack 专栏《Marcus on AI》的作者加里·马库斯。加里，每次见到你都很高兴。</p>
+<p><strong>Gary Marcus</strong>：很高兴见到你。</p>
+<p><strong>Melissa Lee</strong>：听到阿莫代伊这样回答那个问题，你有什么反应？</p>
+<p><strong>Gary Marcus</strong>：我最大的反应是，这跟他三四年前回答同一个问题的时候完全不一样。他创办这家公司的一个前提就是，存在很大的、威胁人类生存的风险。他以前报过 10% 到 25% 这样的数字，现在他说零。</p>
+<p>他很擅长为自己在某一刻相信的任何事情辩护，说得好像他过去从没信过别的，其他人也根本不该信别的。</p>
+<p>他说的有些话我其实同意。我不认为我们真的面临灭绝风险。不过，当那样说能把公司的估值往上推时，他以前确实说过那样的话。现在他们遇到负面报道，他又想换个说法了。</p>
+<blockquote>译注：这里的“现在他说零”是马库斯的评价。阿莫代伊在前面的录音中，将“非常接近零”用于描述每一步决策应达到的风险标准。</blockquote>
+<h4 id="chapter-16">31:02 OpenAI 能否上市，Anthropic 的估值有什么影响</h4>
+<p><strong>Melissa Lee</strong>：我想把话题直接转到 OpenAI。你觉得它不会上市，为什么？</p>
+<p><strong>Gary Marcus</strong>：我也不能肯定它就不会上市。不过我以前在你们节目里说过，这家公司让我想到 WeWork。当然，WeWork 后来也做了 IPO。</p>
+<p>他们的收入增长刚刚慢了下来。他们讲的整个故事，事事都依赖于收入能永无止境地加速增长。他们在烧掉巨额资金，背负着巨大的负债。在我看来，这些数字怎么算也说不通。</p>
+<p>我觉得，他们多少还得看 Anthropic 的 IPO 最后走得怎么样。眼下，Anthropic 上市后的表现确实不错。不过你可以想想 SpaceX，股价一度到了 225 美元，后来又跌了回来。</p>
+<p>所以，等 OpenAI 真正准备上市的时候，前提是他们终于能把申请文件整理到足以拿去上市的程度，他们现在还在一拖再拖。如果有一天真的准备好了，大家显然会拿 Anthropic 来作比较。</p>
+<p>大家会说，Anthropic 烧钱没那么快，市场给它的估值又怎样怎样。Anthropic 的估值越高，对 OpenAI 就越有利。如果它再掉下去，我认为会掉下去，那对 OpenAI 将是灾难性的。</p>
+<blockquote>译注：马库斯口头上用了 IPO 一词。WeWork 在 2019 年撤回首次公开发行申请，2021 年通过与特殊目的收购公司合并上市。</blockquote>
+<h4 id="chapter-17">32:03 英伟达如果自己出租算力，谁会受影响</h4>
+<p><strong>Dan Nathan</strong>：加里，我们换个话题，聊一下英伟达。过去一个月、一个半月发生的这些事，我觉得事先恐怕没人料得到。但事情发生之后，我们看到公司正采取一些行动。其中一项可能是，他们要开始把芯片租出去，改变原来直接卖芯片的做法。</p>
+<p>现在有一种看法，说这对它的那些大客户，就是那些英伟达过去很有影响力的新兴云服务商，非常不利。这会不会是很多人没有想到的一记变化球？</p>
+<p>毕竟这家公司过去每年盈利和销售额都增长 100%，明年预期增长 70%。要是它真的开始自己建算力，再把算力租出去，那幅图景可能就会有点不一样了。</p>
+<p><strong>Gary Marcus</strong>：有可能。说“你要是正搭着一座纸牌屋，就不该往里扔变化球”，这种说法可能太极端了。它还不完全是一座纸牌屋。可当中有这么多相互依赖的关系，他们一直在托着其他各方，其他各方反过来又托着他们。</p>
+<p>一旦大家害怕起来，股价就会受伤。我觉得这也是我们现在看到的一部分情况。到处都有点恐慌，大家在想，这里面我们到底能相信什么？</p>
+<p>当然，他们之所以这么做，部分原因是现在出口管制又摆在眼前。以前也有出口管制，他们当时也许在想办法绕过去，姑且这么说吧。或者至少，他们在和一些绕开管制的人做生意。所以他们现在被放在显微镜下审视。迫使黄仁勋往回退的时候，危险的恰恰就是这种审视。</p>
+<h4 id="chapter-18">33:26 花在 AI 上的钱多了，生产率和利润率呢</h4>
+<p><strong>Guy Adami</strong>：加里，AI 给过大家一个承诺，提高生产率、改善利润率。美国银行好像刚出了一份报告，意思是我们还没看到这种效果。你关注这件事有一阵子了。</p>
+<p><strong>Gary Marcus</strong>：是的，已经有很多研究了。美国银行这份只是最新的一次分析。做了那么多研究，我们其实还没有看到生产率提升，对吧？过去这几年，投到 AI 上的钱大约增加了三个数量级，可我们看到的生产率增益基本上是零。</p>
+<p>一项又一项研究表明，人们投进去很多钱，换来的投资回报未必有多少。少数人的确赚到了回报。我认为，写代码的人确实从这些东西中获益。如果你做的就是这门生意，那确实有一些实实在在的生产率提升。</p>
+<p>可即使在这里，我们也看到，程序员写了这么多新软件，却没人来买这些新软件，因为我们未必想要所有这些新的应用。所以目前还看不到多少投资回报，能够支撑我们已经看到的这种投资规模。</p>
+<p><strong>Melissa Lee</strong>：加里，每次跟你聊都很愉快。谢谢。刚才是纽约大学荣休教授加里·马库斯。</p>
+<h4 id="chapter-19">34:27 如果 OpenAI 遇到麻烦，谁会接手</h4>
+<p><strong>Melissa Lee</strong>：凯伦，前面我们讲了很多机构刚开始覆盖 Anthropic。你把这两家公司放在一起怎么看？</p>
+<p><strong>Karen Finerman</strong>：我认为，Anthropic 在很多方面都要好得多，OpenAI 遇到麻烦也会让 Anthropic 受益。</p>
+<p>我知道嘉宾已经离开了，我们也不会再把他叫回来。刚才屏幕上说，OpenAI 很可能不会上市，也许会由“七巨头”中的一家买下来。</p>
+<p>我不知道七巨头中有哪一家的股东会对这种收购特别高兴。那他们会不会来找 Anthropic 呢？我是说，也许可以换股合并。我不知道。但要我选，我宁愿站在 Anthropic 的位置上。</p>
+<p><strong>Tim Seymour</strong>：对。关于投资回报根本就没出现这件事，加里讲了很久，我们也讨论了很久。我还是觉得，陪审团还没作出裁决。</p>
+<p>显然已经有一些公司尝到了甜头。有意思的是，在我们经常讨论的这些公司里，至少短期内，看起来感受到最大影响的是 Meta。它把 AI 变成收入做得最多，核心业务进步最明显。它手里本来就牢牢掌握着一批消费者，而现在能从这些人身上获得收入的途径也拓宽了。</p>
+<p>所以我同意，还有很多很多问题没有答案。不过我确实觉得，到头来，全世界的人还是会指望同样那四五家公司给自己提供 AI 服务。这就是为什么我觉得超大规模云厂商开始有意思了。</p>
+<p><strong>Guy Adami</strong>：在法庭上，陪审团商议得越久，通常对被告就越不妙。看出来我是怎么接这句话的了吗？蒂姆刚说，陪审团还没有裁决。这个陪审团已经商议了相当长时间。所以每过去一天，我觉得市场就在更仔细地审视一种可能性，也许那个回报永远都不会出现。</p>
+<p><strong>Melissa Lee</strong>：这里的被告是广义上的整个 AI 行业。</p>
+<p><strong>Guy Adami</strong>：对。你刚才这个“广义上”用得好。</p>
+<p><strong>现场</strong>：我喜欢你们这套法律术语。</p>
+<p><strong>Melissa Lee</strong>：接下来，美元向上突破，创下 21 个月新高，全年表现有望成为 2022 年以来最好的一年。美元走高会带来哪些影响，铜和黄金又受到了什么影响？《Fast Money》稍后回来。</p>
+<h4 id="chapter-20">36:44 美元创 21 个月新高，还该继续追吗</h4>
+<p><strong>Melissa Lee</strong>：欢迎回到《Fast Money》。美联储加息之后，美元持续走强，美元指数已经升到 2025 年 3 月以来的最高水平。</p>
+<p>这个星期还有好几家央行要公布利率决定，特别是欧洲央行、日本央行和英格兰银行，市场预计它们都会加息。那么，美元会持续强势吗？这又会怎样影响其他央行的决定？蒂姆。</p>
+<p><strong>Tim Seymour</strong>：我认为，美元这一轮涨幅的大部分，都是从凯文·沃什执掌美联储之后出现的。他给美联储定了一个不同的方向，至少可以肯定，现在的美联储不打算再像过去那样谈论通胀。</p>
+<p>所以，我认为最晚到明年第一季度末，也可能更早，不管美联储到时候究竟有没有结束加息，市场都会先按加息已经结束来定价。</p>
+<p>推动美元的，始终是各国央行政策之间的差异。美国利率走高，也确实给美元和资金流入提供了很大支撑。顺便说一句，AI 这笔交易也着实帮了看多美元的人一把。</p>
+<p>所以，我觉得现在不该一头扎进去做多美元，也不该跟着去做那一整套相关交易。没错，美元走强对黄金不利，对大宗商品也不利。我认为接下来几个月，美元会完成最后一波上冲。然后我想你就该买入那些走势跟美元相反的资产了。</p>
+<p><strong>Guy Adami</strong>：这是欧元兑美元自 2015 年以来表现最差的一年。这也是影响之一。美联储偏鹰，看起来还要坚定地保持鹰派立场，美元当然会作出反应。</p>
+<p>我们刚才请来了朱利安·伊曼纽尔，当然我们并没有把他再请回来，我们节目就是这样的。</p>
+<p><strong>Melissa Lee</strong>：不过你现在等于又把他请回来了。</p>
+<p><strong>Guy Adami</strong>：实际上是的。你看他在报告里写的，美联储政策见顶，鹰派程度见顶。如果真是那样，我觉得美元明年初就会掉头。所以这一点我同意蒂姆。</p>
+<h4 id="chapter-21">38:24 现在做多美元，还是买日元</h4>
+<p><strong>Karen Finerman</strong>：我能问个问题吗？</p>
+<p><strong>Melissa Lee</strong>：当然可以。</p>
+<p><strong>现场</strong>：别问已经走了的嘉宾。别问朱利安，他已经走了。</p>
+<p><strong>Karen Finerman</strong>：好，嘉宾们都不在了。你现在更愿意做多美元，还是买日元？</p>
+<p><strong>Guy Adami</strong>：现在买日元。就在这里买日元。美元兑日元现在是 161 点几。接下来会发生点什么，美国财政部和日本央行会有某种协调干预。美元兑日元就会从 161 到 157.5，啪的一下。</p>
+<p><strong>Melissa Lee</strong>：不过得加个星号，你必须很快从这笔交易里出来。</p>
+<p><strong>Tim Seymour</strong>：对，干预大概能管五分钟。然后……</p>
+<p><strong>Guy Adami</strong>：可原来的问题里没这一条。别把问题弄得比它本来更复杂。</p>
+<p><strong>Karen Finerman</strong>：好，好。我就知道你会这么说。</p>
+<p><strong>现场</strong>：真高兴你终于有机会把这个问题问出来，因为这是个好问题。至少你没问一位已经走了的嘉宾。</p>
+<h4 id="chapter-22">39:03 二十周年和那件飞行夹克</h4>
+<p><strong>Melissa Lee</strong>：别忘了，2027 年《Fast Money》要庆祝一个特别的纪念日，我们满 20 岁了。3 月 4 日，大家可以来参加《Fast Money》二十周年现场活动。晚上六点以后，庆祝活动还会继续。贵宾可以到时代广场一号参加特别体验。</p>
+<p><strong>现场</strong>：看那件夹克。</p>
+<p><strong>Melissa Lee</strong>：在那里可以近距离看跨年夜那颗著名的水晶球，也可以走上时代广场上方 19 层楼高的交易员空中步道。哦，原来穿夹克的是你。</p>
+<p><strong>Guy Adami</strong>：那就是我。</p>
+<p><strong>Melissa Lee</strong>：画面上是盖伊自己去体验的情形。顺便说一句，光是站在 19 层楼高的地方俯瞰时代广场，这个景色就值回票价了。更何况还能跟盖伊待在一块儿，说不定还有机会穿他的夹克。</p>
+<p><strong>现场</strong>：太酷了。</p>
+<p><strong>Melissa Lee</strong>：顺便说，我们每个人都有一件那样的飞行夹克。</p>
+<p><strong>现场</strong>：也许可以把它们全拍卖掉。</p>
+<p><strong>现场</strong>：我们应该穿着它们，把名字绣在上面。</p>
+<p><strong>Guy Adami</strong>：能有多少人有机会真的站到那颗球旁边，甚至亲手摸一下刚才说的那颗球？你们就有这个机会。那会是很特别的体验。顺便说，这只是额外加的一项，当天晚上本来就会是个大日子。</p>
+<p><strong>现场</strong>：摸一下那颗球。怎么说来着，是哪个作家说过那句话？买张票？</p>
+<p><strong>Melissa Lee</strong>：现在就可以到 CNBCEvents.com/FastMoney20 订座。接下来，零售股 RH 遭遇重挫，过去一个月股价掉了一半。现在是逢低买入的时候，还是这口荷兰铸铁锅……（笑场）还会继续往下掉？</p>
+<p><strong>现场</strong>：太妙了。</p>
+<p><strong>Melissa Lee</strong>：好，《Fast Money》马上回来。</p>
+<h4 id="chapter-23">40:33 RH 一个月腰斩，降级之后可以买吗</h4>
+<p><strong>Melissa Lee</strong>：欢迎回到《Fast Money》。RH 上周四公布了非常糟糕的财报，此后股价继续下挫。出于对资产负债表和宏观逆风的担心，古根海姆将 RH 从“买入”下调至“中性”。</p>
+<p>提醒一下，这只股票在 2021 年一度值 740 美元。按现在的走势，这个月和今年都有可能创下有史以来最差的月度和年度表现。</p>
+<p>顺便说一句，刚才扯到荷兰铸铁锅完全是硬加进去的。卖这种锅的是威廉斯-索诺马，RH 卖的是家具。好了。</p>
+<p><strong>Guy Adami</strong>：不过我敢肯定……算了，蒂姆你先说。我就不讲了。</p>
+<p><strong>Tim Seymour</strong>：资产负债表这件事挺值得看。他们投了很多钱开发自己的品牌，RH Estates 之类。我觉得这就是问题的一部分。再想想当初那个 700 美元的价位。要说除了露露乐蒙，还有谁是疫情期间的大受益者，那就是 RH。</p>
+<p>坦白说，我觉得它开始变得有意思了。我以前交易过这只股票，它一直更适合做交易，未必适合长期投资。现在所有人都挤到同一边。出现这样的下调评级，我觉得倒开始有点值得看了。</p>
+<p><strong>Karen Finerman</strong>：我同意蒂姆。它原本就不该到过那么高的位置，根本不该。还记得吗？当年 RH 好像要把整个世界都拿下，RH 的飞机，RH 的酒店。</p>
+<p>他们把那些巨型卖场做得非常好，当然人家自己不这么叫。可我实在不喜欢它的资产负债表。在利率变动幅度足以带动更多人买房之前，我不会买这只股票。</p>
+<p><strong>Melissa Lee</strong>：好，接下来是收尾交易。</p>
+<h4 id="chapter-24">42:15 每人最后一笔交易</h4>
+<p><strong>Melissa Lee</strong>：最后一笔交易的时间到了。蒂姆。</p>
+<p><strong>Tim Seymour</strong>：刚才我们谈了这件事的另一面。百时美施贵宝的消息让人失望，这对强生是不是也一样？我认为不是。我做多强生。我认为它有三块核心业务在加速增长。</p>
+<p><strong>Melissa Lee</strong>：主席女士？</p>
+<p><strong>Karen Finerman</strong>：在。金融板块 ETF，代码 XLF，刚经历了一段非常、非常难熬的日子。我觉得接下来会有反弹。我做多 XLF。</p>
+<p><strong>Melissa Lee</strong>：丹？</p>
+<p><strong>Dan Nathan</strong>：苹果这只股票今年的走势非常、非常有防御性。我认为到 2027 年上半年，它就不太可能继续这样了。</p>
+<p><strong>Guy Adami</strong>：谁都扛不住“荷兰铸铁锅”这个梗，梅尔。你刚才就证明了。</p>
+<p><strong>Melissa Lee</strong>：我知道，我就像一块冰一样化了。</p>
+<p><strong>Guy Adami</strong>：像一块冰。可刚才真的很棒，对吧？</p>
+<p><strong>Melissa Lee</strong>：太棒了。</p>
+<p><strong>Guy Adami</strong>：百时美施贵宝。这次我同意蒂姆·西摩前面谈这只股票时的看法。</p>
+<p><strong>Melissa Lee</strong>：好的，谢谢大家收看《Fast Money》。明天下午五点在这里再见。接下来马上开始吉姆·克雷默的《Mad Money》。</p>
+<h4 id="chapter-25">43:02 节目声明</h4>
+<p><strong>播音</strong>：《Fast Money》参与者表达的意见仅代表其个人观点，不代表 CNBC、其母公司或关联机构的意见。这些观点此前可能已由有关人士通过电视、广播、互联网或其他媒体发布。</p>
+<p>请勿把本播客中的任何意见视为促使您进行某项具体投资或采取某一特定策略的建议。这些话仅是观点的表达。有关观点基于《Fast Money》参与者认为可靠的信息，但 CNBC、其关联机构或子公司不保证这些信息完整或准确，听众也不应据此认定它们完整或准确。完整免责声明见 CNBC.com/FastMoneyDisclaimer。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

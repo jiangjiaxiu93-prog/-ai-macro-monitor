@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Cory Johnson 拆解甲骨文二季报，数据中心建得多快，合同兑现得怎样</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=c72f9c35afe9"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=c72f9c35afe9" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-15<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Cory Johnson 拆解甲骨文二季报，数据中心建得多快，合同兑现得怎样</h2>
+<div class="metaline">The Drill Down · Drill Down Earnings 第 497 期 · Cory Johnson · 2026-12-14 · <a href="https://www.youtube.com/watch?v=F-18hDCcV4Y" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Oracle；甲骨文；经营租赁使用权资产；剩余履约义务；数据中心；云计算；Clay Magouyrk</p>
+<h3>要点</h3>
+<ul><li>Johnson 披露自己持有甲骨文股票，过去也与公司有过业务合作。他把园区交付进度和建设资金安排看作本季最重要的两项检验。</li><li>他把经营租赁使用权资产与固定资产投入放在一起观察，并讨论了为什么在手合同下降和收入加速增长可以同时发生。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:01 我为什么特别关注甲骨文</a></li><li><a href="#chapter-2">01:31 四年前的甲骨文和今天这家公司</a></li><li><a href="#chapter-3">02:31 建设资金从哪里来</a></li><li><a href="#chapter-4">04:00 我在资产负债表上找的那个数字</a></li><li><a href="#chapter-5">06:08 老软件生意还能不能守住</a></li><li><a href="#chapter-6">07:02 华尔街到底想要多少在手订单</a></li><li><a href="#chapter-7">09:24 联席首席执行官谈大型工程的意外情况</a></li><li><a href="#chapter-8">10:50 如果这季只记一个数字</a></li></ul></details>
+<h4 id="chapter-1">00:01 我为什么特别关注甲骨文</h4>
+<p><strong>Cory Johnson</strong>：欢迎收听《Drill Down Earnings》。我们来快速过一下甲骨文 2027 财年第二季度的业绩。我是科里·约翰逊，Epistrophy Capital Research 首席市场策略师。我们跟踪科技行业最重要的 50 家公司。</p>
+<p>讲到今天这家公司，我的立场有很明显的倾向。公司恨死我这么说了。好吧，他们倒也没有恨我这样说，不过他们确实会留意我说了什么。因为我自己持有这只股票，以前也和这家公司有过业务合作，将来我还希望有机会再合作。</p>
+<p>尽管如此，要了解现在大家究竟怎么看 AI、怎么看 AI 的发展，我觉得这可能是最重要的一家公司。你可以看着甲骨文的业绩，然后设想一个截然不同的未来。但就眼下这份成绩单而言，我知道我有偏向，可我觉得它真的非常、非常好。</p>
+<p>这家公司最初靠软件和服务打响了名号。今天它把算力租出去，建数据中心，训练和运行 AI 模型，最大的客户是 OpenAI。围绕这些数据中心的建设，它有数千亿美元的合同在手。市场一直在问两件事，他们有没有那么多现金把这些设施建起来？建得够不够快？</p>
+<p>几周前在拉斯维加斯，我亲自参加了甲骨文的投资者日。那次会上，我们已经拿到了很实在、也很积极的信息。这一次的业绩数字也很强。</p>
+<p>超过预期了吗？当然。收入 220.9 亿美元，调整后每股收益 2.04 美元，比华尔街估的高。那又怎么样呢？这只说明华尔街之前估错了。真正值得讲的是增长有多强。</p>
+<h4 id="chapter-2">01:31 四年前的甲骨文和今天这家公司</h4>
+<p>想一想，如果今天你只记住一件事，就记住这个变化。三四年前，这家公司的收入增速差不多一直困在高个位数，上下就是 6%、8%、10%、12%、8%、6%。现在，收入同比增长 38%。</p>
+<p>今天的甲骨文跟四年前已经是两家完全不同的企业。原因是管理层当年作了几个重大决定。那时管理团队由萨弗拉·卡茨领导，今天由两位首席执行官带队。当然，始终在带领公司的还有创始人、首席技术官、同时也是最大股东的拉里·埃里森。</p>
+<p>他们决定从软件出发，进入一个相邻的行业，自己建设和运营数据中心。从现在交出的业绩来看，干得漂亮极了。</p>
+<p>利润率也好得多了。当初他们刚决定做这门生意时，有谁料得到这一点？现在的利润率有 33.6%。我说的是 EBITDA 利润率——这里该说营业利润率。这个成绩很了不起。</p>
+<h4 id="chapter-3">02:31 建设资金从哪里来</h4>
+<p>在这次业绩材料里，他们放了一张和分析师日一模一样的幻灯片。那张图当时很让人吃惊。他们说，到了 2028 财年结束时，公司会有正的自由现金流。</p>
+<p>从现在算大约 18 个月。这回才公布了 2027 财年的第二季度。等等，我是不是不该说 18 个月？那是七个季度之后？现在刚报完 2027 财年第二季度，对，算下来是再过六个季度。他们说，到那时自由现金流会转正。</p>
+<p>他们卖了一部分股票，也发了 100 亿美元优先债券。现在他们说，钱已经准备好了。加上部分由客户提供的资金和其他安排，从 2027 财年开始，一直到 2030 财年这一轮投资周期，资金都有着落。还有债务再融资这件事，他们肯定得做，而且今后的成本几乎肯定会比过去高。</p>
+<blockquote>译注：这段英文字幕把发行股数和价格记成了“8,600 万美元的股票、每股 1.16 美元”，还把旧债再融资说成包含在内。甲骨文公告载明，以每股 116 美元发行约 8,620 万股，股权和债券各募资约 100 亿美元。公司所说的资金落实范围明确排除存量债务再融资，预计自由现金流在 2028 财年下半年转正。</blockquote>
+<p>这些数字就摆在这里。我们再看几项。还是那句话，我有自己的偏好。可看着这些材料，我的判断是，公司正在兑现承诺。华尔街可没有那么喜欢它，等会儿我们再讲这一点。</p>
+<p>截至明年 2 月那个季度的指引，增长区间是 36% 到 40%。云业务收入远高于预想。云业务已经是他们最大的业务，增速达到 80%。数据中心才是这么多投资要投向的地方，这块收入增长了 146%。这是非常强劲的消息。</p>
+<blockquote>译注：公司给出的 36% 至 40% 是按美元计的下一季总收入增速指引，云收入增速指引为 75% 至 81%。本季增长 146% 对应的是云基础设施收入。</blockquote>
+<h4 id="chapter-4">04:00 我在资产负债表上找的那个数字</h4>
+<p>前面我说过，外界一直怀疑他们能不能足够快地把数据中心建起来。得州阿比林那座巨大的数据中心，可以说是人类历史上规模最大的建设工程之一。公司在本次财报里宣布，他们早于原定时间完工了。我觉得这是个特别好的消息。</p>
+<p>现在聊点会计上的事。我喜欢会计，因为数字是实实在在的东西。新闻稿里要是没什么数字，很多时候就只剩场面话了，对吧？我说的是所有公司，当然也包括甲骨文。我喜欢数字，我喜欢把数字放到电子表格里，看看事情究竟是怎么回事。</p>
+<p>大概六个季度前，甲骨文开始单独披露一个新项目，叫“经营租赁使用权资产”。什么意思？在我的理解里，问题是，你手上有没有一份楼已经交付、里面配好了设备、能够投入运营的租约？如果只是一纸租约，楼还得等将来才盖起来，情况就不一样。那你现在能把什么算作资产呢？</p>
+<p>想象一下，你租到了一套带家具、可以往外出租的公寓，手里已经有了租约。它是一项资产，对吧？将来某一天或许能有这么套房子，那跟眼下这项资产可不能相提并论。</p>
+<p>我们看到的是，甲骨文的经营租赁使用权资产增得非常快。资产负债表上这一行很少有人留心。大约五个季度前，这个项目变得足够重要，公司才把它单独列出来。</p>
+<p>你先看他们在建设上花了多少钱，看资本开支和不动产、厂房及设备。然后再看那个小一些的数字，也就是我认为随着前期投入陆续体现出来的经营租赁。按我这样比较，现在相当于投入额 20.6% 的金额，体现在经营租赁使用权资产这一项上。</p>
+<p>我能把这个名词顺顺当当地念出来，我保证。拿它衡量投资回报当然不完美。可在我看来，这至少说明，他们把建数据中心的钱花出去之后，经营租赁使用权资产确实在增加。把它和不动产、厂房及设备等资本投入相比，这个比例也在往上走。我觉得这是个非常积极的信号。</p>
+<blockquote>译注：经营租赁使用权资产记录的是甲骨文作为承租人取得的资产使用权。这一会计科目本身无法证明终端客户已经开始付租，也不能把节目中的 20.6% 当成投资回报率。</blockquote>
+<h4 id="chapter-5">06:08 老软件生意还能不能守住</h4>
+<p>回到甲骨文究竟是一家什么样的公司。它的收入由哪些业务构成？是做云计算的吗？当然，而且有很大一块，还有云软件等业务。云计算约占总收入的 65%，软件许可和支持合起来约占 26%。</p>
+<p>软件支持这块的增长已经转弱，收入实际上下降了 2%。我认为，接下来几个季度，企业开始把注意力真正放到网络安全上时，他们会想办法让自己的软件许可保持有效，用上最新的甲骨文软件。</p>
+<p>作为客户，他们不必为了网络安全另外付一笔钱。但能得到官方支持的最新软件，配备的也是最新的网络安全功能。以后这一点会变得很重要。我觉得这是个好迹象。一边有增长飞快的数据中心业务，一边还有机会守住利润非常丰厚的软件支持和许可生意。</p>
+<p>很复杂吗？我不觉得。我想你已经听明白了。可华尔街好像始终没搞清楚这只股票。我听电视上的几位评论员谈这家公司，他们连一些基本问题都没弄明白。</p>
+<h4 id="chapter-6">07:02 华尔街到底想要多少在手订单</h4>
+<p>数字出来之后，股价盘后一度猛涨，随后又被抛下来，然后再反弹。我现在看，大约涨了 1%。过去一年股价已经跌了 48%。</p>
+<p>大家确实很担心，甲骨文能不能把这些东西足够快地建起来，再让真正付钱的客户租下来。到目前为止，我们看到的正是这个过程。我们也看到，公司告诉大家，做这件事所需要的钱已经落实了。</p>
+<p>再说 RPO，也就是剩余履约义务。这个数字一直是推动股价大起大落的关键。令人费解的是，过去有那么一阵子，RPO 非常庞大，也就是客户下了很多还没有交付的订单，被大家当成天大的好消息。</p>
+<p>后来市场又说，等一下，如果这些都是给 OpenAI、给 ChatGPT 的，谁知道他们最后能不能赚到足够多的钱来履行这些合同？甲骨文，你这 RPO 太大了，这可不好，我们得惩罚你。</p>
+<p>那好，等公司履行了这些义务，剩余义务的数字理应往下走，对吧？一项义务做完就该从待办的那一栏挪出去。它已经履行了。你应该会看到什么？收入增长，增长速度加快，剩余履约义务减少。</p>
+<p>这个季度我们看到了什么？收入增长得非常快，RPO 略有下降。可我还在收到华尔街一些对冲基金经理发来的短信，说：“哎呀，RPO 下来了，这可不妙。”我的反应是，本来就会发生这样的事啊。我们希望他们把合同履行掉，把合同变成收入。这正是我们眼下看到的。</p>
+<p>拿过去 12 个月的销售额来比，RPO 仍然相当于销售额的 820%，不过比一两个季度之前大约 950% 的水平已经低了很多。他们在履约，在把这些义务变成收入。这是我们想要的。他们也在把它变成经营现金流，这也是我们想要的。</p>
+<p>而且他们签的都是些大公司，并非一群今天开门、明天就不知道跑哪儿去的初创企业。我相信那样的客户多少也有一些。可你看看，谷歌、Meta，都在跟他们签大合同。新签合同有 420 亿美元。</p>
+<p>在我看来，这说明他们在逐步消化在手订单，把签过约的客户变成付款的客户。我认为这是个很好的消息。市场似乎被这些东西弄糊涂了。醒醒，看看这个。</p>
+<h4 id="chapter-7">09:24 联席首席执行官谈大型工程的意外情况</h4>
+<p>来听听公司两位联席首席执行官之一、克莱·马古伊尔克在电话会上怎么说。</p>
+<p><strong>Clay Magouyrk（电话会录音）</strong>：当初决定要建这么多大型园区时，我们可没天真到以为所有园区从头到尾都会一帆风顺。我们从一开始制定策略，就把会出问题这件事考虑进去了。我们的工作是处理好这些问题。</p>
+<p>我觉得我们这方面做得不错。从财务角度来说是这样，从我们对客户的交付承诺、从客户需要的算力能否给到他们来说，也是这样。所以你去看每个季度，我们都能先给出指引，再做到或者超过它。</p>
+<p><strong>Cory Johnson</strong>：有一点值得提一下，克莱以前在亚马逊云服务 AWS 工作。他到甲骨文是来管整个数据中心业务的。过去一年，准确地说是一年多一点以前，他被提拔为联席首席执行官。据我从各方面听到的消息，他为了这些事跑得很勤、抓得也很紧。</p>
+<p>看看结果就知道了，工程提前完工。你见过几个建筑项目能提前交工？更何况还是人类历史上规模最大的工程之一。甲骨文就做到了。</p>
+<h4 id="chapter-8">10:50 如果这季只记一个数字</h4>
+<p>那么，这一切说明什么？今天这期《Drill Down Earnings》，最值得你记住的结论是什么？如果只能给你留下一句最精炼的话，该说哪一句？</p>
+<p>这家公司当年靠数据库软件造出了一台很了不起的赚钱机器，如今又在建数据中心，把训练和运行 AI 模型所需的算力租给别人。这一季可以得出好几个结论。</p>
+<p>前面说过，我有偏向。我持有这只股票，我喜欢这家公司。我想把实打实的数字摆出来，让你看看为什么我认为甲骨文后面还有好事。</p>
+<p>收入增长了 38%。以前这家公司年复一年，收入同比也就是个位数增长。今天能增长 38%，靠的是新添的数据中心生意。做这门生意的钱从哪里来？没错，有借来的钱，有卖股票筹来的钱，也有卖出大量软件赚来的钱。他们有了这笔钱，给自己增加了一个表现极其出色的业务部门。</p>
+<p>如果要挑一个数字，用它来概括很多事情，那就是 146%。数据中心收入增长了 146%。甲骨文承担了数千亿美元的合同义务，要把这些数据中心建起来。现在它正在履行这些义务。</p>
+<p>我们在节目里解释过，剩余履约义务略有下降。即便 RPO 少了一点，它们也正在转化成真正的收入。这才是签下合同的意义。我们承诺要做一笔生意，生意做成了，对方付钱给我们。它体现在经营现金流里，也体现在数据中心收入 146% 的增速里。甲骨文身上已经能看到这些东西。</p>
+<p>尽管盘后股价才涨了大约 1%，过去一年又跌了将近一半，实在让我自己的投资组合很受伤，我依然认为，这家公司正在兑现它说过要做的事。谢谢大家收听《Drill Down Earnings》。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
