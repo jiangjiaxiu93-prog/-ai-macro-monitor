@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ari Morcos 谈训练数据的效率、合成数据与企业自有模型</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=7d9a80b5b092"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=7d9a80b5b092" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-15<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>Ari Morcos 谈训练数据的效率、合成数据与企业自有模型</h2>
+<div class="metaline">Unsupervised Learning · Jacob Effron 对话 Ari Morcos · 2026-12-14 · <a href="https://www.youtube.com/watch?v=dL4GstJ-s-Y" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：研发效率；推理成本；算力采购；模型路由；前沿实验室；DatologyAI；Ari Morcos</p>
+<h2>Ari Morcos 谈训练数据的效率、合成数据与企业自有模型</h2>
+<p><strong>Source</strong>: Unsupervised Learning · Jacob Effron 对话 Ari Morcos   <strong>Tag</strong>: 回报与泡沫   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-14   <strong>URL</strong>: https://www.youtube.com/watch?v=dL4GstJ-s-Y   <strong>Keywords</strong>: 研发效率；推理成本；算力采购；模型路由；前沿实验室；DatologyAI；Ari Morcos   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Morcos 讨论固定训练算力下，数据选择怎样改变模型质量，并区分从零生成样本和重述既有高质量样本。</li><li>他比较强化学习环境的评估难点和企业转向定制模型的条件，包括规模、推理成本、质量门槛与平台依赖。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 自监督学习将瓶颈从标签转向算力</a></li><li><a href="#chapter-2">05:10 冗余样本、错误样本和数据研究的地位</a></li><li><a href="#chapter-3">12:45 合成数据的两种思路</a></li><li><a href="#chapter-4">15:04 用真实样本重述，和从头生成有什么差别</a></li><li><a href="#chapter-5">19:05 数据墙、互联网和企业私有数据</a></li><li><a href="#chapter-6">22:08 Datology 做到训练流程的哪一步</a></li><li><a href="#chapter-7">24:05 强化学习环境的难度与奖励捷径</a></li><li><a href="#chapter-8">28:27 企业该把专业知识做成技能，还是自训模型</a></li><li><a href="#chapter-9">30:07 模型的部署成本和任务划分</a></li><li><a href="#chapter-10">33:07 自主权和自动化数据实验</a></li><li><a href="#chapter-11">37:40 从文本迁移到图像、视频和机器人</a></li><li><a href="#chapter-12">39:30 视觉语言模型的筛样和数据配比</a></li><li><a href="#chapter-13">43:32 生物数据、跨语言和跨模态迁移</a></li><li><a href="#chapter-14">46:04 推理业务、数据供应商和合成环境</a></li><li><a href="#chapter-15">50:22 Applied Compute 收购和对大厂的看法</a></li><li><a href="#chapter-16">54:30 量化回测、知识截止日期与科学验证</a></li></ul></details>
+<h4 id="chapter-1">00:00 自监督学习将瓶颈从标签转向算力</h4>
+<p><strong>Ari Morcos（片头）</strong>：Ilya 通常是对的，但这个问题我觉得他说错了。合成数据是突破数据墙的重要手段，已改变了局面。还有一点，他的前提是我们拿完了整个公共互联网的数据，互联网只有一个，没更多数据可找。我不认为是这样。</p>
+<p><strong>Jacob Effron</strong>：节目老朋友把公司做成独角兽，值得庆祝。Datology 的 Ari 来谈数据。他一直是我遇到数据问题时想找的人。我们会聊合成数据什么时候有效、怎样判断强化学习环境好不好，以及企业应该在什么情况下训练自有模型。也聊他怎样把 Datology 做成一门生意，和怎样让训练数据发挥更多价值。</p>
+<p>Ari，今天能和你单独录一期挺有意思，Rob 不在，我们终于能认真谈了。</p>
+<p><strong>Morcos</strong>：终于把 Rob 踢开了，可以谈真东西了。开玩笑，很高兴来。</p>
+<p><strong>Effron</strong>：你现在正式成为独角兽创始人，也不需要第三个人了。</p>
+<p><strong>Morcos</strong>：别太大声，免得 Rob 介意。</p>
+<p><strong>Effron</strong>：恭喜。消息出来后就能专门录一期，挺好。你还在悉尼，那边天知道几点了，感谢迁就时差。听众此前零星听过 Datology 的故事，我想补齐一点，也借你的经验说说数据领域在发生什么。先讲一个高层问题。从 GPT‑3、ChatGPT 到今天，大家对该给模型什么数据的理解，怎么演变的？</p>
+<p><strong>Morcos</strong>：我先说 ChatGPT 和大模型以前。2010 年代相当一段时间是监督学习阶段。获得一套数据往往要建一批图像，再找很多人通过 Mechanical Turk 逐张标注。李飞飞、Andrej Karpathy、Justin Johnson 等人制作 ImageNet 就是这个时代的例子。一套模型能训练的数据量非常有限，才会看见模型把同一个完整数据集反复训练上百遍。身处数据稀缺的环境，主要问题是“究竟挑哪些去标注”。</p>
+<p>2010 年代末，一件变化对大语言模型革命的贡献被低估了。大家常把功劳全给 Transformer，Transformer 确实关键，但我觉得更大的变化是无监督学习。很配合节目名。更准确讲，是自监督学习。</p>
+<p><strong>Effron</strong>：保证我没付钱让你替节目打广告。</p>
+<p><strong>Morcos</strong>：我努力替你宣传。以前自监督学习还不怎么做得成，2010 年代末我们才逐步摸清方法。简单定义一下。监督学习有来自外部的标签，模型要预测标签。自监督学习是用一个样本剩下的部分来预测它自身的一部分。比如把一张图的某个角遮起来，让模型根据图的其他部分猜那个角里是什么；做语言模型时，把句子中间一个词遮住，再预测它。一下子就不需要人来标，标签由样本自己提供。</p>
+<p>这样整个游戏规则变了。原来只能用一百万之类的有限数据，现在理论上能用互联网上乃至世界上已经存在的数据训练。GPT‑2、GPT‑3 的算力拐点就是这么开始的，可训练数据不再是那个狭窄的瓶颈。我们可以直接从数据学到许多东西，先验地写进架构里的归纳偏置就没那么重要。这也是我入行研究数据的关键原因之一。</p>
+<p>后来我们进到一个数据极多的环境，其中大部分对模型并没有多少信息。如果不加区分全部喂进去，效果不会好，还会浪费算力，因为算力仍然有限。理解数据，研究展示哪些样本才合适，成了现代训练每一步都要做的事。</p>
+<h4 id="chapter-2">05:10 冗余样本、错误样本和数据研究的地位</h4>
+<p><strong>Effron</strong>：能给听众讲个直观的例子吗？有人会想，尽量多收数据全部给模型，模型多少会学到点东西。在哪儿会失灵？</p>
+<p><strong>Morcos</strong>：首先，实际永远有算力限制。有人猜大实验室有事实上无限的算力，但 Anthropic 的 Sam Kandlish 前几天还讲，最新模型用来训练的浮点运算量比不少人想的低。即使前沿实验室也有预算上限，而且数据远多于算力能吃掉的量。</p>
+<p><strong>Effron</strong>：它们的算力机会成本可能比谁都高，放到推理端能挣不少钱。</p>
+<p><strong>Morcos</strong>：完全正确。所以既要让训练算力尽可能有效，也要设法做更小的模型，省部署之后的推理算力。数据多过预算时，必须挑最有用的。样本即便无害，若是重复的、没用的，看它也只会浪费计算周期。很快会积少成多。遗憾的是，无论公开训练集还是更广的训练集，绝大多数数据对模型的信息量都不高。从轻一点的坏处看，是花算力学不到东西。更严重的是，数据还可能把模型教错。</p>
+<p>比如拿很差的代码训练，就会教它成为很差的程序员。好比我给你一张猫的图片，却把标签写成飞机。模型要用怪异规则解释为什么猫是飞机，会实际损害泛化能力。这种错标签像拖着模型的锚，去掉后性能能明显变好。但这也有细节。一些研究发现，把比如 4chan 的有害文本都移除，模型更不像 4chan，却也更难识别一般的有害文本。要会辨认它，至少得见过一部分。所以除了过滤，还需要元数据，让模型知道哪些好、哪些高质、哪些差。</p>
+<p>如何判断什么真的好，是很难的前沿问题。第一，方法要扩展到数万亿 token，不能全部靠人工参与。第二，很多做数据研究的人吃惊地发现，即便在我们有深厚专业知识的领域，人也不善于判断某个样本是否适合模型。要先知道模型已经懂什么，薄弱点在哪里，其他训练集有什么，再决定下一条给它什么，才能教会它最多。</p>
+<p><strong>Effron</strong>：你常说相对于别的领域，数据长期投入不足。这些年我偶尔听说，Anthropic 做得好也许就因为不嫌数据工作低端，愿意花时间。为什么传统上投入不足？重视数据怎样帮到基础模型实验室和你的客户？</p>
+<p><strong>Morcos</strong>：老实说，主要是文化，而且理由都不怎么好。学术界和工程界长期觉得做数据地位低于建模或其他工作。在 2010 年代，数据工程师与软件工程师的薪酬差距就能看出来。科技界常把数据看作管道，是没那么激动人心的基础工作。研究界也一样。NeurIPS 这样的会议常把数据集当已知条件，像做 Kaggle 比赛，给定数据集做最好的模型。你要是去改数据集，审稿人可能会说，你解决的不是题目，数据集本来是给定的。发表机制本身鼓励大家做数据以外的事情。结果是大家都口头说数据重要，真派去做的人和 GPU 却不多。</p>
+<p>这正好给我这样的研究员一个机会，开始做的时候影响空间很大。选研究问题时我有个想法，如果非常担心别人抢先发表，这题目也许不值得做。因为即使做对了，改变的也主要是论文署名，反正早晚会有人做。研究和创业都一样，最好找一个你知道意义重大、却因文化或别的原因长期缺人投的问题。这就像在市场里获得一点套利。我认为 Anthropic 正是这样，它比其他许多实验室更投入、把相关细节挖得更深，是全线进展的一项重要原因。</p>
+<p><strong>Effron</strong>：你说投入更多，是什么表现？自动清洗海量数据，判断哪些样本有用，还是别的？</p>
+<p><strong>Morcos</strong>：你说的全都包括。当然，公开分享的比较少。</p>
+<p><strong>Effron</strong>：这就是我们请你来讲秘密的原因。</p>
+<p><strong>Morcos</strong>：也可以反过来看技术报告。大家很愿意分享架构创新，却不愿谈训练数据配方。因为数据到底是推进进展的东西。过滤得更好、处理得更好、合成数据更好，都有关系。还可以看招来什么人。顶尖数据研究员中一部分去了 Anthropic，也有不少到我们 Datology 来。从业者以前常身处人人嘴上认同数据重要，却不给同等级资源和奖赏的环境。能找到同道、把数据定为使命，他们非常愿意去。</p>
+<h4 id="chapter-3">12:45 合成数据的两种思路</h4>
+<p><strong>Effron</strong>：这几年关于数据的几个争论总重复出现，想请你说说进展。第一是合成数据。它实际帮助多大？模型能从中学到新东西吗？现在争论似乎在被实践解决。这几年理解怎样变的？</p>
+<p><strong>Morcos</strong>：如果做对了，合成数据有效，这件事基本定论了。关键在“做对了”。深度学习里常常有 99% 的细节搞对了，却一无所得，最后一项对了突然惊人。这让结果不太可预测。合成数据也是这样。许多人声称数据做得很好，我觉得多数并没有。实现方式各异，对测试结果等也会有不同影响。</p>
+<p>我们把合成数据分成两种高层方法。第一种是生成器驱动。问一个大得多的模型、前沿模型或开放模型，让它从头写训练数据。微软的《Textbooks Is All You Need》是个例子。可以问 GPT‑6“给我写一本数学教材”，然后拿这些内容训练。人们对合成数据的不少担忧都来自这种做法。最重要的一个是，它实际上是通过数据这个瓶颈做的蒸馏。这点没错。在这种情况下，学生模型很难超过老师。</p>
+<h4 id="chapter-4">15:04 用真实样本重述，和从头生成有什么差别</h4>
+<p><strong>Morcos</strong>：所有信息都来自老师，学生也会学到老师的问题，错误或幻觉会反映在训练数据里。还可以从信息论想，如果让一个模型生成数据、用数据训练一个新模型、再用新模型生成，一直重复下去，在一些理论设定下能证明，最后生成数据会坍塌成单一模式。这就是所谓模式坍塌，是主要担忧之一。《Nature》的一篇论文和其他一些研究讨论过。许多此类方法确实有这个问题，所以我们一般避开。</p>
+<p>我们看好另一条路，也是 Datology 策略的核心，叫重述。挑出某个真实的、有帮助的高质量数据点，再让模型把它转换为一种或上百种不同模板与表达形式，从不同角度理解同一条信息。比如有一篇敌意收购失败的新闻，可以转成像 SAT 那样的一组阅读理解，选择题或问答，问交易条款、为什么没成、可能有什么影响。也能转成像 NotebookLM 那样的播客，让两位评论员说影响。或者变成 CNBC 风格的讨论，有人说收购失败以后，收购方接下来会很麻烦。这样把一个已有的数据点转为许多形态，能大幅增加训练集的多样性。关于数据策展，最值得记住的一件事就是多样性。要尽量丰富。</p>
+<p>重述好的一点是，信息来自用作条件输入的真实样本。做重述的可以是非常小、非常便宜的模型，无需前沿模型。用重述数据训练出来的模型，表现可以比重述者高得多。训练效果可以跨过生成者的上限，因为信息来自输入。</p>
+<p><strong>Effron</strong>：我猜要有点经验才能做好。很多人想试，容易在哪儿出问题？</p>
+<p><strong>Morcos</strong>：有许多方式。首先，用得太多。没做好时，合成数据反而会缩小多样性，造成更多问题，也可能放大原始数据里的错误。有个有意思的发现是，重述用到的不仅是如何改写一组已给定的数据。还得选中真正值得用合成数据增强的样本。这一步特别关键。随机选一部分让模型做增强，通常没效果，某些场合甚至有害。如果选对了，帮助就很大。你也可能把模板设计坏，使多样性不足，漏掉必要事实，或者引入很多幻觉。但最重大的失误大概还是挑错了样本。</p>
+<h4 id="chapter-5">19:05 数据墙、互联网和企业私有数据</h4>
+<p><strong>Effron</strong>：跟这有关的第二个争论是数据墙。ChatGPT 出现后，大家说整个互联网都被拿去做过预训练，到此为止。大家实际又找到其他进步路径，但连最知名的研究员也说预训练已经死了。现在看来宣布它结束稍微早了。Ilya 几乎什么都说对过，这件事怎么可能弄错？</p>
+<p><strong>Morcos</strong>：他通常是对的，这件事我觉得错得相当明显。一是他可能没看到合成数据突破数据墙的重要性，或者至少没讲到。它在这里已起关键作用。但更核心的前提是，整个公共互联网已经用尽，互联网只有一个，没有更多可以取得。这是常听到的话，我觉得不实。</p>
+<p>算力有限，选什么数据影响很大。必须对网上抓来的东西作选择。无限算力的极限下，也许用不着过滤。但实际从不在那个极限里，只能想怎样最好利用有限预算。举个没把互联网用尽的证据。很多公共训练集基本是 Common Crawl 网页的不同过滤版本，训练出来的模型表现接近。假如互联网有效信号已被充分榨出，方法一选的数据应该跟方法二非常相似，性能也类似，这很好理解。实际一看，两种选法留下的数据几乎都独有，重合很少。这说明从同一起点有很多方式到达同一性能，两边其实都过滤过头了。方法一丢掉的是方法二能用的，反过来也一样。</p>
+<p>我爱用橙子比喻。手挤橙汁又累又效率低，手都抽筋了，最后大概只弄出三盎司。拿同一只看起来挤扁用尽的橙子，放进自动榨汁器，忽然还能取到手榨三倍的汁。公共互联网现在就是这样。还没说私有数据。现实中绝大多数数据在企业自己的服务器里，没有挂到网上。所以关于数据墙的说法有些夸大。过滤做得更好，发现更多可用数据，做好合成数据，再把企业长期积累的私有数据用起来，还有很大空间。</p>
+<h4 id="chapter-6">22:08 Datology 做到训练流程的哪一步</h4>
+<p><strong>Effron</strong>：公司起步时和后来，怎样决定数据业务的边界？有一种做法是“我是数据公司，你欠什么就提供什么”。可以补数据，也可以标注，不论数据来自哪儿；能做算法帮客户自己建模，后来大家用强化学习环境来改模型，也可以继续做。范围能很广，你们创立时和后来怎么定哪些做、哪些不做？</p>
+<p><strong>Morcos</strong>：好问题。数据层有意思的是，我们在客户自己的数据上操作，也部署在他们的环境里，所以位于整个训练流程的上游。想做好下面任何一步，先要有很好的数据。这给了我们一个有利的位置。创业最初和后来的基本想法都一样，专注于只有我们特别擅长的事。我们的核心能力是评估数据对于某个指定用途到底有多少价值，我们把资源都投进去，希望成为这一项上最强的团队，并不断加强。</p>
+<p>世界会变化，核心能力越来越强，产品也可以自然扩展。比如帮忙筛选强化学习环境，或找出如何把部分算力改投更容易做的监督微调，用掉更少强化学习算力还达到相近表现。根上是怎么让拥有自有模型更省事、门槛更低。这是 Datology 的根本目标。</p>
+<h4 id="chapter-7">24:05 强化学习环境的难度与奖励捷径</h4>
+<p><strong>Effron</strong>：前面谈了基础模型输入数据的质量。把这个问题延伸到强化学习环境，质量高低怎么看？应该怎样筛？</p>
+<p><strong>Morcos</strong>：有几个因素。第一，按照你想教的能力，环境对现在这个模型来说难度是不是恰到好处。太难，每次奖励为零，算力白花；太轻松，模型每次满分，每次 rollout 都拿到最大奖励，同样没价值。要像传统的 Goldilocks 故事那样刚刚好。难点是你怎样提前知道，并且有效地做这件事，让每一点强化学习算力尽可能多地改进模型表征。现在投给强化学习的算力越来越多，必须找到用更少算力得到相近或更好表现的方法，否则会是大障碍。所以即使假定所有环境都制作精良，也要问它们在这个时点是否真的能教会模型欠缺的东西。</p>
+<p>另一个问题是模型有没有拿奖励的捷径。我的博士原先是神经科学，后半段基本转到机器学习重做。头两年我训练动物解复杂记忆任务，一边记录神经活动，一边推断它们怎样累积多个证据来作决定，我的论文就做这个。有次用猴子做任务，按设计只有理解一个抽象概念才能答对。猴子发现其中一种情况屏幕亮了半个百分点，于是靠识别极小的亮度差来答题。它们不能达到 100%，但能做对约 75%，明显高于随机。模型尤其擅长找这种奖励捷径。许多强化学习环境会让模型用完全偏离预期的做法得分。代理基准也常常如此，有很多拿分的办法不用具备我们想考的知识。</p>
+<p><strong>Effron</strong>：最近看到过想到的例子吗？</p>
+<p><strong>Morcos</strong>：最近有几项研究讨论这方面。反复被指出的一个是 Harvey 的法律评估。它测到的能力和不少人以为的并不一致，新版应该会改。</p>
+<p><strong>Effron</strong>：具体是哪儿出了问题？</p>
+<p><strong>Morcos</strong>：一些题通过格式线索和简单捷径就能做出，理解法律、知道怎样对资料室做尽职调查，这些本该测试的东西却不一定用得上。很多环境都有类似问题。私有环境没有公开审核，发现会更难。若不解决，就明确在教模型错误的东西。强化学习像走刀锋，一旦做错，引导模型学偏的代价会很大。</p>
+<p><strong>Effron</strong>：这让策展的重要性提高了。几个坏的训练环境对结果的影响，可能比预训练里少数坏样本更大。</p>
+<p><strong>Morcos</strong>：确实。过不久我们还会具体谈能怎样帮忙处理这些问题。</p>
+<h4 id="chapter-8">28:27 企业该把专业知识做成技能，还是自训模型</h4>
+<p><strong>Effron</strong>：Datology 有个核心信念，企业应该拥有自己的智能。你讲得比潮流早得多，现在 Satya 也常说类似的话，提到让更多人能训练自己的模型。企业可能觉得自己有很多知识，可以编成技能，也可以请嵌入式工程团队把流程接到模型里。在哪个时候，才真值得训练自己的模型？你怎么给听众一个直观判断？</p>
+<p><strong>Morcos</strong>：动机一大堆。先不谈控制权，稍后回头，因为最终控制权很重要，可能压过其他因素。先从纯技术角度，成本和性能是人人会权衡的两项。机器学习整个历史里有个常识，我没见过能反驳的证据。同样成本，一个专用模型在它的任务上会优于通用模型。可以打造一个胜过专用模型的通用模型，只是训练和运行成本会高出很多。要看你究竟需要哪一种。</p>
+<h4 id="chapter-9">30:07 模型的部署成本和任务划分</h4>
+<p><strong>Morcos</strong>：如果你需要一个通用工具，事先不知道要专攻什么，也只是偶尔运行，直接用前沿模型合适。大部分消费者用途都是如此。另一种情况是产品要上规模，你要花很多钱服务用户，他们用得越多，推理账单越大。尤其是把服务放进不限量的包月方案里卖，就像很多模型服务商现在做的那样。一旦部署起来，如果为一个比任务实际所需更大、更强的模型按量付款，费用会高得吓人。我们看到，对这点最在意的客户，往往已经用闭源 API 做出一点成绩。他们看到东西能跑、顾客在用，转头看 token 花费，发现不可持续。此时实际用量甚至远低于未来可能的水平。</p>
+<p><strong>Effron</strong>：把时间拉远，组织会用很多 token 做很多事。任务应该怎样分组来配模型？以银行为例，可能有几十万个细分需求，归出上万类。模型要具体到某种客服单里的一项工作，还是在更高的抽象层次上分组？</p>
+<p><strong>Morcos</strong>：还是通用性和部署成本的权衡。模型越通用，部署成本越高。要找到能由一个模型有效覆盖的最小任务组合，但规模也要足够。大概不会细到单项动作，会是一个任务类别。比如车险，做一个专用模型预测指定保单年度的平均赔款，可以有很多用途，还是值得配一个专家模型。大多数企业的日常运营中，我猜有三到十项关键领域，需要一个更好、更便宜的专用模型，也要保证服务不会被别人切断。编程代理则不同，大多数公司没必要训练自有编程模型。但你会看到编程模型的供给比 Anthropic 和 OpenAI 两家更丰富，实际已经在变多。很大的机构，比如顶尖金融机构，时间长了可能维持几十到几百个专用模型，小几千也有可能。可预见的将来，如果到了上万个，我会惊讶。</p>
+<h4 id="chapter-10">33:07 自主权和自动化数据实验</h4>
+<p><strong>Effron</strong>：这意味着普通大企业将来要招多少内部 AI 人才？哪些水平的能力必须自己拥有，哪些可以和你们这样的供应商合作？</p>
+<p><strong>Morcos</strong>：坦率说很快，可能在 2027 年底以前，做这些就不必有专门的 AI 人才，或者需要得很少。我们在努力做到这点，还有许多公司也在做。我们主要把数据这部分做好，再想怎么帮助其他环节；有的公司则从相反的方向来做。我不认为每个人都必须成为 AI 专家。从我们的使命看，拥有自有智能不能要求整个组织先达到这个专业水平，否则权力会集中到很少的地方，我认为对世界不健康。</p>
+<p>这就回到企业的控制权。企业在某家 API 上打造产品，有些前沿实验室已公开表示将和你竞争，不久后甚至现在就在做。你基于它们的模型开发，原先相对于前沿模型的差异化变少，你帮助它改进模型，还把很大一部分毛利给它。到了极端，它会提价，把你的毛利越压越低；推理算力紧张时甚至可能停止供给，最后伤及企业存续。我认为所有企业都面临这个风险。如果只有具备 AI 专业知识的企业才有办法应对，会有问题。</p>
+<p><strong>Effron</strong>：这很有道理。我也好奇你们和自动化科研、递归式自我改进的交集。极端一点，假如用 AI 为每个子任务训练下一代专业模型变成很容易的事，每一项子任务都可能有单独的模型。这会怎样拓展 Datology 的产品？</p>
+<p><strong>Morcos</strong>：我们非常看好自动化科研，有几个理由，也在投入很多资源。首先可能会出现类似杰文斯悖论的效应。建模型耗费的时间、人工、思考成本都下降，反而会出现更多模型。如果真能进入可生产化、有效的阶段，模型数可能超过我刚说的上万个。Datology 已投入很多，有了早期可用的东西，未来几个月会谈得更多。</p>
+<p>我们最近出了一个叫 Datasmith 的数据策展实验代理，能自主做数据实验。结果相当好，找到了一些配方，token 效率比某些很强的替代配方高数百倍。按我们的测试，它明显超过 Claude Code 和其他代理框架，整个过程没有人工介入。我们之所以特别看好，是因为许多客户数据非常敏感，我们也已经在和他们合作。比如政府、涉密材料，有嵌入客户现场的工程师或研究员，也不能直接浏览那些材料再逐一做定制筛选实验。过去不少定制建模公司沿用那种方式，在这类场合一开始就行不通。</p>
+<p>自动化科研在这里可以显著降门槛。你刚问怎样不需要 AI 专家就能完成，这也是答案之一。我们积极利用自动研究和代理，加快内部工作，也让产品在客户手里更有用。不靠人工去逐项做那些定制策展实验，拥有自有模型的门槛就能降很多。</p>
+<h4 id="chapter-11">37:40 从文本迁移到图像、视频和机器人</h4>
+<p><strong>Effron</strong>：换个话题，多模态也是你们在考虑、已经试着做的一块。它跟文本数据筛选有多像？</p>
+<p><strong>Morcos</strong>：相当一部分可以迁移。文本策展背后的许多原则也适用于图像、机器人和视频。很多工作在嵌入空间中做，有了嵌入后，原始模态往往就不重要。另一些方法的具体做法很不同，原理却相近，所以两者都有。</p>
+<p>再说进展，文本做的工作更多，明显领先。文本训练集也往往更干净，固有噪声更小。文字是离散的，不能精确加一点微小噪声，改一个词就是一次离散的改变。拼错字时很多仍会映射到同一个词。反过来，一张图里每个像素加五或减五，就能加入很细微的连续噪声。因而在其他模态上我们往往看到更大的算力效率提升。按我们的数字，文本比最好的公开数据集高大约六到二十倍。视觉语言模型超过一百倍，主要是这类公开数据本来比文本集差得多。</p>
+<h4 id="chapter-12">39:30 视觉语言模型的筛样和数据配比</h4>
+<p><strong>Effron</strong>：对视觉语言模型，什么样的数据算好？</p>
+<p><strong>Morcos</strong>：因素不少，第一要准确。训练时经常把图和说明文字配对，它们是否真的匹配？说明准确描述了图和其中值得描述的部分吗？匹配出错的频率高得吓人。图像的分布能不能教出你需要的能力？不存在放诸四海皆准的数据策展配方，要看目标。比如想训练一个特别擅长第一视角图像的模型，显然要对这类图像调整采样量。要找质量高、跟目标相关、难度又合适的素材。多数数据容易得很，无法教会模型什么，应尽量去找有难度的。</p>
+<p>我喜欢用抽认卡打比方。备考时做一叠卡，对一道就拿出去，错了就放回后面再考。给模型也该这样，尽可能集中用最有教学作用的数据，又不要原封不动重复。合成数据可以帮忙，每次都看到同一道问题的不同版本，学到的能力更扎实，也更能泛化。</p>
+<p><strong>Effron</strong>：那阵子大家往上推编程能力，感觉像有个数据额度。在这个额度里塞了很多代码，模型的代码能力上去。那是否也愿意分一点给机器人或别的类型？这种理解符合大型通用模型的训练实际吗？高质量数据明明还可以找到，为什么不能在其他领域继续都加进去？</p>
+<p><strong>Morcos</strong>：混合配比非常重要。我们平台叫四个 C，清洗、校准、生成和组合。校准前面聊过，关乎质量和相关性。生成是合成数据。组合是指，手上有五十到几百份不同主题、不同质量的数据集，想让模型做的任务有一组，可能是完全通用，也可能是法律资料室尽职调查，目标还会变化。要问在数据集给定时，怎样的配方能让它在下游任务上的表现最好。</p>
+<p>很多人靠把一堆组合随意扔进去，看看哪个能用。还有更有原则的做法，改善可以很大，结果有时很反直觉。Datasmith 一次找到提高编程能力的最有效办法是加数学数据。行业过去更多假设代码能帮助其他能力，但别的能力不怎么反过来帮助代码。认真做实验才会发现这种相互作用。为什么有取舍？因为总想把模型做得尽可能小。愿意把模型做得极大，又肯为训练和推理掏很多钱，就可以都要。前沿实验室在做的基本就是这件事。大多数应用用不着，成本很高，取得的好处很多时候并不值得。</p>
+<h4 id="chapter-13">43:32 生物数据、跨语言和跨模态迁移</h4>
+<p><strong>Effron</strong>：数据界另一个受关注的地方是生物学。你们会进去吗？哪些生物学数据对模型价值大，我们好像才刚刚开始了解，而投向这儿的数据预算已经越来越大。</p>
+<p><strong>Morcos</strong>：我对这一领域和 AI 科学应用很兴奋，希望能通过 Datology 做一些工作，尤其我博士就是神经科学，来自生物背景。但眼下可能不把它列为首要方向。生物数据类型太多，大家用法也不同。创业公司既要考虑什么有科学意义，也要考虑什么能做成可复用的生意。眼下很难看到哪一套处理步骤能在许多公司按同一个方式规模化。</p>
+<p><strong>Effron</strong>：还有一个更大的点，很多生物模型是非常特定的工具。和通用语言、音频、视频、机器人模型相比，目前还没有一个相当成熟的“懂整个生物学”的通用类别。</p>
+<p><strong>Morcos</strong>：对。长远看什么模型都会越来越多模态，最后能处理所有模态，这会要一点时间。随着输入种类越来越多，会出现有趣的效果。我们做多语种时发现，跨语言迁移非常强。英语学好以后，非英语数据集表现会显著提高。非英语练得好，英语也会更好。提升幅度跟两种语言有多相似成正比。模态之间也会类似，如果模型懂视觉和文字之间的映射，文字技能进步之后，视觉任务能力也增加，因为它能用文字方面的技能来帮助理解视觉。</p>
+<h4 id="chapter-14">46:04 推理业务、数据供应商和合成环境</h4>
+<p><strong>Effron</strong>：按传统，最后还有一篮子零散问题。首先，许多风投大概会对给模型公司提供基础设施的公司说：“想个办法做推理。推理最容易把一切变成收入。”Datology 的定价方案你肯定想过不少，如何看推理业务的诱惑？</p>
+<p><strong>Morcos</strong>：创业一直有这个难点，眼下尤其明显。许多方向都能给企业带来正面结果。问题是，它有没有比我们已经在做、需要聚焦的三到五件事更重要？这是我们现在看这些互补业务的方式。它们可能很诱人，也可能很分散注意力。但如果更多客户来问，说很想买 Datology，同时需要推理帮助，能不能一起提供，我们也可能渐渐做这项服务。把价值放在一个包里，减少客户不采用的理由。</p>
+<p><strong>Effron</strong>：推理是你们的下游，很多数据供应商则在上游。未来几年，这一行业会怎样？</p>
+<p><strong>Morcos</strong>：生意很不容易。有让人兴奋的事情，也有实际困难。最大挑战是每年都要重新改造自己。我们也得改，但不及数据供货商要应付的变化大。实验室想要的东西每半年就在变。这些公司中不少最开始全靠监督微调数据做生意，实验室后来停止购买，就得转向强化学习环境、评估等。利润可以很丰厚，但难也难在这里。</p>
+<p>我猜这个旋转木马早晚会暂停。停多久、后面会不会有个更小或更窄的新市场，我不确定。实验室会越来越担心信息通过服务商在同行间流动。已有一些涉及 Mercor 等公司的报道，以后还会更多。部分工作收回内部完成的理由也会越来越强。可能三个月，也可能两年，说不准。但现在这个经营模式大概有时间限制。</p>
+<p><strong>Effron</strong>：按目前的做法，这代强化学习环境还能管用多久，才会被模型做满？</p>
+<p><strong>Morcos</strong>：合成环境会越来越重要。许多做环境的公司已经开始自己生成了。能合成环境之后，也自然能把它接进递归改进回路，外包的理由就越来越少。</p>
+<p><strong>Effron</strong>：谁能赢？拥有最强全模态模型的一方就能做出最好的环境吗？</p>
+<p><strong>Morcos</strong>：有可能。但我猜更有机会的是投入最多、研究清楚怎样正确做环境的人。我们很多次都意外发现，最好的总体模型未必是最好的合成数据生成模型。两者常相关，但某些基准表现稍弱的模型，重述质量反而更好。我猜环境设计也会有类似情况。</p>
+<p><strong>Effron</strong>：假如你是实验室，优先级应该很高，它可能是快速提升模型的好办法之一。</p>
+<p><strong>Morcos</strong>：根本上是为了走得更快，也不想让竞争者先到。最后可能沿这个方向走，还得观察。</p>
+<h4 id="chapter-15">50:22 Applied Compute 收购和对大厂的看法</h4>
+<p><strong>Effron</strong>：Applied Compute 和你们相邻，谈不上直接竞争，最近有宗有意思的收购。你怎么看？</p>
+<p><strong>Morcos</strong>：有几个理由让我高兴。它说明拥有模型很重要，也是一个能力很强的团队获得好结果。我为他们成功高兴。交易证明这块可以做多大，以及企业需要这样的能力。就我个人而言也有点欣慰。Datology 做了很久的时候，不少人不赞同企业需要有自有模型。后来大家看到了把产品全部建在少数寡头平台之上的缺点，叙事逐渐变了。Applied Compute 的交易又往这边推了一把。</p>
+<p><strong>Effron</strong>：收购方是 Palo Alto Networks。假如让我列五个候选，很难想到它。你怎么看？</p>
+<p><strong>Morcos</strong>：我也相当意外，不会猜它。他们说会让 Applied Compute 保持相当的独立性，作为扩大业务的方法。如果这样理解，那是进入相邻市场，承接企业 AI 定制需求增长的一种有意思的策略。假如只是买人才，对我来说就更意外了。确实不会把它排到前五。</p>
+<p><strong>Effron</strong>：我总爱问你以前的雇主。Meta、Google DeepMind 都走了曲曲折折的一条路，到录音这个时候两家似乎都不错。Google 新模型很强，Meta 最近也重新有些活力。每半年我们大概问一次，你怎么回顾两家的轨迹？</p>
+<p><strong>Morcos</strong>：先说 Google。我很高兴它到了这里，老实说时间比我以为的长。第一版 Bard 失手以后，我以为 Gemini 系列会更快追上。Gemini 2.5 已在往这个方向走，之后又没接上。考虑人才底子，我本来一直预期 Google 能做到，没做到才让我吃惊。现在它终于表现好，就比较说得通了。我希望能保持，强模型越多，对全世界越好。大公司共同面临的问题是会不会自满。觉得赢了以后，下一款 Gemini 会不会一下弱很多？还是说能用眼下的位置不断拉大优势？</p>
+<p>Meta 方面，目前看这个办法奏效了。模型不错，使用量也不少。有点太追测试成绩，但现在大家多少都有这个问题。从 Muse 等产品，也看得到消费者业务往哪走，我相当乐观。他们高价招了不少人，肯定有些人更为短期报酬，也为此付了代价，但总归招到了足够强的人，做出了相当好的模型。很久以前我们聊过，我说不知道这一定能不能成功，但是人生里我学会了一件事，别押 Zuck 会输。这又是一个例子。押他输通常要付学费。</p>
+<h4 id="chapter-16">54:30 量化回测、知识截止日期与科学验证</h4>
+<p><strong>Effron</strong>：最后一个问题。今天早上的新闻稿提到 HRT 入股。量化公司有时会通过投资芯片让运行更快，但我不一定会猜他们投这一轮。为什么？</p>
+<p><strong>Morcos</strong>：很感谢 Hudson River Trading 既是客户，这轮也是投资者。我们发现数据筛选对量化交易公司有个有趣的用途。任何量化机构都得能回测模型。对不熟悉的人说，就是在历史市场片段上模拟运行，然后评估表现。需要挑出一段真实市场结果已知、但训练阶段模型从未看到的时期，使那一段完全处在训练分布之外。主流闭源或开放模型的知识截止都相对近期。我们现在是 2026 年，它们知道已经发生的事。你让它回到 2024 年测试市场，它连后来的临床试验结果都知道，会无意间提前拿到答案。</p>
+<p>因此，很多交易机构不愿直接在交易流程里使用语言模型。它们让模型帮着写些研究主意和策略，落地时不把它放进决策链。还有一种方式，从零训练一个能达到前沿表现、又有严格知识截止的模型。我们发现，策展和合成数据可以保证有机数据严格截止在某日，比如截至 2019 年，训练集里就完全提不到后来疫情。用现代模型做合成数据时，也能让生成内容遵守同样的知识截止。这样自然样本和合成样本都能有硬截止，模型就可以有效参与交易研究与回测。这是我们很兴奋的用例。</p>
+<p><strong>Effron</strong>：科学发现是不是也很适合？可以找出已知的发现，拿掉发现之后的资料，看看模型能不能重新得出类似结论。</p>
+<p><strong>Morcos</strong>：有意思。我们还没深入研究，但可能有道理。挑战在样本量小，没有那么多可用的发现事例。合成数据倒确实可能在这方面起作用，我想得到这种用法。</p>
+<p><strong>Effron</strong>：Ari，聊得非常开心。你每次来节目都很有意思，终于有一集主要讲 Datology。节目说明会附资料，最后留给你，有没有要给大家说的？</p>
+<p><strong>Morcos</strong>：感谢你单独请我来。下次再聊行业消息，把 Rob 请回来一起预测 2027 年。关于这轮融资，主要说两件事。如果你在企业考虑用私有数据建立自有智能，可以来联系我们。我们能降低项目风险，以你原以为只够做很小东西的成本做成强得多的模型。这轮融资也使公司扩大研究、工程和商业团队。我们会进到更多模态和更多用例，覆盖预训练、中间阶段训练和强化学习后训练。欢迎有兴趣的人来一起降低获得智能的门槛。</p>
+<p><strong>Effron</strong>：多谢 Ari，聊得很开心。</p>
+<p><strong>Morcos</strong>：谢谢 Jacob。</p>
+<p><strong>Effron</strong>：我是 Jacob Effron，这里是《Unsupervised Learning》。我在节目里问 AI 领域的人，模型发生了什么变化，对全球企业意味着什么。这是我在 Redpoint 做投资之外用晚上和周末做的项目。感谢大家收听和支持，下期见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
