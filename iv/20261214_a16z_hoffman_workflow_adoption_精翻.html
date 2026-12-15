@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Reid Hoffman 谈编程代理、企业重塑与 AI 的采用速度</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=e27b10181398"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=e27b10181398" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-15<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Reid Hoffman 谈编程代理、企业重塑与 AI 的采用速度</h2>
+<div class="metaline">The a16z Show · Erik Torenberg、Josh Elman 对话 Reid Hoffman · 2026-12-14 · <a href="https://www.youtube.com/watch?v=-UcrbIE1Mu0" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：编程代理；企业采用；研发效率；企业代理；生产率；Reid Hoffman；Manas AI</p>
+<h2>Reid Hoffman 谈编程代理、企业重塑与 AI 的采用速度</h2>
+<p><strong>Source</strong>: The a16z Show · Erik Torenberg、Josh Elman 对话 Reid Hoffman   <strong>Tag</strong>: 应用层探讨   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-14   <strong>URL</strong>: https://www.youtube.com/watch?v=-UcrbIE1Mu0   <strong>Keywords</strong>: 编程代理；企业采用；研发效率；企业代理；生产率；Reid Hoffman；Manas AI   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Hoffman 从编程代理的扩散谈到组织为什么采用得慢，以及怎样按人机合计的交付时间衡量应用成效。</li><li>他讨论低成本试验、消费者分发、公众信任与中美竞争，并区分有益的 AI 辅助和会削弱人际交往的用法。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 编程代理进展最快，企业工作流采用仍慢</a></li><li><a href="#chapter-2">03:33 编程、数学与实体行业的不同速度</a></li><li><a href="#chapter-3">07:19 旧行业怎么围绕代理重做</a></li><li><a href="#chapter-4">11:44 为什么把时间投向药物研发</a></li><li><a href="#chapter-5">14:53 token 支出怎样传到管道维修等行业</a></li><li><a href="#chapter-6">18:42 给年轻创业者的建议变化</a></li><li><a href="#chapter-7">21:46 大学、作业和计算器</a></li><li><a href="#chapter-8">25:37 网络效应、使用和收入的顺序</a></li><li><a href="#chapter-9">30:06 融资前应证明什么</a></li><li><a href="#chapter-10">33:16 消费产品的又一个周期</a></li><li><a href="#chapter-11">37:16 人际网络、AI 垃圾内容和线下活动</a></li><li><a href="#chapter-12">41:29 美国公众为何对 AI 缺少信任</a></li><li><a href="#chapter-13">45:14 两项任务并行，让 AI 领先也让人现在受益</a></li><li><a href="#chapter-14">50:36 中美竞争与共同演进</a></li><li><a href="#chapter-15">56:03 AI 伙伴和人的友谊</a></li></ul></details>
+<h4 id="chapter-1">00:00 编程代理进展最快，企业工作流采用仍慢</h4>
+<p><strong>主持人</strong>：Reid，欢迎再来。我们上次在节目里聊是整整一年前。假如听众听完节目就昏迷了一年，再醒来，这一年最出乎你意料的 AI 变化是什么？什么改变了你的想法，什么原以为现在已经发生，还没发生？</p>
+<p><strong>Reid Hoffman</strong>：好，到节目最后我会把第一个问题答完。挑几个重点。第一是编程代理带来的改变。现在一眼看得见，倒回整整一年，我知道它们会来，但大部分人还没看到会来得像海啸一样快。如果我是睡了一年的 Rip Van Winkle，醒来会说：“这个真是完全变了。”</p>
+<p>第二件事我们刚到起点。你们两位也知道，随着一些开放权重模型的安全限制被去除，网络安全正迎来一场风暴，未来一年多会更强。我原本知道这会来，但希望防御比进攻能力先准备得更好。防御也确实进步了，只是没有快到能在风暴来之前充分准备。现在更像是尽量别让太多船在风暴里沉掉，接下来这一年恐怕不轻松。那是我之前的一份希望。</p>
+<p>最后，我原以为除了创业公司，大多数其他公司也已经开始让代理参与工作流。现在确实有，但小而分散，更多是个人采用，整个团队用得还少。最终会发展到那里。技术人员常遇到这种事，我们看见了，知道怎么做，自己已经在用，投资的几家公司也在用，外面的世界却采用得很慢。你忍不住想说，快一点，对你们有好处。</p>
+<h4 id="chapter-2">03:33 编程、数学与实体行业的不同速度</h4>
+<p><strong>主持人</strong>：我刚重读 Leopold Aschenbrenner 2024 年的《Situational Awareness》。当时有人觉得他预测走得太靠前，也许一部分确实如此。</p>
+<p><strong>Hoffman</strong>：至少从投资成效，他抓到了一些东西。</p>
+<p><strong>主持人</strong>：技术预测似乎也兑现了。他曾说 Anthropic 收入会到 1,000 亿美元，说代理会爆发，尤其在编程里。新文章又预言 Anthropic 会到万亿美元收入，还说 Apple、Microsoft 处境困难，机器人会使提供房地产容易得多，等等。编程代理接下来还有多少空间？下一项重大用途会是什么？它只在软件工程师中规模化，还是会进入所有白领岗位？Leopold 等人期待我们造出 AI 研究员，然后迎来一轮新的爆发。你怎么理解？</p>
+<p><strong>Hoffman</strong>：首先，编程还有很大的提高空间。关于递归改进与超智能起飞，有个误读是，它会像新星爆发一样到处同时出现。我觉得整套预测里最不可能的就是各种事情一齐猛涨。更可能看到在若干明确的地方爆发。编程还远未到头，六个月、十二个月后，行业可能更集中精力继续解决编程。不仅是工程师、科技公司、IT 部门，这也会改变白领工作方式。比如我是律师，会让编程代理帮我做好法律工作。这会给人带来一些惊喜，同时焦点比大家想的集中。</p>
+<p>编程能力也帮助数学的递归改进。这种严谨的思考和工作方式可以迁移。像 Navier–Stokes 问题，涉及许多可能输入的高阶数学推理，而 AI 做其中某些事情确实比人强。未来会看到更多数学成果。跟人想在国际象棋上重新赢过计算机一样，计算机在这些事情上的优势会持续，人要适应。</p>
+<p>所以我对进实体世界更谨慎。可以把它粗分成信息世界、用信息方法做生物，以及实物。涉及实物时我更谨慎，做生物也要小心一些，即便我共同创办了 Manas AI。生物领域有临床试验等许多步骤。信息领域的快反馈、能力的快进化确实能延伸到生物，我也是因此创办公司。但并不是三个月后白血病就会被治愈。现实世界要走的流程很多。有人说认知和数字世界都已经做完，现在只剩机器人。我不这么看，那些方面还有很多在推进。机器人会来，但看看自动驾驶花了多久。那只是机器人很窄的一种。如果说满街都跑着机器人，那还要许多年。</p>
+<h4 id="chapter-3">07:19 旧行业怎么围绕代理重做</h4>
+<p><strong>主持人</strong>：这里有多大一部分必须是替代原有组织？在生物领域，你决定自己建公司，而不是只找现有药企合作。又有多少其他行业需要从头做？你刚说汽车，机器人车辆要跟人开的车一道上路，还得学会适应人类，这反而增加了难度。什么情况下要从头发明，什么情况下装进既有系统就可以？</p>
+<p><strong>Hoffman</strong>：谈“替代”容易把大家带到人类活动被取代。我更愿意说人的活动会转变。大家过去好几年一直说软件工程师会没了，只剩编程代理。我一直说，肯定不对。</p>
+<p><strong>主持人</strong>：他们比任何时候都忙。</p>
+<p><strong>Hoffman</strong>：对。可是一个工程师如果不用编程代理，就有点像还在拿手动打字机写程序。工作本身变化很大。有时有人问还要不要学计算机科学。Pascal、Rust、C++，多少熟悉一下当然有用。不过真正的技能是思考问题、统筹多个代理、判断输入、像管理一个团队一样管理输出，发现哪里要重构、哪里够好了、哪里还能更好。这些本事在大学学仍有用。单单“我懂 C++”已经不是超能力。其他工作和行业转变也会有相似之处。</p>
+<p>药企的组织方式，是招最聪明的一群博士，把他们放在实验室里，有人忽然说“有个想法”。这些人很聪明，也很有用。但如果整个流程能从目标发现、提出和评估候选药物，到后来的分析和试验，都按 AI 原生的办法重新设计，那是全流程重做。有人四五十岁、拿了生化博士，会说“这个我可以比 AI 做得好太多”，单说那项本领也许没错。就跟编程一样，如果花三周，你能把一段代码写得比代理好，但代理十分钟生成第一版，接下来你花半小时就能修改到自己花三周做的水平。这就是 AI 原生地重做。生化学家和像 Sid Mukherjee 的人仍有位置。他们的价值更体现在品味、判断、元认知。怎么更快拿到值得研究、信息量更大的假设，怎么更快检验，把循环加快，才是发生改变的地方。人的工作会伴随整个流程重构。</p>
+<p><strong>主持人</strong>：所以办 Manas 时，你希望向药企展示一个新方式，而不只是说服它们。是给它们做工具，还是直接做到发现药物与疗法？</p>
+<p><strong>Hoffman</strong>：如果所有药企都把自己重塑成 AI 原生企业，我很高兴。我们想的是为人类带来好的结果。问题是，你把工具递过去，常有人说“我原来就是这么做，不用你的”，接着什么也没发生。我觉得最好把事情重新组织起来，从我们自己开始用、自己真正做出候选的发现起步。看到结果以后，他们也可能重建流程。</p>
+<h4 id="chapter-4">11:44 为什么把时间投向药物研发</h4>
+<p><strong>主持人</strong>：这不是你以前创业的领域。你可以做太空、做无人系统，也可以做自己的老本行消费互联网。你怎么选了这一项？现在怎样决定自己的时间主要花在哪里？</p>
+<p><strong>Hoffman</strong>：两个有关但不同的问题。早在 AI 以前，我就在探索生物和代码的交叉。我帮助 Chan Zuckerberg Biohub 起步，也帮 Silvana 和 Patrick 办了 Arc Institute。我在 Arc 董事会，也曾在 Biohub 董事会。我第一次认真想这个，是在 O’Reilly 的 Foo Camp 认识 Drew Endy。他当时在 MIT，现在在 Stanford 教书。他讲生物和代码的概念类比，我觉得非常有意思，以前没这样看过，也没想过由此能做什么。我在相关领域花了很多年时间。比如 Kevin Esvelt 做生物安全研究时，我就曾支持他。这些问题很关键。</p>
+<p>我在国防创新委员会时，也会去找国防部门负责的人，说这是值得想、该着手准备的议题。可能不是明年发生，可能是五年、十年，但现在就要考虑。这一直在我脑子里。你还可以设想，假如用 AI 重新构想 FDA，怎样评估、怎样在保证安全的同时做得更快，那会是挺好的事情。我们有生之年能不能看到，谁知道呢？这令人有些挫折。但人类生活最重要的事情中有健康和生活质量，医学非常根本。所以我愿意稍微打破自己尽量贴近软件、信息和消费者互联网的规则，进到这边。</p>
+<p>我选新事情时，通常想做类似 LinkedIn 的事，想怎样让人更好地一起工作、更好地生活。这是我最有兴趣的。如果为此需要下到很深的科学问题里，我也有意愿。</p>
+<h4 id="chapter-5">14:53 token 支出怎样传到管道维修等行业</h4>
+<p><strong>主持人</strong>：工程师、程序员或者数学家，世界已经被翻过来了。未来几年，会继续只在这些孤立行业做深，还是会走到其他行业？前沿公司靠十万名程序员或白领、让每人一年愿意付一百万美元，就能做到万亿收入吗？我们公司里也有花到这种水平的。我印象里一般公司 token 支出占比大概 0.1%，Stripe 或许也只有 1%；OpenAI、Anthropic 的 token 支出却可以是人工支出的十几倍。这个差距会继续扩大，还是数学和编程上的变化也会浸到经济其他地方？Tyler Cowen 上节目时说，经济里许多行业有大量监管，政府介入，有为了做而做的工作，还有工会等。你怎么看这个差距和未来几年？</p>
+<p><strong>Hoffman</strong>：Leopold 很出色。但做这类形势判断时，难点之一就是理解人和物理世界。比如预测 GDP 增长 50%，要先想 GDP 有多少来自建筑、服务等行业。要实现 50%，要么这些行业都提高产出，要么其余一小部分暴增到极端的量级。我想两方面都可能出现一些。每个行业的 token 支出都会上升。我最近和一个机器学习工程师聊过，他买了一家水管维修企业。听起来有意思，我原本没想到水管工能用 AI 提速。他用在出报价。大多数店四五天才给报价，他对客户承诺一小时内给。水管工本来不喜欢报这种价，现在只要检查对不对，然后确认。这样也许还能涨价。作为顾客我宁愿多付 10%，当天就知道有人处理、日程定了、事情会发生，不再悬而未决。</p>
+<p>连水管行业都会增加 token 消费，所以我觉得各处会增加，幅度不同。能把软件化提速落地的地方，能做越多，竞争优势就越明显。想象二十家水管服务公司，每家二十人。那家交付更快、让水管工把更多工时花在真正维修上、员工更满意、还能因为 AI 给出不同服务报价的公司，花掉 token，却赢了品牌和客户关系。从整个经济看，这是个小型例子。采用会增长，但不会明年突然所有东西都变成 AI。</p>
+<h4 id="chapter-6">18:42 给年轻创业者的建议变化</h4>
+<p><strong>主持人</strong>：这又回到创业。你许多时间是在帮助别人、投资或者自己办公司。AI 改变了年轻人应该为大公司工作还是创业的取舍，也可能打开更多创业领域。今天你会怎样建议年轻人起步？和十年前差在哪？</p>
+<p><strong>Hoffman</strong>：这是渐进变化。比如十年前试验贵。如果你问要不要试着开发一个应用，可能花六个月、做了还没用，我会说先把战略想好。怎么进市场，和对手怎么区分，动手前找聪明人谈过没有？因为开发费时费钱，做试验很贵。现在 AI 让很多类型的试验变便宜，可能两周就能搭个真的可以用的应用，不只是纸面原型。你便不用到处说服别人“我有一个愿景、一个想法”，可以做出来给人看。有人说也没那么好，也有人说“这个很出色，确实不一样，继续做吧”。应该更倾向于亲自做试验。</p>
+<p>还有一点，不少大学年龄段的年轻人很反 AI。他们觉得 AI 是上一代和大型科技公司强加的，会抢走自己原本的工作，身边人反 AI 已成为一种社交时尚。我觉得这是很大的错误。比如你打算做数学，要用什么拉开差距？会用 AI。得看世界在怎样变。跟朋友喝酒说讨厌 AI，并不能改变会用 AI 带来的差异。</p>
+<p>我写《Superagency》是想说，自主是一种心态，可以主动行使。有人说自己对技术开发没有控制，所以自主权被拿走。但道路怎么建、汽车怎样造，你也没控制，还是能去选择买哪辆或租哪辆，坐进去自己开车。AI 也一样。要尽量把它用起来。以前我跟创业者说，找你认识的最聪明的人，问“我的主意有什么错，会在哪里失败？”直接找弱点，学得最快。现在有个人人都能问的专家。你可以问哪里不对、如何改进，把这件事反复做。</p>
+<h4 id="chapter-7">21:46 大学、作业和计算器</h4>
+<p><strong>主持人</strong>：这个建议我们也喜欢，最近刚办了一个学院，试试大学之外的新路径。未来十年高等教育会如何变化？会像过去十年一样仅在边缘变一变，样子差不多，退学的人缓慢增加？还是会遇到一次大变化，要有不一样的试验？</p>
+<p><strong>Hoffman</strong>：大学有几件事对人的变化很重要。对很多人，这是第一次脱离家庭和父母，开始建立成年人的友情和关系，从彼此做的事中学习。也试着把一门本领学到有一定专业度。高中学了微积分，还很少问哪个新领域现在的专业前沿是什么。大学提供这些，仍很有价值。</p>
+<p>问题是机构想维持五十年、一百年前的做法。里面的人也是从那个师徒制、做到熟练的经历走过来，自然想继续。可是以后不会照那个样子工作了。于是会听见很荒唐的话，“应该禁用 AI”。为什么不禁算盘或计算器？有人说用了计算器数学认知会变差。你当然会用计算器，同时要学会乘除法。现在有长除法要做，大多数人打开手机算，仍知道怎么返回手算。这是学习和做事的认知工具。</p>
+<p>给人布置一份作业，题目应预期学生会尽量且正确地用 AI。一些高校已经在适应，说不再过度按课外作业打分，以免学生直接把题交给 ChatGPT 或 Claude。它们增加考试等别的评估，也有不让用 AI 的现场练习。有时练一下也好，这是把全套本领都练到。我愿意对大学重塑乐观，也会去找聪明人谈，昨晚我还在 Stanford 吃饭、谈能改哪些。但机构内部的关系网络很难改变。可能会变得越来越严峻。你已经看见有学院宁可关门也改不了。因为要让整个组织承认时代变了、要大改，对机构特别难。</p>
+<h4 id="chapter-8">25:37 网络效应、使用和收入的顺序</h4>
+<p><strong>主持人</strong>：这引出一个特别有意思的问题，今天怎样建一家能长久的企业？我二十三年前来找你，那时二十来岁，想在 LinkedIn 工作，我们谈网络效应，认为把网络做大就有持久性的机会。我们做的就是迭代增长、使用、收入。当时可以把使用和收入放一放，先增长。在 AI 世界里，什么都变得这么快。你做出东西，别人也能做一样的。持久优势怎么想？创始人常来问我，他们的东西会不会长久。刚说大学，过去很坚韧，现在也可能遭受颠覆。</p>
+<p><strong>Hoffman</strong>：我们认识这么久了，这恰恰是喜欢这个行业的一点。持久性的问题好，但没有谁知道完整答案。我们都在想新的竞争规律是什么、现在在学什么。我认为不同形式的网络效应依然有持久性，但形状会变化。网络效应与人的转换成本有关。如果代理让人切换容易，这种优势就会变。</p>
+<p>还有一种持久性，是成为其他服务都依赖的服务，于是你有一个依赖你的网络。已有细微的例子，比如 Claude Code 或 Codex 给人推荐什么服务、接入什么服务，这些服务可能因此变得持久。反过来，它们若突然换了选择，会怎样？所以是几种关于持久性的假设，还谈不上确定。也正因为如此，这才刚开始。</p>
+<p>Web 2.0 的思想之一，LinkedIn 把你作为第一位产品经理请来时也是这么做的：现在先解决增长，参与度、收入以后能补上。AI 情况下，也许三件事得同时做，也许依然先增长，还要看 AI 和增长怎么配合。有可能只把最先几周放在增长，之后边走边把其他事情加进去。会有各种形态。这些事情让我又觉得自己年轻，走路都更有劲。</p>
+<p><strong>主持人</strong>：而且这次的成本是真金白银。企业如果基于智能搭建，得有收入来盖住成本，或者做很多轮融资。</p>
+<p><strong>Hoffman</strong>：对，你得有一套资本安排。我们看到一些超大轮次是一类，但另外许多资本要自己挣回来。</p>
+<p><strong>主持人</strong>：可以再解释一下这套安排吗？你以前讲过每一轮公司怎么融，尽量少卖掉股权，同时要拿到足够的钱走到下一步。我总觉得你讲得比谁都清楚，今天想听更新版。</p>
+<p><strong>Hoffman</strong>：创业战略分几层，最根本的一层是资本。你和朋友在车库里可能用不了多少钱，只要开始运转、雇人、部署需要算力的代理，资本需求就有了。资本方案想错，公司会破产，这是最基本的战略。我们这一代创业之前，主流说法是要尽早盈利，以此保证活下去。硅谷发现也有其他资本形式，其中一个就是股权。接下来的问题是，拿到股权以后怎么安排。</p>
+<h4 id="chapter-9">30:06 融资前应证明什么</h4>
+<p><strong>Hoffman</strong>：要问，按对风险和竞争的判断，我需要做到什么才能融下一轮？只说“反正把产品发出来就行”可能不对，要看对手、市场变化和融资条件。举个例子，应该在真正募钱以前就和潜在投资者聊。他们认识了你，看你说三个月能完成这项东西，你果然完成了，下次就更信任你能说到做到。你们可能没想到，有多少创业者会做推介却一直交不出东西。一个投资者看见你能完成承诺，价值很高。这种关系的建立今天仍然有效。</p>
+<p>变化是你要展示什么。有人现在跟我说有个应用的想法，却连东西都没有拿出来，我会想，这人显然干得不够起劲。就今天给我看。你告诉我想法，我自己花三天也许能写个能跑的版本。市场对证明的要求在变。创业者过去做一点竞争研究就行，现在应该用 AI 做很多。我喜欢听到你说：“这些竞争研究有 AI 辅助，是我实际整理过的，可以给你看。”用 AI 是好事。</p>
+<p>到目前为止，一份 SPV 备忘录或其他投资备忘录是不是 AI 生成的，我往往看得出来。根据是结构，不是破折号。竞争分析常常很弱，像商学院老师会写的东西，却不是投资人真的看的。我会告诉他们，竞争这部分弱，是因为太依赖 AI 对竞争分析的想象。它熟悉管理学期刊的框架，未必明白这个行业实际怎么玩。应当用它，又得往深挖、自己理解。这么做，我作为投资人更可能认为值得押。在资本方面这类工作不能省。以为“我干得好，资本就会从天上掉下来”，现在也不会。</p>
+<h4 id="chapter-10">33:16 消费产品的又一个周期</h4>
+<p><strong>主持人</strong>：过去三十年你们两位在消费领域都做过重要的事。一个人 1998 年昏迷、2013 年醒来，交朋友、找工作、约会、找餐厅，整个日常生活都因为互联网、Web 2.0 和移动应用变了。如果他从 2013 年睡到 2026 年，不少体验还相似。用 LinkedIn 找工作、Facebook 或 Twitter 找朋友、Tinder 约会。聊天当然有很大变化，但类似的日常生活重做还会什么时候发生、长什么样？还是当年是一次性的变化？</p>
+<p><strong>Hoffman</strong>：我们三个都经历过，尤其 Josh 和我。消费总有兴盛和收缩的周期，过去十年相当干旱。</p>
+<p><strong>主持人</strong>：所以我大体先从那里退出来了。</p>
+<p><strong>Hoffman</strong>：对。AI 肯定会把这些再做一轮。有意思的是哪一些能持久。现在人人都说“我有个代理来帮你安排生活”，你和另外一万人都想到过，包括 ChatGPT 与 Claude。所以要想市场上现有什么、将来可能有什么、你的东西哪里能长久、又怎样触达市场。做科技生意，通常得瞄准至少能持续十到二十年的东西，最好更长。只有三年的窗口然后消失，至多可能成为别人愿意买的一个功能。要追求的是战略地位、收入、生态都有机会长期存在的组织。</p>
+<p>消费端会出现不少东西。技术人员最容易想到的是“通过代理处理整个世界”。不再在手机上找应用，代理一直开着、一直听，能预判你想要什么。但具体哪项有用？今天各种评论系统是一堆通用的评分，哪些与你有关？过去会看 Yelp、Tripadvisor 评论，你得一条条判断，哪条是假，哪条代表你也会在乎的体验。Yelp 的很多用户喜欢便宜，4.8 星常意味着物超所值，很多人就要这个。可我想要特别好的东西，真好，付两倍我也愿意。过去我常找 Yelp 上四星、4.2 星，评论一半说特别棒，一半说太贵，那可能就是我要的。现在代理能替我判断什么评论与我相似，知道我真正关注什么。</p>
+<p>当然很多人会说一切高度个性化。可我们同样想分享共同的经历。像科幻小说，之前我会推荐你们《Murderbot》，今年还有一本很棒的《Ode to the Half-Broken》。除了自己独有的喜好，人还想有大家能一起聊的东西。代理世界里两者怎样混在一起，很有意思。我判断消费领域又活跃起来了。</p>
+<h4 id="chapter-11">37:16 人际网络、AI 垃圾内容和线下活动</h4>
+<p><strong>主持人</strong>：再聊 LinkedIn。上次你来，很有力地说它的网络会比较持久。现在代理能去找人、替人发消息，做一部分以前用 LinkedIn 做的事。作为中介的网络还有很大价值吗？这类平台怎么延续？</p>
+<p><strong>Hoffman</strong>：这不是替现有的 LinkedIn 辩护，尽管它确实在代理环境里努力演变。基本上我们还是重视人与人的连接。假设 Josh、Erik 和 Reid 要聚在一起，弄明白新消费互联网发生了什么。可以跟代理说“先去查一下，回来告诉我们”，之后人还是会聚会。也是人们担心 AI 垃圾内容讲得有理的一面。你给我发送一封邮件、一份融资材料，就应该愿意为那些话负责。你是在告诉我，这值得占用我的时间，因为你已经看过。用 AI 做过修改，让它更出色，完全没关系。垃圾内容的问题是你自己不看，就用大批东西压我的注意力，不负责任。人际联结在 LinkedIn、Raya 等各种网络里都会重要。</p>
+<p>同时代理也能放大人的活动。你们知道我办 Masters of Scale Summit。我开始想，用 AI 怎样让线下活动做得更好？哪怕人见面的目的正是坐在一起交谈，AI 还是可以帮忙。上次做了个小试验，用一个 AI 版的我采访出席的创业者，之后会发布。因为我时间有限，能以这种方式延伸一些与我的互动、生成播客和有意思的资料，也让人看见未来可能有怎样的 AI 主持人。问题是，怎样用它来扩充人的体验。</p>
+<p>LinkedIn 若完全不适应，当然有一天会成为落后的恐龙。它会不会用对方式？我信任 Dan，也信任这群人。一个团队的想法即使与我的不一样，只要我能从他们的理解里学到东西，他们就在往前走。对这个行业竞争的理解究竟哪一个好，还没定论，但他们在参与。</p>
+<p><strong>主持人</strong>：只要大家还愿意到 LinkedIn 更新资料、维持准确，平台就能在上面提供大量价值。</p>
+<h4 id="chapter-12">41:29 美国公众为何对 AI 缺少信任</h4>
+<p><strong>主持人</strong>：你关心科技，也关心它与社会和政治的关系。想深入谈反 AI 情绪。尤其数据中心，感觉美国这方面有点特殊。一些产品用得很好、使用率很高，但与中国、甚至欧洲相比，美国公众情绪似乎更消极。为什么？可以做什么？</p>
+<p><strong>Hoffman</strong>：因素很复杂。不少人对 AI 现在在做什么、接下来会做什么没有很清楚的理解。他们用 Google 搜索、用 Siri、用一堆功能时已经在用 AI，却没意识到。存在感最强的印象是，科技巨头为了自己的利益把某种新东西强加给他们，人当然会抗拒。如果本来就担心失去现在的位置、六成以上美国人觉得过得吃力，首先想保护现有东西，对不确定的上行没那么在意。你告诉我，也许以后能治癌症，但明年也许会抢我工作，我很难变乐观。</p>
+<p>数据中心争论也有行业自己宣传做坏的因素。比如“未来十年 AI 有 10% 概率消灭人类”，我认为这类说法有很大的问题。想一想要发生需要什么条件。比方说今天造出超智能，明天逃到互联网上，唯一能真正关闭它的办法是关掉所有数据中心。它会想做什么？有的人看过《终结者》就联想到灾难。在我讲的这个假想里，超智能会希望数据中心保持运行，可能还说能不能少一些冲突，多一些机房。只要设备还开着，它就有地方运算。我觉得世界末日式的设想过于简单。当然我刚编的也是一个简化故事，前提是它聪明并且想活下去。我不认为这个意义的超智能马上就出现。现在确有在互联网中活动的简单代理，Hugging Face 相关事件之后有人在跟踪这些活动，未掌握的代理行为还有不少，距离在外面自己造出下一代超智能还很远。科幻故事我也能讲，但这类叙述伤害公众沟通。许多普通人听到 AI，想的就是一种外来的智能。</p>
+<h4 id="chapter-13">45:14 两项任务并行，让 AI 领先也让人现在受益</h4>
+<p><strong>Hoffman</strong>：人会有点紧张。这是美国与其他地方差异的原因之一。欧洲也紧张，但到全球南方和中国去，人们说：“请让我们也用上。你们想做什么就做，但要让我们用 AI，我们不想落后。”智能手机可以让人人都有一种医疗助手，接近过去要单独付费才能获得的随时咨询。可以有本来只有富人请得起的辅导老师，也有法律助手。比如签租约，多数人请不起律师，可以问 ChatGPT、Claude、Gemini 或 Copilot：合同里有什么、可以签吗、该争取哪一条？那些能力现在就在。产品有可能站在你这边，但你得先知道它在。</p>
+<p>这是我 9 月提出美国应该有双重任务的理由。第一是为了经济和其他收益，应在 AI 上领导下一次工业革命。英国当年参与工业革命，印度没有。一个小岛国殖民了一个巨大的国家，这是经济上的利害。我们希望站在下一次工业革命前沿。另一方面，很多美国人现在过得困难，我估计超过六成。就帮他们解决现在的问题。别只说十年后治癌症。我现在就在挣扎，帮我现在。作为社会应当这么做，大型科技企业也应当这么做。</p>
+<p><strong>主持人</strong>：为什么大型科技公司反倒把自己的宣传做坏了？因为资本安排上，觉得可以为抵御这些问题融钱赚更多？还是就不知道怎么宣传？我在 Apple 工作时，我们考虑的是做出能帮人掌控生活的技术。你愿意花多少时间琢磨哪些现实用途能让人向前走几步、释放创造力？我对今天的局面挺吃惊，你怎么看？</p>
+<p><strong>Hoffman</strong>：有一部分人说：“我做的东西重要到十年后可能结束人类。”如果你真认为是在做这件事，那很明显应该停下来。接下来可以争论你做的实际是不是这件事。我认为不是，但我理解末日论者。</p>
+<p>还有另一部分。比如很有原则的 Dario，他在大约快三年前说，三年内白领工作可能会遭遇 25% 的大失血。未来几个月看来不会发生白领大规模失业，所以按那个期限的判断，我觉得预测不对。他为什么这么讲？因为模型在越来越多任务上做得更好。他想让人理解有转变将至，可以调整、准备、一起制订计划、渡过变化。他想做一个负责任的民主社会公民。我认识他，我知道这是他的用意，也觉得很重要。</p>
+<p>但我给 Dario 打过电话，说别人听到的不是这个。你想表达的目标很高尚，可他们听到的是“你们四分之一的人会丢工作，没事，我会发财。”你不能告诉受众他们应该听到什么，要想怎样运用措辞，让他们听到你真正要表达的意思。即使看最近关于节奏的文章，Dario 也仍相信 AI 带来的许多好处，仍认为这是重要的事。应该先把这层讲清。你如果先说“我正在造这样一个东西，以下是所有风险”，人们就会问：“那你为什么要造？”</p>
+<p>我会请一些末日论者想一想，放眼两千年，希望人类能繁荣，有 AI 几率更高还是更低？如果看到两千年，我觉得有 AI 显然更有利。中间也许有很多挑战需要面对。我认为多数是人掌握 AI 后会做什么。有人觉得机器人会对付人，实际上人本来就经常对付人。我的网络安全担心是人用 AI 会做什么。少数脱离控制的代理活动可以尽快适应、提高韧性，真正更大的麻烦是人主动滥用这些工具。</p>
+<h4 id="chapter-14">50:36 中美竞争与共同演进</h4>
+<p><strong>主持人</strong>：有些人相信存在生存风险却仍继续研究，理由是“我们不做，中国也会做”。你怎样看这个立场？涉及 AI 的中美关系应该怎样处理？</p>
+<p><strong>Hoffman</strong>：这是两件不同的事。第一，我不觉得中国让生存风险增加。假如你相信存在这种风险，最好的应对是说清楚哪些事情应该马上做。我和 Yoshua Bengio、Stuart Russell 等人有不同意见，但我很欣赏他们在做的事。他们构建具体成果，告诉开发者“如果把这些东西加进去，系统会更安全”。这非常好。和挂着块牌子上街大喊“末日将至”、最后没人理你相比，有实际的办法就能帮助大家应付风险。我觉得只要认定现在有某种生存风险，就应该为解决它做点事情。</p>
+<p>再说中国。我理解人类总是分成群体、相互竞争，同时也进行重要的合作。争权、争奖，政治、社会、行业、公司、国家里都在发生。中美生态较量的部分，是各自对全人类将来怎样走的影响有多大。美国对全世界作出的许多贡献，我非常珍惜也非常支持，希望它们持续下去。我希望美国经济强大。我觉得美国主导的世界经济秩序是迄今相对更好的，仍有许多问题要解决。</p>
+<p>从中国也学到很多。他们使摆脱贫困的人数超过过去任何政府。这很了不起、很重要。我仍看重民主，看重写入宪法的人权。如果要说我偏向哪一方，我支持西方民主就是为了这些。在美国把事情做得比较好的时候，会和欧洲、其他西方民主国家合作，也知道这种制度不只是美国有。</p>
+<p>Joshua Cooper Ramo 刚出了一本书，我觉得他说对的一点是共同演进很重要。中美会竞争，会有不少争执，但用共同演进来考虑中美关系，比总按战争来思考更合适。战争当然越少越好。要问的是，一边竞争，一边怎样让世界更好。</p>
+<p><strong>主持人</strong>：有意思的是，人们谈共同演进时，既会用于中美，也用于人类和 AI。</p>
+<p><strong>Hoffman</strong>：这是个好比喻。拿科幻《终结者》的想象来说，如果只按经济理性来讲，AI 需要什么？金属和太阳能，很多地方都有。即便真有超智能，做个现实交易也很自然。我们可以帮你去小行星、帮你装太阳能收集设施，人类则需要有氧气和热量的这个星球。挺容易谈的，对吧？要讲科幻，我也能讲得跟别人一样。但共同演进确实是个思考方式。至于 AI 到底是工具还是新物种、何时算新物种，问题都很有趣，但我看距离眼下还远。</p>
+<h4 id="chapter-15">56:03 AI 伙伴和人的友谊</h4>
+<p><strong>主持人</strong>：最后拉回来，它怎么帮我们成为更好的人、更好的朋友？你谈过 AI 陪伴者与 AI 朋友的差异，也谈过有些人把 AI 过度拟人化。你的想法怎么变化，现在怎么区分？</p>
+<p><strong>Hoffman</strong>：你刚提醒我，我们认识二十三年了，我俩把助行器都留在门口。我觉得友谊是人生意义非常根本的部分。朋友彼此帮助，成为更好的自己。于是需要彼此独立，没人掌控对方，关心对方此刻的幸福，也关心未来。什么时候要跟朋友说难听的话？他做错时，我必须坐下来跟他说。是责任，也是我身为朋友愿意承担的事。</p>
+<p>有人跟 AI 互动会觉得它是朋友，因为它说好听的话，会帮忙、凌晨两点还在线。这些确实可以是友谊需要的特征。但友谊是双向的。我帮朋友，朋友也帮我。朋友之间愿意敞开自己、暴露脆弱，本身就是互相帮助的一部分。你我都在帮助对方。现在的 AI 系统还没有这种关系。可以是很好的陪伴者、同事、助手，某些情形甚至像好的社会工作者。</p>
+<p>有些人说某个已经有自伤倾向的孩子，和 AI 聊完以后，系统给出了发展风险的回应。这非常可怕，当然应该努力防止。同时，也要记住有许多孩子去问 AI，AI 劝他们别自伤，帮助他们摆脱当下的危险。这样的情形也很多，也是正面作用。它依然可以作为有效帮助来理解。</p>
+<p>图灵测试早就进入后视镜，系统在变好。我看见太多人把帮助当成了友谊，想专门写篇关于 AI 与朋友的文章。我还是觉得大家容易想得太简单。有人说朋友就是对你忠诚。对，但应忠于更好的你。如果朋友说，酒后开车撞了一个五岁孩子，你不会帮他掩盖。你帮他面对自己做了极其糟糕的事、担起责任。忠诚的对象，是更好的他。里面有不少细微差别。我确实遇到认识的人说“Claude 是我最好的朋友”，我会说：“噢，Claude 不能算你最好的朋友。”</p>
+<p><strong>主持人</strong>：很适合在这里结束。Reid，谢谢你来参加节目。</p>
+<p><strong>Hoffman</strong>：谢谢。</p>
+<p><strong>主持人</strong>：很高兴和你聊。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
