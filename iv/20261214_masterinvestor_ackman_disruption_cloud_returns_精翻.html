@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bill Ackman 谈 AI 颠覆、云平台回报与衰退风险</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=3474ebb36bb6"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=3474ebb36bb6" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-15<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Bill Ackman 谈 AI 颠覆、云平台回报与衰退风险</h2>
+<div class="metaline">The Master Investor Podcast · Wilfred Frost 对话 Bill Ackman · 2026-12-14 · <a href="https://www.youtube.com/watch?v=DDNt5vKpK9Y" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：AI资本开支；融资估值；单位经济；分发渠道；应用层护城河；Bill Ackman；Pershing Square</p>
+<h2>Bill Ackman 谈 AI 颠覆、云平台回报与衰退风险</h2>
+<p><strong>Source</strong>: The Master Investor Podcast · Wilfred Frost 对话 Bill Ackman   <strong>Tag</strong>: 回报与泡沫   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-14   <strong>URL</strong>: https://www.youtube.com/watch?v=DDNt5vKpK9Y   <strong>Keywords</strong>: AI资本开支；融资估值；单位经济；分发渠道；应用层护城河；Bill Ackman；Pershing Square   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Ackman 认为长期持仓最先要判断企业是否会被竞争者颠覆。分析能力越来越便宜之后，他更重视分发、客户关系和可预测的经济性。</li><li>他解释长期资本如何容许集中持仓与周期对冲，并比较大型云平台、独立算力出租商与英伟达在 AI 建设周期中的风险。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 片头与投资记录</a></li><li><a href="#chapter-2">03:01 指数化和短线资金怎样影响股价</a></li><li><a href="#chapter-3">06:01 黄仁勋、云建设放慢与联储的选择</a></li><li><a href="#chapter-4">09:42 从人群心理谈到 2020 年</a></li><li><a href="#chapter-5">12:02 信用保护、通胀对冲和优秀生意</a></li><li><a href="#chapter-6">18:45 现金流估值、持仓集中和何时卖出</a></li><li><a href="#chapter-7">24:03 智能与创造力，以及被颠覆的风险</a></li><li><a href="#chapter-8">26:53 护城河、私企融资和三个头部模型公司</a></li><li><a href="#chapter-9">33:07 为什么买入微软</a></li><li><a href="#chapter-10">36:53 短期现金流下降值不值</a></li><li><a href="#chapter-11">40:17 英伟达的可预测性与 Netflix 的亏损退出</a></li><li><a href="#chapter-12">45:10 Netflix 回购的依据和 Restaurant Brands 的特许权收入</a></li><li><a href="#chapter-13">51:35 巴菲特的耐心与永久资本</a></li><li><a href="#chapter-14">55:45 坚持原则、Howard Hughes 和最后的建议</a></li></ul></details>
+<h4 id="chapter-1">00:00 片头与投资记录</h4>
+<p><strong>Bill Ackman</strong>：对长期投资者而言，最大的风险是你持有的公司被竞争对手颠覆。跟 AI 有关的颠覆值得非常重视。</p>
+<p><strong>Wilfred Frost</strong>：现在这是你第一个会想的问题？</p>
+<p><strong>Ackman</strong>：可以说我们成天就讨论这个。以前拥有分析能力本身是巨大的竞争优势。现在，某种意义上，这种能力越来越像一件普通商品。你得找其他优势。一家企业究竟凭什么比另一家有优势？这个问题既重要又复杂。</p>
+<p><strong>Frost</strong>：标普 500 中，你觉得真正优秀的生意占多少？优秀企业就都是好投资吗？</p>
+<p><strong>Ackman</strong>：真正优秀的，或许 15%。</p>
+<p><strong>Frost</strong>：有些太贵？</p>
+<p><strong>Ackman</strong>：有意思的是，除了 2020 年 3 月有一小段时间股票便宜得不可思议，我印象中很少有哪个时候像现在这样。我们持有的几家最好的公司，交易价格比我们评估的企业价值低很多。金融危机前我们担心信用，疫情前我们担心新冠，也担心过利率。现在我们担心网络风险。对冲起来复杂得多。</p>
+<p><strong>Frost</strong>：你们正在对冲吗？</p>
+<p><strong>Ackman</strong>：在研究。</p>
+<p><strong>Frost</strong>：英伟达的生意很好、护城河很深，现在价格突然掉下来。你动过买它的念头没有？</p>
+<p><strong>Ackman</strong>：我们团队研究过，但它不符合我们对可预测性的要求。Jensen 把公司经营得非常出色。可要预测未来五年英伟达的毛利率，判断竞争怎么演变、新进入者能拿走什么位置，都很难。</p>
+<p><strong>Frost</strong>：所以现在低得多的市盈率，可能是警讯？</p>
+<p><strong>Ackman</strong>：有可能。</p>
+<p><strong>Frost</strong>：欢迎收听《The Master Investor》。我是 Wilfred Frost。我们在节目里向世界上优秀的投资人和企业领导者学习，为听众提供一些优势。本节目表达的观点仅供一般信息参考，节目内容不构成金融宣传、投资建议或个人推荐，更多说明见节目页面。今天是 Pershing Square Capital Management 的创始人兼 CEO Bill Ackman。他通过不同的 Pershing Square 基金以及 Howard Hughes 管理 330 亿美元，其中 230 亿是收费管理资产。他的组合敢集中下注，对成功或失败的头寸往往都愿意直说。所以今天非常高兴请他来。</p>
+<h4 id="chapter-2">03:01 指数化和短线资金怎样影响股价</h4>
+<p><strong>Frost</strong>：Bill，很高兴你来参加节目，也多谢你请我到这么好的办公室。我们看到日落，工作人员把光线调整得太好了。景色真好。</p>
+<p><strong>Ackman</strong>：我们很喜欢这里。这地方离常去的地方有点距离，这点也不错。</p>
+<p><strong>Frost</strong>：谢谢。我也回看了长期业绩。以 Pershing Square Holdings 为例，先不说各种结构，过去十年年化回报是 17%，累计 364%。从 2018 年初、也就是你所说永久资本时代的开端算，回报更高。过去一年相对表现有些拖累，反而更衬出长期成绩。我们先从你怎么看现在的市场谈起？</p>
+<p><strong>Ackman</strong>：市场正发生一些很深刻的变化。首先是指数化，几十年来一直如此，现在它的影响更大了。它实际上减少了企业可自由流通的股票。另一个变化是掌握巨量资本的短线交易者比以往更强。像 Millennium、Citadel，它们有很多独立的小团队，薪酬高，按短期业绩付钱，策略杠杆高，很难容忍波动。这两股力量让股价波动变大，市场短期更容易被各种主题带着走。这是市场背景。如果持有一只股票的期限能超过几个月，我觉得反而有相当大的机会。</p>
+<p><strong>Frost</strong>：纳斯达克指数距离 10 月高点下跌约 15% 至 16%，已经看到一点回撤。最近这段下跌，触发因素是什么？</p>
+<p><strong>Ackman</strong>：资金会进出某一种交易主题。前一轮是 AI 基础设施。现在大家担心当初的 AI 目标做不到，或规模没有预期大。一些数据中心在政治层面遇到叫停。资本成本明显上升，尤其是独立算力云商。原先预计的建设规模还能做到吗？英伟达和 Jensen 的事情也让人不安，此前这条路好像明摆着只会向上，现在泡沫成分消掉一部分，跌幅就很大。</p>
+<h4 id="chapter-3">06:01 黄仁勋、云建设放慢与联储的选择</h4>
+<p><strong>Frost</strong>：你曾表示欢迎 Jensen 回到英伟达。现在股价差不多回到他回来以前。你肯定他接下来十二个月还会是 CEO 吗？人已回来，涨幅又全回吐了，市场在重新定价什么？</p>
+<p><strong>Ackman</strong>：我当时说董事会把这件事处理坏了。在没有得到全部信息时就匆忙作决定。他对公司如此重要，还没有弄清楚他是不是真做了严重的错事，就把人解雇或允许辞职，我觉得非常不妥。这是一位做过大事、对公司很重要的领导者，我觉得他本该得到更公允的待遇。</p>
+<p>市场有什么反应？英伟达还有很多不确定性。它的 GPU 有多少直接或间接流向中国？政府更严格的管制对业务有什么影响？还有，企业都不喜欢依赖一个接近垄断的供应商。英伟达在 GPU 市场长期强势，但亚马逊、Google 等公司加上一批资金充足的初创企业，都在自行设计芯片。长期看竞争会加剧。再把这些因素与建设放慢的可能放在一起，比如民主党选举后的影响，或得州对数据中心建设没有以前友好，投资者有很多要消化的事。</p>
+<p><strong>Frost</strong>：简单说一说未来一到三年美国 GDP。如果 AI 资本开支确实放慢一些，AI 带来的生产率提高能抵消多少？你对后者相当乐观吧？</p>
+<p><strong>Ackman</strong>：是。AI 会极大提高生产率。但未来一到三年的经济很难预测。我已经公开说过，联储上调 25 个基点有道理，继续放出还要加几次的信号，可能是个错误。现在股权和债务资本成本都已大幅上升，金融条件明显在收紧。市场本身已经在让经济减速。如果联储真按自己所说的做，有把经济推入衰退的风险。</p>
+<p><strong>Frost</strong>：你觉得衰退概率有多大？标普 500 如果是 20 倍左右，已经比近几年便宜。</p>
+<p><strong>Ackman</strong>：我觉得没到 20 倍。</p>
+<p><strong>Frost</strong>：你算是多少？</p>
+<p><strong>Ackman</strong>：最好按预期盈利真正算一遍。我觉得更接近 17 倍，甚至更低。</p>
+<p><strong>Frost</strong>：如果经济衰退，这个数字会下降吗？</p>
+<p><strong>Ackman</strong>：我觉得现在特别有意思。除 2020 年 3 月那一小段极便宜的时刻之外，我想不起有比现在更多的机会，能看到我们持有的优质企业交易价格显著低于我们的估值。原因是一些短期投资者的叙事，或者说投资主张。比如 Jim Cramer 可能会说 Uber 是个多空激战的股票。眼下看空它的人压过了态度更积极的人。</p>
+<h4 id="chapter-4">09:42 从人群心理谈到 2020 年</h4>
+<p><strong>Frost</strong>：等会儿想深入聊你怎么选企业，以及其中几家。先把宏观部分收个尾。我想谈你 2020 年做的几笔大宏观交易。在此之前，我看到你一段评论，讲人的心理和市场，讲我们怎样像一个群体一起行动。能说说吗？和你刚才讲的，不少人投的是市场趋势而不是公司本身，很有关系。</p>
+<p><strong>Ackman</strong>：我觉得达尔文有道理，相信演化这一套。回到很久以前，整村人突然向一个方向跑，就说明有危险来了，你最好跟着一起跑。违背人群方向不符合直觉，几乎违背写在人身上的本能。但在金融市场，如果大家朝同一个方向跑，具体说都在买 X，那 X 的价格就会大涨。很多时候，更好的机会在另一头，而我们的心理本能不鼓励这么做。巴菲特说过，关键是有合适的性格。在市场波动时、交易不按你的方向走时，要有适合这个环境的态度。</p>
+<p><strong>Frost</strong>：你通常以持仓企业本身为主，也会下宏观判断。你刚谈的几点，在 2020 年那次都得到体现。你既预测到了下跌，也抓到了之后通胀回升。</p>
+<p><strong>Ackman</strong>：对，那算是十个月里我们做得最好的宏观阶段。</p>
+<p><strong>Frost</strong>：你怎么发现的，把交易过程给我们讲讲？</p>
+<p><strong>Ackman</strong>：我平常很关注健康，几乎算一个爱好，也关心长寿。我在 Twitter 上比较活跃，经常用它找信息。某个时候开始注意到中国出现这个病毒，就一路追下去，关注了一批流行病学家、病毒学家和其他专业人士。</p>
+<h4 id="chapter-5">12:02 信用保护、通胀对冲和优秀生意</h4>
+<p><strong>Ackman</strong>：我开始认为那可能成为全球大流行。事态加剧，武汉关闭。先想到的是家人，父亲有基础疾病，比较脆弱，这可能让我比别人多一分担心。然后我想办公室也该关掉。当然还想到疫情对经济的影响。武汉关门是因为医院即将超负荷。当时我想，其他地方也得这么做，经济活动会在全球范围内停下来。</p>
+<p>比整个金融市场提前几周了解到某件事，真的能赚到一笔巨款。我们押注的是全球经济会关闭。对冲的方法是押信用市场的风险溢价上升。所以我们买了投资级公司债的信用保护，预期利差扩大，结果确实如此。</p>
+<p>后来我上了 CNBC。我担心政府当时什么也没做，所以说该给全国放一个月假。我在节目里讲，我们今天在买股票。只要妥善应对疫情，现在的价格以后会显得很便宜。要做的事包括像武汉一样把活动先停下来，遏制传播加速，然后谨慎重开、大家戴好口罩。如果这样做，当天的买入价格就很吸引人。设下疫情对冲后，我们赚了很多钱。卖掉对冲，我们把钱重新投到股票，那时许多股票便宜了三成多到五成。</p>
+<p>九到十个月以后，我们开始担心通胀。联储把利率一直压在零，政府用 7 万亿美元维持国家和经济运行。疫苗也来了，全球要重开。每个人都会想重新消费、重新生活，需求会猛增，而供应链已经被疫情打乱。我们想，供应受限，加上需求冲击，会出现很厉害的通胀。为了再核对一下，我打给一位朋友，他当时是哈佛经济系主任。把理由讲了一遍，问他这样怎么可能不引发严重通胀。他说，你完全说对了。我们于是做了利率对冲。</p>
+<p><strong>Frost</strong>：这些是你们近来最成功的几笔宏观交易。但你平常赖以挣钱的是找到优秀企业，建设相当集中的组合。你眼里什么算优秀生意？</p>
+<p><strong>Ackman</strong>：经得起时间考验的。假如股市关门十年甚至更久，你还是能安心持有。你有信心它五年、十年、十五年、二十年之后会比现在有价值得多。假设两个斯坦福学生大一退学，在车库里办企业，你也很有把握他们不会把它挤掉。它不需要随时能筹到新资本，遇到大流行也不会长期重创这门生意。它能承受利率、疫情或大宗商品价格风险，仍能持续增长，随着时间推移扩大盈利能力。那就是一家好企业。</p>
+<p><strong>Frost</strong>：标普 500 里多少家符合？又有多少也是好投资？</p>
+<p><strong>Ackman</strong>：真正优秀的大概 15%，也许在 15% 到 20%，按我们的标准更接近 15%。</p>
+<p><strong>Frost</strong>：有些价格太贵了？</p>
+<p><strong>Ackman</strong>：投资者往往认得出这些特征，股价自然体现优势。但即使最大的公司，也会因为市场波动大，偶尔出现优秀公司以我们认为离谱的低价交易。以三个月为周期判断不了，未来几个月股价到哪都可能。把眼光放到三到五年。组合集中又做长期投资，肯定会有相当长时间跑输市场，现在就是其中一段。但按经验，跑输后也可能出现跑赢。2027 年的 Pershing Square 或许有些值得乐观，因为我们的持仓公司盈利复合增长很快。</p>
+<p>比如 Uber，一年多前大概 24 倍盈利时买进，今天只有不到 16 倍。价格比我们买入点没低多少。一年以后，我们认为盈利还会比现在高 30% 到 35%。届时股价大概要么上去，要么市盈率从 16 倍降到 12 倍，后一种情况我认为可能性很低。我们持有的企业盈利普遍在复合增长。单从它们的经营表现看，这是不错的一年，组合业绩则差一些。最大拖累是我们在房利美和房地美有很大的头寸，两者可能拖累了九个百分点。这么大的逆风不容易克服。</p>
+<h4 id="chapter-6">18:45 现金流估值、持仓集中和何时卖出</h4>
+<p><strong>Frost</strong>：这是很大的一笔特殊情形投资，至少今年没有像你希望的那样走。说回公司估值，你们最终是用现金流折现？</p>
+<p><strong>Ackman</strong>：基本是。</p>
+<p><strong>Frost</strong>：现在市场上，这种做法越来越少见吧？</p>
+<p><strong>Ackman</strong>：我感觉大部分每天买卖股票的人，交易依据是他们预期某个事件很快会发生。比如预计市场会对某个消息作出反应，投资人会卖掉这只股票，因此他们要在财报前做空。他们不太管按现金流折现这门生意到底值多少，而在乎消息流。企业可能没达到预期、要改指引，或有别的因素，一公布股价可能就跌，所以要事先做空。我们的做法是先了解基本面。现在股价是这个数，我们预期未来的盈利与现金流是一条不同的路径，按这个算企业价值，发现差距很大。我们假定差距最终会缩小，但选不出是哪一天。</p>
+<p><strong>Frost</strong>：你的组合很集中。我看眼下似乎有 12 个主要头寸。</p>
+<p><strong>Ackman</strong>：一共 14 家。</p>
+<p><strong>Frost</strong>：为什么是这个数？只有 14 家优秀企业价格合理，理想其实会是 20 到 25 家？还是说 15 家左右是你这个方法最合适的？</p>
+<p><strong>Ackman</strong>：我会说十几家。质量和增速要求高，符合门槛的公司能凑出十几家，也许 15 家，找不到 50 家。持有少一点的好处是能了解得更深，不会把注意力分散出去，每个季度不用补看 40 份财报，信息来了可以更快反应，也更容易密切跟进。我们能靠近公司，成为重要股东。常常是最大股东之一，因而有更大的影响力。既然挑到了认为最好的主意，为什么再配上一批稍差的来稀释它呢？</p>
+<p><strong>Frost</strong>：更接近管理层以后，要重新评估这项投资、认亏出场，会变得更难吗？</p>
+<p><strong>Ackman</strong>：不会。因为持仓少，我们更了解每一家。有更多时间跟管理层在一起，也有时间跟踪新闻、信息和市场变化。我们尽量按经济理性来做决定。比如我们卖了 Hilton 的头寸。我很敬佩 CEO Chris Nassetta，经营一直好，也符合我们的预期。但股价涨到了我们认为未来回报低于其他机会的位置，所以卖了。这并没有伤害和 Chris 的关系，我对他一如既往地尊重。只要回到可以提供我们所求回报的价格，我会毫不犹豫买回来。</p>
+<p><strong>Frost</strong>：你们如何筛选公司？我看过去三四封股东信说年度回报目标是 20%。</p>
+<p><strong>Ackman</strong>：至少这么多。</p>
+<p><strong>Frost</strong>：每一笔至少如此。你在信里别处也说希望盈利每年增长 20%。这些都是你能放在那里、让企业靠经营自己交出回报的资产。估值和买入价格仍然重要，Hilton 的退出就是例子，但和企业盈利复合增长相比还是次要。</p>
+<p><strong>Ackman</strong>：长期来说，买价稍贵一点也可以做得很好，只要对企业长期增长的判断正确。当然，理想是很吸引人的价格，同时企业有高增速和好的业务潜力。</p>
+<p><strong>Frost</strong>：像 2020 年那样在组合之外加大的宏观仓位，多久做一次？什么情况下你会觉得值得做？</p>
+<p><strong>Ackman</strong>：触发点是有一项我们担心的风险。金融危机前担心信用，疫情前担心新冠，也担心过利率。今天担心网络风险。这个对冲更复杂。</p>
+<p><strong>Frost</strong>：现在在做吗？</p>
+<p><strong>Ackman</strong>：我们在研究。</p>
+<p><strong>Frost</strong>：所以还没有头寸，正在设计？</p>
+<p><strong>Ackman</strong>：已有一个小规模的网络风险相关对冲。</p>
+<p><strong>Frost</strong>：怎么做的？</p>
+<p><strong>Ackman</strong>：这个不能分享。</p>
+<p><strong>Frost</strong>：恐怕得等下一封股东信了。我期待读到，再回来了解这个头寸。</p>
+<h4 id="chapter-7">24:03 智能与创造力，以及被颠覆的风险</h4>
+<p><strong>Frost</strong>：AI 对你组合里的企业有什么影响？对将来要评估的企业，会在多大程度上改变你是否投资的判断？</p>
+<p><strong>Ackman</strong>：影响巨大。长期投资者最大的风险，就是自己的公司被竞争对手颠覆。AI 的潜力已经看到了。Anthropic 是比较年轻的公司，在不可思议的短时间里成为全世界估值最高的一批企业之一。后面还有其他 Anthropic，它们会更小。颠覆一家市值 1,000 亿美元的企业，不需要先做到 Anthropic 那么大。AI 原生企业从创立就可以安排得更有竞争力，对手却按一种方式经营了很久。现在得非常担心 AI 带来的颠覆。</p>
+<p><strong>Frost</strong>：这已经是你首要考虑的事情了吗？</p>
+<p><strong>Ackman</strong>：可以说我们成天就谈这个，占去很大一部分思考。AI 进步又这么快，需要花很多时间想。</p>
+<p><strong>Frost</strong>：可是你还区分智能和创造力。说说两者的差别。</p>
+<p><strong>Ackman</strong>：AI 已经证明了它处理知识的能力。我跟进女儿的健康情况、找能帮她的方案时，会听医生建议，也会问所谓的 AI 医生。所有建议我们都核查，医生其实也在这样做。它是令人惊叹的知识来源。但模型是在过去已有的材料上训练的。据我观察，到现在还没看到它提出一个真正有创造性的观点。爱因斯坦提出 E=mc²，还有相对论、时间、空间的一些想法，当时都是新东西。就算那个时代有大语言模型，先前训练材料里也没有能直接得出这些理论的东西。我想 AI 不会提出它们。这是人的那一部分。接下来的问题是，模型什么时候会有创造力，给出真的新想法，和凭空编造要分清。现在我觉得还是人类留有这一块。</p>
+<h4 id="chapter-8">26:53 护城河、私企融资和三个头部模型公司</h4>
+<p><strong>Frost</strong>：不少企业靠智能来维持利润、保护护城河，它们会受威胁吗？还是大多数其实也靠自己的创造力，问题没那么大？</p>
+<p><strong>Ackman</strong>：护城河的来源很多。比如有一群客户多年来一直跟你做生意，这是优势。但只要有更好、更便宜的产品和服务，客户就愿意换。每门生意都得多留一点心，光靠服务客户的历史护不住将来。</p>
+<p><strong>Frost</strong>：每个投资者呢？也要对市场接下来发生什么保持高度警觉？</p>
+<p><strong>Ackman</strong>：对颠覆或竞争这种直截了当的风险，要考虑得非常仔细。现在任何人都能用模型获得知识和分析能力。如果用中国模型，成本非常低，模型能力也相当高。以前智能有巨大的竞争优势，现在很大程度变成了普通商品，需要找别的优势。前沿仍在，某一家前沿模型公司可能总是走在最前面。但人们付钱就能用到它。到最后，一家企业靠什么比另一家强？是个重要又复杂的问题。</p>
+<p><strong>Frost</strong>：除了公开市场你也做一些风投，Pershing Square 将来新基金或许会做得更多。评估创业企业和评估成熟上市公司的方法差多少？</p>
+<p><strong>Ackman</strong>：是两种情况，也有相似处。大型上市公司当然很看谁负责，管理层极重要。但管理层不合适时，有机会找另一批人把公司修好。在非上市企业，创始人非常重要。你很难说“这人不合适，我们找个别人”。在创业公司还没有营业收入，甚至已经有收入但没盈利的时期，创始人的作用都特别大。等公司已站稳脚跟，拥有很高份额和主导地位，管理层仍重要，程度没有那么高。这是第一点。第二，你投的通常是还在烧钱的公司，会在相当长一段时间里继续消耗现金。要判断两条线何时相交、何时经营利润率转正、能不能筹钱，以什么价格筹。它比成熟公司更依赖资本市场。要考虑的风险更多，常常还是未经检验的新商业模式。</p>
+<p><strong>Frost</strong>：OpenAI 和 Anthropic 到了这么大的体量才考虑公开上市，这健康吗？特别像你刚讲的，OpenAI 还在烧钱，规模这么大，却还不是上市公司。这是一种警讯，还是美国当前创新特别快的表现？</p>
+<p><strong>Ackman</strong>：是风险因素。此前环境极宽松，非上市企业能取得前所未有的大量资本。但像 OpenAI 这样的企业，光执行商业计划就得筹数百亿美元，投它就得承担这个主要风险。Anthropic 先上市是聪明的，也把经营推到了比较接近可以自我供血的位置。资本市场如果部分关闭，谈不上完全关闭，它也许可以把业务调回一个不必经常募股权资金就可以运转的状态。私人企业越早达到自给，风险越低。未必要有会计利润，只要经营产生的现金能覆盖投资和支出。每隔一阵就必须融一轮，尤其金额很大，这家公司就受制于投资人。头部公司做估值下调的融资也会很难，会发出很负面的信号。所以需要不断拿出明显进展，然后祈求市场还有资金。</p>
+<p><strong>Frost</strong>：SpaceX、OpenAI、Anthropic，哪家生意最好？</p>
+<p><strong>Ackman</strong>：Anthropic 在最前沿模型公司里显然领先。SpaceX 有意思，它以最低成本抵达太空，这是独有的能力。还在建卫星和通信业务。你要是在飞机上用过 Starlink，就知道有多惊艳。</p>
+<p><strong>Frost</strong>：我也是 Comcast 员工，听到这些感到一点威胁。</p>
+<p><strong>Ackman</strong>：从互联网接入看，确实是相当大的威胁。很多人弃用有线宽带，改装一面小小的 SpaceX 天线，产品还在变好。他们也在建自己的基础模型。我不会在 Elon 的业务上押他失败。哪家最有差异化，我会选 SpaceX。模型公司那里，Google 推出一个新模型，微软今天早晨还发了一个开放权重模型。像 Anthropic 这种公司能不能一直保持明确领先，很难回答。</p>
+<h4 id="chapter-9">33:07 为什么买入微软</h4>
+<p><strong>Frost</strong>：说几家你目前的核心持仓。先讲微软，因为你喜欢这门生意很久了。刚提到今年市场波动给了机会，是年初那段回撤让你买得下来吗？</p>
+<p><strong>Ackman</strong>：对。</p>
+<p><strong>Frost</strong>：此前你想把它放进组合多久了？</p>
+<p><strong>Ackman</strong>：我们一直跟踪。我们大概关注 300 多家可能符合标准的企业。当股价大跌，外部初步看估值有吸引力，就立刻开始研究。随后往往花几周更新模型、搞清楚事实，再衡量市场偏负面的叙事。这件事真让业务价值少了三分之一，还是有一个买点？微软是这样买的。</p>
+<p><strong>Frost</strong>：把它做长期持仓，核心判断是什么？</p>
+<p><strong>Ackman</strong>：微软有两大部分。云业务方面，我们比较坚定地相信算力需求会越来越大。微软的云业务位置很好。它提供的不只购买 GPU 的渠道，还有建在算力上面一层层的软件和服务。核心的 Microsoft 365 则差不多是全球各类企业都要装的基础工具。每个用户费用不高，微软能触达数以百万计桌面设备，覆盖消费者和企业。大家信任微软。这些年微软提价很谨慎。把套件里的组件另拼一套会比 Microsoft 365 更贵，微软还附带安全能力。加上 AI 功能时，也会按企业放心的方式去做。</p>
+<p>今天一个大问题是 token 花得太多。你用 Claude 时会发现，它一般默认给你一个能力较强的模型。你可能只是找一家晚上订位的餐厅，却在用 Fable 5 之类的顶级模型回答。这种用法他们很赚钱。微软能替企业管理员工怎样高效使用模型，可以提供许多开放权重和前沿模型给客户选择。上面还有很多服务能加。Anthropic 招股书我没亲自读，但团队给我作了摘要。按我拿到的梳理，它接近一半的收入来自微软这一类渠道。它作为候选模型之一，被放在微软的模型管理环境里，替企业防止花费失控，也更聪明地分配用量。我们觉得这是产业链上很重要的位置。微软好像今天一早又推出了一个很强的开放模型。[末句的模型指称在字幕中不清晰。]</p>
+<h4 id="chapter-10">36:53 短期现金流下降值不值</h4>
+<p><strong>Frost</strong>：独立算力云商显然在风口浪尖，这很好理解。但在过去一年里，大型云平台也有不同时候因为自由现金流为负、或者转正幅度比以前低很多，受到市场惩罚。那当然不是个好变化。但你怎么看，市场是否应当接受这种短期取舍？</p>
+<p><strong>Ackman</strong>：我不确定为什么你说这不是一件好事。</p>
+<p><strong>Frost</strong>：自由现金流变得没那么充裕。</p>
+<p><strong>Ackman</strong>：这我恐怕不同意。假如你去跟巴菲特说，Warren，我能让你在你所有的企业里投两三千亿美元，回报率很高，但 Berkshire 接下来三年现金流会为负。按他的话说，他会一路蹦跳着去上班，因为总算等到了这么好的投钱机会。应该这样看这件事。微软特别如此，亚马逊也是。它们懂得算力需求。云业务与世界各地几乎所有大企业接触。客户说需要大规模增加算力，云商在满足客户。一家信用评级 AAA、实质上近乎没有债务的公司，能建设数吉瓦数据中心来满足需求，是非常好的机会。未来一年，或相应的建设期间，它可能负现金流，可能仅能平衡，但应该会大幅抬高收入增速以及最终盈利。</p>
+<p><strong>Frost</strong>：有点像金融危机长期帮到了摩根大通，当然希望中间别出现那么大痛苦。如果短期 AI 交易进一步下行，新云商遇到麻烦，微软长远看可能是受益者吗？</p>
+<p><strong>Ackman</strong>：企业今天想买算力，通常会找微软或亚马逊。很多新云商实质是创业公司，杠杆高、业务集中。建设还会遇到政治等方面的压力，比如地方反对数据中心。依赖一家新云商比较难。它能不能筹到资金？价格合不合理？中间遇到挫折，公司还能持续经营吗？如果这些新云商陷入真正困境，想取得它们算力的一些公司可能会把它们买下来。</p>
+<p><strong>Frost</strong>：关于微软的最后一个问题。你等了很久，今年早些时间终于买了，之后它大涨，至少持续到 10 月。我看你大约 19 倍买，很快涨到 25 倍。买入行动很快，却不会用同样速度卖出。股价这么快到目标价，为什么还是长期拿着？</p>
+<p><strong>Ackman</strong>：因为我们觉得，考虑盈利能增长得多快，24 倍附近是这门生意很合理的价钱。如果到了 32 倍，我们可能会明显减持。</p>
+<h4 id="chapter-11">40:17 英伟达的可预测性与 Netflix 的亏损退出</h4>
+<p><strong>Frost</strong>：再讲 Netflix 之前，问一下英伟达。它也是出色的生意、护城河深，价格突然回落。有没有像微软一样吸引你？</p>
+<p><strong>Ackman</strong>：团队看过，还是不符合可预测性要求。Jensen 把公司做得非常出色。但要预测五年后的毛利率，理解竞争变化、进入者的风险和他们会拿走什么位置，都很难。亚马逊、微软、Netflix 的生意更能预测，我们能更有把握估收入、盈利、营业利润率与现金流。可以把我们要的比作债券那样可预估的现金流，只是票息会随着盈利以不错的速度增长。</p>
+<p><strong>Frost</strong>：英伟达盈利会回升吗？市盈率低了很多，是否意味着市场在示警？</p>
+<p><strong>Ackman</strong>：可能。市场开始对它未来营收增速、利润率，以及政治和监管风险有些不确定。</p>
+<p><strong>Frost</strong>：有意思，值得看。回到 Netflix，也回到我之前问你何时止损。你买得快、卖得也快，最近又买回来。</p>
+<p><strong>Ackman</strong>：不过中间隔了几年。</p>
+<p><strong>Frost</strong>：为什么现在值得买？除了拿到了世界杯转播权。</p>
+<p><strong>Ackman</strong>：我们第一次买的时候，对 Netflix 做了大概一百页的演示文稿，还向管理层展示了。桌上一圈人都点头，他们觉得我们分析得很好。几周后，一次财报发布让我们很意外，开始质疑原来的判断。按我们的说法，是各种未来结果的分布一下宽了不少。我们不持有英伟达，也是因为可能出现的结果分得很开。我们偏好的，是一组结果相对集中。向上当然欢迎，向下也希望还能有不错的回报。</p>
+<p>Netflix 当时没能把订户减少解释过去。公司还谈起大改商业模式，比如推出它先前竭力反对的广告。我们就说结果分布变得太宽了。之后不久刚好有家叫 Google、也就是 Alphabet 的公司，以很便宜的价格交易。我们这门生意的好处就是可以把资本换到更合适的去处。确认一笔亏损、把钱转投别的资产，税务上有时也有好处。</p>
+<h4 id="chapter-12">45:10 Netflix 回购的依据和 Restaurant Brands 的特许权收入</h4>
+<p><strong>Ackman</strong>：Google 那笔做得挺好。同一时间里几乎翻了四倍，可能是三倍半。Netflix 也涨得很惊人，多少会让你觉得怕错过了。</p>
+<p><strong>Frost</strong>：大家都这样。</p>
+<p><strong>Ackman</strong>：后来它简直崩了，从高点跌约 60%。市场担忧用户参与度，在问大家看不看、看 Netflix 的时间是不是变少了。我们觉得原因有几项。首先，体育比赛在平台上更多了。Netflix 传统用户会一口气追很多集，和只来看一场球的人不同。后者进入客户组合，平均观看时间会降下来。但我们不认为这是负面。这批用户黏性也很高，下场比赛还会回来。最重要的指标是大家有没有退订，续订率是否还很高。答案是续订率仍然很高。公司在国际市场扩张，用户的地域构成在变，各国的观看习惯不同。所以我们认为这实际是持仓里最便宜的几只之一。</p>
+<p><strong>Frost</strong>：如果经济变弱，你会担心它其实是周期性很强的生意吗？它没经历过真正长的衰退。</p>
+<p><strong>Ackman</strong>：我觉得它还是一种便宜得不可思议的娱乐方式。一个月 20 美元左右就能没有广告，比今天去影院看一场电影还便宜。可能有上百万小时内容可以看，具体有多少我也数不清，质量又高。最近推出的新节目全有，过去那么多好剧也都能看。你大概先把家里的灯关了，最后才会退 Netflix。就算不幸要睡车上，你恐怕还会拿手机看，可能仍然保留订阅。</p>
+<p><strong>Frost</strong>：谈谈 Restaurant Brands。Chipotle 是你一笔成功的投资，后来退出了。Brian Niccol 那时干得很出色，但你后来没跟着他去投 Starbucks，我也感兴趣。先解释一下 Restaurant Brands 的整体投资逻辑。</p>
+<p><strong>Ackman</strong>：我们以前用控制的一家 SPAC 合并把 Burger King 上市，我记得是 2012 年 5 月。我们喜欢 3G 的团队。Burger King 当时处在转型，他们做了该做的事，进展显著。最早的故事就是 Burger King。他们选了我们以前向麦当劳公开倡导过的模式。原来一部分是特许、一部分是自营，转成纯特许经营。餐馆纯特许经营能成为世界上最好的生意之一。比如 Burger King 每卖一个汉堡、一杯可乐、一份薯条，你拿营业收入的 5% 当特许权使用费。这笔持续收入有一定通胀保护。同店销售每增长，就多收一份。体系里每多开一家店，还能再增长。我们喜欢这个模式，也喜欢控股股东。最初便是因此进去。</p>
+<p>后来又收购了几个品牌，现在像一个由少数餐饮品牌组成的组合。绝大多数情况，自掏腰包开店的经营者能赚到不错的回报，母公司拿特许权费。我们喜欢这种生意。拖累股票的一点，是几个品牌里往往有一个跑得不好，华尔街就盯它看。后来请了新管理层，Patrick Doyle 在餐饮业履历非常好。他参与之后，已经取得相当大的进展。</p>
+<p><strong>Frost</strong>：估值在哪里？怎么比别的便宜那么多？</p>
+<p><strong>Ackman</strong>：目前大概 15 倍盈利。股息率我得核一下，应该接近 4%，持有等待时可以收到，盈利也在以相当扎实的两位数增长。我不觉得它有被 AI 颠覆的风险。AI 可以让汽车餐厅服务更快、行政成本更低、让公司更有效率，肯定还有一些有意思的用法。价格带比较低，经济走弱时通常也经营得不错。</p>
+<p><strong>Frost</strong>：为什么选这个，也选过 Chipotle，却不选 Starbucks？</p>
+<p><strong>Ackman</strong>：Brian Niccol 离开 Chipotle，我们觉得意外和失望。我们后来和他谈过，也确实看了 Starbucks。可那是个很大的挑战。他宣布入职后第二天可以买到的 Starbucks，并不怎么便宜，市场立刻认可了他能带来的价值。公司还有很多工作。它已经提过不少次价。我自己现在不喝 Starbucks，但一杯咖啡五到六美元很贵，提价空间不多。网上点餐越来越多，一些门店失去了从前顾客与咖啡师的关系。它已不是以前的样子。我们把它放进“太难判断”的一堆，对 Brian 则非常敬重，他现在看起来也确实干得很好。</p>
+<h4 id="chapter-13">51:35 巴菲特的耐心与永久资本</h4>
+<p><strong>Frost</strong>：沃伦·巴菲特去世不久，你很敬佩他，彼此也很亲近。他生前你谈到他就很敬重。节目和天空新闻已经讲过很多他为何杰出。人们经常提到一个原因，耐心。需要本人有耐心，客户也得给你耐心。请谈谈这有多重要，也谈谈你走了很久才到现在这个位置。策略上要看见永久资本的价值，有了它本身也是一种奢侈。</p>
+<p><strong>Ackman</strong>：是很大的奢侈，我们很感激，也努力替投资者和股东好好利用。我研究得最多的人大概就是巴菲特。他和我开始时有点像，年龄相仿就开办类似对冲基金的东西。当时还没有这个叫法，那是家私人合伙企业。他做多也做空，只是后来很少公开谈做空过哪些股票。他管理集中头寸，做法相当积极。大概做了十五年后，他好像收拾行李离开了，至少 1969 年还钱给客户时是那么说的。与此同时他一直在增加 Berkshire Hathaway 的股份，直到获得控制权。原本管理 1 亿美元，当年是很大一笔钱，每年能拿利润的 25%。后来他离开合伙企业，去管理一家位于很差行业、市值仅 4,000 万美元的公司，而且起初还是偶然投进去的。付出了这么多代价，换来最重要的就是持久性。那对他的价值极大。他比任何人都更好地利用了所谓永久资本。创立 Pershing Square 之初，我们就希望尽快做到。</p>
+<p>你说得对，投资人肯让你作长期投资人，你才能做。投资人要求很高，尤其是替其他人管钱的机构。它们认为自己有义务定期上门，希望见你，这也公平。但每开一次这种会，就会打断你实际管理资产所要做的工作。</p>
+<p><strong>Frost</strong>：耐心之外，巴菲特投资的另一长处是情绪很稳。人都知道“别人恐惧时贪婪，别人贪婪时恐惧”。Becky Quick 跟我说，他从来没有怕错过的心态。你刚才也开玩笑用到这个词。不会被卷进去，不会太早获利了结。你觉得自己也有这种不动情绪的能力吗？这是逐渐养成的吗？比如早些时候做空较多、跟一些人冲突更多时，会不会比现在更情绪化？</p>
+<p><strong>Ackman</strong>：性情可以逐渐修炼。但很早我就想明白，不要把情绪带到投资里。一直很有帮助。</p>
+<p><strong>Frost</strong>：即便是 Herbalife？</p>
+<p><strong>Ackman</strong>：我没情绪化。回去看那段出名的 CNBC 节目，Carl 倒显得相当激动。我交流时很平静，他已经偏向人身批评。</p>
+<p><strong>Frost</strong>：他还有惊人的财富，但比峰值少很多，媒体也报道不少。你看见会笑吗？</p>
+<p><strong>Ackman</strong>：不希望别人倒霉。他现在年纪也大，最好少批评老人。不过这个人很难相处。按我的看法，他名声不好，并不守诺，也曾试图占人便宜。要说报应，这事不让我难过。我猜他最后一笔赚得比较多的投资，可能就是跟我的 Herbalife 做空对着来的交易。如果翻翻《福布斯》之类报道，那大概也是他财富的最高点。我不会笑，但一个有过那些行为的人失掉了 95% 的资产，这不使我难过。</p>
+<h4 id="chapter-14">55:45 坚持原则、Howard Hughes 和最后的建议</h4>
+<p><strong>Frost</strong>：时间差不多了，还有三个问题。第一回到投资方法的变化。十年前或二十年前，你在投资上曾深信什么，今天已不再信了？</p>
+<p><strong>Ackman</strong>：没有特别明显的。有些事情现在反而更加确信。起步时没有那么专注增长和企业质量，它们后来越来越重要。我一直不喜欢做空。曾短时间让做空悄悄进了组合，是我的错。走出困难时期，我们做过的最重要的一件事，可能就是房间后面立着的一小块石碑。上面刻着我多年前提出的关键投资原则，提醒我们照着去做。这更像是强化一直相信的事。</p>
+<p><strong>Frost</strong>：今天必须买一种资产持有十年，可以是股票也可以是别的，你会买什么？</p>
+<p><strong>Ackman</strong>：我会买 Pershing Square。</p>
+<p><strong>Frost</strong>：我就觉得你可能会这样说。</p>
+<p><strong>Ackman</strong>：有不同版本，我大概会买代码 PS 的 Pershing Square，就是上面那家另类资管母公司。长期会是一笔好投资，眼下碰巧又便宜。一个半月前估值更接近合理，现在价格非常便宜。我想今天收盘时刚进入罗素指数。回到我讲的指数化，它越来越重要，被动指数买入应当为股票提供长期支持。</p>
+<p><strong>Frost</strong>：稍微岔开说一点，伦敦有 PSH，美国这里有 PSUS、PS 和 Howard Hughes。你希望有一个像巴菲特那样能长期代表你吗，还是会一直有几个？</p>
+<p><strong>Ackman</strong>：我都很喜欢。Howard Hughes 值得多说一分钟。我们正在建一家公司，称为现代版 Berkshire Hathaway。过去几个月有很大进展，收购了一家保险公司，请来了我们认为最好的管理团队，已各就各位开始执行。我们周五九点开会，今天早上刚开过。这团队在这么短时间里取得的进展，像 Michael Jordan 和 Scottie Pippen 的组合。我觉得会是一家非常出色的公司。</p>
+<p><strong>Frost</strong>：最后一个，我们问所有嘉宾一样的问题。可以谈投资，也可以谈生活。对听众最重要的忠告是什么？</p>
+<p><strong>Ackman</strong>：给投资人的，还是……</p>
+<p><strong>Frost</strong>：随你。有些人两种都讲一点。</p>
+<p><strong>Ackman</strong>：第一，保护好健康。没了健康，其他东西都没有。今年我的一个孩子经历过几乎致命的健康事件。她生活完全健康，并没有做错什么，是先天性的弱点。身边这么亲的人离死亡那么近，会让你记起生命很脆弱。首先由此关注健康。其次，尽量保证每天在做自己想做的事情，少把时间花在不愿意做的事上。我现在安排时间越来越灵活。</p>
+<p>到了六十岁，另一件事也提醒我这一点。我刚去看过一位导师，Marty Peretz。我上大学时他是我的老师，是我第一只基金的第一个投资人，也介绍我认识了妻子。现在他不幸已经接近生命终点。交到你手上的时间有限，尽可能让每一方面都过得充实。这就是我的建议。</p>
+<p><strong>Frost</strong>：Bill，今天用这一点结束很好。很开心和你聊，多谢你招待我，也谢谢你来参加节目。</p>
+<p><strong>Ackman</strong>：我也聊得很愉快，谢谢。</p>
+<p><strong>Frost</strong>：以上是 Bill Ackman 在《The Master Investor》的访谈。过几天，会播出我们今天在纽约另外录的一期，嘉宾是 CNBC 的 Jim Cramer。本节目内容仅供一般信息参考，不构成金融宣传、投资建议或推荐。感谢大家收看。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
