@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>TBPN：从 Astra 游戏原型到 OpenRouter 的模型路由</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=a5e3bf350106"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=a5e3bf350106" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-16<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>TBPN：从 Astra 游戏原型到 OpenRouter 的模型路由</h2>
+<div class="metaline">TBPN · John Coogan、Jordi Hays 主持，Alex Atallah 到场访谈 · 2026-12-14 · <a href="https://www.youtube.com/watch?v=XAXWlNjTshc" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文节选精翻</div>
+<p class="kw">关键词：OpenRouter；推理成本；模型路由；开放权重；AI编程；Astra；Skydive</p>
+<h2>TBPN：从 Astra 游戏原型到 OpenRouter 的模型路由</h2>
+<p><strong>Source</strong>: TBPN · John Coogan、Jordi Hays 主持，Alex Atallah 到场访谈   <strong>Tag</strong>: AI前沿   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-14   <strong>URL</strong>: https://www.youtube.com/watch?v=XAXWlNjTshc   <strong>Keywords</strong>: OpenRouter；推理成本；模型路由；开放权重；AI编程；Astra；Skydive   <strong>Format</strong>: 节选精翻</p>
+<p>按直播顺序翻译。OpenRouter 访谈保留完整问答。节目后段的作战操作讨论有删节。</p>
+<h3>要点</h3>
+<ul><li>OpenRouter 的 Alex Atallah 区分同模型跨供应商分流和跨模型选型，用不同任务的成本、表现、延迟与隐私条件解释企业路由。</li><li>节目前半段讨论创作者用 AI 制作游戏、语音操作电脑，以及开源模型竞争和硬件供应。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 xQc 直播用 AI 做游戏</a></li><li><a href="#chapter-2">09:05 明星做游戏的资金账</a></li><li><a href="#chapter-3">13:35 Skydive 的语音电脑操作</a></li><li><a href="#chapter-4">18:17 Astra 6.3 的沉船、电影和游戏案例</a></li><li><a href="#chapter-5">24:07 低成本开发怎样面对成熟游戏</a></li><li><a href="#chapter-6">31:25 动作捕捉和模型演示</a></li><li><a href="#chapter-7">35:29 Perplexity 的收入变化</a></li><li><a href="#chapter-8">38:24 自动驾驶段子与 F1 的规则争议</a></li><li><a href="#chapter-9">45:14 从机场的 Starlink 广告查到分航班的覆盖率</a></li><li><a href="#chapter-10">53:26 Blackwell 在中国的估算和定位核验提案</a></li><li><a href="#chapter-11">58:36 训练数据采购与 Scale</a></li><li><a href="#chapter-12">01:01:29 Alex Atallah：三类推理任务怎么选模型</a></li><li><a href="#chapter-13">01:07:00 推理供应商、零留存和企业自建路由</a></li><li><a href="#chapter-14">01:12:55 推理平台的信任和安全</a></li><li><a href="#chapter-15">01:18:34 2027 年开放权重的机会</a></li><li><a href="#chapter-16">01:22:11 Clara Sieg：玻璃瓶蒸馏水的分销和包装</a></li><li><a href="#chapter-17">01:34:13 Byron Boots：Overland AI 的融资与数据</a></li><li><a href="#chapter-18">01:45:21 气球房子和氦气</a></li></ul></details>
+<h4 id="chapter-1">00:00 xQc 直播用 AI 做游戏</h4>
+<p><strong>John Coogan</strong>：你正在看 TBPN。今天是 2026 年 12 月 14 日，周一，我们从演播室现场直播。Jordi Hays 坐在那边的圣诞椅上。我们特制了几套衣服，很期待圣诞节。还有几天？看图，还有 11 天。Discord 也是 11 年前上线的，今天正好有关，因为 xQc 大概和他的 Discord 大军一起在网上用 AI 做游戏。过会儿讲。你周末怎么样？</p>
+<p><strong>Jordi Hays</strong>：很好。周六碰到一个活像圣诞怪杰的人，在节日聚会上表现非常糟。我觉得他该去坐牢。除此之外周末很棒，今天休息得非常好。</p>
+<p><strong>John</strong>：我周末看了不少 xQc 的直播和片段，同时在线 7 万、5 万，数字很高。他是 Félix Lengyel，以前打职业《守望先锋》，Twitch 和 YouTube 有数百万粉丝，也在 Kick 直播。他用 Claude Code、GPT‑6.3 Astra 和 Roblox Studio 做自己的游戏。很投入，很多片段传开了，比如冲着代理喊一群一起干、别再犯错。我本以为科技圈喜欢它只是因为和 AI 编程有关，没想到他的同时在线人数差不多是 12 月上旬平均的三倍。一场平常大概两万人，现在到了六七万。</p>
+<p><strong>Jordi</strong>：所以现在 AI 比游戏还大？</p>
+<p><strong>John</strong>：我觉得跟新鲜和少见有关。但这个时刻确实很特别。</p>
+<p><strong>Jordi</strong>：也因为他把两者结合在一起。</p>
+<p><strong>John</strong>：正常看别人用 AI 编程很乏味，进度慢，你得等着。他知道怎样做一个娱乐主播，能跟聊天区交流、有来有回。即便能做出好游戏，如果全程只按部就班地操作，观众也不会留下。观众确实留下了。这几场同时在线常有五万人，远超他 12 月的平均水平。OpenAI 的 Thibault，此前在 Anthropic，以及来自 SpaceX 那边的 Lauren 都上去凑热闹并提建议。Blake Robbins 形容得好，相当于 Drake 和 Ninja 一起打《堡垒之夜》，只是受众买的是 token，不是 V‑Bucks。</p>
+<p>我随机进去都能看见科技圈的人推销服务，说自己在做类似的东西，想合作。看 xQc 现场弄清楚 OpenAI 的 Thibault 是谁也很好笑。他一直把名字念成「Tybo」，问那人是谁、能干什么。大家说他能按下重置按钮。他拿到了一次标准的额度刷新，有人传成给了无限 token。我觉得真给无限也可以，内容和营销效果都很好。他刚好赶上模型变强，尤其三维生成。他做的警车等模型还能看到一些毛病，但已经能放进正在做的 Roblox 游戏里。</p>
+<p><strong>Jordi</strong>：现在可以在手机上输一条提示，就做出能玩的手机浏览器游戏。我们团队要去赛道活动，我想让队员提前熟悉赛道，昨天用手机一句话做了个很简单的版本，能用。Tyler 又用了几条提示，做得好得多。</p>
+<p><strong>John</strong>：他也在对代理喊，让大家一拥而上。我在洛杉矶另一头都听得到。七天了，xQc 给游戏起名《Rot Run》，正在准备封闭测试。别低估他的发行能力。我觉得 2027 年也许会看到明星进入游戏，甚至进入更广的软件领域，就像他们成功进入消费品。你看 Hailey Bieber 做 Rhode。她有自己的品味、判断，也亲自把控，但材料、配方科学和制造已经足够成熟，她可以找优秀的人合作，专心做品牌和自己最擅长的事。游戏过去还很少有这种路径。</p>
+<p>我想得到的真正成功的例子是 Tom Clancy。他写了《彩虹六号》小说，当中有一支精英小队执行任务，题材很适合做游戏。1998 年他把畅销小说变成游戏业务 Red Storm。联合创始人是游戏圈资深美术总监，另找了 17 名开发人员做第一款。他当时已经有一定资本和声望，军事题材改成游戏也合适，因为游戏很擅长做这种模拟。他们很快在 1998 年推出《彩虹六号》，两年后的 2000 年把工作室卖给 Ubisoft。26 年后，《彩虹六号：围攻》这种系列里很晚的一款多人游戏，今天仍可能在 Steam 玩家最多的前十。作品和第一代差别很大，但 Tom Clancy 的 IP 还很有影响。</p>
+<p><strong>Jordi</strong>：大作上市时，既有主播自发去玩，也有发行商给主播 100 万美元，两周每天都得玩。现在这个分发入口本身可能变成竞争者。如果主播能带动关注，玩家还可以像做开源项目一样参与开发功能、关卡。</p>
+<p><strong>John</strong>：开发过程本身就变成了故事。《GTA 6》上市前有很多梗，说我们在《GTA 6》之前都已经有这个有那个。少数大游戏有这种预热。xQc 在开发时就能创造这层故事。游戏上线时，大家每天都听说它，还可以参与自己感兴趣的部分，已经积累了很强的热情。</p>
+<h4 id="chapter-2">09:05 明星做游戏的资金账</h4>
+<p><strong>John</strong>：我找到最有意思的失败例子是棒球明星 Curt Schilling。他试着做一款挑战《魔兽世界》的游戏，据估算赔了 5,000 万美元。他自己非常喜欢《魔兽世界》，想试一试。</p>
+<p><strong>Jordi</strong>：5,000 万？他叫什么？他在大联盟挣了 1.14 亿美元，税后五六千万左右？</p>
+<p><strong>John</strong>：Curt Schilling。那只是粗略估算，不排除有其他投资让他收回来一部分。2006 到 2012 年，他在 38 Studios 做了六年，最多有 400 名员工。我印象里游戏卖了约 100 万份，这很好，但远远不够把公司撑下去。</p>
+<p><strong>Jordi</strong>：我还以为你说只有 400 个玩家。</p>
+<p><strong>John</strong>：是 400 名员工。100 万份卖得不错。但如果目标是《魔兽世界》那样持续更新的多人订阅游戏，就得靠大批玩家长期交月费，才能持续承担 400 人的成本。这个模式没有做成，只能关掉。我记得破产时负债约 1.6 亿美元。</p>
+<p><strong>Jordi</strong>：罗得岛州曾经借给 38 Studios 7,500 万美元。</p>
+<p><strong>John</strong>：跨界的结果不一定好。Kim Kardashian 做手游我觉得相当成功，其他名人也有失败。xQc 的路子不太一样，他整个职业生涯都在玩、评、讨论游戏，直播里说话很直接，常常很混乱。但经济账变了。他到现在大概花了一万美元，可能已经更多，对他没有以前做游戏那么大的压力。用 Roblox Studio 也省了自建引擎，再让一批代理干活，有需要时找人。过去要成立工作室先得雇到技术人才，自己最好也懂技术。现在用代理先做原型。如果有起色，他之后可能加软件开发人员，但早期可以先完成很多事情。游戏又托管在 Roblox，后续成本可能很低。</p>
+<p>现在最热门的前十游戏大概有八万同时在线，他自己直播间也能到这个数字。观众不会全都成为玩家。他一共有数百万观众，如果其中一两百万里有 10% 来试、持续玩，就已经是很大的用户池。立刻复制他的玩法也复制不了这份玩家基础，于是形成一点网络效应。</p>
+<p><strong>Jordi</strong>：有发行和品牌优势。</p>
+<p><strong>John</strong>：这让我想到 Greg Brockman 说 AI 时代要注重品味、愿景、行动能力和判断。xQc 在直播时喊「做 Git 那个东西」，自己不懂 Git 怎么支持工程，只想让它办事。他把刚说的四种能力用上了。直播看着好笑，但项目可能成功。等上线以后，看大家是否持续玩会很有意思。</p>
+<h4 id="chapter-3">13:35 Skydive 的语音电脑操作</h4>
+<p><strong>John</strong>：OpenAI 正在直播 Skydive。很惊人，你说话，它就能快速操作电脑。</p>
+<p><strong>Jordi</strong>：我们上周看过演示。可以叫它帮你在网上找文章。你在手机上读，叫它在电脑上打开，就能实时调出来。可以在会议前打开一份 Figma 文件，再找到 Zoom 链接加入会议。鼠标、键盘和触控板用得少很多。</p>
+<p><strong>John</strong>：我们来看 Dan Shipper 的片段。</p>
+<p><strong>Jordi</strong>：之前用过电脑操作代理的人会发现，主观感受至少快十倍，还能同时让它在后台做几件事。我看到默认提高 17 倍，快速档 26 倍的说法。</p>
+<p><strong>John</strong>：以前我亲自操作比代理快。现在轮到我像马车时代的马一样慢了。我想试试让它玩游戏。试过《Balatro》《杀戮尖塔》，以前会玩但慢，现在也许快多了。</p>
+<p><strong>Dan Shipper（演示片段）</strong>：打开过去一年的标普 500 日线图。看看上一次决定以后发生什么。切到五分钟图，圈出这根柱。关掉，打开 Slack，找过去两天大家分享的一篇有意思的文章。好了，关掉。</p>
+<p><strong>John</strong>：要亲自试才感觉得到。观看时就像有人在很快地用电脑。主要疑问是十倍提速从哪里来。能力上偶尔有很大的跳升，比如数学做得更强，但推理和操作时间直接提速这么多，比较少见。</p>
+<p><strong>Jordi</strong>：他们没有给很多架构细节。老方法可能是按离散步骤截图，这像是把实时视频直接送过去。视频也可以说是一串图，不过是在连续传。</p>
+<p><strong>John</strong>：我之前做电脑操作测试，会想把窗口变小或分辨率调低，单次截图更小会不会更快。以前得做这些奇怪的取舍来接近快速模式。现在看起来不用管这些，它直接运转。</p>
+<h4 id="chapter-4">18:17 Astra 6.3 的沉船、电影和游戏案例</h4>
+<p><strong>John</strong>：周末很多人测试 Astra 6.3。Rohan 和 Philip 用它找第一次世界大战失踪的一艘船。模型重建 SS Vendemore 沉没时的磁场，推断它可能是已测绘的一处无名沉船。那里可能有宝藏吗？能下去潜水吗？深度多少？</p>
+<p><strong>Jordi</strong>：你突然这么喜欢水肺潜水，很跳跃。这里说 50 米。</p>
+<p><strong>John</strong>：我完全想去，只要没太深。它在哪儿？1917 年 2 月 7 日，Vendemore 在爱尔兰外海五分钟就沉了。船长描述了相对于两座灯的方位。一个多世纪后，那些方位指向爱尔兰测量人员 2021 年绘出的一处沉船。按当时早晨的磁北校正，船长两个位置估计之间的差距缩小了 93%。字幕接下来提及校正方位相交的数据，单位听不清。如果已经有人测绘，宝藏也可能早就被拿了。</p>
+<p><strong>Jordi</strong>：我们一直在找理由去爱尔兰做节目。蒸汽货船载的是普通货物，包括牲畜、煤和其他货，也许还有可找的东西。</p>
+<p><strong>John</strong>：1953 年打捞记录的位置距测绘点仅约 1.5 公里。1969 年的记录确认曾找回它载的铜，你想找铜线的话可能来晚了。1985 年有人试图重新定位没找到。我觉得还是应该去看看。大家拿模型找行星、找沉船，各种事都在做。还有什么 Astra 反应？</p>
+<p><strong>Jordi</strong>：有人直接在浏览器里做电影。来看看 Alex 这条。</p>
+<p><strong>John</strong>：只写了 Astra 和一句粗口，这已经是一部浏览器能播放的片子。近看能发现手套穿过袖口，但有点吹毛求疵。你觉得它能超过《极地特快》吗？《玩具总动员 5》的水平还差些。</p>
+<p><strong>Jordi</strong>：已经很接近《极地特快》了。</p>
+<p><strong>现场</strong>：《极地特快》还是好得多。</p>
+<p><strong>John</strong>：《极地特快》的早期电脑特效并不完美，尤其肤色和真人脸，常被用来说明 Tom Hanks 那版的恐怖谷。这个演示避开了完整正脸。别人要模型做圣诞电影，我们倒在圣诞前讲技术。前端设计上，拿 6.2 跟 6.3 比，能看到输出更多样，有些常见的模板感还在，但细节更丰富，可供加工的东西更多。</p>
+<p><strong>Jordi</strong>：Nat Eliason 做了个《Summit Valley》，像滑雪场经营游戏。</p>
+<p><strong>John</strong>：还能自己滑，可以把滑行录下来分享。这周末真像是大家一起做游戏。</p>
+<p><strong>Jordi</strong>：我有点遗憾，我对游戏最感兴趣的时候没赶上现在。以前我只是图好玩，给 iOS 写个《Pong》，这么简单、可能也不太好玩的东西，得做几个小时。</p>
+<p><strong>John</strong>：现在能真的给朋友做一个有趣的游戏。只是竞争也很激烈。</p>
+<h4 id="chapter-5">24:07 低成本开发怎样面对成熟游戏</h4>
+<p><strong>John</strong>：《GTA 6》已经出了，《现代战争 4》也能玩，竞争门槛很高。真正出圈的可能像 xQc 做的东西，有很鲜明的来历，网上出现一个梗或故事，马上有人据此做一个模拟器或游戏，类似现在 AI 视频的发展。突然有个完整游戏在特定时刻爆红，问题是能不能趁热赚钱，上市速度会极重要。</p>
+<p><strong>Jordi</strong>：David 整套纽博格林赛车模拟器都是用手机做的，放在 ChatGPT 的页面上。John，你能撑一下场吗？我需要大概七分钟跑一圈。</p>
+<p><strong>John</strong>：好，我继续。可能用的是 WebGL 或 WebAssembly。还有不少很离谱的演示。Hanson Wen 把地址、房间的激光雷达扫描和七张参考照片给 GPT‑6.3 Astra，只想算拍摄时百叶窗拉多低。它说拉下 37 厘米可以让打到桌上的太阳不刺眼。看到桌子突然变干净就知道开始放模拟图了。为了一个窗帘问题做这么多很夸张，也有人开玩笑说，AI 在精确重建你家的平面和视角。现在什么方法扫房间最好？新的 iPhone 能做，还是值得买更高端的设备？</p>
+<p><strong>Jordi</strong>：Tyler，他的模拟比你的更好，而且没用电脑。iPhone 12 Pro 和后续 Pro 机型有激光雷达。</p>
+<p><strong>John</strong>：外面这个黑点就是？我也许去扫些东西。如果真要把赛道复原得很准确，我想可以用无人机载激光雷达。DJI 很长时间卖过很专业的组合。我们闹着玩说，把毫米级的赛道数据给对手，或许会让中国在 GT3 和 F1 里赶上来。</p>
+<p><strong>Jordi</strong>：一个黑暗世纪。</p>
+<p><strong>John</strong>：要是能去一个在中国完整复刻的纽博格林北环，也挺不可思议。James DeCosta 让 Astra 6.3 运行一晚上，把旧金山做成僵尸地图，叫《Call of Codex Zombies》。大家拿照片让它做低多边形三维模型。还有冲浪爱好者用 Three.js 重新做 Mavericks 浪点。你玩赛车模拟，会玩冲浪模拟吗？理论上可以用可调活塞支撑一块板，练习冲浪。</p>
+<p><strong>Jordi</strong>：不太想。赛车模拟流行，一个重要原因是不同车体验差异很明显，而且真车赛道上每秒成本极高。</p>
+<p><strong>John</strong>：去海边就便宜多了。但如果你住在没有海岸的州呢？我们可以给这些人送冲浪模拟器，让他们也喜欢冲浪。</p>
+<p><strong>Jordi</strong>：好像是个点子。</p>
+<p><strong>John</strong>：有人让 Astra 6.3 听汽车声音，诊断故障。它说是外侧等速万向节磨损，还做三维模型让人看是哪一块、怎样磨坏。发帖的人说另测了五辆，诊断对四辆。汽车修理工基准也来了。有人从机场坐出租无聊，就让 Astra 认沿途车辆的厂牌、型号和 Kelley Blue Book 估价，结果让发帖的人很满意。</p>
+<p><strong>Jordi</strong>：Tariq 说，希望更多高品质短游戏，半小时到一小时，付 5 美元。竞争会很激烈，跟当年人人都能做手机应用一样。但如果价格低、把精力集中到很短的游玩时间，一两位开发者也能做出很厉害的事。我想看 Roblox 等平台会怎样。</p>
+<p><strong>John</strong>：有 Roblox，还有试图给移动端做类似东西的 Astrocade。</p>
+<p><strong>Jordi</strong>：也有 Spawn。Matt Shumer 的《Aftershock》在 Spawn 上疯狂传播，玩家数量很大。认真支持这类开发的新平台可能做得不错。</p>
+<p><strong>John</strong>：用 Safari 玩网页游戏的体验还是有点粗糙。现在主机上很火的作品，要么已经成了应用，要么走 PS5、Xbox，电脑也有专门的市场。网页演示看起来不错，互动、延迟和使用情境还有差别。人们坐下来拿手柄或者打开游戏电脑，感受与打开笔记本浏览器不同。</p>
+<p><strong>Jordi</strong>：我的浏览器现在就因试玩卡死了。没跑出圈速，连 Chrome 都关不了。</p>
+<h4 id="chapter-6">31:25 动作捕捉和模型演示</h4>
+<p><strong>John</strong>：来看 xQc 教 Codex 为游戏做动作捕捉的片段。他对着摄像头做闪避翻滚。</p>
+<p><strong>xQc（直播片段）</strong>：这是我，我是游戏里的攻击方。现在做一个动作，要让角色也做。按 Shift 时让他翻滚。就像这样。准备好了吗？我在打斗，然后这样滚。聊天室，这会不会是新时代的开端？我能把这些动作都录进去，让角色变成我自己。做得好就可以。</p>
+<p><strong>Jordi</strong>：这个提示很讲究，翻滚挺好。模型做到了。它看起来可能调了现成动作。</p>
+<p><strong>John</strong>：有 Adobe 的 Mixamo，还有很多基于模型骨架的开源动作库。把手脚齐全的骨架给它，让角色做跳跃一类的动画。姿势也许要稍微对齐，但基本能搬过来。我想 Roblox 也可能已经有翻滚动画。它也许把一段挺复杂的表演，变成了查找现成的动画。xQc 自己真的翻滚很好玩。如果是库里没有的复杂动作，也确实可能通过视频做真正的动作捕捉。</p>
+<p><strong>Jordi</strong>：浏览器恢复了。</p>
+<p><strong>John</strong>：此处证明了本地原生游戏还是有价值。Tyler，Jordi 觉得你的游戏怎么样？</p>
+<p><strong>Tyler</strong>：我的游戏还是比较差吗？</p>
+<p><strong>Jordi</strong>：你的设计里好玩的要素更多。</p>
+<p><strong>John</strong>：McKay Quigley 说 OpenAI Skydive 是他见过最令人印象深刻的技术演示，想不到什么能接近，感觉人与电脑的关系永久变了。最早 Astra 的演示也是坐在椅子上跟电脑讲话，让它做事。当时有些慢，但把未来的情景演得很好。</p>
+<p><strong>Jordi</strong>：现在速度上来了。今天就开始推出，大家可以试。</p>
+<p><strong>John</strong>：这类样子的未来技术宣传片已经拍了三四十年，现在终于能用到。明天可以再谈。</p>
+<h4 id="chapter-7">35:29 Perplexity 的收入变化</h4>
+<p><strong>Jordi</strong>：盼着 Perplexity 失败的人恐怕要失望。Aravind 刚发了面向 2027 年的年终消息。公司称收入是上年的 4.5 倍，烧钱速度下降 47%，毛利率提高 19 个百分点，收入一半以上按用量，上一轮估值 350 亿美元，英伟达给了很大的支持。如果我记得对，收入运行率在 10 亿美元以上。我以前不会想到那么多人愿意按用量付费。这改变了我对用户是谁的理解。消费者可能不太愿意一上来就实时计费，即使花的钱最终更少，每做一件事都觉得在被扣钱，使用体验也没那么自在。</p>
+<p><strong>John</strong>：你觉得核心愿景变化了吗？产品上线时是什么，现在是什么？</p>
+<p><strong>Jordi</strong>：起初是谷歌的竞争对手，现在更像是给专业个人用户用的产品。</p>
+<p><strong>John</strong>：最早是知识检索为主，后来他们谈过建类似彭博终端、更深的知识检索。现在的 Perplexity Computer 更像供专业个人用的代理工作台，比传统企业软件轻，也更接近 AI 做东西的场景。最初产品偏消费者，如果一路做下去，今天可能和 Instinct、Muse 竞争。他这里直接写，Perplexity 从回答引擎发展成工作代理。企业占收入 48%，财富百强有 52 家在用，处理过约一千万亿个 token。我看到不少对 Perplexity Computer 的正面评价，从一个热门领域转到另一个热门领域，仍然做出增长。</p>
+<p><strong>Jordi</strong>：Aravind 还说，他们正在给企业做工作代理的后训练，要有多代理和持久运行能力，研究也会用于改善英伟达 Nemotron 的开放权重。跟英伟达的合作很紧。</p>
+<h4 id="chapter-8">38:24 自动驾驶段子与 F1 的规则争议</h4>
+<p><strong>Jordi</strong>：Alex Tabarrok 说自己的 Uber 司机在用 Tesla FSD，像以前帮你按楼层按钮的电梯服务员。</p>
+<p><strong>John</strong>：也可能是更好的体验。</p>
+<p><strong>Jordi</strong>：我喜欢那种电梯服务员。进去后有人知道怎么去，不用自己猜楼层。</p>
+<p><strong>John</strong>：有时候按钮也说不清，关门键可能有用，也可能按了白按。将来只按一下 FSD 的 Uber 司机，是否应该像电梯服务员一样穿西装？</p>
+<p><strong>Jordi</strong>：当然。</p>
+<p><strong>John</strong>：也可以下车开门、帮你提包，这样挺豪华。看看 Zack Brown 发的东西。他说以后会写总结，初步把 2026 年评为 F1 历史最糟糕、伤害最大的一季之一。他列了很多理由，赛车制造商对规则机构的影响不均，新规对赛场表现效果很差，有的经典赛道被车型和能量限制拖累，比赛反复来回、排位没了看点。赛季才五场，管理机构就在讨论提早用 V8，以回应观众和车手的反弹。</p>
+<p>帖子还说，某家动力单元厂商对技术规则制定有影响，又向很多车队供货，想强制改变它的做法会让许多车队承担经济代价。自适应算法的表现不稳定，有时决定排位和正赛结果，可靠性问题也让 George 和 Kimi 之间难以形成真正竞争。他认为 2027 年大体还是同样的问题，2028 年可能有所改善，有些球迷已经开始盼 2032 年。</p>
+<p><strong>Jordi</strong>：今年我对赛车运动的兴趣明显上升，看 F1 的时间反而下降。Apple TV 更方便，我还是没怎么追。车迷、车队都不满意，可落实改变很慢，可能 2028 赛季只改小部分，真正解决不少问题要等 2030 年。</p>
+<p><strong>John</strong>：这种下滑会普遍影响普通观众，还是主要影响车迷、车手和圈内人？F1 这些年靠《Drive to Survive》、休闲观众和整个运动扩大受众。新观众会注意到这些问题，还是新增规模会盖过问题？</p>
+<p><strong>Jordi</strong>：至少美国的热情仍然很高。迈阿密、奥斯汀和拉斯维加斯的现场需求可能还在。真正偶尔看比赛的人甚至不知道争议。赛场失去变化、不同车队都不满意，流媒体收看可能受伤。F1 有很长的历史，能扛过几个坏赛季。不过现在想一直追这个运动更难。美国人熟悉 NBA、MLB、NFL，对工程规则能在比赛里起这么大作用不太习惯。</p>
+<p><strong>John</strong>：我想不出别的体育项目，选手、经理和领队这么公开抗议联盟决策。Zack Brown 亲自发这个，挺有分量。</p>
+<p><strong>Jordi</strong>：这不是车队那个 Zak Brown，是另一个叫 Zack Brown 的人，他还写了「Forza Ferrari」。</p>
+<p><strong>John</strong>：原来只是车迷，怪不得。我刚还在想是不是本人。不过圈内也确实有过不少公开发声。</p>
+<h4 id="chapter-9">45:14 从机场的 Starlink 广告查到分航班的覆盖率</h4>
+<p><strong>John</strong>：我相信我们还会请真正的 Zak Brown 来节目。</p>
+<p><strong>Jordi</strong>：应该把这两个名字一样的人接着请来。John，你把这条念一下。</p>
+<p><strong>John</strong>：有个人说女儿小时候没觉得怎么样，但看到自己儿子还是婴儿总觉得奇怪，为什么一个男的会是个婴儿？你也这样想吗？</p>
+<p><strong>Jordi</strong>：完全没有，我很爱我家那个小家伙。他昨天戴了一顶成人式样的帽子，看起来像缩小版的成年人，非常好玩。评论区也说，孩子长得快，现在得好好珍惜。</p>
+<p><strong>John</strong>：接着看一则广告。HubSpot 的 Ramesh 说平常不喜欢广告里挖苦对手，不过 United 放在机场的这条广告位置选得很巧。这做得真狠。有个问题，我们去年是不是还坐过没有 Starlink 的 United 航班？</p>
+<p><strong>Jordi</strong>：得碰运气。我碰到过几次，自己的经验大概一半一半。</p>
+<p><strong>John</strong>：等我上的每班飞机都有了再庆祝吧。以为终于能连网完成工作，上飞机才发现还是老系统，每半小时掉五分钟，挺失望。</p>
+<p><strong>Jordi</strong>：可以在机票上标出来，像你看到预安检那样。写这班有 Starlink，大家可以提前安排工作。</p>
+<p><strong>John</strong>：在全部覆盖之前，我更喜欢那种提示。航班各自标清，旅客能知道哪些工作可以带上去做。</p>
+<p><strong>Jordi</strong>：Tyler，用 Astra 看看这是哪个机场，查查从那里起飞的 United 航班是不是全都有 Starlink。如果有一班没有，就有广告误导的嫌疑。</p>
+<p><strong>John</strong>：你像要替联邦贸易委员会出头，开玩笑说把高管逮了。我觉得他们接近装完了，所以提前庆祝。但确实有些支线航班、一些飞机还没装，全机队改装是个工程，几年内做到现在这样已挺快。</p>
+<p><strong>Tyler</strong>：照片是芝加哥。昨天从芝加哥出发有多少覆盖？按 United 官方跟踪器，大约 56%。</p>
+<p><strong>John</strong>：Skydive 真适合做这个。让它查机场、查有多少 United 航班，再找哪些航班有 Starlink。56%，与你说的一半很接近。确实没到可以庆祝全覆盖的程度。</p>
+<p><strong>Jordi</strong>：他们每天这么打广告，一天有多少人经过机场？</p>
+<p><strong>John</strong>：你在算集体诉讼的规模。</p>
+<p><strong>Jordi</strong>：我更爱讲公民逮捕这个玩笑。看看多少人。</p>
+<p><strong>Tyler</strong>：芝加哥奥黑尔每天大约 23.2 万旅客。</p>
+<p><strong>John</strong>：广告底下有小字，模糊得看不见。难道从旁边开车过去还要读？还不如直接写 56% 的航班有 Starlink。</p>
+<p><strong>Jordi</strong>：56% 是不及格。70% 也只是 C。不到百分之百，最多可以说多数航班有。</p>
+<p><strong>John</strong>：如果硬件全装上了，正常可用的时间有 90%，算不算合格？毕竟普通 Wi‑Fi 也会故障。</p>
+<p><strong>Jordi</strong>：偶发中断没问题。如果显示装了，但总连不上，就不应该这么说。</p>
+<p><strong>John</strong>：可以派人形机器人去帮你处置这则广告。看过低延迟后空翻了吗？</p>
+<p><strong>Jordi</strong>：可惜会空翻的机器人，大概还不会装 Starlink。</p>
+<p><strong>John</strong>：改 737 机身确实很精细。看这个空翻，着地又向后倒了，后面做得好很多。到底是不是有人在同步操纵，是否排过练？</p>
+<p><strong>Jordi</strong>：如果只是视频直接喂给系统，大概只延迟半秒，这很厉害。</p>
+<p><strong>John</strong>：Joe Weisenthal 说，最近几年看到许多 AI 和机器人的不可思议演示，这个能排进他最受冲击的前十。我同意。</p>
+<h4 id="chapter-10">53:26 Blackwell 在中国的估算和定位核验提案</h4>
+<p><strong>John</strong>：Will DePue 在算有多少 Blackwell 到了中国。他尝试从模型检查点找芯片使用痕迹。怎么外推、准确度有多高，讨论很多。他的估算是，找到 16 个具有 Blackwell 特征的例子。如果实验室共用算力池，需用 1.1 万张，专用则约 2 万张。他认为中国操作者可接触约 12.6 万张混合型号的数据中心 Blackwell，包括 B200、B300、GB200、GB300，分布在境内实验室及亚洲离岸云服务。模型在中国大陆境内估算 2.7 万至 4 万张。我理解出口限制下这些芯片不应直接到达那里，所以有违规风险。问题是实际有多少。</p>
+<p>Gavin Baker 和 Will 来回争论。Gavin 说如果是 2.7 万至 4 万张，能走私一张也不好，但英伟达已经卖了将近 1,000 万张 Blackwell，比例约 0.3% 到 0.4%。他用高价值、低体积商品与毒品执法类比，认为政府即便投入巨大也难完全阻止走私，不能预期一家企业独力解决。按他的看法，比例低体现英伟达正在努力限制外流。Will 回应，引用的是自己从证据能确认的估算，实际可能更高。Gavin 假设高十倍说，仍约占 Blackwell 销量几个百分点，在他看来对美国可用算力影响很小。Will 认为，约 3% 对事关重大的技术已很大，并主张还应加强限制。他们在争论出口限制应再收紧多少。</p>
+<p>《华尔街日报》今天还有一篇，讲用光速测距测试避免受限芯片进入中国。提议的原理是给应当位于附近的芯片发送信号，给回程计时。按物理极限，若在一毫秒内回答，距离不能超过约 93 英里。延迟过长或者没有应答，可能就在其他地方。提议人是有物理博士学位的伊利诺伊州民主党议员 Bill Foster。他参与提出有跨党派支持的芯片位置核验立法，报道把它比作给顶级芯片装定位标签。</p>
+<p>受管制的英伟达硬件进入中国的报道给立法带来动力。报道估计，中国企业 AI 算力中约 20% 到 22% 来自走私芯片。受限 Blackwell 可能只是美国销售量很小一部分，在中国算力中的比重却可能大得多。两种说法用的是不同分母。</p>
+<p>《芯片安全法案》要求商务部推动芯片跟踪技术，没有把 Foster 的光速测试指定成唯一方案。议员希望把它并入年末通常要通过的国防法案。Foster 说，他在 2025 年 5 月提出这个想法后不久，黄仁勋去华盛顿时说没有必要，也说芯片无法跟踪。Foster 本科以后的博士论文做的是质子衰变，至今还去 AI 活动和科学家交流。他说英伟达有工程师私下表示，往返计时能起作用。如果立法要求，具体机制可能会推进。启用硬件计算前必须回报验证，会不会影响需求，用户会怎么反应？仍有疑问。但从物理原理看，这是针对外流问题的一种可讨论办法。</p>
+<h4 id="chapter-11">58:36 训练数据采购与 Scale</h4>
+<p><strong>Jordi</strong>：还有一条新闻。星期五前后有人报道，谷歌暂停跟 Scale 的部分工作。此前 Scale 被卷进关于是否向中国实验室提供训练数据的公开争执。它和 Micro1 来回争论。Micro1 也承认此前某个时点曾和至少一家中国公司合作，据称现在停止了。Deep Insight Labs 说，最近六周已经看到数据经纪商和供应商做的一些可疑事情，例如转卖别人数据集，包括独家数据集。还有把合成数据或混合数据说成全是真实世界数据，伪造来源和记录。也可能有来源为网页抓取的数据，个人身份信息脱敏很差，或者采购方认为脱敏影响质量，供应商就撤去脱敏。还有用采访、协助研究等借口找人做免费标注或写答案。大量资金快速进入一个领域，坏做法也会跟着来。Alexandr Wang 回应了这条新闻，实际「暂停」意味着什么还待观察。谷歌这么大的研发计划，暂停某项合作可能影响速度。即使真有问题，行动慢了也可能损失几十亿美元级的收入机会。</p>
+<p><strong>John</strong>：这个市场竞争激烈，交易之后 Scale 剩下的公司还在做数据项目，也不断冒出竞争者。需要补上数据采购的话，可能找得到其他供应商，但市场正在动荡。</p>
+<h4 id="chapter-12">01:01:29 Alex Atallah：三类推理任务怎么选模型</h4>
+<p><strong>John</strong>：现在欢迎 OpenRouter 联合创始人兼 CEO Alex Atallah。很高兴你加入。近来怎么样？</p>
+<p><strong>Alex Atallah</strong>：很好，谢谢你们邀请。</p>
+<p><strong>Jordi</strong>：我们本来想通知你，我俩会穿圣诞老人套装，看来没通知到。</p>
+<p><strong>Atallah</strong>：我在纽约住了八年，今年第一次买圣诞树，也开始有节日气氛了。</p>
+<p><strong>John</strong>：说说最近几个月，OpenRouter 发生了些什么？</p>
+<p><strong>Atallah</strong>：忙得不得了。现在平均每七八小时就上线一个模型。有些模型一下改变整个语言模型市场，而语言模型又在改变软件。</p>
+<p><strong>Jordi</strong>：还有公开市场。</p>
+<p><strong>Atallah</strong>：公开市场当然也有变化。我们的目标是让建设多模型工作流变得很容易，公司和各个项目都可以用多个模型。理想的发展是每个人可以选择用什么模型，软件配置不会把他们锁在一个对当前业务表现或成本都未必最合适的模型上。</p>
+<p><strong>John</strong>：到 2026 年底，一家公司最成熟的模型路由方法是什么？假如某个工作流要指定模型，也要控制价格，可以给同一个模型找到最便宜的 token 吗？还是动态换一个更便宜又能完成任务的模型？有多少由 OpenRouter 的软件或运行框架承担，有多少企业内部做？哪些是周末也运行的代理程序，哪些是员工发提示词、想快速切换？</p>
+<p><strong>Atallah</strong>：现在我把推理分为三类。第一类我叫高熵推理，输出形态差异很大。比如做研究、做从来没人做过的功能、在竞争特别强的市场想办法领先。这类任务多用前沿模型。你对智能的需求弹性很高，愿意为能力曲线最前面的一点多付钱。</p>
+<p>中间那类是中熵任务。你可能在审高熵任务的结果，管理许多项目和同事，或者审查合并请求，仍需要智能，但有固定周期和重复的部分，可做优化，也可能花得比必要的多。这时为更高智能付费的意愿降低，做得好仍影响公司的工作速度。我们看到有人用 GPT‑6.2 Terra、Sonnet 这一类模型实验室的中档产品，也用比较强的开放权重模型。英文轨上一个例称近似「Kimi K2.1」。路由器也很适合一部分这类工作。</p>
+<p>最后我叫低熵任务，已经有人做过很多次的事情，例如给东西分类、回答常见的客服工单、用定时任务经常把新反馈分一次类。需要时升级给人工，或者交给中熵、高熵的工作继续处理。这里开放权重模型正在积极竞争。随着模型和用户越来越能识别什么工作重复，这块会扩大。很多情况下对智能的需求弹性很低，没必要上很贵的模型。</p>
+<p>我们和成熟客户合作，会先帮他们把任务拆进三类。客户不确定用哪个，我们会和他们一起选。再提供治理和可观测性，让他们明白发生了什么、最后到底省了多少钱。</p>
+<h4 id="chapter-13">01:07:00 推理供应商、零留存和企业自建路由</h4>
+<p><strong>John</strong>：推理供应商长尾是什么样的，有多小？实验室有巨大的集群，再往下是独立云、规模更小的独立云，还有把小楼改作数据中心的初创公司。我还见过有人发帖，说地下室六个机架想上 OpenRouter 卖 token。这已经是真生意了吗？推理供应商未来几个月会增长十倍，还是会整合？</p>
+<p><strong>Atallah</strong>：我们可以先分客户。有些人对价格不是唯一敏感的，他们想用可信供应商，希望我们替他们审查。这些人会选我们审计过的 ZDR，或者选 OpenRouter 确认可信的零数据留存供应商，也可以设置我们一直支持的供应商白名单，把请求固定送过去。另一类是第一次试 AI 的用户或开发者，有时能拿到很低的报价。部分供应商的零留存还没完整审计，不会让它们进入默认路由，但通过我们的安全审查后，可以让用户自行找到。</p>
+<p>我们不会随便放只有地下室机架的人上来。审查过程很长，供应商每天多次来升级催处理。一天通常有十几到二十家来申请，上架的远少于这个数。我们已经有审计过的零留存路径，也有 OpenRouter 端到端加密的可信推理，现在能找到。对于必须尽量管住这些风险的企业，他们会选择那条路。明年可信执行环境，也就是 TEE 里的推理，可能有很多增长。</p>
+<p><strong>Jordi</strong>：现在总有受 OpenRouter 启发的新路由公司出来。商业模式好理解，交付一项质量很高的服务，按你说的难度又高很多。许多已经服务企业的公司觉得，自己也应该有一个路由器，能多卖一点服务。你们有很多供给，这些优势可能越积越大。明年关掉的路由器数量会超过新开的吗？你怎么看市场变化？</p>
+<p><strong>Atallah</strong>：我觉得不少路由器会关停，也会有很多公司要自己在内部做。未来一大部分软件都是模型路由，判断业务哪些是高熵、中熵、低熵，再和公司的技能、提示词一块做。这些工作所用的知识就在智能的上层，属于公司的知识产权。2024 年我们已经说过，许多软件公司会变成路由器。公司未必有必要对外发布这套东西。愿意公开的我们也把它们放到 OpenRouter。比如 Sakana、Unbiased Router、Switchpoint 等，在平台上除了我们自己的路由，还有其他不同的路由体验。</p>
+<p>我认为其他路由器明年还有空间。企业会更认真查根因，为什么不能多省一点？为什么工程师总挑最贵的模型？他们往往还没有把问题拆开。弄清怎么拆工作时，你差不多也就建立了一个路由器。我们的产品可以加快这一步，像是从十楼开始，然后针对你特有的业务、数据、知识和用户来定制。我们的目标是让客户迭代更快，尽量用上 OpenRouter 整个生态可以反复用于改进的数据。</p>
+<h4 id="chapter-14">01:12:55 推理平台的信任和安全</h4>
+<p><strong>Jordi</strong>：今年你们面对的安全情况如何？大约两个月前，推理提供商遇到袭击的公开报道开始增多，很多平台感觉到压力。这个时间线对吗？还是那些事情更早就不断发生，当时讨论得少？</p>
+<p><strong>Atallah</strong>：持续集成和交付环节早在很多个月前就遇到攻击。两个月前，OpenAI 的人和社交平台上另一些人独立发现了一个 PHP 漏洞。差不多同时，LiteLLM 披露了一个漏洞，隔了一天左右，生态里又有其他漏洞出现。当时我们在想，这个时点会让业界以后一直记住。大家对安全的认真程度还不够。科技行业会进入此前没经历过的一段时间，防御和攻击都会用上 AI，行业要想办法让防御跟得上。</p>
+<p>模型实验室有 Daybreak 和 Glasswing 等项目，让防御从业者有机会使用专门做过安全后训练的模型。OpenRouter 也有通过企业身份核验的私人项目，经过审核的团队可以比较开放权重的防御模型。以后哪些提示词能被响应，会受到更多审查。到现在主要见于 OpenAI 和 Anthropic，我预计会扩展至更多模型和供应商。一些提示存在特定原因会被拦截，政府也会参与这个议题。</p>
+<p><strong>Jordi</strong>：在这方面和 Stripe 合作可获得什么？他们必须阻止欺诈、洗钱等，同时选择不给某些商业类别提供支付服务，并将政策讲清楚。这仍然做出了很好的品牌。</p>
+<p><strong>Atallah</strong>：我觉得 Stripe 很有帮助，安全声誉非常强。跟他们合作时，每周都在见识其安全团队的水平。Stripe 也做信任和安全管理，它的 Radar 拦截支付诈骗的水平很高。有效运转得有很强的数据网络，跨国家、支付方式、各家银行，覆盖要广。推理端也有类似的东西，我们能识别一些实验室不愿接收的请求，比如尝试绕过地区限制或窃取模型，有时是用户账户出了问题而自己还没察觉。我们的信任与安全团队已经积累了这方面认识，也部署代理来辅助处理。把这两边的能力接起来，应该会很有用。</p>
+<p><strong>Jordi</strong>：有道理，这是个不太容易事先想到的合作场景。最后一个问题。</p>
+<h4 id="chapter-15">01:18:34 2027 年开放权重的机会</h4>
+<p><strong>John</strong>：谈谈 2027 年开权重。中国的实验室可能没有相同的算力使用条件，数据方面也承受压力。另一边，我觉得美国开放权重在 2027 年可能取得进展，比如 Thinking Machines、Nemotron 和亚马逊。你的整体展望怎样？</p>
+<p><strong>Atallah</strong>：开放权重正集中攻低熵任务。开放权重的实验室也在想办法做递归自我改进，也就是 RSI。我们不希望只有两家实验室掌握这些办法。用 RSI 建开放权重模型，要处理很多考虑和问题。开放权重的大挑战是怎样形成不同的产品特点，快速推进，按每件任务的成本不被闭权重模型拉开，还要看看能不能扩大到低熵以外。低熵本身就会是很大的市场。中熵的编排模型还可以调用开放权重模型。比如 GPT‑6.2 Sol 在这方面非常强，有点被低估。</p>
+<p>我预计首先会出现更多美国开放权重实验室。Thinking Machines 已做了很多不错的工作。亚马逊 Argo 的推出令人意外，也很亮眼。还有 Muse Spark。类似项目会更多，很多美国和世界各地的人才愿意到新实验室、小公司工作，这个意愿常被大实验室低估。有些人就是想在小公司尝试 RSI。我们还需要解决怎样安全地分发这些模型、展示它们擅长的任务，帮助用户发现合适模型。</p>
+<p><strong>John</strong>：你们的位置很好，明年值得期待。Alex，谢谢你来更新，也祝贺团队这一年做的事。回头聊，祝你今天顺利。</p>
+<h4 id="chapter-16">01:22:11 Clara Sieg：玻璃瓶蒸馏水的分销和包装</h4>
+<p><strong>John</strong>：接下来是 Lunin Water 联合创始人 Clara Sieg。欢迎来节目。我手边就有一杯你们的蒸馏水。</p>
+<p><strong>Clara Sieg</strong>：两位好。我没想到今天要和圣诞老人聊天，挺兴奋。</p>
+<p><strong>Jordi</strong>：以后确实该提前告诉嘉宾我们穿什么，也可以送他们一顶帽子。很多观众熟悉 Lunin。我住在这个品牌的核心市场，不过不只是洛杉矶的人知道。你们已经接触到许多很关心这类产品的人。先介绍一下你自己、背景和公司吧。</p>
+<p><strong>Sieg</strong>：我做过大约 15 年风投。现在我有个两岁半的孩子，从备孕到顺利怀孕都比预想久。我做了试管婴儿，也了解了塑料和内分泌干扰物。那段时间我逐项检查家里用的东西，想通过一些合理的改变减少日常接触。每个消费品类别通常有自己能做到的选择。但到了水，看到塑料瓶、有塑料内层的铝罐或纸包装，连玻璃瓶里装的水本身，透明度也很低。我一直想着怎么改善。我回去工作时，女儿从母乳换成瓶喂。我很注意选奶粉，后来发现冲奶主要还得用水。那是促使我真正开始的最后一个因素，一年后就在这里了。</p>
+<p><strong>Jordi</strong>：我和 Brian、Charlie 创办了 Rorra，也是因为我们有小孩。我们曾觉得孩子的湿疹和洗澡时未经处理的自来水有关，于是深入看滤水。我发现有些滤水产品去掉一些杂质，材料本身又可能往水里带来别的东西。</p>
+<p><strong>Sieg</strong>：我一直强调，我们只提供一部分解决办法。我也认为家庭安装滤水设备很重要。</p>
+<p><strong>John</strong>：你选了一门听起来简单、实际可能是最难的生意。</p>
+<p><strong>Sieg</strong>：差不多是最难的一类。</p>
+<p><strong>John</strong>：很重要，却不容易做，运输尤其麻烦。我有个朋友做葡萄酒，一些包装到手时里面的酒瓶整个碎掉。一瓶可能 200 美元，虽是个位数百分比的破损，也非常痛。加上资本密集，你怎么考虑业务扩张？你们把品牌放到合适的人面前的效率挺惊人。</p>
+<p><strong>Sieg</strong>：我们的目标是做零售分销。最初先上 Amazon，作为通往全国分销的桥。做消费品有个先后难题，零售商要向经销商下单，经销商得先有库存，两边都没有时就卡在那里。上 Amazon 是为了解住这一段。今年早些时候 Sprouts 全国上架，几个月前 Whole Foods 也全国上架，减少了对 Amazon 的依赖。Amazon 卖得也贵。刚上线时，打开家门可能看到湿了一地的水和碎玻璃。我们花了不少时间改瓦楞纸包装。</p>
+<p><strong>Jordi</strong>：有些事情完全超出控制。你不能假定一箱水不会被扔出去二十英尺，发货量一大却真会发生。从研发角度，玻璃是最终形式吗？很多消费者已经知道铝罐内侧也有塑料。二十年后每一瓶 Lunin 还是玻璃吗？</p>
+<p><strong>Sieg</strong>：我们关注惰性的包装材料。一次使用以及之后回收的角度看，玻璃很好。减少生活中的塑料，有些办法就是回到五六十年前那种做法。欧洲有玻璃水瓶的回收替换，就像美国这边送奶到家的模式又开始流行。我觉得有前景。现在我们依赖现有的联邦和社区回收安排。</p>
+<p>瓶装水的供应链长，环境又热。夏天会放在货车、没有空调的仓库或托盘上，运输过程也是这样。在我的理解里，热、光和时间都会让塑料逐渐变化，我们希望消费者不用担心水在那样的条件下存放。</p>
+<p><strong>Jordi</strong>：你怎么看家庭用水？我一个朋友用 Mountain Valley 五加仑玻璃桶差点出事。我不给名字。他一直健身、力气很大，搬桶时它还是掉了，玻璃打碎，人失血，送医院做了几次手术，不知道以后还能不能跑步。</p>
+<p><strong>John</strong>：真有那么严重？玻璃打碎了？</p>
+<p><strong>Jordi</strong>：对。便利店买一瓶 Lunin 很方便。家里自己搬五加仑玻璃桶，我觉得不是很好的体验。</p>
+<p><strong>Sieg</strong>：我来之前就没打算做五加仑桶，听完更不想做。重，还难处理。等规模和分销能力上来，我倒希望做类似送奶员的上门配送加回收。</p>
+<p><strong>John</strong>：不同场所呢？我们健身房不准带玻璃瓶，因为来的人多，哪怕十万瓶里摔十瓶也很麻烦。</p>
+<p><strong>Sieg</strong>：确实跟规模有关，也是健康的约束。演出里人群冲撞的区域、体育场普通座席我们做不了，但可以进包厢、餐厅餐桌或冷柜这样的地方。有的地方上不了，我能接受。约束有用。</p>
+<p><strong>John</strong>：品牌只在特定环境里露面，也可以成为一种优势。消费者一看到它，就想到那一类场所。</p>
+<p><strong>Sieg</strong>：总有人想提升毛利，往产品线加塑料瓶、内衬塑料的铝罐或纸包装，让整体利润改变。这与我们承诺的东西冲突。有这种限制，可以让我们继续做自己想做的品牌，提供喝起来好、消费者可以信赖的水。</p>
+<p><strong>Jordi</strong>：2027 年计划是什么，多卖瓶装水，还是也要加含酒精的气泡水？</p>
+<p><strong>Sieg</strong>：可以开玩笑叫「Loaded Lunin」，不过原来的产品自己表现得也不错。我们重点是支持零售伙伴、让更多地方买得到。上个月，我父母第一次在家附近的杂货店买到一瓶。我在宾夕法尼亚州匹兹堡长大，这对我们是一个阶段性成果，也说明旧金山、洛杉矶、纽约之外的覆盖还不广，有很多工作。</p>
+<p><strong>John</strong>：明年可以做圣诞款，可口可乐也这么做。圣诞 Lunin。</p>
+<p><strong>Sieg</strong>：可以送到圣诞老人那里。</p>
+<p><strong>Jordi</strong>：很高兴认识你，祝贺进展，也期待洛杉矶以外的观众能买到。</p>
+<p><strong>Sieg</strong>：谢谢邀请，两位再会。</p>
+<p><strong>John</strong>：要是小行星采矿让黄金便宜到一定程度，可能有一天一次性水瓶都能用纯金做。</p>
+<p><strong>Jordi</strong>：金子喝下去不会让人发疯吗？</p>
+<p><strong>John</strong>：我记得铅很危险。金子不清楚。无论多好看，普通水瓶还是用玻璃吧。</p>
+<h4 id="chapter-17">01:34:13 Byron Boots：Overland AI 的融资与数据</h4>
+<p><strong>John</strong>：欢迎最后一位嘉宾 Overland AI 联合创始人兼 CEO Byron Boots。让你久等了，最近如何？介绍一下公司的消息。</p>
+<p><strong>Byron Boots</strong>：很高兴回来。我们刚完成 3.6 亿美元 B 轮融资。</p>
+<p><strong>Jordi</strong>：恭喜。融资能让你做什么？未来六到十八个月公司会变成什么样？</p>
+<p><strong>Boots</strong>：能加快交付。我们会新建工厂，扩大产能，目标是为美军和伙伴生产数千台机器人。已经在和数十个单位合作，在多地有部署，需求很大。接下来 12 到 18 个月主要就是建设、扩大生产与交付。</p>
+<p><strong>John</strong>：我们曾经觉得自动驾驶由 Waymo 和 Tesla 双领先，领先有五年。Rivian 等取得进展，差距在缩小。大语言模型也从 OpenAI、Anthropic 扩到谷歌、Meta、亚马逊和许多开源实验室。有一个有能力的团队，已经有机会接近前沿。自动驾驶和自主系统里，也出现了这种变化吗？</p>
+<p><strong>Boots</strong>：要分领域。有几家道路自动驾驶公司在城市道路和高速公路上领先很多。国防应用的环境不同。大家常把无人驾驶员和自主驾驶放在一起说，实际上许多无人车辆仍然遥控。真正做接近 Waymo 或 Tesla 那类自主系统、面向非结构化道路的团队不多。我们在做这个方向。</p>
+<p>（该段关于作战用途的具体操作讨论略。）</p>
+<p><strong>Jordi</strong>：你怎么看 2027 年的数据？现在 Astra 6.3 可以做许多三维场景，似乎也可以模拟车辆会怎样行驶。还可以直接收数据。不同数据应该怎么搭配？</p>
+<p><strong>Boots</strong>：数据显然非常重要。仿真也重要。不过真实环境尤其越野地形很难复现，现场经验和真实数据一直是最重要的来源之一。我们每天都采集实地数据，覆盖很多环境。哪怕有模拟数据，车辆经过树丛、树林、复杂路面时的受力，以及雾天、雪天给感知造成的变化，仍很难准确仿真。等模拟技术提高后，会发挥越来越大的作用。眼下实地经验仍然很难被替代。</p>
+<p><strong>John</strong>：很高兴你们拿到资金，可以做更多测试和演示，采数据训练模型。</p>
+<p><strong>Jordi</strong>：很棒的进展，祝贺你们。</p>
+<p><strong>Boots</strong>：谢谢邀请，很高兴上节目。</p>
+<p>融资口径按嘉宾口述及公司 12 月 8 日公告列为 3.6 亿美元。<a href="https://www.overland.ai/news/overland-ai-raises-360-million-series-b-to-rapidly-scale-production-of-proven-autonomous-systems" target="_blank" rel="noopener noreferrer">公司公告</a></p>
+<h4 id="chapter-18">01:45:21 气球房子和氦气</h4>
+<p><strong>John</strong>：YouTube 主播的特技快到平流层了吗？Michelle Khare 周五乘一座类似《飞屋环游记》的房子飞了约 80 英里。我觉得是对那部 2009 年皮克斯电影的直接致敬。他们想打破氦气气球飞行时间纪录。现在要吸引点击已经要做到这一步了。能看到团队怎样做出真的房子也挺有意思。</p>
+<p><strong>Jordi</strong>：以前一辆基础版 Huracán 就够了。现在你得造会飞的房子。他们有被逮捕吗？</p>
+<p><strong>John</strong>：我觉得没有。据说此前有过试验展览许可。如果它从住家正上方过，你会觉得有危险，还是纯粹看了不舒服？我觉得从画面看挺好玩。</p>
+<p><strong>Jordi</strong>：先说明，我不想有 YouTube 主播驾驶实验飞行器从我家飞过。</p>
+<p><strong>John</strong>：用 YouTube 主播来描述 Michelle 也有点低估她。她的团队做电视节目一样专业，会跟消防部门、军方一块受训，经历各种极端条件，内容制作精良，可能有几十人。挺像好莱坞制作。</p>
+<p><strong>Jordi</strong>：确实厉害。我也想把我们的演播室送上天。</p>
+<p><strong>John</strong>：最高到了 18,000 英尺。她挑战的纪录是 2010 年创下的 13 小时 36 分。跟踪显示周五 8 点左右起飞，8 小时零 5 分后降在 Coachella 以南。为什么提前落地还不清楚。</p>
+<p><strong>Jordi</strong>：它能控制方向吗？</p>
+<p><strong>John</strong>：可能很难。相比这座房子，常规热气球有办法调整高度。它看上去控制能力有限，不过最后安全降落，大家没事。没有打破原来的纪录。</p>
+<p><strong>Jordi</strong>：总应该破了什么纪录。花这么大力气，也可以想想有没有更具体的纪录可以申报。</p>
+<p><strong>John</strong>：不知道吉尼斯能细到什么地步，比如飞行时间最长的电影造型气球？至少《纽约时报》写了个好报道，也一定有个好视频。</p>
+<p><strong>Jordi</strong>：不少人对用氦气很不满，氦是稀缺资源。不过我感觉等到刚好快没有时，美国又会在某个地方发现一大处蕴藏，再用 100 年。月球上也有很多氦，比小行星采矿还近。</p>
+<p><strong>John</strong>：从月球拿来恐怕比在地球上发现新的氦资源还难。我猜地球还有。今天还有别的话题吗？</p>
+<p><strong>Jordi</strong>：没有了，今天的节目不错。</p>
+<p><strong>John</strong>：圣诞节还有 11 天。我们大概从 120 天时、8 月份就开始倒数了。还没数完。谢谢大家，明天见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
