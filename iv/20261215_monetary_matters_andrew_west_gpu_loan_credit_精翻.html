@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Andrew West 谈 GPU 贷款、算力园区信用与 AI 发债</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=c2e5f6c4439f"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=c2e5f6c4439f" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-16<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Andrew West 谈 GPU 贷款、算力园区信用与 AI 发债</h2>
+<div class="metaline">Monetary Matters · Jack Farley 对话 Andrew West · 2026-12-15 · <a href="https://www.youtube.com/watch?v=rmGHL79-MsI" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：AI融资；GPU贷款；项目融资；信用利差；私募信贷；Oaktree</p>
+<h2>Andrew West 谈 GPU 贷款、算力园区信用与 AI 发债</h2>
+<p><strong>Source</strong>: Monetary Matters · Jack Farley 对话 Andrew West   <strong>Tag</strong>: 回报与泡沫   <strong>Pin</strong>: false   <strong>Published</strong>: 2026-12-15   <strong>URL</strong>: https://www.youtube.com/watch?v=rmGHL79-MsI   <strong>Keywords</strong>: AI融资；GPU贷款；项目融资；信用利差；私募信贷；Oaktree   <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>GPU 抵押贷款常在五年内摊还，West 把约三年半的加权平均期限、签约客户支付能力和运营达标风险分开衡量。</li><li>数据中心项目的在建风险、租约期限、现金流所在实体和期末残值，会给同一评级的债券带来不同的利差。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 AI 信用评级与交易利差的分化</a></li><li><a href="#chapter-2">09:02 承购合同的退出权与贷款组合</a></li><li><a href="#chapter-3">15:04 每吉瓦建设成本、资金预付与机房租约</a></li><li><a href="#chapter-4">21:30 GPU 折旧如何进入贷方的判断</a></li><li><a href="#chapter-5">29:10 投资级债相对价值与可转债</a></li><li><a href="#chapter-6">42:10 CDS、母公司信用与对冲需求</a></li><li><a href="#chapter-7">49:45 谁来承接这些债</a></li><li><a href="#chapter-8">57:17 独立云商的无担保融资和客户预付</a></li><li><a href="#chapter-9">01:03:17 GPU 租赁报价的覆盖范围</a></li><li><a href="#chapter-10">01:04:25 芯片制造商信用支持和独立云的客户结构</a></li><li><a href="#chapter-11">01:16:05 需求反转时怎样看合同</a></li><li><a href="#chapter-12">01:22:30 软件贷款和低评级债的真实回报</a></li><li><a href="#chapter-13">01:29:20 上市 BDC 折价与最后的判断</a></li></ul></details>
+<h4 id="chapter-1">00:00 AI 信用评级与交易利差的分化</h4>
+<p><strong>Andrew West</strong>：投资级债现在开始有意思了。如果建设按目前速度继续，市场供应更多，整体收益率和利差可能进一步上升。现在我还不会把 AI 的非投资级债券称为困境债。</p>
+<p><strong>Jack Farley</strong>：今天的嘉宾 Andrew West 是 Oaktree 价值机会策略董事总经理。欢迎来《Monetary Matters》。</p>
+<p><strong>West</strong>：谢谢邀请，Jack。</p>
+<p><strong>Farley</strong>：现在的信用环境很有意思。你和团队研究的范围很广，从芯片或者独立云商贷款延伸到很多其他领域。但我想先讲大家都在议论的事情，为 AI 建设融资的信用产品利差明显走阔。你经常看能不能在面值以下、甚至远低于面值买到东西。现在应该出现了不少机会。你会怎样描述信用市场，怎么看 AI 信贷的风险回报？</p>
+<p><strong>West</strong>：眼下有一个错位，和 AI 有关的信用产品，交易利差比同评级的其他产品宽。评级会影响哪类资金能买这些债。市场投资人却把它按更低评级来交易。如果一些基金能接受对应风险，可以在自己的授权内争取额外收益。带电机房外壳、GPU 融资，到大云商与芯片制造商本身，各个层面都看得到。无论债务发行量、当前可以买到的产品，还是绝对收益率和利差，市场都很有意思。</p>
+<p><strong>Farley</strong>：许多大云商是双 A，我看过图，有些利差比其他行业单 A 公司还宽。还有哪些评级较高、却比评级更低的债交易利差还宽的例子？</p>
+<p><strong>West</strong>：一些比特币矿商转型做带电机房外壳，因为已有接通电力的土地，可以迅速改做数据中心，少了新增电力时面对的许多建设和许可风险。他们和大云商、独立算力云签合同，把比特币矿场改造成 AI 数据中心。为了建项目，他们来到高收益债券市场。许多债券是双 B，利差明显高于双 B 指数。收益率可能是 10% 以上，具体取决于承购方。这里有机会，也可能承担建设或许可风险。要区分机房建到哪一步，许可风险解决了多少，最终租户现金流有多确定。你对 CoreWeave 五年、十年后还能交租有多大信心？和亚马逊交租相比呢？要一笔一笔分辨。这个子行业整体能看到评级和收益率的错位。</p>
+<p><strong>Farley</strong>：这发生在高收益债券市场。广泛银团贷款、银行贷款、私募信贷也一样吗？</p>
+<p><strong>West</strong>：是的，各类信贷资金都有这种差异。GPU 抵押债的发行更多由杠杆贷款市场吸收。比如一家独立算力云拿到大云商或 AI 实验室的合同，需要给一个吉瓦量级、约 400 亿美元的项目融资，得靠银团市场。市场会分，是大云商付芯片租金，还是没有评级的 AI 实验室，或者靠风投融资、同样没评级的初创企业。信用较弱的交易对手也能发行，只是成本高，有的收益率在百分之十几的低段。大云商承购的交易，上周还看到收益率在 7% 到 8%。</p>
+<p><strong>Farley</strong>：大云商付钱的合同，贷方能赚 7% 到 8%？</p>
+<p><strong>West</strong>：对。记住这类债务通常在合同期完整摊还。五年还清，加权平均期限约三年半。做贷款主要要判断交易对手能否付五年 GPU 使用费用，同时也看芯片剩余价值能保护多少本金。</p>
+<p><strong>Farley</strong>：你讲的是为独立云商融资，或者提供土地和带电机房外壳、客户是大云商的项目。信用市场会特别关注承购合同是谁签的，客户是谁。</p>
+<p><strong>West</strong>：对。GPU 本身有价值，也能保护下行。但信用基金首先评估交易对手信用。另一项风险也很重要，这就是为什么贷款收益率或利差和大云商的债有差别。独立算力云有服务水平协议，要把集群运营到一定标准。如果 GPU 上不了线，信用方承担独立云商的风险。按合同把集群变成可用以后，贷方在很大程度上变成看大云商能不能付钱。所以风险溢价很难和大云商的 CDS 一样。买方可以争取额外收益，但会面对建设或运营风险。</p>
+<h4 id="chapter-2">09:02 承购合同的退出权与贷款组合</h4>
+<p><strong>Farley</strong>：CDS 是信用违约互换，你们的策略也参与这个市场。我想追问独立算力云和签了承购协议的大云商之间的信用差异。大约五个月前，我采访过一家做这种贷款的私募信贷公司。我记得那位贷款人说，他找了纽约收费很高的律师，把承购协议拿过去，问到底有多牢靠。他得到的答案是很牢靠。你和你咨询的律师怎么看？牛市里合同当然有很高概率执行。市场掉头，独立云商还能怎么追索？大云商会不会通过不可抗力等条款退出？</p>
+<p><strong>West</strong>：这个问题提得好。眼下 GPU 需求非常强，即使有服务水平协议违约，交易对手也没有因为服务不达标而退出。供需情况可能改变。不同公司的每份 SLA 也不一样，市场还新，什么算市场通用条款，得仔细看各自合同。如果供需变了，交易对手会考虑合同里允许退出的地方。也要看整个客户关系。假如你跟某家独立云商只签了一个集群，跟另一家有十个集群，对哪些合同要继续、哪些要退出，可能有不同的想法。我们常研究这个问题。非常取决于合同，也取决于你在什么时候承担什么风险，比如云商过去的运营记录、交易对手过去多愿意一起处理问题。</p>
+<p><strong>Farley</strong>：所以强弱有一整段区间。</p>
+<p><strong>West</strong>：对。以后行业成熟，可能会有一些能直接用在不同合同里的常见条款。现在仍有很强的定制性。</p>
+<p><strong>Farley</strong>：市场有没有把合同强弱正确反映在利差里？有退出空间的合同利差当然会变宽，但那些真正扎实的合同会不会同样走阔？</p>
+<p><strong>West</strong>：银团市场看合同的机会有限。两边一般认为合同是专有的，很少公开，所以很难比较合同好坏。现在市场更按交易对手和独立云商历史来区分。独立云商已经运营很久、把许多集群投入使用，就更可能做到协议规定。缺少记录的云商又是另一种情况。现在的定价主要看独立云商的运营履历和交易对手的信用。</p>
+<p><strong>Farley</strong>：市场看不到合同，没法完全定价签约条款差异，但能判断某家大型云商盈利很强、有 1,000 亿美元现金，可以付账。站在管理资金、经营策略的位置，你能对条款形成有差异的看法吗？还是因为可见性不足，干脆不参与？</p>
+<p><strong>West</strong>：按照我们策略的做法，不少机会确实很难判断，会放在一边。其中一种办法是分散风险。投单个集群会面对那一份 SLA，也可以看公司层面的债，它可能受益于多个集群创造的股权价值。有几种缓解风险的路径，看你坐在资本结构哪一层。每个项目都不同。我们找到的做法之一是选择有履历、有优质承购方的独立云商，再让风险分散在多个集群。</p>
+<h4 id="chapter-3">15:04 每吉瓦建设成本、资金预付与机房租约</h4>
+<p><strong>Farley</strong>：独立云商经常是带电机房外壳的租户，借钱买芯片。你可以做云商无担保债，也可以参与优先于无担保债、以 GPU 作抵押的私募或银行融资，先统称 GPU 融资。另外还有以土地和带电机房外壳抵押、或者以这些资产的股权作基础的贷款。以 GPU 为抵押和以带电机房外壳为抵押，这两笔交易怎样看？</p>
+<p><strong>West</strong>：举个例子。想象有人买一栋楼再出租。对 AI 来说有点特别，楼的壳比里面的设备便宜，那些设备就是 GPU。带电外壳和芯片要分开想。按每吉瓦估算，带电外壳需要 100 亿至 150 亿美元资本，GPU 要约 300 亿至 400 亿美元。另外，GPU 的寿命和融资方式又不同。</p>
+<p>刚才讲过，GPU 贷款通常五年全部付清，加权平均期限约三年半。贷款可以覆盖成本约 80%，有时到 90%。比如另 10% 是我们说的首付款。可以用运营商账上现金，也可以另借一笔，像房屋净值信贷。如果需求非常强，首付款甚至会由客户提供。想象一个租户特别想进这栋大楼，愿意预付一两年的租金。现在就看到客户太想锁定集群，完成启用，愿意先付一两年，有时三年。这减少了需要从运营商表内出的资金。</p>
+<p>带电外壳这边更接近房地产。大家看投入成本收益率，盖楼要花多少钱，能收多少租。GPU 通常约三到五年合同，这一侧的合同常在十至二十年。你承担了一条更长的现金流，租户的信用十分重要，具体和你取得的成本收益率相联系。结构也有很多种。最近有项目不再建配备很多冗余的复杂建筑，采用模块化后成本更低。每兆瓦原来 1,500 万美元，模块化有时可降到 600 万美元。减少资本开支、增加租金，都可以降低承担的信用风险。如果第一年的成本收益率有 20% 至 30%，你只需要对租户留大约三年有把握，便有机会收回投资。市场正在做适应各种风险的交易。</p>
+<h4 id="chapter-4">21:30 GPU 折旧如何进入贷方的判断</h4>
+<p><strong>Farley</strong>：工程师、数据中心和半导体行业都在讲模块化机房。我原以为主要是工程上的改变。你说它降低了成本，也让融资方关注，实际会改变融资条件。</p>
+<p><strong>West</strong>：是的。AI 生态能扩张到这个程度，有赖于融资。规模越来越大，运营层面的决策也要把能不能拿到融资算进去。想想会有多少建设依赖信贷，资本回报和信用条件都很重要。</p>
+<p><strong>Farley</strong>：谈 GPU 贷款，你说常是五年、平均约三年半。这在多大程度上包含对芯片使用年限的判断？有人对折旧相当悲观。他们的道理是 AI 发展快，顶级 GPU 设计很强，大概每 12 至 18 个月提高一次性能，老芯片应该快速贬值，按五年、六年或七年使用可能太长。过去 18 个月，我觉得这些人判断错了，但不能据此推断他们以后继续错。作为以 GPU 作抵押的贷方，你怎么看？折旧快到什么程度才会变成信用问题？</p>
+<p><strong>West</strong>：先澄清，合同到期约五年，贷款总金额通常在五年内全部偿还。借出 100 美元，五年收回全额。把每个阶段未偿本金算进去，加权平均期限约三年半。折旧和残值有很大的争论，答案没人知道。回到信用问题，要看贷方究竟在承担什么，以及需要相信什么。如果贷款对应的合同期同样是五年，要判断的是付款方这五年能不能按时交租。合同期内全部还完，贷方的余额已经到零，期末 GPU 残值变多少就不那么要紧。运营风险还在，算力云要把集群做到大云商或者其他付款方要求的标准。如果这两件事都做到，回报主要取决于合同现金流。</p>
+<p><strong>Farley</strong>：GPU 和残值仍是抵押，承购协议在交易上先提供支付保障。协议失效的话，GPU 是一层额外保护。</p>
+<p><strong>West</strong>：对。最近有个 SPV 买 GPU，然后租给一家可以算大云商的公司。SPV 发债买设备，然后把 GPU 租回给该大云商。有意思的是，交易没有刚才说的那一套运营条件。集群建好，大云商就须交租，没另签针对这个集群的 SLA。债权人在约五年结束时如果收不回钱，还能向投资级母公司追索差额。这笔交易收益率略高于 8%。想新增交易时要考虑资金成本，有这么多保护的交易已经是这个利率，发行照此继续，市场利差和资金成本可能走得更高。</p>
+<p><strong>Farley</strong>：应该是另一笔交易。Tomorrow X 会议前后，我看过你参加的圆桌，很精彩，我们可以放个链接。当时有一家顶级大云商出售部分数据中心的合资股权，把手里的机房变现。我记得公开提到的收益率是 7%，实际结构更复杂。往乐观的方向看，可以说市场在发展，大云商可以靠定制结构找到钱。也可以说，连大云商都在按 7% 融资，其他指望以 6.5% 或 7% 借到钱的公司应该重新想一下。</p>
+<p><strong>West</strong>：资本成本的确在抬升。那笔交易的约 7% 指的是购买这一组资产的资本化率，也就是买家以什么价格给机房净运营收入估值。据我了解，融资走的是商业抵押贷款证券市场。贷款占成本的比例比很多带电外壳交易低，融资利率还算合理，大概是个位数中高段。7% 资本化率更接近市场给资产的估值。我们实际上没有看到太多 AI 数据中心易手，所以这也可以被看成一条相对积极的资产定价信息。</p>
+<h4 id="chapter-5">29:10 投资级债相对价值与可转债</h4>
+<p><strong>Farley</strong>：你们的策略看很多行业。假定过去投这个领域是 X，利差大幅放宽，你们也许调到 1.2 或 1.5 倍。我不请你们说仓位数字，定性比较一下，5 月时的利差较窄和现在明显较宽，你们怎么看？</p>
+<p><strong>West</strong>：现在和六到十二个月前相比，能拿到个位数高段的收益率，同时还有投资级的信用背书，这很有吸引力。它也让人重新想非投资级债的风险回报。上行受限，你赚票息，加上如果价低于面值可能有一些回升，还要估算不易限定的下行，比如你是否承担芯片残值或者较弱承购方风险。所以要看哪里能拿到高于市场的收益，同时比较回报和损失相对于高收益债、杠杆贷款是否合适。</p>
+<p>整体上，投资级部分更值得看。随着建设继续，发行增加，我们预计各处收益率走阔，还会带动非投资级部分。价格到合适的位置，如果风险回报对得上，这些债也会吸引买家回来。</p>
+<p><strong>Farley</strong>：投资级债利差比历史宽，你相对积极。非投资级债更谨慎。它现在到了多大压力？Oaktree 是困境债的先行者。像 2008 年那样，困境债买得好是难得机会。现在还没有到那种地步？</p>
+<p><strong>West</strong>：现阶段我不会叫它困境债。比如去年票息或发行收益率 9% 到 10% 的债，现在交易收益率 13%。总回报来自票息，例如 8% 加上到期回到面值的一些收益。这个水平通常还达不到困境债所要求的股权式回报。要看纸是什么时候发行的，上行和下行是什么样。很多债最终会很正常。带电外壳只要建起来，建设风险就降下来了，对方继续交钱。我们看的是今天价位给的总回报。</p>
+<p>我们关注可转债。普通债和贷款上行有限，可转债在很多情况下仍有债的下行保护，同时带一份股票期权。如果你和市场判断不同、最终是你对，一项工具有机会赚回多倍本金。不少转型为带电外壳提供商的比特币矿企，以及独立云商，都发了可转债，可以在同一工具里得到下行保护和非对称上行。</p>
+<p><strong>Farley</strong>：它们的债权跟普通无担保债平级、次级还是更优先？和没有内嵌看涨期权的贷款相比，收益率如何？</p>
+<p><strong>West</strong>：很多可转债由母公司发。独立算力云和数据中心运营商下面有具体项目，可以是持有 GPU、租给承购方的 SPV，也可以是得州或宾州的某处机房。每个子公司自己找项目融资，或者给外壳融资，或者给 GPU 融资。项目股本金由母公司提供，很多企业便在母公司发可转债筹这笔钱。可转债是母公司层面的无担保债，实质有赖于子公司创造的股权价值，比如五个外壳项目或五个 GPU 集群。某个集群或外壳做得不理想，其他项目的价值还可以分散一部分风险。</p>
+<p><strong>Farley</strong>：囤比特币的上市公司也常用这个市场。我记得 2021 年它们有的可转债票息约 1%，甚至是零。这里是不是也主要靠内嵌期权，债券票息很低？</p>
+<p><strong>West</strong>：历史上是这样。AI 相关企业很爱发可转债，理由就是你说的这些。股票波动率很多时候超过 100%，期权价值高，可以降低发行人支付的票息。一部分是债券，一部分是股票期权。股票波动大，期权占了价值很大一部分，所以票息经常很低。最近发行的票息抬高了一点，比如 1.5% 到 3%，于是有了一部分现金回报。有些可转债跌破面值后，其到期收益率接近同一家云商或外壳公司无担保债的水平，背后是同一组资产。低价买进可以同时获得信用收益和股票期权。所以发行时票息虽然低，市场价格变化后，收益率可能已相当接近普通信用产品。</p>
+<p><strong>Farley</strong>：机构投资者在 Tomorrow X 圆桌上也说，内嵌期权可以做交易，有争取超额收益的机会。散户技术上也能做，恐怕得整天在电脑前。你们的策略对这里感兴趣吗？</p>
+<p><strong>West</strong>：可转债通常用大约 60% 作为内嵌股票期权的波动率上限。你在股票或其期权市场看到的波动率有时超过 100%。两个市场给期权的价格有差异。要留意，可转债典型到期三到五年，股票期权的流动性通常至多到一年，两者时间价值不同，这也是有人主张给转债波动率设上限的原因。如果对股票价值有基本面判断，可以利用两个市场波动率定价的差异，降低转债的持有成本。有些交易我们表达过这样的观点。这些市场波动大，要能灵活执行。</p>
+<p><strong>Farley</strong>：能再简单解释一下波动率上限吗？比如一只股票平均一天涨跌 5%，乘以大约 16，年化波动率约 80%。可转债给的期权按 60% 封顶，所以期权便宜了吗？</p>
+<p><strong>West</strong>：表面上是这样，但期权价值有很多成分，包括时间，以及未来有没有机会行权。波动再大的股票，三个月或六个月后公司多半还在，你届时决定行不行权。转债里的期权期限更长，三到五年，判断行权机会就要判断公司那时还能不能经营。更难定价，波动率上限是一种简化表达。</p>
+<h4 id="chapter-6">42:10 CDS、母公司信用与对冲需求</h4>
+<p><strong>Farley</strong>：再讲讲信用违约互换市场。CDS 给债券或者其他借款提供信用保护。在 X 上经常有人转利差走阔的图，意思是价格隐含的违约预期上升，尽管资金流也很重要。你认为利差为什么走阔？</p>
+<p><strong>West</strong>：还是用我们刚才说像房地产的那个例子。独立云商的 CDS 利差反映母公司的信用。假设它在项目层面有 10 到 20 个 GPU 集群，有的签大云商，有的签原生 AI 公司或实验室。合同在母公司下面，由 GPU 贷款和来自母公司的股本金融资。母公司信用依赖各个集群的股权，实质涉及 GPU 残值。第五年把债还清，GPU 还租得出去的话，现金流就能上到母公司。可未来三年，独立云商同时在筹钱做更多集群。真正汇给母公司的现金流离现在还远，要对三到五年后的 GPU 价值有判断。</p>
+<p>下面的集群有财务杠杆，贷款覆盖设备成本 80%，有时 90%，过几年才看得到收益累积到股权益上。也有经营杠杆。集群开的越多，总务行政费用占收入的比例下降，希望之后现金流出现拐点。现在难预测未来现金流值多少，做信用判断会面临很大波动。市场给的价格体现这种不确定性。依我们看，这更多是三到五年后看到真实现金流时，很难判断母公司值多少。要给母公司做任何信用承诺，最终都要对各集群的股权或 GPU 残值有看法。市场争论很大，今天需要的收益率高于六个月前是合理的，因为不确定性更大了。</p>
+<p><strong>Farley</strong>：股票投资者眼中，无担保债毕竟是债，比股票优先。信用投资者同时看 SPV、杠杆贷款、银行贷款，无担保债相对这些是次级的，面对上一级现金流时有点像股权。这是基本面的解释。资金流方面，大云商和独立云商 CDS 明显走阔，有多少由基本面带动，有多少是交易流造成？</p>
+<p>市场即使经常出现在社交平台上，也不透明，流动性有限。譬如三年前，有家知名德国银行 CDS 走阔，大家十分关注，我从市场人士那里听到，一个月大概只成交了 40 笔。价格反映的未必是市场很一致的悲观看法。是持有很多半导体股票的多策略、多空基金在买保险？是信用基金在对冲？还是愿意卖保险和承担风险的人因为担心而离场？最近几个月的变化从资金流如何归因？</p>
+<p><strong>West</strong>：这个市场通常不那么活跃，但和同一家公司债券利差有关系。假如一家大云商有几十亿、几百亿美元投资级债或其他无担保债在外，CDS 大致会和投资人交易同一家债券时的利差挂钩。那是基本面的参照。技术面上，银行可能给公司做了建设贷款或循环信贷额度。它买 CDS 可以保护日常业务本身带来的风险，可能并未形成看空基本面的判断。</p>
+<p><strong>Farley</strong>：像住在水边、有一栋房子，就会买洪水险，即使没有认定一定发洪水。</p>
+<p><strong>West</strong>：对。如果银行要跟行业内公司做更多业务，可能必须买 CDS。保险公司也可能有同一个发行人的风险敞口。参与流量可能还来自供应商，不管原先知不知道能这样做，现在有些供应商开始用 CDS 对冲。还有整个行业的发行量，已经有大量存续债务，后面还会发。新增投资级买家会要求更多收益，然后 CDS 自然会走阔。两边也有反身性，无担保债市场看 CDS，CDS 看债券利差，可能彼此推高。</p>
+<h4 id="chapter-7">49:45 谁来承接这些债</h4>
+<p><strong>Farley</strong>：非投资级建设债都由谁买？信用 ETF 很大，投资级和高收益都有，独立顾问和个人投资者可以买。还有大基金、捐赠基金和寻找困境机会的信贷基金。Oaktree 价值机会策略是公司多项策略之一。如果你们这些找困境机会的人还觉得投资级更有吸引力，非投资级债由谁持有？</p>
+<p><strong>West</strong>：我们是一个集中组合，授权容许略过很多难以把握的交易。跟踪指数的基金如果不买，就会在那只债或这个子行业上低配，这本身也是风险。直接回答，高收益债在外资金规模约 1.5 万亿美元，杠杆贷款也有约 1.5 万亿，两者银团市场加起来 3 万亿。非投资级私募信贷大概还有 2 万亿。资产担保融资较难估规模。[原字幕在此处对单位的转写有疑问。] 所以参与非投资级市场的资金有很多。</p>
+<p>今天即使不少债券自身评级不到投资级，仍有大云商支持或其直接签约。对于非常强调绝对回报的我们，要看在现价下能否承担这样的风险，有时和策略不相符。许多有投资级背书或合同的债最终可以正常执行，也会由这些市场融资。</p>
+<p><strong>Farley</strong>：整体债市够大吗？这么多发行要为建设融资，能接得住吗？</p>
+<p><strong>West</strong>：大部分债会在投资级市场发行。美国投资级市场约 10 万亿美元，美国以外约 8 万亿美元，合计接近 20 万亿美元。有两点，一是大云商现有债的占比还低，二是其资产负债表杠杆相对低。按明年资本开支共识、一些公司自由现金流会转负的情景看，它们确实要来发债。把这些数字加起来，投资级市场看起来还能承接明年的发行。</p>
+<p>流向非投资级市场的很多债也有某种投资级关联，这会帮助成交，而且整体占比小。绝大多数是投资级本身或有投资级支持。那一小部分没有投资级交易对手或背书的交易，才更值得看市场能不能吸收。问题更多在信用风险和接受的价格。</p>
+<p><strong>Farley</strong>：选举和数据中心建设恐慌以前，市场主要想 AI 的需求是不是真的、芯片会不会贬值。现在大家更注意项目的运营和建设风险。你更担心哪一个，是整个 AI 热潮退下去，还是趋势延续但许多已经贷了款的数据中心因为监管、许可而建不成，或者拖延很久？</p>
+<p><strong>West</strong>：要看建设速度和采用、投资回报、普及速度之间是否匹配。建设大项目有物理现实，模型更新和提升特别快，企业调整工作方式通常又有自己的节奏。我们一直在想会不会错配。物理建设方面，我们认为已经有许可、分区和公用事业协议的楼，很可能可以建成。更远一点的比如 2028、2029 年项目如果放缓，可能给企业和社会更多时间消化、使用 AI，让投资回报有更多先验证的机会，供需可以接得更好些。模型现在提升得非常快，实验室内的采用怎样进入我们和你们的日常办公，另有一段过程。</p>
+<h4 id="chapter-8">57:17 独立云商的无担保融资和客户预付</h4>
+<p><strong>Farley</strong>：你刚把独立算力云无担保债称作 HELOC，也就是房屋净值信用额度。在会场你也用了这个说法。为什么这样叫，它在资本结构里会带来什么？</p>
+<p><strong>West</strong>：主要是想简化资金结构。房子里面的设备比房子本身还贵，每吉瓦 GPU 建设要 300 亿至 400 亿美元。只存在一两年的企业很难开出这么大的支票，所以债务很重要。能用多少债，要看客户是大云商还是前沿实验室，实验室背后有没有投资级支持等。如果债务覆盖 80%，其他 20% 要运营商筹。新公司手里未必有 50 亿到 100 亿美元现金。它可以用自己的现金、卖股份融资，也可以再借钱，以这批 GPU 在项目贷款之上的股权价值支撑。我们用 HELOC 类比，说的是位于主要抵押贷款之上的无担保债。</p>
+<p>现在这种债收益率上到百分之十几后，云商还有别的办法。可以发股份，今天有家大型独立云商就这么做了。如果客户特别需要这个集群，也可能先交几年租金，也就是预付。无担保债市场有吸引力时他们愿意用，现在条件差了，而需求足够强，能让客户交钱。</p>
+<p><strong>Farley</strong>：像船有三台发动机，无担保市场这一台出力差了，另外两台还能推着船走。有一家不是最大的独立云商较早创新使用预付，现在更大的公司也在用。我读到新闻时想，以前为什么不总让客户预付？他们交出多少折扣？信用市场是不是欢迎这一步，因为能减少部分风险？</p>
+<p><strong>West</strong>：要平衡各种资金来源，看看哪种能维持资产回报。让客户更多预付，通常要给合同内每个 GPU 小时的单价较低。可以把债务成本或股权成本放进表里，和预付给的折扣比较。眼下即便每 GPU 每小时少收一些，也可能比按 10% 到 15% 借钱划算。以前表里那笔无担保成本是 8%，如今可能近乎翻倍，采购和融资的选择随之变。过去无担保债有吸引力，现在从总回报看预付款可能更合适。</p>
+<p><strong>Farley</strong>：你和团队会多关注 GPU 租赁价格吗？有现货、一年、两年期，大云商和巨头实验室的合同又可能很多年。过去三个月股价下跌、信用利差走阔时，你们看到租金怎样变化？</p>
+<p><strong>West</strong>：我们看到大约年中 GPU 租价弱了一点，后来整体上升。</p>
+<h4 id="chapter-9">01:03:17 GPU 租赁报价的覆盖范围</h4>
+<p><strong>West</strong>：还要留意指数拿到的数据很有限，要看市场参与者肯提供多少。GPU 租赁市场绝大部分是独立云商与大型云商或实验室之间签的长约，不一定报给指数。现货有这个市场，你可以上网站租下个小时的一块卡，但这只占很小一部分。我们会把不同数据放到一起，现货市场流量有限、集群和 GPU 差别很大，所以不会从现货外推太多。下一代 GPU 本身更贵，要实现同样的资产回报，每小时的租金也要更高。更有用的是看运营商按这些价格拿到多高的隐含资本回报。</p>
+<h4 id="chapter-10">01:04:25 芯片制造商信用支持和独立云的客户结构</h4>
+<p><strong>West</strong>：我们谈了很多投资级信用怎么支持非投资级项目。还要看企业之间的竞争。大云商和实验室都在争取先达到递归自我改进，或者研发能扩大市场份额的最佳模型。这是巨头之间的一场竞争。另一个重要竞争发生在芯片公司里。领先者毛利很高，身后有不少挑战者。现在这些公司的资产负债表相当健康，已用来支持一些非投资级交易，我觉得这种做法还会继续。</p>
+<p>许多非投资级项目做不做得成，可能取决于芯片厂愿不愿给信用支持。芯片厂有两个目标，一是确保自己的器件被市场采用。二是借合作的独立算力云最终接触企业客户。如果这个办法有成效，以后独立云商和企业直接签的合同会更多。之前为了拿到信用融资，他们需要和大云商签约。芯片厂如果能够承担中间的信用环节，独立云商便可以多元化客户，做出一个达到一定规模的企业客户业务。</p>
+<p><strong>Farley</strong>：你提到这件事很好。我本来也想问，芯片厂商、设计商有的投资独立云，有的给信用担保，有的承诺某些情况下付钱。你是说最初他们通过大云商，现在支持独立云，最后可能绕到最终客户。可能是两家大实验室，也可能是其他模型公司。为什么这一点重要？</p>
+<p><strong>West</strong>：围绕独立云，大家通常争论 GPU 残值，还有它能否建起一家不依赖大云商的公司。起步时每吉瓦要 300 亿到 400 亿美元，独立云能拿到融资，靠的几乎只能是大云商这种交易对手，因此最早靠和它们签大单。大云商自己在设计芯片、建数据中心，用自家云提供 AI。三到五年后，独立云还有什么存在理由？供需如果差得很大，它们已经占有芯片和电力，当然有存在理由。第二个理由是它们能更好地服务最终使用 token 的企业客户。</p>
+<p>它们可以建集群，把装了 GPU 的算力给大云商，再由后者把 token 给用户。也可以直接给企业供 token。有些量化交易公司已经直接签了类似合同。想建集群、筹够钱买设备，可以让芯片厂提供信用，独立云就不一定非要签大云商。可以直接签最终用户，条件是软件也有能力把 token 提供出去。大云商五年合同到期时，如果独立云能改签十家不同企业，它的终值会增加不少。</p>
+<p><strong>Farley</strong>：从芯片设计公司的角度，两家大厂给了很多支持。芯片非常贵，它们也可以通过降价帮助行业，但平均售价和毛利率会降下来。它们选择投资客户，引发循环融资的议论。对信贷市场这意味着什么？一方面芯片公司和你竞争做信用支持，你也想赚这类收益。另一方面如果钱已经借出去，有额外支持对原债权人可能是好事。</p>
+<p><strong>West</strong>：信用市场审查一笔 GPU 交易时，如果芯片公司给了残值担保，有时还会按底价租回设备，信用基金审的是投资级芯片公司的现金流。现在芯片公司资产负债表很健康。可以提高贷款占成本的份额并给较低利率，独立云运营商所需股本金下降。更重要的是，芯片厂的目标也能实现，独立云可以签非投资级的前沿实验室或 AI 原生公司。贷款所需要的信用来自投资级资产负债表，业务就可以向终端用户扩展。这些用户到五年后也许比大云商更愿意续约。</p>
+<p><strong>Farley</strong>：澄清一下，芯片公司通过提供担保，让信用市场更愿意借钱。放款还是信用市场做的。</p>
+<p><strong>West</strong>：对。</p>
+<p><strong>Farley</strong>：你预计这种在 2026 年愈来愈普遍的做法，在 2027 年还会增长？</p>
+<p><strong>West</strong>：我预计有投资级支持的芯片融资和持有工具会增加，独立云可以因此直接向企业提供服务。但这一切也取决于资本开支和芯片公司的利润率是否继续高，我们一直看新的数据。毛利率也可能下滑。芯片成本低了，投资回报这笔账会容易算些，达到回报所需的收入下降。现有设备残值也可能随之改变。要看你有没有大云商付五年租金的合同，或芯片公司提供的支持。如果有这些保护，感觉就好些。风险的后果视你位于资本结构哪里以及贷款结构而变。</p>
+<p><strong>Farley</strong>：这些担保有多可靠？你更愿意拿大云商签的承购协议，虽然法律用语不够透明，还是有披露的上市芯片公司担保？怎样判断孰优孰劣？</p>
+<p><strong>West</strong>：大型云公司和芯片公司都不太愿意披露。它们面对竞争，也要考虑和独立云在特定交易、特定集群上的关系。还是要看独立云的运营履历，以及单个集群或集群组合的分散程度。在 GPU 贷款层面，风险的问题没有变，交易对手会不会兑现担保、补足贷款损失或把五年租金付完？较大的改变在母公司层面。一家公司有 100 家客户，另一家有 5 家，前者的客户结构一般让人觉得业务更有持续性。如果芯片厂支持能带来更分散的客户，那家公司未来存续的把握也会大一些，母公司转债或者股票能从中受益。</p>
+<p><strong>Farley</strong>：作为信用投资者，你乐见这种支持，也预计继续。它是不是你对领域谨慎乐观的一部分？</p>
+<p><strong>West</strong>：要看这些企业的资产负债表承压到什么程度。投资级的芯片厂和大型云商目前没有过度负债。它们还能继续用资产负债表支持投资，或者在自己账上发债建设，或者给非投资级公司担保。资产负债表够健康，有商业竞争的动机，我预计两类公司都会继续给支持。独立算力云还可能用这些支持扩大客户范围。</p>
+<h4 id="chapter-11">01:16:05 需求反转时怎样看合同</h4>
+<p><strong>Farley</strong>：我想再问承购合同，就连很懂行业的人也不一定看到完整条款。信用周期一直扩张时，坏贷款表现也可能不错。周期总会转弯，合同究竟有多牢靠？你们团队是否比看行业敞口的投资者更了解某些合同，觉得它们其实更稳？还是说有些市场参与者以为自己有超额判断，觉得弄懂了条款，最后还是太复杂？我觉得合同质量影响太大。</p>
+<p><strong>West</strong>：这个问题最终又回到刚才讲的供需。要记住，相当大的算力由采购方内部使用。比如按我了解，Anthropic 大概 70% 算力是自己用的。其他部分实验室和大云商也以内用为主，外面较难观测。需求既要跟营收，也要听管理层想不想继续加算力。内部未变现的用量和已经对外变现的推理加起来，是否超过可用的电力和算力供给？我们每天都跟踪。不只是美国数据中心，还看卫星图、用电，以及全球的情况。</p>
+<p>另一条是，新一代芯片如果装在下一个吉瓦里，同样的电力可以产出此前数倍的 token，供给增长会层层叠加。要注意它比需求多增长多少，需求又难测。所以我们尽量把数据一块块拼起来，贴近实际，也要承认宏观会迅速变。按今天的情况，需求领先于供给，某个集群出问题时客户不太可能以此为由走掉。这个状况可以改变。同时，好运营和运营记录非常重要，独立云也把它作为重点。眼下让它们能够继续优化、每天提高运营水平的一个主要条件，还是需求远高于供给。</p>
+<p><strong>Farley</strong>：需求确实跑得更快。我问的是，如果这种状况减弱、周期反转，像你们这么专业的投资者能知道什么？在 Tomorrow X 还有一个存储圆桌，我记得美光 CEO 也在，讨论长协到底能不能退出。如果合同写不履约的云商 CEO 和高管会被送进监狱，那当然约束极强，这只是极端举例，也能想象不少约束更弱的写法。合同不透明我明白，但能否尽量明确讲讲？供需很关键，我还是觉得合同也关键。</p>
+<p><strong>West</strong>：合同当然重要。目前它对于双方关系的驱动没那么大。一旦供需平衡改变，条款会变得非常重要。也要看云商和客户建立了怎样的关系，有三单、五单或者长期合作，谈起来会不一样。文本是一回事，双方负责人怎样谈同样重要，甚至更重要。里边已经包含了多年合作和多次接触。你说的存储公司和买家也是如此，多年的关系会进入谈判。可能的确有某项条款违反了，最终还是要坐下来谈。</p>
+<h4 id="chapter-12">01:22:30 软件贷款和低评级债的真实回报</h4>
+<p><strong>Farley</strong>：有道理。我们谈了一整小时的 AI 融资，因为很多事情都发生在这一块。我也想问问你做的非 AI 信贷。软件贷款可能是最有意思的。过去十年私募股权做了很多软件收购，私募信贷、也就是常说的直接贷款，为许多交易提供融资，这些公司为借款提供担保。相当多这类贷款在私募信贷、CLO 和广泛银团贷款市场里。年初一到四月，彭博有不少关于 SaaS 末日的报道。软件股下跌、软件信用利差走阔。你当时怎么看，现在怎么看？我问的是你个人的看法。有些信贷公司对外说，他们及时绕开软件股，很有预见性。你处于什么位置？</p>
+<p><strong>West</strong>：软件贷款有很多新闻，因为收购规模本来就很大。私募股权通常靠杠杆贷款市场，可能通过 BDC，也可能用银团贷款。很多公司在 2020、2021 年被买下，利率低，所以估值倍数高。进入时无论债还是股，账面对应的买入估值都高。这取决于将来能否延续过去的情况，那时软件业务非常好。AI 可能改变它的商业模式。现在要逐家问，企业愿不愿自己变革，有没有能力变革。每年利息很高的公司，可能没有多少自由现金流转向新的业务。我们做集中组合，很多情况就先放在难以判断的一类。</p>
+<p>三年后软件行业是什么样，很难说。很多贷款按 80 美元价格交易，契约条款弱的话，还可能有负债管理交易，把债权结构按不同债权人切开。这些风险加起来，我们很难以现价获得充分回报，现在仍这么看。AI 发债的浪潮很大，可能挤出其他债务市场的一些资金。我们持续监测。据估算，现在到 2030 年，需要再融资的 B− 及以下债务加上软件债务有 4,000 多亿美元。到时可能会出现可以实际下手的机会，现在的风险回报还难说。</p>
+<p><strong>Farley</strong>：听起来把 GPU、土地和带电外壳融资放在 A 桶，把软件信贷放在 B 桶，你边际上觉得 A 的风险回报更好。</p>
+<p><strong>West</strong>：非投资级还有许多其他行业。现实经济中一些行业多年来一直发高收益债。它们更多受经济周期影响，长期结构变化相对少，高收益债和杠杆贷款里可能有些机会。</p>
+<p><strong>Farley</strong>：再说负债管理交易。媒体尤其彭博喜欢叫它「债权人对债权人的冲突」。公司已有贷款，新的放款人又进来取得更优先的债权，旧债权人的处境常常不好。你有多担忧？哪些旧债权人最受威胁？是广泛银团贷款吗？按说私募贷款契约比较严格，风险较低。CCC 利差走阔，是否也因为市场在担心债务人做这种交易，票面看到的利差不能体现实际？</p>
+<p><strong>West</strong>：是的。有些 CCC 利差或收益率已经到 2015、2016 年石油市场忧虑、2022 年低迷时的水平，部分甚至接近疫情时期。纸面收益率未必能赚到，因为贷款或债券可能无法按现有条款一直持到到期。银团有很多放款人，收购方可以把他们分组，让一批和另一批竞争，确实是风险，也是 CCC 债这样定价的原因之一。私募信贷看有多少贷款人。通常是俱乐部贷款，一个贷方小组和企业双边商量，达成延长期限、调整条件的共识较多。把不同债权人挑出来互相竞争，相对少些。这项风险会让你很难获得看到的 CCC 名义收益率。</p>
+<h4 id="chapter-13">01:29:20 上市 BDC 折价与最后的判断</h4>
+<p><strong>Farley</strong>：最后有一个问题是上市 BDC，也就是商业发展公司。Oaktree 管理一家，你不用谈具体公司，我想问整个市场。作为没有彭博终端的非信用专家，只去查公开信息，如果我是买困境债的人，从市场折价、隐含收益率和分化幅度看，会觉得上市 BDC 某些地方压力最大，可能也最有吸引力。你怎么看？想听听怎样穿透算它的账。</p>
+<p><strong>West</strong>：BDC 股权背后是一个贷款集合。股票折价于每股净资产时，要问这意味着你在什么价格买到那些贷款。BDC 自身有杠杆，它借钱持有这组贷款。股票投资人取得的是贷款总额中较小的权益部分。折价穿透到整组底层贷款后，会被摊薄。所以要问能否判断 BDC 持有的几百笔贷款分别是什么信用，考虑它们是什么时候承做、当时市场竞争是否激烈、在哪些行业。</p>
+<p>我们对这个领域感兴趣。只是穿透计算后，底层贷款的隐含买价未必比直接买一笔贷款更有吸引力。后一种我们可以把尽调做得更具体，甚至可能找到离面值折价更大的机会。很多 BDC 折价交易，也可能让它们更难为新增贷款融资。原本会去那里的一些贷款转到银团市场，更容易争夺资金。供应更多，收益率和利差也许还得走高。</p>
+<p><strong>Farley</strong>：股市波动很高，半导体和独立算力云尤其如此。听下来，你更重视基本面，我自己也这样。不过量化角度还有一个道理，股票波动率会成簇，处在高位时容易维持高位。历史上股票和信用波动相关。信用投资者相当于卖出一份公司残值的看跌期权。隐含波动升高，理论上应该更谨慎。这种量化思路在你们和其他团队里有多受重视，又怎么和你对投资级背书 GPU 债谨慎乐观的判断结合？</p>
+<p><strong>West</strong>：这个框架很好。波动升高，看跌期权的价格也该上升。和我们前面讲的一样，更多债同时伴随更高波动，利差和收益率就应当更宽。AI 资本开支继续快速推进，更多债流向市场，就可能出现这样的情况。</p>
+<p>这也让我们更需要做自下而上的深度信用分析。回报来自债券之间的区别，寻找被市场一并抛掉的发行人。波动影响所有发行人，它们的信用质地仍各有不同。能看清各笔之间的区别，才能在集中投资组合里争取真正的回报。</p>
+<p><strong>Farley</strong>：Andrew，谢谢你来，聊得很愉快。也谢谢各位收看。下期见。</p>
+<p><strong>West</strong>：谢谢你邀请我，Jack。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
