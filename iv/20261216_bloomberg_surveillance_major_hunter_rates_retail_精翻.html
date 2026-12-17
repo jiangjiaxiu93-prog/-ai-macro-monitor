@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Steven Major 与 Constance Hunter 谈美债曲线、加息分歧与美国消费</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=83c9d5bbd77b"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=83c9d5bbd77b" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl on" href="../market_bonds.html" aria-current="page" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-17<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../market_bonds.html">← 返回美债相关</a>
+<div class="card"><article>
+<h2>Steven Major 与 Constance Hunter 谈美债曲线、加息分歧与美国消费</h2>
+<div class="metaline">Bloomberg Surveillance · Tom Keene、Paul Sweeney 主持 · 2026-12-16 · <a href="https://www.youtube.com/watch?v=ImLSmxL3zAw" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Steven Major；Constance Hunter；美债曲线；美国零售；零售控制组；体育转播权</p>
+<h2>Steven Major 与 Constance Hunter 谈美债曲线、加息分歧与美国消费</h2>
+<p><strong>Source</strong>: Bloomberg Surveillance · Tom Keene、Paul Sweeney 主持 <strong>Tag</strong>: 市场热点播客 <strong>Pin</strong>: false <strong>Published</strong>: 2026-12-16 <strong>URL</strong>: https://www.youtube.com/watch?v=ImLSmxL3zAw <strong>Keywords</strong>: Steven Major；Constance Hunter；美债曲线；美国零售；零售控制组；体育转播权 <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Steven Major 认为，若能源价格维持当时水平，整体通胀有望回到 2%。他的基准情景是 2027 年过几个月便开始讨论降息。</li><li>Constance Hunter 认为美国名义经济仍有韧性，劳动供给减少暂时降低了维持就业所需的招聘，但就业和劳动力都缺乏新增会限制未来增长。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:02 芯片出口信号与英伟达债券</a></li><li><a href="#chapter-2">05:37 收益率反弹与 2027 年政策路径</a></li><li><a href="#chapter-3">12:42 供给冲击、实际增长与零售</a></li><li><a href="#chapter-4">19:15 体育博彩、转播权和新联赛估值</a></li><li><a href="#chapter-5">24:03 大学运动员的选择与报酬</a></li></ul></details>
+<h4 id="chapter-1">00:02 芯片出口信号与英伟达债券</h4>
+<p><strong>Tom Keene</strong>：我们请到 Olivia Levieux。今天早上先聊黄仁勋。我仔细看了 David Sanger 和 Edward Wong 在《纽约时报》的报道。他们把有关黄仁勋的风波和特朗普、习近平在迈阿密的会面放在一起。你认为它对会面影响很大吗？</p>
+<p><strong>Olivia Levieux</strong>：你是指牵涉被指与中国有关人士的那起事件吗？</p>
+<p><strong>Keene</strong>：对。按《纽约时报》的说法，英伟达风波延伸到了二十国集团会议，对吧？</p>
+<p><strong>Levieux</strong>：是的。每个人可以对这些私人事件有自己的看法。投资人首先要回到此前那起事件。当事人被指从事间谍活动，Blackwell 芯片也确实出现在中国。对投资人来说，那已经接近可以设想的最坏结果。近期其他报道影响观感，往后对投资的增量影响较小。对英伟达乃至整个 AI 投资主题，更大的问题是最早那件事会把芯片限制推向哪里。特朗普与习近平会面可能影响的正是这个问题。</p>
+<p><strong>Keene</strong>：Paul，英伟达剩余期限最长的 30 年债，价格曾在 185 附近，现在收益率超过 6%。彭博系统上的投入资本回报率是每年 67%，公司几乎没有债，债券价格却大跌，昨天也跌。我的问题是董事会在做什么。现在大可发一笔规模空前的债，甚至做私有化。</p>
+<p><strong>Paul Sweeney</strong>：规模会很大。回到彭博的报道，中方通稿说，特朗普在周二二十国集团峰会的一场私人晚宴上表示，美国愿向中国出口更多芯片。我们知道他说的是哪类芯片吗？</p>
+<p><strong>Levieux</strong>：我觉得报道让不少美国市场参与者和官员都意外。现在有两种说法。中方媒体说两国领导人要合作，美国可能增加对华芯片供应。国会谈的却是收紧限制、减少中国能取得的芯片。白宫还未给出美方通稿。中方报道有自身叙事，在美方确认前要保留判断。按美国国会对英伟达及对华科技问题的态度，若开放程度真像报道听起来那么大，我会很意外。</p>
+<p><strong>Sweeney</strong>：美国贸易代表 Jamieson Greer 有信心延长两国贸易休战。你对这场峰会的理解也是这个方向吗？</p>
+<p><strong>Levieux</strong>：两位领导人今年已经四次见面。我和一些投资者都把这视为两国希望稳定贸易关系的信号。芯片、AI 和科技具体能推进多少，我还没有把握。国会内部的分歧加深了，但限制最新美国技术和英伟达最新芯片进入中国，在两党都有支持。</p>
+<p><strong>Keene</strong>：谢谢在约翰内斯堡连线的 Olivia Levieux。</p>
+<h4 id="chapter-2">05:37 收益率反弹与 2027 年政策路径</h4>
+<p><strong>Keene</strong>：接下来请 Tradition 的 Steven Major。每次债券价格下跌、收益率上涨，有人担心债券卖不出去，他总提醒大家这类资产确实有买盘。现在收益率普遍抬升，你认为会持续多久？</p>
+<p><strong>Steven Major</strong>：Tom，收益率已经降了几个月，所以我感觉债券所处的位置比前一阵好。年初两个月，美国十年期收益率还在 4% 以下，大家预计降息。这里发生冲突，再加上 AI 科技交易带动经济保持强劲，预期完全翻转。我看现在大家又开始想，利率终究什么时候会下去。有一点我很困惑。主流看法似乎和美联储差不多，觉得近期要加息，远期才能降。如果后面要降已经这么明显，何必现在加？</p>
+<p><strong>Keene</strong>：大家都在讲同一个故事。你看到的、市场还没普遍接受的情景是什么？</p>
+<p><strong>Major</strong>：可以停止加息，逐步回到较低、较正常的利率。明年我预期通胀会大幅放缓。能源价格只要维持在这里，整体价格指数很容易回到美联储需要的 2%。要问的是，下一轮把通胀往上推的力量从哪来？我还看不到明显来源。所以进入 2027 年几个月后，我认为市场会讨论降息。此看法和共识有距离。多数人觉得上半年还会加息，到更远的 2028 年才可能转向宽松。我很难理解先上后下的路径，直接停止加息、随后适时宽松更合理。</p>
+<p><strong>Keene</strong>：Lisa Abramowicz 这样懂债券的人告诉我应该看两年与十年利差。两者相差大约 17 个基点。这个信号怎么读？</p>
+<p><strong>Major</strong>：它的作用可能和过去有变化。利差收窄有两个来源，短端收益率比长端升得多，或者长端下跌，也可能同时发生。盈亏平衡通胀率贴近目标，至少表明通胀目标仍有可信度。曲线变平通常提示增长风险加大，甚至衰退概率上升。我还不确定现在应该给该信号多大权重，这是它历来可能表达的意思。</p>
+<p><strong>Keene</strong>：那讲讲这条最普通的两年、十年利差吧。它收窄、变平甚至十年低于两年，历史上是可靠信号吗？</p>
+<p><strong>Major</strong>：很多人其实更偏好三个月和十年。两年与十年倒挂无法保证经济衰退，也无法告诉你时间，可能还要等一年左右。回看记录，一般人会偏向三个月、十年这组。正常来说，信号指向增长转弱、衰退和随后的宽松周期，但准确时点是难题。</p>
+<p><strong>Sweeney</strong>：美联储在 12 月加了一次偏鹰的息。从你看到的数据判断，2027 年它会怎么做？</p>
+<p><strong>Major</strong>：我不太理解鹰派态度从何而来。有一部分看起来反应偏晚。全球各地的通胀指标比较温和，我认为美国也没有严重的通胀问题。有人会强调通胀已连续五六年超标，但明年看起来会下降。我想知道，如果他们事先知道过去一个月发生的一切，是否还会这么鹰。这么多新信息进来，重做一遍判断，会更愿意质疑此前的鹰派立场。</p>
+<p><strong>Keene</strong>：你向来重视主权信用。明年会有一波科技企业发债潮吗？待会儿还会请 Amanda Lynam。你看英伟达，市盈率 14 倍，预期市盈率 12.3 倍。和几年前的 International Paper 相比，大约也就 1.3 倍。为什么不干脆发一笔相当于市值 5% 的债？</p>
+<p><strong>Major</strong>：可能会来。英伟达股价比今年高点低了约一半。他们大概想等市场平静。我不对单一股票或公司作具体评论。从道理来说，长期相信科技增长，就会看到不少机会。最后有赢有输，英伟达可能会是长期赢家之一。</p>
+<p><strong>Sweeney</strong>：在全球固定收益市场，你现在觉得哪里最有价值？</p>
+<p><strong>Major</strong>：应该全球配置。很多人可能错过了 2026 年这一点。回头看年末各市场，股票总体持平，债券基本持平或略涨，黄金下跌。表现好的股市在欧洲，亚洲也有几个，但不包括中国。这一年尤其需要多元化。去到 2027 年，应考虑全球债券组合。要买一些美国国债取得久期，欧洲也有价值。我觉得欧洲不同债市之间的收益率差异会收敛。固定收益整体有机会做到 5% 至 7% 的总回报。股票投资者可能觉得不多，对债券来说是不错的结果。</p>
+<p><strong>Keene</strong>：感谢 Tradition 的 Steven Major。他的研究很有参考价值，目前他对市场计入的一次、两次乃至三次加息都持保留看法。</p>
+<h4 id="chapter-3">12:42 供给冲击、实际增长与零售</h4>
+<p><strong>Keene</strong>：现在请 Economist Enterprise 的 Constance Hunter。过去两到四周，市场有各种解释，各位嘉宾也都很有把握。VIX 一直在 20 以上，股债都出现过价格下跌、收益率上升。昨天我和 Athanasios Orphanides 聊过。他强烈批评央行为了日后降息而先加息，称这是虚构的政策逻辑。这么多消息涌过来，你怎么看美联储？</p>
+<p><strong>Constance Hunter</strong>：在迈阿密的 Atlantic Council 峰会前活动上，我听了 Waller 的讲话，也和他聊了最近的思路。他是说过 12 月也许能加 50 个基点的那位官员。站在央行的角度看，价格在一次又一次事件冲击下往上走。Waller 说得很清楚，选择不加就等于假设未来类似冲击的概率为零。当前这届政府任内，现实并非如此。</p>
+<p><strong>Hunter</strong>：另一面，我还要回去听 Orphanides 的访谈，他的论点大概是，这类冲击通常很难靠货币政策解决。但疫情后通胀最后一段回落还没有完成，央行真担心通胀预期会失锚。我不确定美联储加息时是为了再降。日本或许有一点这种情形，因为日本消费非常弱。不过第三季度本身有异常，严重天气让人无法外出购物，明显压低了消费。</p>
+<p><strong>Keene</strong>：Paul，名义增速在 5% 左右。</p>
+<p><strong>Hunter</strong>：美国经济很旺，我认为它承受得起更高的利率，尽管市场有波动。</p>
+<p><strong>Sweeney</strong>：我这里看到十年期 4.87%。考虑 GDP 增速，当前利率合适吗？</p>
+<p><strong>Hunter</strong>：我觉得 5.25% 或 5.35% 都可以合适。很大程度取决于生产率能提高多少。三季度生产率增长超过 4%，相当强。十年滚动均值已到 2.3%，比全球金融危机后高得多，更接近 1990 年代。我们认为 AI 的大部分增益还没算进这些数字，未来才会出现。</p>
+<p><strong>主持人</strong>：你说的是全要素生产率吗？</p>
+<p><strong>Hunter</strong>：是劳动生产率。劳动力市场也处于低招聘状态。</p>
+<p><strong>Keene</strong>：Neil Dutta 给我发了封邮件，猛烈批评今天《华尔街日报》那篇文章的解读。公司是在少招人，他认为证据显示劳动力市场相当不错。你同意吗？</p>
+<p><strong>Hunter</strong>：要看说的是近期还是长期。劳动力人数减少，维持同样失业率就不需要招那么多人。但既没创造新岗位，也没增加劳动力，累积下去会拖累我们。</p>
+<p><strong>Sweeney</strong>：我看到零售控制组环比增长 0.7%，共识原本是 0.4%，比上一次向下修订后的增幅也好。消费者似乎还在正常花钱。</p>
+<p><strong>Hunter</strong>：消费仍在增长。我正看报告，同比增幅似乎是 4.6%。计入通胀，实际增幅约 2% 或稍低。这和经济整体增长不错、可能高于潜在增速的图景相符。</p>
+<p><strong>Keene</strong>：最后一个问题。万事达的 Michelle Meyer 来做过节目，她此前在美银做过很多消费研究。她很反对消费灰暗的叙事。你们的研究也显示美国消费者撑得住吗？</p>
+<p><strong>Hunter</strong>：消费者仍在支出。收入较高组当然收入更多、花得更多，但我们看到各组都有支出。另外，家庭收入还有工资和薪金以外的来源。把经营性收入和股票等带来的收入计入，情况会比只看狭义收入好。过去二十年税法的变化也是原因。</p>
+<p><strong>Keene</strong>：谢谢 Constance Hunter，把我们今天听到的许多观点放到了一起。</p>
+<h4 id="chapter-4">19:15 体育博彩、转播权和新联赛估值</h4>
+<p><strong>Keene</strong>：接下来的话题可以聊三个小时。很高兴再请到 Marques Colston。他做过职业运动员，也从事学术及教育活动，在佛州做了不少工作，还参与创办 The Champion Fund。如今家长不断谈起博彩。你打球的时候没现在这么疯狂。在你长大的地方，博彩对孩子有什么影响？</p>
+<p><strong>Marques Colston</strong>：环境完全不同了。年轻人可以接触到一种有风险、有陷阱的东西。体育被当成了日内交易，我觉得这个心态很危险。</p>
+<p><strong>Sweeney</strong>：你的基金让投资者可以接触职业体育资产。许多联盟的球队估值在十到二十年里飞升。你们怎么参与？</p>
+<p><strong>Colston</strong>：我们主要看下游资产。过去十到四十年，美国四大联盟的球队估值持续大涨，投资者直到近几年才有机会进入。顶层资产现在被很多人追着买，交易很大程度靠拍卖定价。我们发现下面还有价格低估、能扩大受众的资产。即使是小众项目，也能用基本面分析。新兴联盟以及围绕体育赛事的各类业务，就有增长和超额回报的可能。</p>
+<p><strong>Sweeney</strong>：以前有人去 WNBA 找价值，现在估值也上来了。今天有什么类似五到十年前 WNBA 的资产？</p>
+<p><strong>Colston</strong>：有几个联赛值得研究。WNBA 估值上涨最重要的催化剂是媒体转播收入，投资时可以拿它作为测算现金流的基础。我在看 Unrivaled，上次可能提过。League One Volleyball、NWSL 也有意思。我觉得不少女子体育联赛仍处于低估区间。还有一些体育科技平台和地产平台，也可能提供超额收益。</p>
+<p><strong>Keene</strong>：这还是看电视和流媒体的需求，比如 Hulu、迪士尼、YouTube TV 会不会来买。真的有人看排球转播吗？</p>
+<p><strong>Colston</strong>：电视台为这些赛事付的版权倍数，和为四大联盟付的完全不同。运动、联赛和观众都处在成长阶段，媒体公司还不需要按市场最高价买这些权利。我觉得接下来能看到，触达不同观众的成本与定价会怎样变化，也会继续影响联赛的增长。</p>
+<h4 id="chapter-5">24:03 大学运动员的选择与报酬</h4>
+<p><strong>Keene</strong>：我在博尔德亲眼看过 Cliff Branch 创下短跑纪录，也知道大学橄榄球的竞争。Paul 和我说，你在圣徒队的经历真可以拍电影。不知道有没有人拍，谁来演 Sean Payton？我更想听你和家人为什么谢绝密苏里、去了 Hofstra。家长肯定很感兴趣。</p>
+<p><strong>Colston</strong>：这个故事现在也适用。我高中毕业时很清楚自己在哪个水平。当时我还打不了 Big 12 的首发。我知道自己需要成长，而去 Hofstra 能更早上场，实际上场会加快成长。我看重的是比赛机会、继续提高技术和逐步建立职业生涯，学校的名气是次要的。</p>
+<p><strong>Sweeney</strong>：你怎么看今天的大学橄榄球？运动员现在签合同，大学时可能比去 NFL 还赚得多。你们在体育行业投资，怎么看这件事？</p>
+<p><strong>Colston</strong>：让运动员得到报酬、分享自己为学校创造的经济价值，早该做了。制度还有很多要理顺，两边都要谈。大家总在讨论给运动员收入设上限，很少讨论教练的收入，以及教练离开时的巨额解约款。还有不少事情要做，不过整体方向是对的。</p>
+<p><strong>Keene</strong>：我们得回市场了。最后还是要问，圣徒队给你打电话了吗？他们今年不太顺。</p>
+<p><strong>Colston</strong>：球队总有起伏。</p>
+<p><strong>Sweeney</strong>：要看长期。</p>
+<p><strong>Keene</strong>：你每次来，很多家长都很关心，博彩和全年赛程是他们反复议论的话题，近来连长曲棍球也卷进来了。我这一代未必完全理解现在的环境，但大家真在听你们说什么。Marques Colston，谢谢你。你从 Hofstra 一路打到 NFL 的经历确实很特别。他现在也参与 The Champion Fund，继续做体育行业相关的工作。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

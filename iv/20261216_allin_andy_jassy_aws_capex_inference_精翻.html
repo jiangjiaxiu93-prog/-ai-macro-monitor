@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Andy Jassy 谈 AWS 的万亿美元判断、推理降本与电力约束</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=83c9d5bbd77b"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=83c9d5bbd77b" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-17<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Andy Jassy 谈 AWS 的万亿美元判断、推理降本与电力约束</h2>
+<div class="metaline">All-In Podcast · David Friedberg 对话 Andy Jassy · 2026-12-16 · <a href="https://www.youtube.com/watch?v=cvQpGNXe4kw" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Andy Jassy；AWS；Trainium；Bedrock；资本开支；推理成本；开放权重；电力</p>
+<h2>Andy Jassy 谈 AWS 的万亿美元判断、推理降本与电力约束</h2>
+<p><strong>Source</strong>: All-In Podcast · David Friedberg 对话 Andy Jassy <strong>Tag</strong>: 回报与泡沫 <strong>Pin</strong>: false <strong>Published</strong>: 2026-12-16 <strong>URL</strong>: https://www.youtube.com/watch?v=cvQpGNXe4kw <strong>Keywords</strong>: Andy Jassy；AWS；Trainium；Bedrock；资本开支；推理成本；开放权重；电力 <strong>Format</strong>: 精翻</p>
+<h3>要点</h3>
+<ul><li>Jassy 称 AWS 的 AI 业务年化收入运行率已超过 250 亿美元。他把实验室的训练需求、跑出来的应用、企业现有系统重建分开看。</li><li>AWS 一边为 Anthropic 和 OpenAI 提供算力，一边做芯片及自家模型。Jassy 将推理成本、企业的模型选择权和数据位置视为关键。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00 AWS 从云计算进入生成式 AI</a></li><li><a href="#chapter-2">04:21 大客户、企业重构与模型选择</a></li><li><a href="#chapter-3">08:54 工程团队会缩小，应用仍要重建</a></li><li><a href="#chapter-4">13:17 自研芯片、模型与推理降本</a></li><li><a href="#chapter-5">18:04 资本开支的两段现金周期</a></li><li><a href="#chapter-6">22:28 电力、折旧年限与社区影响</a></li><li><a href="#chapter-7">28:08 立法讨论、就业和公共投资</a></li><li><a href="#chapter-8">33:15 通用智能、奇点与人的判断</a></li><li><a href="#chapter-9">37:28 加密迁移与量子计算</a></li><li><a href="#chapter-10">40:53 为什么开放权重对企业重要</a></li><li><a href="#chapter-11">47:16 纽约配送立法与承包模式</a></li><li><a href="#chapter-12">57:44 亚马逊怎么评估新业务</a></li><li><a href="#chapter-13">01:00:35 分权、失败与组织文化</a></li></ul></details>
+<h4 id="chapter-1">00:00 AWS 从云计算进入生成式 AI</h4>
+<p><strong>David Friedberg（片头）</strong>：欢迎亚马逊 CEO Andy Jassy。若开放模型被监管限制，会发生什么？你认为加密已经被攻破了吗？纽约市的配送法案怎么成了热门话题？亚马逊上一季报了 770 亿美元资本开支，钱花到了哪些地方？</p>
+<p><strong>Andy Jassy（片头）</strong>：每个应用、每种客户体验都会重做。一种工具无法包办所有需求。如果把开源限制掉，会是美国历史上最大的错误之一。我和 Dario 谈的时候，他也会说应该有开放权重模型。网络安全风险很现实。纽约的议案很可能让我们不得不把配送设施移到城外，对客户很不利。我们会在技术栈每一层都有业务，公司规模会大得多。</p>
+<p><strong>Friedberg</strong>：你 2021 年开始任亚马逊 CEO，此前参与创办和领导 AWS，对吗？</p>
+<p><strong>Jassy</strong>：我在亚马逊工作了 29 年半，参与过不少不同项目。现任之前，我从头负责 AWS。几个人一起写了业务愿景，组建团队，从 2003 年开始做，到 2021 年我接现任工作。</p>
+<p><strong>Friedberg</strong>：AWS 刚上线时，我的公司有一阵可能是 EC2 弹性计算的最大用户。你们引领了云转型。AI 来了以后，AWS 和整个云生意发生了什么变化？</p>
+<p><strong>Jassy</strong>：2006 年初推出第一批服务，客户反应比想象中快得多。我们先做存储，再加计算、数据库。前三年觉得很快了，年化收入运行率是 5,700 万美元。生成式 AI 的头三年，仅 AWS 的 AI 业务，年化收入运行率已超过 250 亿美元，约为 AWS 同期的 440 倍。</p>
+<p><strong>Jassy</strong>：三四年前，我们很看好 AWS，以为十到十五年后会有几千亿美元的年化收入。现在增长这么快，所有应用都会把 AI 变成普遍使用的组成部分，我们觉得 AWS 在未来十到二十年会成为年收入超过一万亿美元的业务。此前没有哪个单一业务做到一万亿美元年收入，亚马逊有机会有两个，零售一个、AWS 一个。再成熟、再常用的应用和体验也会重做，三五年后会有不同的产品胜出。变化已经很快，还会继续加速。</p>
+<h4 id="chapter-2">04:21 大客户、企业重构与模型选择</h4>
+<p><strong>Friedberg</strong>：AWS 的算力里，前沿实验室用了多少，企业直接用了多少？实验室的服务是不是会取代科技公司、乃至企业自己搭建的许多东西？</p>
+<p><strong>Jassy</strong>：虽然采用很快，使用仍集中在两端。一端是用大量算力的实验室，还有 ChatGPT 和 Claude Code 等少数爆款。另一端是已经通过 AI 节省成本、提高生产率的企业，比如客服、反欺诈和业务流程自动化。中间大批已经投产的企业应用，推理用得越来越多，但绝大多数还没为广泛使用 AI 改写。它们以后会改。现在用量已经涨得惊人，我仍认为处于非常早期。</p>
+<p><strong>Jassy</strong>：我们和 Anthropic、OpenAI 两家大实验室的业务体量很大。它们都对我们的定制芯片 Trainium 作出了多年的、多吉瓦的使用承诺，也大量使用我们的 Graviton CPU。客户组合仍然相当多样。财富 1000 强约八成在有实际规模地使用 Bedrock 推理服务。有些供应商的积压订单集中在几家客户。我们约 5,800 亿美元积压订单的组成更多样。AI 实验室是大客户，早年 AWS 也有几家迁移最快、增长最快的客户，但整体业务相当分散。</p>
+<p><strong>Jassy</strong>：企业反复向我们说，正在用 AI，也希望未来多用，但要保留供应商选择。数据库和分析工具时代，企业一次次重学这课。没有可以通吃的工具。模型会交替领先，企业要有能换进换出的服务，成熟应用通常还会同时调用多个模型。客户希望安全地用全套模型，访问权限受控，有治理，同时成本低。Bedrock 提供许多前沿模型，也注重性价比、治理和安全，所以采用很快。企业会继续用不同供应商，也希望选服务最全、运行可靠、数据和 AI 在同一位置的平台，延迟很重要。我认为 AWS 的基础设施规模让我们在这方面位置不错。</p>
+<h4 id="chapter-3">08:54 工程团队会缩小，应用仍要重建</h4>
+<p><strong>Friedberg</strong>：你看到企业在使用各家模型建定制应用。有人猜 IT 部门和软件工程就要结束了，模型足够强会瞬间处理所有企业需求，全球企业的数字转型也会变成另一回事。你的观察是企业还在做产品和工具，使用多家服务商，CIO 和部门仍要长期存在？</p>
+<p><strong>Jassy</strong>：我觉得会大变，但不会消失。多数产品会由更小、更跨职能的工程团队做。举我们自己的例子，AI 爆发时很快搭了 Bedrock，两年后发现底层得换一个引擎。AWS 快速增长期间发生过几次这种事。过去得单独抽约 40 人做一年，像飞机飞在三万英尺时换发动机。这次只有五六个熟练使用 AI 的工程师，从团队中抽出来，大约 65 天就做了新引擎。40 人一年和五六人 65 天，差得很大。最近 AWS re:Invent 上，我们宣布给工作助手 Amazon Quick 增加文字处理、表格和演示文稿功能。三四个人两周完成。</p>
+<p><strong>Jassy</strong>：公司大了会把工作切得很细。我 1997 年在亚马逊当助理产品经理，半打产品和功能的定价、客户需求、推出策略和对外沟通都归我。规模变大后，可能有一名产品经理只负责某一个产品的定价。模型会减少这种分工，人人都可以从更高的起点开始。</p>
+<p><strong>Jassy</strong>：几乎每个应用都需要重新搭建和重构，才能支持代理。用不了代理写代码，就难以跟上节奏。一个部门请另一个部门做技术工作，现在要排需求优先级、协调、借人，过程笨重。以后代理之间会协商。安全上也需要接近实时发现风险、接近实时部署防御。现在多数应用做不到。软件形式和组织方式都会大变，但还要有人把部件组合起来，判断客户在乎什么，设计能解决问题、能快速改进的体验。工程团队仍需要创造力，方式会变。</p>
+<h4 id="chapter-4">13:17 自研芯片、模型与推理降本</h4>
+<p><strong>Friedberg</strong>：AWS 是最大的云计算供应商。你们怎么看各层的战略？有考虑自己做前沿模型吗？投资 Anthropic 的决定，是让它做前沿合作伙伴，再由 AWS 为它和其他公司供算力吗？</p>
+<p><strong>Jassy</strong>：很难把 AI 和基础设施拆开。推理本身就是一种基础计算能力。客户希望用推理的应用离其他业务程序和数据近一点。我们现在合计拥有很大的云基础设施和 AI 业务，希望维持这个位置，有很少见的机会。即使没有自家的前沿模型，我们也能有很成功的业务。Bedrock 很快做起规模。第二季我们说 AI 的年化收入运行率已超过 250 亿美元，那时候基本还没有自己的前沿模型。客户不想被单一工具包办，数据库和分析工具都一样。AI 刚开始时人人觉得只会用 TensorFlow，现在 PyTorch 使用量反而最大。模型也不会只剩一种。这是我们同 Anthropic、OpenAI 和许多模型公司合作的原因之一。</p>
+<p><strong>Jassy</strong>：同时我们也想要第一方前沿模型，因为可以更好地控制成本。自己和客户都大量使用，如果权力在少数公司手里，降本就难掌控。既为了自己的成本结构，也为了客户的开支。AI 要达到大家预期的普及程度，推理成本必须下去，现在还是高。芯片侧如此，所以我们投芯片，模型侧也是。如果自家模型强、给客户的定价积极，也有望帮助压低其他模型的定价。自有模型还能掌控开发速度和功能取舍。我们推出 Argo 推理模型，从第一天就为软件开发和代理设计。模型自有，客户得到更好的性价比，亚马逊内部用的时候省去第三方环节，可以更快围绕用户需要去迭代。</p>
+<p><strong>Jassy</strong>：从芯片、基础设施到协助客户建模型、部署推理，再到更上层的代理应用，每层我们都会有。越来越多有技术实力的客户会用独有数据训练自己的小模型，不希望把数据交回供应商。通常它们不会训练最前沿的大模型。我们能提供训练和推理工具，自己的模型会作为推理服务中的选项。上面还有代理应用，所以今天我们有了完整技术栈。</p>
+<h4 id="chapter-5">18:04 资本开支的两段现金周期</h4>
+<p><strong>Friedberg</strong>：为了交付这些东西，今年的建设非常大。上一季资本开支 770 亿美元，全年计划 2,200 亿美元，我想不起过去有哪个公司做到过。钱到底花在哪些地方，电力、土地、零部件、设备、服务商，各是什么时候付？</p>
+<p><strong>Jassy</strong>：AWS 的现金周期需要先投入、后变现，AI 尤其如此。支出大致分两块，一块是数据中心容量和建设资本，另一块是服务器和网络。数据中心要在能装服务器、开始挣钱前两年多开始投入。好处是资产使用年限有三十年，初始建设支出只用花一次，里面能装好几代服务器和网络设备。服务器和网络的开支包括芯片、设备，还有内存、固态硬盘和机械硬盘之类。视零部件而定，只要提前几个月花。客户需求信号不够时，可以先不花设备的钱。</p>
+<p><strong>Jassy</strong>：服务器和网络是两块中金额更大的一块。设备使用年限五到六年，各部件略有不同。我们签的大容量合同多是五年，按设备类型和融资方式不同，设备两到三年达到盈亏平衡。从全寿命看，自由现金流和投入资本回报不错。问题是我们在同时建很多数据中心，装大量芯片、服务器和网络设备。生成式 AI 前三年的规模约是 AWS 初期的 440 倍。这样增长，资本开支很高，自由现金流会承压。等过几年，机房装上服务器并开始收入，服务器和网络设备进入盈亏平衡，就能看到比较好的自由现金流和资本回报。要是把钱均匀花在二十到二十五年里，当然更方便。现在市场跑得太快，愿意为长期领先投入，未来营收和自由现金流会让亚马逊大得多，也会帮助客户改造自己的生意。</p>
+<p><strong>Friedberg</strong>：美国那部大规模财政法案允许加速折旧，用资本开支立即抵税，相当于降低资金成本。它会显著改变投资回报吗？没有这部法律，美国的数据中心建设会差多少？</p>
+<p><strong>Jassy</strong>：有帮助，但这种规模下只是边际因素。我们说过今年资本开支约 2,200 亿美元，明年会明显更高。和投资总额比，抵税的影响相对小。</p>
+<h4 id="chapter-6">22:28 电力、折旧年限与社区影响</h4>
+<p><strong>Friedberg</strong>：电从哪来？现在国会和公众担心数据中心用掉原本属于社区的水和电。美国有足够的发电能力吗？如果不够，你们会在发电端投入多少？</p>
+<p><strong>Jassy</strong>：电没有我们希望的那么多，不过新增量已经很大。看看 2025、2026 年建了多少，2027、2028、2029 年还会增加不少。如果放松电力、内存和部分芯片约束，在目前需求下，我们可以增长得更快。按我们说过的预期，AWS 在 2027 和 2028 年的收入都可同比增长 40%，现在的年化收入运行率约 1,850 亿美元。数量已经很大，市场上也有别的公司在快速增长。还想要更多电，大家在尝试为更多供给出资。希望核能会占一部分，也看到小型模块化反应堆这类创新。各地都在设法尽快增加电力，能帮的我们会帮。</p>
+<p><strong>Jassy</strong>：投资、理财、购物、看流媒体、叫车、订餐，都要用数据中心。这些还发生在这代人最大的技术转型之前。满足 AI 这种增长速度所需的基础设施规模，在美国可能要追溯到上世纪五十年代的公路、桥梁建设。我无法想象美国放弃建设，把领先位置和制定规范的机会交给中国等国家。我认为这会是美国历史上的重大错误之一。也理解公众为什么不安，事情推进很快，各家建设商对社区的负责程度和透明度确实不同。</p>
+<p><strong>Jassy</strong>：另一方面有不少说法也值得用实际数据核对。比如我常听到平均一座数据中心一天用 500 万加仑水。按我们的数据，亚马逊平均每座一天用 1.3 万加仑。美国的高尔夫球场两天用的水，就超过我们美国数据中心整年的用水。按年度算，高尔夫球场大约是我们所有数据中心的 200 倍。建机房要按柴油备用机组全部一直运行的情景，把它们登记在案，实际运行约是 0.1% 的时间，每年大约十小时作维护。还有人说所有社区的电价都会涨。我们看到有的涨，有的跌。美国的电网已经很老了，迟早会承压，AI 快速增长让这个时点提前。一起投资扩容后，我觉得电价会稳定，时间长了也可能下降。</p>
+<p><strong>Jassy</strong>：供应商认真和社区合作，可以有实质好处。以印第安纳州圣约瑟夫县为例，按我们的估计，园区会为当地贡献逾 30 亿美元税收，此前土地所有者的贡献约 100 万美元。这笔税会用在学校和基础设施。我们有 Built Together 计划，希望合作透明些。我们和整个行业都要做得更好，美国要参与我们这一代最重要的技术竞争，建设就必须推进。</p>
+<h4 id="chapter-7">28:08 立法讨论、就业和公共投资</h4>
+<p><strong>Friedberg</strong>：建设也关系到就业。我看到美国初领失业金人数处于很长一段时间的低位，有估算称 AI 建设约占 GDP 的 6%。按这种估算，没有建设，增长可能是负的。你花多少时间在华盛顿和议员谈？有些人在电视上说要全面禁止数据中心、停止建设。也有传言说工会不会支持反对数据中心的 2028 年民主党总统候选人。你感觉华盛顿的态度在变吗？有没有一个折中办法，让这轮繁荣也让普通人受益？</p>
+<p><strong>Jassy</strong>：和很多公司一样，我们同华盛顿的公共部门沟通，也和各州及当地伙伴谈，很多决定在州和地方作出。增长快到人们从来没见过，会引发不安，让大家停下来重新考虑。过去六到九个月正经历这个过程。钟摆有时从一极摆到另一极，解决办法可能在中间。美国需要数据中心，需要在 AI 领域引领并制定规范。我认为这对美国和世界都重要。同时方式也要让当地居民觉得值得参与。</p>
+<p><strong>Jassy</strong>：和大多数议员坐下来谈到细节、共同找办法时，我们看到他们认识到要建机房，也希望按社区的需要建设。我们的 Built Together 刚为有亚马逊数据中心的社区再承诺十亿美元，支持教育、大学学费、公用事业投资和下一批职业技能培训。这样公用事业能更快、成本更低地给居民扩容。大家开始意识到，基础设施需求无法靠拒绝讨论消失，具体建设可以做得更好。比如我们刚和宾州州长 Josh Shapiro 宣布的方案，公私部门相互听意见，实际解决问题。很多行业工会支持数据中心，是因为建设会带来很多工作。修公路和桥梁时创造了大量就业，这次也会有类似情况。社区需要岗位，企业要找到符合当地条件的建设方式。</p>
+<h4 id="chapter-8">33:15 通用智能、奇点与人的判断</h4>
+<p><strong>Friedberg</strong>：聊聊 AI 本身。AGI、人工超级智能 ASI、奇点，定义有好几种。Elon 一直说已经进入奇点，AI 超过人类能力，在人类理解范围之外不断加速，有的人还担心它超出人的控制。你觉得发生了吗？</p>
+<p><strong>Jassy</strong>：奇点和 AGI 都难定义。以前大家都用 AGI 这个词，我挨个问定义，很少有两个答案一样。技术发展速度惊人。看新代码里代理写了多少，以前要几周解决的问题它们现在能做。过去我会请团队梳理某产品领域，列出最好的公司、各家的差异和我们的相对能力。几个聪明人要一周，现在几十秒或者一两分钟，质量就很好。数学中有些问题人研究了几年，最近也被解决。AI 处理过去很耗时间的工作，效果还会快速变。我仍觉得今天需要人来操作 AI、跟它合作。最好的产品仍要靠人把各个部件组合起来。</p>
+<p><strong>Jassy</strong>：现在能从一个高得多的起点开始。AI 和机器人都在迅速发展，会影响工厂怎样组织、人在家里怎样生活。总体我认为会带来很大的好处。有没有可能有恶意程序接管互联网，或者机器人被人拿去做坏事？这些是可能情景，模型还没到那一步，而且需要一定算力。我也乐观地认为，公共和私营部门会找到问责和保护公众的办法。</p>
+<p><strong>Jassy</strong>：今天最让我不安的是网络安全，已经是现实问题。企业用最新模型检查软件，会找到比以前多得多的漏洞。发现了要写补丁、还要部署。多数公司几分钟内做不到，一天也做不到，有的几天都不够。因为软件结构和依赖关系，常常需要数周，大公司有时要数月。这个差距现在就值得担心。我们自己在投入时间，也同 AWS 的客户、合作伙伴一起处理。</p>
+<h4 id="chapter-9">37:28 加密迁移与量子计算</h4>
+<p><strong>Friedberg</strong>：最近的数学突破、针对密钥和标准的尝试之后，你觉得加密已经失效了吗？美国国家安全局要求迁移到后量子标准，你听到和看到的情况是什么？</p>
+<p><strong>Jassy</strong>：仍在用很老的加密方案，就应该尽快更新。亚马逊和 AWS 在建设时重视安全，按我的说法，我们绝大部分系统已经采用后量子方案。较早建设或者没有同样重视安全的一些公司，仍用很老的方案，需要尽快迁移。我觉得还没到恐慌程度，但值得担心，也很难掌握每一方在用哪种方案。</p>
+<p><strong>Friedberg</strong>：还有个后来被证明是假的传言，说 P 与 NP 一类的复杂性问题被解决。最近确实有很多数学突破和计算进步。是否会到一个地步，AI 配合足够的普通算力就能解决难题，量子计算失去必要性？你们也投了量子，现在怎么看？</p>
+<p><strong>Jassy</strong>：我相信量子计算。AI 进展很快，会有许多出乎我们预料的发展，但我不认为它会取代量子计算。两种技术不同，要求也不同。我认为量子计算最终会对计算最密集的问题发挥重要作用。时间还远，不是一年之内。会听到很多人宣传某个里程碑，其中也会有真正重要的进展。我们自己也在建量子计算机，对进度很兴奋，不过要有少数计算密集型用例真正受益，我觉得也还要几年。它会发生。</p>
+<h4 id="chapter-10">40:53 为什么开放权重对企业重要</h4>
+<p><strong>Friedberg</strong>：立法者希望应对未来的不确定性，考虑监测、协调、评估模型，以及核实开源模型使用者身份。如果监管直接禁止开源模型，或者合规成本高到初创和成熟公司都不再投资开放权重 AI，会是什么样子？请说给正在考虑这条路的立法者听。</p>
+<p><strong>Jassy</strong>：立法把开放权重清除掉，会是一个严重错误。想想刚才聊过的能力、进步速度，以及未来可能出现的通用智能、超级智能或者奇点。让这种权力集中在两三家企业，对安全、控制、负担得起的价格、决策和创新速度都有危险。Linux、Postgres、MySQL 的例子说明开源为什么成功。如果只有 Windows，没有 Linux，会是什么样子？开源允许许多个人、机构和公司一起推进技术、作出决定，自己掌握定价和开发方式。模型也一样。人们会要求有很多选择。</p>
+<p><strong>Jassy</strong>：开放权重对客户有吸引力，是因为成本结构好，客户能用自己的数据做后训练，不必把数据交给闭源模型商，对应用能掌握更多主动权。很多西方公司尤其美国公司担心，领先的开放权重供应商一直主要是中国公司，潜在的实际风险和监管风险都要考虑。我认为我们刚推出的开放模型 Argo 在开放权重模型中性能最高，和领先的闭源模型接近，而费用更低、速度更快。这是我的判断，也是我认为最近这个发布反响好的原因之一。市场很需要来自西方的开放模型。如果立法把它们清除掉，会犯很大的错误。</p>
+<p><strong>Friedberg</strong>：亚马逊持有 Anthropic 约 20% 到 25% 的股份。你和 Dario 谈过给闭源前沿模型保留许多开放替代品吗？他的反应是什么？</p>
+<p><strong>Jassy</strong>：我觉得几年后西方会有大约六到八个能力接近的模型，大家按需要选。有人重视编程、推理或数学，有人重视开销、延迟或视觉。Anthropic 和 OpenAI 我相信都会是其中的大公司，我们的模型也会在。和 Dario 交流时，我觉得他也会说应该有开放权重模型。现在谈得多的是要不要减慢开发，以及怎样监管、设哪些约束或安全措施。</p>
+<p><strong>Jassy</strong>：行业需要从讨论转到共同做事。供应商和用户比政府清楚实际风险在哪里。前沿模型几个月就可能换一代。有重大突破时，应该让一小组人先验证、压力测试，及早发现防护失效的情况。需要有发布前评估，也要有模型供应方和使用方沟通的机制。还需要约定发现问题后多快修复。不论是模型公司、政府还是其他企业先发现问题，都得协调通知，并给相关方时间修补软件，减少终端使用者受到的影响。这是行业应该一起建立起来的几项基本制度。</p>
+<h4 id="chapter-11">47:16 纽约配送立法与承包模式</h4>
+<p><strong>Friedberg</strong>：再退一步。反对数据中心、反对 AI 的情绪似乎同西方的民粹情绪一起上升，有人把它同生活开支和财富不平等联系起来。现在有不少立法尝试，包括纽约市的配送保护法案，直接影响亚马逊。你们让独立承包商在纽约送包裹，议案要给这些人雇员待遇和福利，配送成本会升高。如果法案通过并在全国复制，消费者买一个包裹会承担怎样的成本？最后谁买单？为亚马逊做这么多工作的人，希望领可以维持生活的工资并有保障，这个诉求哪里不合理？</p>
+<p><strong>Jassy</strong>：我们在纽约市长期和几十家配送服务商 DSP 合作。企业可以选经营方式，个人也可以选工作方式。亚马逊始终希望帮小企业和创业者起步，零售有约 200 万独立卖家，AWS 二十年来也改变了技术初创公司的运营方式。配送想做类似的事。创业者可以申请城市内的配送路线，获批后自行经营，也能决定雇谁。</p>
+<p><strong>Jassy</strong>：我们让他们购买或租用我们的配送车，车上有多年开发的技术，帮助司机和沿途居民提高安全性。还规定配送商支付的最低工资。按我们掌握的数字，配送商司机平均每小时至少 24 美元。这个方式运行了一阵，Uber、DoorDash 也有类似的组织方式。很多创业者建成了真正的公司。我觉得司机工资相当扎实，也比原来更安全，纽约等城市的消费者也得到了不错的服务。</p>
+<p><strong>Jassy</strong>：按我对拟议法案的理解，它会大幅改变结构。我们将不能干预配送商的工资条件，也不能在车辆中使用现有技术，成本和安全都会改变。规则写得模糊，却可能让一个没有多少交通经验的机构决定有无违规。累计几次，它可以暂停经营。如果允许按模糊的条文对若干小违规随时暂停业务，我们又不能帮助保证安全和工资，这种模式很难运营。我们很可能把市内配送设施移到周边。距离更长，我们的成本会上升，也会有人失去工作。现在员工和客户从现有体系得到了服务。我认为搬出市区会给客户造成很不利的影响。</p>
+<p><strong>Friedberg</strong>：我猜这种挑战还会陆续出现。有人会失业，消费者付得更多。我担心问题逐渐变成对资本主义本身的攻击，工人的权利和合理办法反而得不到讨论。亚马逊一直是我解释资本主义为什么能运转的例子。我用手机上网，一个小时、几个小时就能拿到想要的东西，可以买食品，也可以订世界各地几乎任何商品，一两天送到家。这个体验相当惊人。</p>
+<p><strong>Friedberg</strong>：想想小时候的世界，再看今天我们已习以为常的服务。亚马逊让我看到市场经济如何为消费者提供价值，消费者愿意为实际得到的服务付费。这改变了世界。在民粹情绪上升时，如何把这层价值讲清楚？有人认为资本主义等于贪婪、掠夺和裙带关系。市场要能运作，得有人能提供价值，并有人愿意支付。你投入多少精力应对这套论述？</p>
+<p><strong>Jassy</strong>：问得很好，David。我希望知道确定答案。如果哪位真知道，应该已经在做了。我有时会请主张更多社会主义办法的人举一个成功的经济体或城市。有人谴责企业、抬高提供大量就业的企业的税负，我看不到这些做法成功的例子。有些论争很难落到实例，常常又回到口号。</p>
+<p><strong>Jassy</strong>：拿刚刚的纽约配送来说，提案究竟在解决什么问题？按我们的数据，平均工资超过 24 美元，车辆技术能增加司机和路人的安全，客户也喜欢低价、当天送达的体验。我认为这个议案另有政治诉求。最终可能让亚马逊这样的公司难以在城市里经营，服务对消费者就更贵、更不方便。现在有的法案写得很有针对性，只影响一两家公司，我认为这种设计难以长久，最后要么普遍适用，要么会受到质疑。消费者和居民会对反复的论争失去耐心，服务体验变差时会要求恢复。这也会影响他们选谁，以及希望法律允许怎样的服务。</p>
+<h4 id="chapter-12">57:44 亚马逊怎么评估新业务</h4>
+<p><strong>Friedberg</strong>：希望美国能避免历史上一些国家犯过的错误。最后一个问题，你管理的可能是世界上最大规模的企业之一，亚马逊大概有 17 项不同业务。怎么分配时间和资源，什么情况下关停不管用的项目？这问题恐怕可以讲一小时。亚马逊最早切入零售和云计算，擅长建立并扩大护城河。做跟随者的时候有成有败，有时失败还更多。你怎么决定进入和退出？</p>
+<p><strong>Jassy</strong>：范围很广，我尽量简洁。看大项目有四个问题。做成以后，对亚马逊整体业务的影响够大吗？今天市场的需求是否已经得到很好的满足？我们有没有做法上的差异？我们有人懂这个领域吗？如果没有，能很快招到吗？如果答案让我们有信心，即便与现有业务隔得远，也会试。</p>
+<p><strong>Jassy</strong>：有些结果回头看很明显。我加入时公司只卖书。开始做音乐、视频、玩具、厨房用品和电子产品时，有人觉得很激进。回头看离得并不远。按同一组问题也走出了 AWS，这当时完全不明显。还有些投资看起来和现有主营差很远。别人问，零售、AWS、自动驾驶、叫车、低轨卫星、医疗、食品杂货，这些怎么联系？公司的共同目标是每天让客户生活更简单、更好。客户可能是消费者、卖家、开发者、企业、品牌或创作者。每项业务从这个目标来做。</p>
+<h4 id="chapter-13">01:00:35 分权、失败与组织文化</h4>
+<p><strong>Jassy</strong>：有人会追问，差异这么大的业务实际怎么管？我们高度分权，尽量让团队独立，有自己的工程、产品和经营人员，不依赖其他团队才能做事。团队控制节奏，了解客户，可以快速开发。管理非常集中的公司遇到好点子，也可能在进会议室前就考虑拒绝，还能多做一件事吗？我们会想怎样能同意。如果认为值得，就组建能单独掌管业务的团队，无需几位高管亲自管完所有项目。</p>
+<p><strong>Jassy</strong>：公司一直长期看问题。如果对那四个问题仍然有信心，我们愿意承受不少失败，只要市场还没被满足、办法有差异、做成对公司足够重要。这让我们能继续做曾经遇到挫折的业务。零售和 AWS 是率先进入的例子。第三方市场则是看到 Half.com 和 eBay 做得好后进去的。最初尝试拍卖，和别人太像，失败了。又做 zShops，把第三方商品放在一个单独区域，像一条断头路，顾客没有过去。最后把第三方和自营商品都放到原有、有流量的同一个商品详情页，这给顾客带来了价值。今天约 60% 的销售件数来自第三方卖家。客户和我们都获益。这个做法用几年才找到，没在三个月内解决。</p>
+<p><strong>Jassy</strong>：一下子找对方法很罕见。你要持续评估，到底是有效做法还没找到，还是环境变了、在现有对手格局下已没机会。手机就是后者。我们以为价值主张有差异，做出来发现差异不够。产品推向市场时情况已经变了。我们不再认为能做成功，就停了。</p>
+<p><strong>Jassy</strong>：至于我的时间怎么分配，所有管理者都要不断调整，和我接任之前想象的也不完全一样。很大一部分给大型业务，零售和 AWS，以及横跨零售、视频等业务的广告。很多时间也花在新业务，刚上线的或还没上线的，例如低轨卫星 Amazon Leo、Zoox、医疗和食品杂货方面的服务。还花很多时间在组织文化上。一家持续成功的公司往往有很强的文化，但这项优势不会自动留下。人多了、地点多了、业务多了，有些文化就会磨损。要找出哪些地方正在失去，再投入修复。我觉得过去几年团队在这方面取得了相当进展，这也很重要。</p>
+<p><strong>Friedberg</strong>：管理这么大的组织，文化一定是核心动力。还可以同你谈很久。亚马逊的经历很不寻常，你产生了很大影响。谢谢你今天来聊。</p>
+<p><strong>Jassy</strong>：我也很高兴花这段时间来谈。非常感谢邀请。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
