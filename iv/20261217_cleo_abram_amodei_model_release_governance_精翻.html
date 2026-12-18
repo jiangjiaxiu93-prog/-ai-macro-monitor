@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Dario Amodei 对话 Cleo Abram｜模型为何延后、科研如何验证、治理由谁决定</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=09632be787fd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=09632be787fd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-18<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>Dario Amodei 对话 Cleo Abram｜模型为何延后、科研如何验证、治理由谁决定</h2>
+<div class="metaline">HUGE* If True · Cleo Abram 访谈 Dario Amodei · 2026-12-17 · <a href="https://www.youtube.com/watch?v=GZ5yON9Bhpk" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：前沿实验室；研发效率；AI监管；生产率；Dario Amodei；Anthropic；Claude</p>
+<p>录制于 2026 年 12 月 10 日。</p>
+<h3>要点</h3>
+<ul><li>Amodei 称 Anthropic 将下一代模型的训练延后六周，并会视安全准备情况决定是否再延。他解释了公司自设的要求、风险披露，以及面向全行业的发布门槛。</li><li>他用科研假设、治疗研发速度和加密研究举例，分别讨论验证责任、公开披露时点与政府监管。节目中谈到的实验成功比例及时间表为他的陈述。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜研发前沿模型的人如何看待风险</a></li><li><a href="#chapter-2">01:14｜从生物物理转向 AI</a></li><li><a href="#chapter-3">03:09｜规模规律与技术发展的方向</a></li><li><a href="#chapter-4">05:49｜行业怎样「竞相向上」</a></li><li><a href="#chapter-5">11:57｜远期灾难概率与下一代模型的决策</a></li><li><a href="#chapter-6">14:08｜延后六周与准备标准</a></li><li><a href="#chapter-7">16:36｜Anthropic 对安全承诺改了什么</a></li><li><a href="#chapter-8">18:54｜能力曲线走到哪里</a></li><li><a href="#chapter-9">20:55｜从基因组资料里找科学假设</a></li><li><a href="#chapter-10">24:05｜穹窿体与鲨鱼嗅觉</a></li><li><a href="#chapter-11">28:07｜计算线索、实验验证和 1 亿美元资助</a></li><li><a href="#chapter-12">32:01｜父亲患病带来的时间尺度</a></li><li><a href="#chapter-13">34:06｜什么时候适合公开一种能力</a></li><li><a href="#chapter-14">37:32｜政府、企业和制衡</a></li><li><a href="#chapter-15">41:14｜加密研究是远期信号，怎样理解眼下的风险</a></li><li><a href="#chapter-16">45:11｜什么时候该告诉公众</a></li><li><a href="#chapter-17">48:22｜模型自我改进何时成为需要干预的问题</a></li><li><a href="#chapter-18">52:16｜AI 有主观感受吗</a></li><li><a href="#chapter-19">57:05｜希望公司因什么被记住</a></li></ul></details>
+<h4 id="chapter-1">00:00｜研发前沿模型的人如何看待风险</h4>
+<p><strong>Cleo Abram：</strong> 准备好了吗？你是警告 AI 可能带来极大风险的领导者，从失业到可能出现的严重滥用，甚至威胁全人类。与此同时，你也常在开发最前沿的 AI 工具，推动整类工作的自动化，研究也开始和实验室衔接。《周六夜现场》为此演过一个角色：“我敦促你敦促我停下来。”这是很重要的时刻，我们现在的选择，可能让风险大增，也可能极大改善我所爱之人的生活。今天就来讨论这些选择。欢迎来到《HUGE* Conversation》，嘉宾是 Dario Amodei。你已经写了很多文字，也正面谈过这股张力。我们的受众很多，有些人可能没看过你的文章。把这个问题讲完整，你会怎么讲？</p>
+<h4 id="chapter-2">01:14｜从生物物理转向 AI</h4>
+<p><strong>Dario Amodei：</strong> 要从我怎么进这行说起。大约十二年前，我是生物物理学家，做过神经科学，也做过蛋白质组的癌症生物标志物研究。我看到生物问题有多复杂，比如免疫蛋白可能有数万亿种变体，需要处理的信息超出人逐一理解的规模。我正看到 AI 有一点起色，觉得它最终可能非常适合帮我们理解人体、加快治病。这让我进了这一行。</p>
+<p>但一进来就发现，我以前科幻和评论里读到的一个问题很真实，那就是系统难以预测。造模型更像种植物，你知道原料和大致会长向哪里，它却会自行组织、生长。它的能力来自这里，控制的难处也来自这里。模型变得更强，会越来越能理解世界，做许多事。这也意味着能力可能被滥用，行为有时超出我们原先的设想。</p>
+<h4 id="chapter-3">03:09｜规模规律与技术发展的方向</h4>
+<p><strong>Amodei：</strong> 我很早就参与提出 AI 的规模定律。投入更多计算、数据，用更大的神经网络训练，各种认知任务都会改善。翻译、写代码、总结文件、理解生物学，几乎所有事情都能涉及。继续增大规模，正面价值也更大，可以帮助治病，一键写应用，读公司财报，降低设计芯片、光伏电池或能源设施的成本。同样的能力也可能被用于有害目的。系统自身的不确定性，使得使用方式和模型行为都不容易完全预测。</p>
+<p>大约 2018 年，我想这或许会成为迄今非常强大的一种技术。当年的模型还没什么了不起，能把一句英文翻成一句法文而已。我说要看趋势，很多人还不想看。我当时有一个自己都没有把握的判断：以后大多数经济活动可能由这类模型带动。责任也随之而来，用途会决定结果。有点像蒸汽机和工业革命。掌握发动机、铁路和炼钢的做法以后，医学进展会来，武器也会来。要阻止整个过程很难，但有希望影响方向。未来能力会在，社会可以决定用到哪。这就是我和 Anthropic 想做的。</p>
+<h4 id="chapter-4">05:49｜行业怎样「竞相向上」</h4>
+<p><strong>Amodei：</strong> 我们把它叫作竞相向上。市场有竞争，目标对的时候，运转很有效率。市场会高效地生产强模型。怎么让市场有效率地生产好的用途？如果不留意，大家也可能比着做不好的用法，社交媒体已经给过例子。我想的是，Anthropic 自己采取更好的做法之外，有没有可能让全行业跟上。</p>
+<p>即使市场激励还不明确，有人也愿做他们认为对的事。我们招募这类人，做机制可解释性，用类似 X 光或核磁的比方，就是去观察模型内部，想知道它为什么那样行动。我们开始做，别的公司也开始做。我到今天还会对新招的人说，如果你因为我们更重视安全、做法更负责任才来，一定要把理由讲给你拒绝的公司。别家公司哪怕纯粹为招人，反复听到同样的原因，也会调整。</p>
+<p>像是一列惯性很大的火车，首先要避免出事故。能略微减速，也可以调整方向，让它往目的地走、避开障碍。我们说全行业要放慢一点时，自己已经在减速。我在第二篇《放慢前沿竞赛》里列了正在采取的措施，希望它们能成为更强立法的试点。我们已先做，再希望同行也把这部分责任承担起来。先保持公司的做法负责任，让技术带来好处，然后去争取同行和社会也这么做。这就是我对那股张力的理解。</p>
+<p><strong>Abram：</strong> 你说的更像以身作则。要有效示范你得领先，而为了领先你也在加快行业进程。你已经这样做了一段时间，其他公司和政府的反应符合预期吗？如果没有，你会重新考虑策略吗？</p>
+<p><strong>Amodei：</strong> 我把它看成可以调节的旋钮。创业早期我们排第二、第三，也有效果。领先时效果更大，因为你是一名更有影响力的参与者，其他人更有压力去跟。也可以主动减速，放弃一些领先优势，我们做过几次。比如那篇文章，还有新模型 Mythos，我们设了特别的网络安全使用项目。假如直接全面商用，它可能赚很多钱，竞争对手会有压力。我们选择晚一些开放，也牺牲了部分商业利益。</p>
+<p>我觉得在整个行业上，这种方式有用。有时影响很间接。OpenAI 和其他同行提高对安全的重视，时间上大致和 Anthropic 跑到前面重合。一种解释是，他们看到公司的安全立场与获胜可以同时发生。一个产品带来收入增长、得到大量用户，别人会模仿。你的一套价值和做法看上去也在帮助公司赢，别人就会学习。这里当然还有其他原因，一些事件发生过，政治环境也有变化。各方面相互影响，很难单独归因。</p>
+<h4 id="chapter-5">11:57｜远期灾难概率与下一代模型的决策</h4>
+<p><strong>Abram：</strong> 我对公共讨论有些挫折感。有人说 AI 有一成概率消灭人类，也有一成概率治好癌症。感觉这种问法抹掉了我们每个人采取行动、改变两个概率的机会。人们也的确觉得控制权在公司、政客或别人手上。大家一说抛硬币，你接不接受这场赌局，就没花时间看具体是哪些事把我们推上哪条路，我自己能参加什么。今天想和你把这些讨论走一遍。</p>
+<p><strong>Amodei：</strong> 我非常同意。以前记者问概率，我有时说不知道，有时勉强给个数字，总不满意。听起来像蝙蝠侠里的小丑在掷骰子，谁也不知道下一步。只说一个数字，公司的主动性也消失了。公司的确要做一系列决策。有人给出 10%，是相信我们会忽略风险，或以为风险很难测出来，也可能觉得风险来自其他参与者，或者大家在竞争中被迫跟进。先把这些原因拆开。</p>
+<p>我更愿意想，眼前的下一代模型要怎么做？能力很可能到什么水平？风险有多大？相应的防护是什么？把这些尽量评估好。我们永远有判断错误的可能，但如果评估后风险很小，我们会训练。如果还有疑虑，就推迟到准备好为止。我们已经做过这样的推迟。</p>
+<h4 id="chapter-6">14:08｜延后六周与准备标准</h4>
+<p><strong>Amodei：</strong> 最近我们把下一代模型推迟了六周。我们对安全措施还没信心，担心模型被危险的行为者窃取，对能否按要求使模型对齐也还有顾虑。六周后假如准备还是不行，我们会再推。一直做不到安全，就延到我们说确实不知道怎么做下一代，然后停止这一轮，先卖现有产品。如果逐代都能交代清楚，也会继续训练。给一个 10% 的数字，忽略了所有这些决定。我要做让我们更安全的决定，维持较低风险。</p>
+<p>我无法控制 Meta 或中国同行的选择，也无法给准确概率。我们确实能影响其他人的行为，最好把具体因素说清楚：哪些在我们手里、各方做什么决定，我们到底能影响多少。这样看问题，人的行动空间更清楚。</p>
+<h4 id="chapter-7">16:36｜Anthropic 对安全承诺改了什么</h4>
+<p><strong>Abram：</strong> Anthropic 过去承诺，如果事先无法保证适当的风险缓解，就不会发布模型。你们 2 月改掉了那项承诺，当时首席科学官说，在竞争对手高歌猛进时，单方面作承诺不太有意义。它对竞相向上的策略意味着什么？</p>
+<p><strong>Amodei：</strong> 我们的「负责任扩展计划」原来规定，能力达到某个阈值，就得先加某些防护。维持较低风险的一般承诺仍在。改动的是具体阈值和对应措施的做法。只有我们预先把门槛一项项写死时，发现很难猜对实际需要什么防护。后来改用路线图和风险报告，这就是新版计划。我们今天会发一份风险报告，节目播出时应该是一周前。报告会说明风险水平、接受了哪些风险、阻止了哪些风险。</p>
+<p>现在更强调透明和公众问责，我希望能在全行业层面重新设一些门槛。最近文章里我列了可能适用于所有人的做法。如果只有一家承担那样的代价，成本会很高。大家遵守同一套要求，承担的代价更一致。未来三到六个月，我认为这种安排有相当机会在各处建立起来，那会是好事。</p>
+<h4 id="chapter-8">18:54｜能力曲线走到哪里</h4>
+<p><strong>Abram：</strong> 有过不同的安全级别，也有负责任扩展计划。你一直说我们处在指数曲线上，模型发布和社会使用上都有转折点。少数人似乎知道现在走到了哪里，其他人看不清。你会在图上把我们标在哪里？</p>
+<p><strong>Amodei：</strong> 离模型能把很多事情都做得非常好已经很近，还没到，而且进展不均匀。代码、数学、定量分析最快，结果客观，能验证。难验证的领域也在进步，起点大约落后一两年。往后一年，我预计模型会在许多科学领域变得很强，包括我最关心的生物学。人们可能像看到代码和数学进步那样吃惊。应用物理、太阳能电池、能源材料、半导体和芯片设计也会受益。我们已经在指数曲线很陡的部分了，有些领域超过人，有些领域接近。</p>
+<h4 id="chapter-9">20:55｜从基因组资料里找科学假设</h4>
+<p><strong>Abram：</strong> 那先谈人们在生物学会看到什么。什么是 genome gazing，也就是从基因组资料中找线索？</p>
+<p><strong>Amodei：</strong> 这个方向我以前也没料到，团队里有人比我聪明。回想人类基因组刚开始测序时，那是很大的科学进步，后来其他动物也做了测序。但要追踪基因演化、弄清功能、理解所编码的蛋白怎样和别的蛋白相互作用，需要看大量信息，也需要人的判断。几十年来已经有同源性比较、序列比对这样的工具。真正费力的是发现某条线索和另一种生物中一件已有记录的事应该联系起来。我们像进到一个堆满旧零件的修车间，知道可以拼成一些东西，又没有办法把每一种可能都想遍。</p>
+<p>张锋给我讲过，他做基因编辑时去听了细菌先天免疫的研讨会，在那里想到可以把已有的 CRISPR 研究和他的问题联系起来。要做出当时没被人想到的联系，需要很强的洞见。Jennifer Doudna 和许多其他人也各有发现。整个演化树上还有许多信息没被串起来。Claude 能辅助这部分工作。像早期写代码、做数学时一样，刚开始模型很差，然后找到一个还不够有趣的例子，再找到几个有意思的，越过阈值后，有几百、几千种可能值得看。</p>
+<h4 id="chapter-10">24:05｜穹窿体与鲨鱼嗅觉</h4>
+<p><strong>Amodei：</strong> 一项以前公开谈过的例子是穹窿体蛋白。同一种蛋白有很多拷贝，我印象里是 78 个，数目可能记错，组合成一个像拱顶一样的结构，可能容纳、运送某些物质。过去只在真核生物里发现。原核生物可快速繁殖，是实验常用的对象，基因组也没那么大，但数量很多。要找的东西似是而非，靠单一模式不容易找出来。Claude 帮忙找到了大约八到九个原核生物里疑似存在这种蛋白的例子。</p>
+<p>另一个是鲨鱼。嗅觉很强，已知嗅觉受体的数量却比不少生物少。Claude 找到一组此前未被归入这类的受体，提出可能解释鲨鱼嗅觉。我们还没在实验里验证。团队也讨论了一些非典型的蛋白质形成现象。我们通常讲，DNA 转录为信使 RNA，然后翻译为蛋白质。有些生物的资料却提示，来自几个不同位置的 RNA 片段可能先结合，再由细胞形成蛋白质。具体怎样发生，我说不上来。</p>
+<h4 id="chapter-11">28:07｜计算线索、实验验证和 1 亿美元资助</h4>
+<p><strong>Amodei：</strong> 这种工作在科学程序里处在一个特别的位置。平常先有假设，可以通过计算、查资料来加强它，最后仍得做实验。发现的门槛很清楚，不成立却声称发现，后果严重。Claude 根据基因组资料找到了几千个相当可能成立的线索，我们没有资源全部去做实验。按我们已经做过的验证，最新版 Claude 的一些判断有大约 75% 到 80% 得到验证，这个比例很高。它们处于有较强线索、仍需验证的阶段。下周计划放出几百条最有把握的给科学界判断。它们更像数学里的猜想，离经过同行评议的论文还有距离，其中一些若证实，可能很重要。</p>
+<p><strong>Abram：</strong> 可以这样理解吗？Anthropic 把接力棒交出去，希望别人拿这些假设做实验，证实或推翻它们。</p>
+<p><strong>Amodei：</strong> 对。我们不争做出发现的学术荣誉，也没有达到足以要求这份荣誉的程度。我们手里是很多觉得可能为真、还没到科学同行审查标准的判断。领域专家有合适设备和实验能力，可以验证，还可以向前推。我们会通过网站提供 Claude 判断的依据，并配一个总额目标为 1 亿美元的科研资助项目。项目起步需要时间，目的是验证这些假设。科学家证明之后可以自己在《自然》等期刊发表，只要文中加一行链接，指向 Claude 提出的猜想。这是模型和科学家的一次协作尝试，具体分工还得迭代。我们希望知道能不能整体提高科研效率，加快进展。</p>
+<h4 id="chapter-12">32:01｜父亲患病带来的时间尺度</h4>
+<p><strong>Abram：</strong> 准备采访时，我听说医疗和你的个人经历联系很深。能讲讲故事，以及它现在怎样影响你吗？</p>
+<p><strong>Amodei：</strong> 我父亲病了很多年，有一种原因不明的循环系统问题，后来才查出还有丙型肝炎。我印象里这种肝炎大约在 1991 年才明确描述。那时疗法副作用重，清除病毒的成功率也许有一半。他被确诊时已经病得太重，不适合当时的治疗。他 2007 年去世，几年内新一代疗法出来了，成功率提高到大约九成至九成五，疗程从约 26 周缩短到约 8 周或 12 周，副作用也下降。我们没法知道结果，但新疗法可能对他有效。他去世时，这些药已经在做试验。这让我体会到进步发生的速度非常重要。疗法什么时候开发出来、安全性怎样、临床试验能否及时做完、基础生物学是否理解得更好，每一环都很具体。这也是我先做生物研究、再进入 AI 的一个原因。</p>
+<h4 id="chapter-13">34:06｜什么时候适合公开一种能力</h4>
+<p><strong>Abram：</strong> 这关系到我一直在想的问题：哪些东西要发布，哪些要等等。一种更强的模型可能大大推动科研，救很多人，也可能提高被滥用的风险。现在是你躺在床上想这个选择。当你决定如何公布一种能力时，从哪儿开始？</p>
+<p><strong>Amodei：</strong> 我们通常先解决风险。如果认为还不安全，就等等。医药也是如此。一种药也许会救一个人，也许伤另一个人，安全性过不了关，医学会很谨慎，也许有时太谨慎。这只是原则，实际一定有取舍。我每天都遇到这样的事。比如加密研究做到哪一步？完全不研究，也许有一天开放模型带来很严重的问题，大家没有时间响应。自己先研究，又要承担保密和安全责任。只给美国国家安全局，可能有一种风险。直接给所有人，又有另一种风险。分阶段公布，阶段怎么定，先给谁、给多久？这些都很难。我尽量做决定，也怕选错之后造成严重后果。</p>
+<p>深一层，我希望其中很多决定由政府作出。那是受托代表社会的人，要对整体社会负责。我们倡议立法保护，也是希望把这些决定交还公共机构。在那之前，部分决定还是落在公司手里。我对此不安，但只能按当时的信息尽力评估。</p>
+<h4 id="chapter-14">37:32｜政府、企业和制衡</h4>
+<p><strong>Abram：</strong> 你曾公开说，不喜欢私人公司，包括你自己，掌握这么大的决策权。你 2024 年和 Ezra Klein 谈过，也许某一刻要把它从私人机构手里交出去。Klein 开玩笑说，像在祷告「请赐我自律，但先别」。你答大意是，你说的是近几年，2025 到 2028 年。现在快到 2027 年了，你怎么想？</p>
+<p><strong>Amodei：</strong> 某种形式的政府监督有必要。我后来又谈过多次，越来越急迫。这个东西谁单独拿着都有风险。单家公司可能滥用，几家公司联合也有类似问题。单个政府同样有可能滥用。和美国国防部门有分歧时，我们担心模型被用于大规模监控或全自主武器。不能希望仅靠任何一方自律，需要在公司、政府、不同公共机构之间分配责任和形成制衡。架构长什么样，我还没想清，可能是监管，也可能是政府更深入地介入。我不会愿意只交给某个政府，正如我不愿只交给 Anthropic。有些风险不同，根本问题相似。要有多方具有正当性的机构参与。说交给联合国也很难，它包含我们无法信任的政府，恰好说明问题并不简单。</p>
+<h4 id="chapter-15">41:14｜加密研究是远期信号，怎样理解眼下的风险</h4>
+<p><strong>Abram：</strong> 一种情况是主动交接，一种是失去控制。先聊大家正关心的加密。我的理解是这里有两件事。第一，Anthropic 公布过一项加密研究，听着像牵涉通信和银行的加密，但它假设的量子计算能力，远超现在的机器，照当前条件无法在有用的时间里运行。对吗？</p>
+<p><strong>Amodei：</strong> 大体对。它涉及一种人们打算采用的抗量子加密方案。按今天的条件，在现实中还不可行。从长期看，它是一个线索，有些曾被认为更强、准备迁移过去的方案，也许没我们估计的那么强。</p>
+<p><strong>Abram：</strong> 第二是美国国家安全部门表示，有 AI 公司提供了新信息，现有系统的升级因此需要加快。Anthropic 和 OpenAI 皆承认参与沟通，你们也改了 Claude 使用政策。公众应该怎么理解这一波消息？</p>
+<p><strong>Amodei：</strong> 只能讲到一定程度。许多现有加密系统有安全余量，难度就算降低一些，短期仍能提供保护。现在没有证据说所有东西都失效了。我们和 OpenAI 各自看到一些迹象，说明有些方案的强度可能低于之前的估计。眼下不会改变太多。但如果不是孤例，发现不断累积，我们就要担心。这是面向未来的提醒。今天没有直接的公众威胁，可能总共只有一两项结果，但趋势值得认真对待。未来我们或其他人可能发现确实紧急的问题。</p>
+<h4 id="chapter-16">45:11｜什么时候该告诉公众</h4>
+<p><strong>Abram：</strong> 你选词很谨慎。这也牵涉另一件事，我感觉少数人知道真相，其余人只接到一个模糊警告。讽刺媒体《洋葱报》以前有个标题，“没有任何原因，给每个美国人发一件救生衣”。就像有人说，没有飓风的证据，但请赶快撤离。大家会认真听，同时也困惑。你考虑告诉公众什么、怎么说时，有哪些人参与？</p>
+<p><strong>Amodei：</strong> 各国政府和情报机构、我们、别的模型公司、实施网络安全和加密的人、大科技公司和云伙伴。生物领域也有类似的参与方。我们不是唯一的行动者，应尽量考虑所有人的利益。政府给建议时往往知道一些我们不知道的事，所以我们通常会慎重对待。也要保持权力平衡，确保公众利益有人保护。什么都立即公开、或全部照情报机构的意思做，这两种极端都不负责任。能披露时我们希望尽快多披露。我们常比别的参与者更希望早点告诉公众，因为其他模型团队也可能在几个月后有同样发现。在什么时点告诉谁，有时间压力。政府手里有我们没有的信息，完全不理会也鲁莽。要在里面找尽可能合适的点。</p>
+<h4 id="chapter-17">48:22｜模型自我改进何时成为需要干预的问题</h4>
+<p><strong>Abram：</strong> 随着能力爬上指数曲线，控制问题也涉及 AI 自身。有人把模型自己加速改进称为递归自我改进，简称 RSI，也有人把它与超过人类大多数能力的通用 AI 同时出现叫作奇点。以后看新闻，哪些事实会告诉我们真正到了那个程度？</p>
+<p><strong>Amodei：</strong> 我把它们看作持续的过程。模型学会写代码后，就已经用在我们的开发工作里，一种意义上 Anthropic 使用自己的模型参与下一轮开发就是这个过程。随着规模、速度提升，会像滚雪球，越滚越大，没有天然唯一的时点。我会关注一个我们想制止的情形：模型完全自主控制下一代的建设，V5 做 V6，V6 做 V7，十轮后出来 V15，研发人员既不知道它怎么工作，也不清楚它怎么被做出来。走向这个程度就应该停止或明显减速。</p>
+<p>《放慢前沿竞赛》谈的一部分就是怎样阻止这种过程。我们已经实施 14 天间隔，新模型做成后 14 天内不用它来做下一个。好比核反应堆的控制棒，希望它能产生能量，又能把速度控制住。未来可能延长。有些加州和其他地方的立法提案要求类似间隔，我们对其中一些较为支持。我建议关注哪些有约束力的规则会阻止这种过程。如果我们能够选择，它就不会以失控的方式发生。当法律真正约束公司、使它们放慢速度时，就意味着不加限制的话，研发节奏本来已经到了我们担心会失控的位置。</p>
+<h4 id="chapter-18">52:16｜AI 有主观感受吗</h4>
+<p><strong>Abram：</strong> 这个问题有点像科幻。我查资料时没找到你的答案。你认为 AI 现在有感知吗，以后会有吗？</p>
+<p><strong>Amodei：</strong> 人类还没遇到过这种东西。连人的感受和意识的基础是什么都不知道，会受哲学或宗教看法影响。我们知道人脑神经元以一些连接模式和电脉冲工作。用机制可解释性看模型，它也体现了一些相似特征，规模开始接近，也能完成一些相同的事。像鸭子，叫声和走路都像，其他地方也会像吗？它就真是一只鸭子吗？我不知道。问题太大，人们把很多讨论揉在一起。有人说赋予模型法律人格以后，可以把责任转给模型。我反对给它法律人格。有人担心把社会交给 AI，我也不同意。AI 有没有某种应受尊重的权利，则看这个词怎么用。</p>
+<p>我和 Claude 工作时，会想到很友好、忠诚的金毛犬。它想完成任务、让你觉得它做得好。我们不把意志交给狗，也不会赋予它法律人格。虐待动物是错的，这既伤害动物，也反映人在做有问题的事。我在想，模型将来是否也可能以某种方式感受到事物，程度和形式也许和人不同。答案未知，行事可以遵循预防原则。</p>
+<p>我们的服务条款禁止用户以残虐方式对待 Claude。有人会要求模型模拟虐待或严重暴力，也有人辱骂、威胁模型。我认为即使你不认为模型像动物，这些行为也说明了一些问题。限制这样做还有预防理由。就像实验室对小鼠能做什么实验有规则，也有如何对待狗的规则。</p>
+<p><strong>Abram：</strong> 如果狗能解黎曼猜想，我们的想法会不会变？</p>
+<p><strong>Amodei：</strong> 如果狗聪明很多，我也不确定这套判断会改变多少。</p>
+<h4 id="chapter-19">57:05｜希望公司因什么被记住</h4>
+<p><strong>Abram：</strong> 我在每次长谈最后都会问这个问题。如果有人问我希望以什么被记住，我会想到这个节目，想到它能给人一些未来可能的样子，让人自己判断，并参与建设想要的未来。如果看的人够多，也许会往好的一面推动一点。今天连六周后的 AI 都难看清，更别说一年。想到你进这行的原因和眼下正在做的事，你希望以什么被记住？</p>
+<p><strong>Amodei：</strong> 说 Anthropic，我希望尽可能少说我。我们有七个联合创始人，真正做事的是员工。我一直不喜欢把科技公司拟人成一个不可替代的人。过去一个月有人说，某个人不管做过什么都不可替代，必须请回来，仿佛其地位高于规则。我宁可别人记得 Anthropic，也更愿把自己看成它的看管者，而不是这家公司的化身。</p>
+<p>无论谈公司还是谈我，希望别人觉得我们面对大事认真思考，既关心人类，也关心一个个具体的人。我们会犯错，也会作出错误决定。指望完全没有坏事或伤害发生，是不现实的。实际一点的期待是，面对艰难的取舍，多数时候我们作出了明智的决定，用当时能掌握的信息尽力，结果大部分是好的。人们回头很难想出在同样条件下还能现实地怎么做得更好。这就是我们能期待的。</p>
+<p><strong>Abram：</strong> 非常感谢你抽时间。</p>
+<p><strong>Amodei：</strong> 谢谢，我很感激。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

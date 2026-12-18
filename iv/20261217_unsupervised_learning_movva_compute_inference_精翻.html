@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Neil Movva 谈算力市场：独立云融资、替代芯片与中美推理效率</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=09632be787fd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=09632be787fd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-18<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Neil Movva 谈算力市场：独立云融资、替代芯片与中美推理效率</h2>
+<div class="metaline">Unsupervised Learning · Jacob Effron、Renee Shah · 2026-12-17 · <a href="https://www.youtube.com/watch?v=1MBBvIXVrUQ" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：算力采购；推理成本；AI资本开支；开放权重；单位经济；Neil Movva；Sail</p>
+<h3>要点</h3>
+<ul><li>Sail 创始人 Neil Movva 从实际采购出发，谈订单交付、云商融资和替代芯片如何影响算力成本。相同总算力可以来自不同的制程、电力和机架组合。</li><li>他区分开放模型的 token 用量与前沿模型的收入，讨论每次完成任务的成本、服务可靠性与 GPU 利用率，解释算力现货为什么仍难成为标准化商品。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜算力市场、许可与海外建站</a></li><li><a href="#chapter-2">05:32｜采购现场、交付延迟和临时租赁</a></li><li><a href="#chapter-3">08:48｜台积电、成熟制程和分散电力</a></li><li><a href="#chapter-4">13:18｜开放模型服务商如何与实验室竞争</a></li><li><a href="#chapter-5">19:08｜Cerebras 的带宽与机架级扩展</a></li><li><a href="#chapter-6">24:08｜新芯片公司如何做出足够大的优势</a></li><li><a href="#chapter-7">26:01｜抵押价值、液冷与融资承诺</a></li><li><a href="#chapter-8">32:13｜为什么推理更适合异构，训练却更保守</a></li><li><a href="#chapter-9">35:02｜后训练服务、模型折旧和客户责任</a></li><li><a href="#chapter-10">37:16｜AI 能加速芯片设计，但哪些环节仍慢</a></li><li><a href="#chapter-11">43:00｜中国芯片的密度、功耗与追赶速度</a></li><li><a href="#chapter-12">46:31｜独立算力云的分化与按 token 收费</a></li><li><a href="#chapter-13">49:38｜推理平台的利润、隐私和工程门槛</a></li><li><a href="#chapter-14">52:14｜高功率机架与推理可靠性</a></li><li><a href="#chapter-15">54:54｜算力现货为什么难像原油一样交易</a></li><li><a href="#chapter-16">59:56｜快问：低延迟对冲、模型变现和《三体》</a></li></ul></details>
+<h4 id="chapter-1">00:00｜算力市场、许可与海外建站</h4>
+<p><strong>Movva（片头）：</strong> 这里要给英伟达一些肯定。云计算的规模经济通常有利于最大的云公司和它们服务的 Anthropic、OpenAI。只要条件允许，这些公司会吃下全球供应。英伟达想要更多样的客户，因为它看五到十年。它把更多配额给了长尾，可能只有一半算力流向最大的那些买方，所以各地才会出现一批手上有一千块卡左右的小云商。</p>
+<p><strong>Effron：</strong> 遇到 AI 领域的问题，我很喜欢找 Sail 的 Neil。他是 Redpoint 投资的创始人之一，这次我的同事 Renee Shah 和我准备了一长串问题，包括中期选举和英伟达风波后的算力市场、Leopold 那封信、AI 辅助芯片设计，以及独立算力云是怎么起来的。Neil，我期待这次对话很久了。最近几周变化特别快。大家担心中期选举影响数据中心，还有传言说算力价格开始降了。实际怎样？</p>
+<p><strong>Movva：</strong> 先说选举和数据中心。在人口中心建一座庞大的设施很不受欢迎，以后申请新许可会很难。已经获批的许多 2027 年项目还会照常走，额外新增的供应，尤其是大型项目，就要打问号。行业在想办法让数据中心少打扰周围的人。模块化是一种方向，我们早就因为其他原因对它感兴趣。可以把设施放到偏远地区，选人们本来也不太想住的地方，再去解决供电和网络。现在这样往往比取得政治许可容易。</p>
+<p>另一个担心是，英伟达芯片好像一夜之间失去了 20% 的需求，因为有一类客户无法再买。少了这么多需求，到底还有多强的买盘，现在还在观察。传闻说马来西亚一夜之间有一万块 GB300 没了买主，有人急着招标。我们能确定的是，正在签未来三年合约的新数据中心，报价还没降。这些运营商的成本已经定了，芯片三个月前甚至更早就付了钱。也许会有原买家难以继续持有的芯片被迫转手。总体上我们尚未看到价格大幅下行，见到的报价还在涨。</p>
+<p><strong>主持人：</strong> 也有很多人说，在美国建站难，就到南美找电，或者去非洲、印度。你怎样比较这些市场？</p>
+<p><strong>Movva：</strong> 我很期待。有人能很快找到有充足电力和运维劳动力的站点，当地也更看好算力对经济的作用。会有更多国家想参与，大家同时都在等 GPU 出口政策更明确。拉丁美洲很多地方和加拿大条件相对好。亚太要逐国看，欧洲也是。欧洲很想做主权 AI，通常意味着欧洲数据中心给欧洲公司用，美国客户买过去的服务价格未必有竞争力。还太早。我个人觉得，条件好得不像真的，就得小心。亚太、特别是马来西亚有人给过我们很吸引人的方案，事后看似乎和 Megaspeed 的数据中心有关，庆幸当时没有接。</p>
+<h4 id="chapter-2">05:32｜采购现场、交付延迟和临时租赁</h4>
+<p><strong>主持人：</strong> 算力采购有点像早期的无序市场。很多事深夜通过 WhatsApp 谈成。坐在你的位置，怎么找容量、怎么谈？</p>
+<p><strong>Movva：</strong> WhatsApp 消息的数量确实惊人。你得去见人、当面建立信任。实话说，汇出三千万美元之前，交易还谈不上落定。集群卖方通常同时找五到十家买家。有人给我们一个集群，我们默认成交概率低于 20%。别人可能比我们查得松，也可能查得更细。我们有很长的尽调单，合规要问，大部分还得问性能。在市场上流通的物料表有时根本不能接受，连卖的 CPU、GPU、存储是什么都说不清。经纪人有很多，有人只是认识一位再认识另一位，想赚 5% 的差价，我们见过中间叠到五层。问几句网络技术，比如 InfiniBand 和 RoCE 的区别，就能看出对方是不是真的了解。然后要看现场照片。我同事 Allison 有时直接坐飞机去数据中心。说有一千块芯片，就把箱子、机架给我看。</p>
+<p><strong>主持人：</strong> 常碰到买了会后悔的东西吗？</p>
+<p><strong>Movva：</strong> 很多，最常见的是把交付时间说得太乐观。今天要你把钱打过去，说三个月后芯片就上线。对多数不熟练的运营商来说，这不现实。CoreWeave 也不承诺这种时点，通常要六个月。我们看集群时，几乎总会预留两到三个月延误。这个风险很难定价。初创公司如果把种子融资都计划投进一批算力，延三个月就会很紧。有些过去两年成立的新实验室更糟，延了半年到一年。等知道设备推迟，只能去临时市场。有一家体量很大的应急卖家 SpaceX，溢价很高。每 GPU 小时可能得付计划价格的两三倍，融资很快就烧掉了。</p>
+<h4 id="chapter-3">08:48｜台积电、成熟制程和分散电力</h4>
+<p><strong>主持人：</strong> 你说过台积电可能不会一直拥有现在这样的市场力量。怎么理解？</p>
+<p><strong>Movva：</strong> 台积电是基础，它做得非常好。需要分清的是哪些工作确实要最先进节点，哪些用稍旧工艺仍能做得不错。近五六年主要跨了几个节点，Rubin 用到 3 纳米，Hopper、Blackwell 属于 5 纳米级的数据中心工艺代际，Ampere 有 7 纳米的设计。按黄仁勋的算法，跨代差距可以到一个甚至两个数量级。要是只看这张表，会觉得停在 2020 年那一代就离得很远，而中国大陆制造一般也被认为在那一带。但差距里还有很多芯片架构的点子，可以独立于制程。把新架构、新模型的一些经验放到美国已经有产能的稍旧节点上，可能增加总供给。每瓦性能要打折，假如只是差两倍，而供给能找到两倍，也能做成。这是我们公司的思路，自己找跟别人不同的稀缺资源。</p>
+<p><strong>主持人：</strong> 如果本来就缺电，牺牲每瓦性能恐怕很难。</p>
+<p><strong>Movva：</strong> 要看是什么电。人口稠密地区的一瓦昂贵又难快速增加，也许得新建电厂。中西部各处的农场、小地块，很多地方都有一兆瓦，只是分散着。建一个多兆瓦乃至一吉瓦的集中站点很难，要是接受在全美分布一千个一兆瓦站点，我觉得能做。美国电网有余量，未必集中在一点。宏观投资者爱问 Anthropic 每兆瓦赚多少钱。我的兆瓦和它买的不是同一类。跑开放模型时我也许只能做到它收入的三分之一，我可以用不同芯片、不同电源和不同的供应条件。</p>
+<p><strong>主持人：</strong> 为什么 Anthropic 不来把每一兆瓦都买走？</p>
+<p><strong>Movva：</strong> 想象你在 Anthropic 刚看到模型解出黎曼猜想，团队在追求那样远大的目标。这时有人来讲，能否把数据中心电力效率优化两三倍？这件事自然排在后面。公司同时专注一两件事，我钦佩它的抱负，我只盯效率和供给充足度。也不必永远在边缘。我们把分布式算力和能源真正做出来，时机到了，为什么不能服务任何人的模型？</p>
+<h4 id="chapter-4">13:18｜开放模型服务商如何与实验室竞争</h4>
+<p><strong>主持人：</strong> 你不想跟 Anthropic 比谁能在同一兆瓦上收费更高。BaseTen、Fireworks 之类的公司还在买相近的硬件和电。几年后它们怎么办？</p>
+<p><strong>Movva：</strong> 它们现在用英伟达芯片高速跑开放模型，服务做得好，大家也愿意用。未来英伟达芯片会越来越贵，很难买 B300，因为 Anthropic 找的是同一批供应，很大程度还是同一批数据中心。如果你每兆瓦做三千万美元收入，Anthropic 做一亿美元，差距难填。Fireworks 和 BaseTen 都在做微调和定制模型服务，增加企业的黏性和付费意愿。企业确实想拥有自己的模型，这是好主意。能不能填掉眼下每兆瓦收入的三倍差距，我不知道。它们去做那一块，我想把生产 token 的能力铺开。</p>
+<p><strong>主持人：</strong> 差距已经在这里了。为什么现在基础模型公司还没把市场买完？融资有限吗？</p>
+<p><strong>Movva：</strong> 要归功于英伟达。规模经济和融资成本本来倾向超大云厂商，以及 Anthropic、OpenAI 这类伙伴。如果可以，它们会吸走全球供应，资本比我们的便宜。英伟达更想要一个多样的买家体系，看五年到十年，所以明确将越来越多的供应留给长尾。数字不精确，可能只有一半给了大玩家。大量小算力云各拿一千块卡。对看多 AI 和 GPU 的资金，一千块卡组成的集群可能是一笔 7,500 万到 1 亿美元的投资，他们的测算可能是未来五年 IRR 约 25%。今年早些时候独立云就经历了大扩张，前面还有坎，整体看英伟达确实让供应商多样化了。</p>
+<p><strong>主持人：</strong> 这个做法何时难以维持？市场会想让芯片涨价，给用它赚最多的人。商业上，英伟达又希望买方越分散越好。眼下是后一个目标占优。</p>
+<p><strong>Movva：</strong> 按我看，涨到今天两倍也可能卖光。一些中国公司为获取英伟达算力付出的价格就明显更高，有时可能两倍以上，采购摩擦在里面。最高的出价远超我们现在支付的价格。芯片厂的管理层能坚持长期立场时，可以决定分配办法。前沿替代芯片之间的竞争增加后，也可能让资金方再次集中权力。比如 Jane Street 采购了很多 Etched 芯片。Etched 很看重首批订单，某个资金方有可能拿走很大一块，市场其他人就见不到多少。</p>
+<p><strong>主持人：</strong> 所以英伟达压着价格、给了独立云份额，条件是这些算力还能服务更广的客户。</p>
+<p><strong>Movva：</strong> 这种安排有时限。压力会把更多供应拉到实验室手里。黄仁勋买到的时间很重要。2023 年其他芯片根本跟不上，现在 AMD、Intel、Trainium、TPU 都有可用的方向。即使英伟达价格最终被抬得很高，后面还有替代品，新公司仍可以争取这些资源。</p>
+<h4 id="chapter-5">19:08｜Cerebras 的带宽与机架级扩展</h4>
+<p><strong>主持人：</strong> Cerebras 为什么会在公开市场遇到这么多困难？</p>
+<p><strong>Movva：</strong> 一年半前它取消了 IPO 计划，市场一度猜芯片是不是不能用。今年初 OpenAI 说会把超快推理带到 Cerebras 上，预期又被抬得很高。它在单个 token 上获得巨大内存带宽的能力确实领先，可到每秒若干 PB，解码环节很需要这个。但模型一直在变大，它每片晶圆只有约 50 GB 内存。一个五万亿参数的模型，即便压到四比特，至少要约五十片晶圆。</p>
+<p>多块芯片一起工作本身没有问题。英伟达也把 72 块放进一个机架，靠纵向扩展网络，让各芯片同时处理 token 的一部分。混合专家层的中间结果通过 NVLink 快速交换。Cerebras 难在片上与片间带宽的比例。通信接口通常沿芯片边缘，面积扩大时周长占面积的比例下降。晶圆级芯片极大，片内很快，跨出晶圆就困难。它公开讲过大模型用流水线并行：一个 token 一次只经过一片晶圆，只能享受那一片的带宽。五十片各 20 PB/s，加总纸面上是 1 EB/s，但单个 token 不会以这个带宽运行。英伟达 72 块 GPU，每块 8 TB/s，就更有机会把五百多 TB/s 实际用起来。</p>
+<p><strong>主持人：</strong> 亚马逊等公司也出了快速解码方案，指标看着很高。它们怎么处理这些问题？放到机架级还跑得出那个速度吗？</p>
+<p><strong>Movva：</strong> 要围绕承担主要计算的芯片做通信。大体路线会是类 GPU 或张量处理单元，再搭可能用于加速解码的 SRAM 芯片。Cerebras 的大晶圆与 GPU 之间没有那么大带宽。小一点的芯片可以靠得更紧，比如英伟达拿到的 Groq，拼接仍很难，也可能比预计久，但有办法用 NVLink 把两端配合起来。总体上我对单靠 SRAM 的路线谨慎。NVL72 已做得不错，OpenAI 又用 Jalapeño 推进。关键在机架级网络。Jalapeño 的网络能接近甚至超过 NVLink，很难做，OpenAI 和参与设计的 Broadcom 都有贡献。有强的纵向互连，才有快速推理。Trainium 3 也在强调它自己的扩展架构，Etched 同样往这个方向走。</p>
+<h4 id="chapter-6">24:08｜新芯片公司如何做出足够大的优势</h4>
+<p><strong>Movva：</strong> Etched 讲过低电压推理和集群级内存两个核心点，后一个离不开机架级互连。</p>
+<p><strong>主持人：</strong> 你对这批全新的芯片公司怎么看？</p>
+<p><strong>Movva：</strong> 做芯片的初创公司，至少得有一项指标目标非常高。从设计到流片之间很多障碍。如果起步只领先英伟达两倍，真正交付时，说不定已经只剩英伟达的半个性能。</p>
+<p><strong>主持人：</strong> 还没算延期三个月怎么办。</p>
+<p><strong>Movva：</strong> 对。纸面上要想着做到十倍，运气好，流片成功时还领先两倍。过去有一批公司的目标放得不够远，即使达到自家的最高预期，我还是会用经过验证的英伟达。现在像 Fractile 做不同的内存架构，看起来能绕开 SRAM 的限制。节点从 3 纳米到 1.8 纳米，SRAM 密度没有大幅增加。我们可能要回头用基于晶体管和电容的高密度 DRAM，用别的方式跟计算芯片结合。垂直堆叠可以利用芯片的整个表面积，通信不必只靠边缘，有机会显著提升带宽。我不做物理实现，无法判断难度。如果做成，相对英伟达或其他传统芯片的带宽优势会很大。</p>
+<h4 id="chapter-7">26:01｜抵押价值、液冷与融资承诺</h4>
+<p><strong>主持人：</strong> 英伟达的竞争优势除了芯片本身，还有供应链和围绕芯片建立的融资市场。你提到的其他厂商也有实力很强的资产负债表。Sail 怎么挑一种还没普及的芯片，又怎么让它也有成熟的融资？</p>
+<p><strong>Movva：</strong> 有人问黄仁勋，Jalapeño 很快实现了英伟达的很多想法，对护城河意味着什么。他第一反应是：谁为这些芯片提供融资，谁愿意承做？英伟达生产芯片并在数据中心部署已经有二十年经验，投资人靠为英伟达设备融资赚到钱也至少五年了。担保者资质好，内部回报率好，有的芯片残值比投入时还高。替代芯片需要时间积累这个记录。假如用的是 OpenAI 自己的芯片，只供 OpenAI 自家需求，经济回落时最先失去价值的可能就是那块芯片。债权人没有股东的乐观，我觉得 Jalapeño 本身很好，贷款人仍会很难判断。</p>
+<p><strong>主持人：</strong> OpenAI 还得和英伟达争供应链的一些环节，也得让企业愿意用它的芯片建数据中心。怎么能让条件有吸引力？</p>
+<p><strong>Movva：</strong> 先尽量利用前人已经建好的体系。标准机架、标准液冷，能用就要用。Cerebras 有过做空报告，说大晶圆芯片比预期更早出现裂纹，我不完全同意，数据还得看公司。但大晶圆不好冷却，冷板得在整个晶圆上均匀，据我了解它的进水温度是 20 摄氏度。英伟达的新一代机架系统用 45 摄氏度的进水，改造现有数据中心要容易得多。降到环境温度以下还会遇到芯片凝露等问题。英伟达从冷水转向温水，就是为了易部署，现在又在做 800 伏机架供电。它懂合作伙伴安装时要面对什么。新芯片公司把晶圆系统做出来就已是巨大突破，再配一套复杂的专用供电系统，一台设备上同时需要的工程突破就很多。我想要的是系统掉到泥里捡起来还能跑。英伟达现在也没完全做到，做过 GB200 的人都懂系统有多娇气，但它正在接近这个目标，要能应付不理想的现场条件。</p>
+<p><strong>主持人：</strong> AMD、Intel 或 OpenAI 最终要给特别优惠的融资，才有人肯把芯片放进机房吗？</p>
+<p><strong>Movva：</strong> 是。英伟达的回购、采购或其他信用支持对行业至关重要。没有投资级的支持，资金不容易跟上。其他芯片公司可以看英伟达两年前怎么做。Intel 和 AMD 这种资本强、长期维持投资级融资能力的公司，更容易复制一部分。</p>
+<p><strong>主持人：</strong> 如果 OpenAI 承诺使用自己的芯片、又为它提供担保，整个故事还是把需求押在 OpenAI 身上。</p>
+<p><strong>Movva：</strong> 对。谷歌的 TPU 有个很有意思的对照。理论上它可以像 OpenAI 用 Jalapeño 一样，只用来加速自己的业务。公开给 Anthropic 等人用，有人看成谷歌让步了。我看这是十五年逐渐做成一门生意，潜力可能是万亿美元量级。芯片很能打，有十年持续迭代，当然值得成为产品线。让外部客户靠它成功，产品线才做得起来。</p>
+<p><strong>主持人：</strong> 如果确实领跑，何必交出优势？也许可以当一成的对冲。</p>
+<p><strong>Movva：</strong> 对，而且开放给外部客户，自己的资本成本也可能明显下降。即使只卖一成，也能证明谷歌之外存在市场。Blackstone 之类的资金就能为采购 TPU、运营 TPU 云提供融资。现在已经有相关安排。</p>
+<h4 id="chapter-8">32:13｜为什么推理更适合异构，训练却更保守</h4>
+<p><strong>主持人：</strong> 到 2028 年，推理市场有多大一块会跑在非英伟达芯片上？</p>
+<p><strong>Movva：</strong> 按我们的判断，很可能过半，可能远不止。推理看经济账，好用的芯片就按表现打分。英伟达仍有好几项关键优势。把芯片概括成三根轴：浮点算力、内存带宽、机内或机架内的高速互连。三项同时做好很难，英伟达非常均衡。挑战者实际往往强在一两项。堆叠 DRAM 的方案特别强在内存，Etched 看起来每瓦算力高。跨芯片互连常由合作方提供 IP，比如 Broadcom 或 Synopsys。</p>
+<p>我们喜欢在某一两项特别好的芯片，可以组合长短，让它们彼此补位。推理负载可以拆开部署，适合这么做。现在可选的还不太多，从我们看过的产品，明年会增加，2028 年会更多。</p>
+<p><strong>主持人：</strong> 所以你想做大量异构计算。但训练还是英伟达更有优势？</p>
+<p><strong>Movva：</strong> 英伟达在训练还有使用习惯上的惯性。即使芯片便宜两三倍，也很少有人愿为一次大训练冒失败风险。通常先卡住的是电力。训练花出去的钱也不像推理可以直接对应收入，回报很难估。训练结果可能是二元的，模型成了或不成。换一种硬件，多加的一点失败可能既难量化，也难投保，很多团队就不会去试。</p>
+<h4 id="chapter-9">35:02｜后训练服务、模型折旧和客户责任</h4>
+<p><strong>主持人：</strong> 很多推理公司也在做强化学习或后训练即服务。你看好这个市场吗？</p>
+<p><strong>Movva：</strong> 我有很多朋友在做，做得很好。我不太想对模型质量负责，那不全在我控制之内。做后训练服务，表面卖的是反复微调的流程，实质上也要为客户能不能实现目标负责。上游又是别人预训练的模型。客户训练出来的产物，我很乐意支持。把它训练到位需要专业技能，多数企业没有，得请 Trajectory 或 Applied Compute 这类团队。也不是每一家都会成功，有的客户目标没定义清楚，有的缺数据，这些在一定程度上都变成服务方要解决的问题。</p>
+<p><strong>主持人：</strong> 模型很快折旧，后训练这一层的成果能用多久，目前还不明显。</p>
+<p><strong>Movva：</strong> 就像一直跑在跑步机上。我们估计一版模型有效寿命是两到三个月，意味着一直重训。可以做，客户得明白这是持续投入。</p>
+<p><strong>主持人：</strong> 降成本、提速度的效果直观，能力能否持续超过通用模型很不确定。要用这种方式和能在主流芯片上投得更多的头部实验室竞争，你就必须相信能力这一环能做起来。</p>
+<p><strong>Movva：</strong> 对。还得相当确定你的任务真的超出了前沿模型覆盖的分布。</p>
+<p><strong>主持人：</strong> 眼下可能已是局部高点。前沿训练用的数据继续增加，落在分布之外的任务反而会越来越少。</p>
+<h4 id="chapter-10">37:16｜AI 能加速芯片设计，但哪些环节仍慢</h4>
+<p><strong>主持人：</strong> 网上有人说 AI 很快就能一次做出惊人的芯片设计，Leopold 甚至说英伟达的价值会归零。设计模型确实在变好，对三到五年后的竞争意味着什么？</p>
+<p><strong>Movva：</strong> 可以去英伟达的总部和实验室看看，有多少工作在白板上，多少在实验台和工厂。信号完整性、散热、机架设计一旦出错，要有人在现场调。现在任何人都可以借助 AI 写一份张量核或内存加速器的 Verilog，这当然有价值，但英伟达缺的从来不是设计点子。它通常一年得流片一次，每次几亿美元，做错了有时要到下一年才知道。这个领域缺少快速、可验证的反馈回路。对从零起步想做到合格的新对手，AI 设计会更有用。</p>
+<p>OpenAI 对 Jalapeño 的报道低估了 Broadcom 的作用。OpenAI 对架构的指导很明确，也看来是正确的。但成功还有 Broadcom 定制芯片团队二十年的经验。Broadcom 乐于收钱，未必在意谁拿到赞誉。</p>
+<p><strong>主持人：</strong> 所以你认为 AI 对 Jalapeño 的提速很有限？</p>
+<p><strong>Movva：</strong> 回顾过去说得过多，展望未来反而可能低估。我觉得验证、模拟可能改进。即使设计速度更快，我也不信每一家企业都会单独流片。</p>
+<p><strong>主持人：</strong> 为什么？供应链卡住了？</p>
+<p><strong>Movva：</strong> 是重要原因之一。台积电晶圆投片量没有大幅扩张，角色有点像央行，让供给保持纪律，防止很多过度建设。HBM 几乎一生产就能卖掉。至少三家大厂竞争，都有动机扩大供给。OpenAI 之类有资金优势的公司也很会锁住供给。除非 DRAM 需求大幅下降，否则别人不容易获得机会。</p>
+<p><strong>主持人：</strong> 模型能否跳出现有供应链，一次画出完全不同的方案？</p>
+<p><strong>Movva：</strong> 高层架构其实在趋同。TPU、GPU、AMD、Trainium，常见部分都有做矩阵运算的阵列、在 SRAM 和 DRAM 间传输的模块、向量核心。真正难的是一次流片做对、缺陷少、编程模型顺手，机架做好，再找到钱并把设备部署起来。</p>
+<p><strong>主持人：</strong> 有人觉得供应链反正由台积电造芯片、存储厂造内存，芯片设计公司只出点子。漏掉了什么？</p>
+<p><strong>Movva：</strong> 双方的协作相当紧密，甚至互相驻办公室。架构师设计功能模块，算力和带宽如何匹配、芯片怎么布局、一个流式多处理器怎么工作、复制很多模块后每代如何编程和扩展，这些是英伟达的活。台积电把图纸变成可生产的东西。比如某处冗余不够，生产有缺陷时一整块芯片都可能报废，台积电就让设计方一起改来提高良率。晶圆代工的主要角色是把客户的流片做成功，台积电很懂如何合作。</p>
+<h4 id="chapter-11">43:00｜中国芯片的密度、功耗与追赶速度</h4>
+<p><strong>主持人：</strong> 既然旧制程也能通过架构做出更多东西，中国为什么没更接近美国？</p>
+<p><strong>Movva：</strong> 我觉得已经很接近。没有最新制程，欠缺的是密度。为了达到同样的总算力，往往需要更多机架、空间和电。英伟达很擅长在空间很集中的地方做集群。SemiAnalysis 以前做过华为昇腾的比较。按那个分析，以英伟达约八个机架的一组计算单元作例子，英伟达大约用一兆瓦，华为方案可能需要约五兆瓦。每瓦性能差距不小。训练时尽量少用芯片，芯片之间互联的复杂度大致会随数量的平方扩大。单卡的算力低一点，就得用更多卡、更多网络。这些工程差距可以克服，中国用了一段时间，我认为已经接近了。</p>
+<p><strong>主持人：</strong> 那里的推理市场可能有充足的容量。训练更难一些。政府希望实验室用华为，实验室似乎一直不太愿意。</p>
+<p><strong>Movva：</strong> 过去三个月我觉得已经反过来，当然不清楚多少是姿态、多少是真实部署。</p>
+<p><strong>主持人：</strong> 我也拿不准。你拿不准我就更拿不准。</p>
+<p><strong>Movva：</strong> 谷歌往往在芯片开始量产前一年就对外讲。第一批工程样片回来时启动宣传，装进数据中心又要一年。中国也过了这段时间，现在已经看到一些实质性部署。比如报道说 GLM 5.4 在华为芯片上训练，下一代 DeepSeek 会怎样，还要看。我不认为美国硅芯片的领先有某种自然规律保护。一定程度上我赞同黄仁勋，海外客户用英伟达方案比另起炉灶便宜，美国的技术生态就能维持更久。要是他们开始建自己的产业，也没有自然规律保证他们一定做不成。</p>
+<p><strong>主持人：</strong> 看你把时间线放在哪里。要是你相信十八个月就会出现统治性的模型，短期优势当然重要。如果是十到十五年的过程，追赶几乎早晚会发生。</p>
+<p><strong>Movva：</strong> 对，取决于你觉得拐点有多近。这个时间很难定价，我没有把握。</p>
+<h4 id="chapter-12">46:31｜独立算力云的分化与按 token 收费</h4>
+<p><strong>主持人：</strong> 独立算力云会怎样？</p>
+<p><strong>Movva：</strong> 取决于签了多长的合同、拿了什么芯片。</p>
+<p><strong>主持人：</strong> 我们节目容不下这么多限定，要么全部活下来，要么全部倒闭。开玩笑，你继续。</p>
+<p><strong>Movva：</strong> 我觉得 CoreWeave 和 Nebius 被低估。认为它们的服务是标准商品的人，没有理解数据中心有多难建。打个响指、几百万资金到位就能拿到芯片？实际不是这样。未来一两年，大部分美国公司要迅速拿到已经部署的容量，它们仍是最快路径。它们清楚自己擅长什么。是否会成为推理公司，还需要看，有些动作已经做得不错。在英伟达硬件上，新对手有机会赶上既有推理商。规模较小的独立云就不一样，资本成本大涨，还押了某些买家会来租芯片。那些买家也许没有融资，未必能来。</p>
+<p><strong>主持人：</strong> 云商规模越小，能签的客户往往信用越差。</p>
+<p><strong>Movva：</strong> 对。很多新云商的客户离投资级还很远，可能出现违约和交易对手风险。</p>
+<p><strong>主持人：</strong> CoreWeave 开始做推理，BaseTen、Fireworks 也可能需要像独立云一样自建或自持。双方谁跨过去更难？</p>
+<p><strong>Movva：</strong> 我的看法肯定带点立场。以前硬件公司很难提供好的软件和开发者体验，现在变了。把英伟达芯片变成可盈利的 token 服务，软件方案在不断成熟。Inferact、RadixArk 等团队都在做这类事。Nebius 过去一年收购了三四家公司，不乏优秀的推理团队。它有希望做成面向企业的托管推理，企业按 GPU 数量购买算力，Nebius 代跑推理。</p>
+<p>我不太喜欢这种用专属 B300 数量来定义推理能力的模式。我们倾向像 OpenAI 或 Anthropic 那样按 token 售卖。这样有权、也有动力把负载转到最合适的芯片上。英伟达领先很多，芯片也很好，但它还能做很多别的事，价格会更贵。推理有条件选择报价更低的一方。</p>
+<h4 id="chapter-13">49:38｜推理平台的利润、隐私和工程门槛</h4>
+<p><strong>主持人：</strong> 如果推理越来越商品化，为什么开放模型部署的年化收入还集中在几家公司？</p>
+<p><strong>Movva：</strong> 现在用好开放模型还需要专业知识，以后会更简单。开放模型正在达到许多任务所需的水平，我赞同，但要传播到最广的客户群需要时间。开放模型公司还没真正打入美国普通企业。微调和拥有自己的智能能力有吸引力，要看怎么做出来。</p>
+<p><strong>主持人：</strong> Dylan 说谁都可以在 OpenRouter 开个接口，做笔不错的推理生意。</p>
+<p><strong>Movva：</strong> 我不同意。那也许只能在一美元里赚五美分。很尊重 OpenRouter 团队，但里面的竞争很激烈，一款 DeepSeek 就有大约五十家提供方。有人不在乎利润。竞争者成本如果接近零，你很难赚钱。还有供应商宣称零数据留存，却没做到，几个月前业内因此出了问题。有些在平台上使用不同品牌的服务背后，是字节跳动等中国上游提供方。这让甄别真实的推理服务变得困难。路由平台开始推进审计及供应商身份核实。把 GPU 接上还远远不够，服务要有人值班，有站点可靠性工程师，还得在故障时响应。GPU 故障比我们过去的 CPU 服务更常见。即使都跑相同的 B300 和推理软件，也得想清楚自己靠什么领先。</p>
+<h4 id="chapter-14">52:14｜高功率机架与推理可靠性</h4>
+<p><strong>主持人：</strong> OpenRouter 做大的一条原因，就是推理服务可靠性难，包括前沿实验室也会出问题。难在哪？</p>
+<p><strong>Movva：</strong> 根子在于 GPU 是一种新的计算设备，生产负载接近物理极限。大致五年，机架功率密度到了十倍。以前像 Hetzner 的 CPU 机架是约 20 千瓦一架，新 Rubin 系统要面对约 200 千瓦。五年前液冷还是非必要不用的方案，英伟达把整个行业拉向这一方向，合作确实推进了不少。设备的复杂程度完全变了。</p>
+<p><strong>主持人：</strong> 是懂 GPU、又能做可靠推理系统的人不够吗？</p>
+<p><strong>Movva：</strong> 大家问模型威胁了写代码，软件工程师未来做什么。我经常讲，可靠的分布式系统会是最后还难自动化的工作之一。没有生产规模，你很难知道系统是否真的正确。测试费用高，有些随机行为只在那个规模出现。一个方向是给整个技术栈做形式化验证，尽量覆盖死角。另一个是上真实环境做极限负载测试。我们发现，雇用经历过同类故障的资深工程师效果很好。代理可以让他们产出更高，经验让他们知道哪些坑别再踩。资深人员非常有价值。</p>
+<p><strong>主持人：</strong> 形式化验证过去很小众，会普及吗？</p>
+<p><strong>Movva：</strong> 只要清楚要验证什么，就有机会。证明检查器能工作，难的是把所有关心的性质都写进去。我们已经在给自己的推理引擎做形式化验证，也碰到形式化表达困难的边界场景。覆盖率在改善。类似前几年做软件测试，大家问的是代码有多少被测试覆盖，以后也会问多少被验证覆盖。</p>
+<h4 id="chapter-15">54:54｜算力现货为什么难像原油一样交易</h4>
+<p><strong>主持人：</strong> 有人希望算力变得像原油一样可互换，能交易和定价，从而让融资市场更有效率。你看多这个模式吗？</p>
+<p><strong>Movva：</strong> 有聪明人在做，我不羡慕他们。首先算力得变得更可互换。规范规格，英伟达的参考架构完成了一部分。最难的是连续集群的规模。一个集群一千块卡，相对一百块的价值提升不是线性的。原油如果有这种非线性也难交易。过去的商品数量可加减。要做远期曲线，还得能实物交割。承诺一年后交付一蒲式耳小麦，你可以把小麦交给对方。GPU 不好搬，我想交的是算力服务合同。</p>
+<p>服务标准也很难统一。GPU 的 SLA 怎么写？可用率 99.9% 之下，每分钟、每小时有零散中断，跟一年安排一次集中维护，业务体验差别很大。很难把它写成人人可接受的同一种合同。算力交易平台还在早期。我们对想法兴奋，暂时没挑出一家最好。我倒愿做常在场的买方，各地、各种芯片、各种期限都能收，给市场一个有买盘的底价。我们开玩笑说自己像在市场上专捡别人用不了的算力。</p>
+<p><strong>主持人：</strong> 像高频交易公司发现相对价格。工作负载进来，觉得放到另一个集群跑更便宜。</p>
+<p><strong>Movva：</strong> 对。我们很喜欢招交易员。给他们讲，这和交易里的一些想法相通，只是实际可以减少浪费。高频交易员也许会说他们也提供流动性。对我还有点情感因素，我觉得闲置 GPU 是坏事。</p>
+<p><strong>主持人：</strong> 效率是好事。新实验室买很多算力，也不可能一直全用，市场上有几十个团队说可以转售闲时。哪家有机会？</p>
+<p><strong>Movva：</strong> 要理解来卖的人。他们通常心情不好，实验室都想把已有算力用满还嫌不够，一想到转卖，就觉得一定出了问题。我们先让他们换一个角度：你有研究人员、有很多工作，究竟希望 GPU 闲着还是研究人员闲着？如果有我们这样的对手方可以吸收余量，实验室可以先多签一点容量，遇到不足不会停工。需要的是弹性。目前算力追到上游，往往还是一份五年合同，有人买机器、按五年融资。你要短期限，就得有人承接期限差和风险，再收一点溢价。我们认为自己可以做得比较有效率。</p>
+<h4 id="chapter-16">59:56｜快问：低延迟对冲、模型变现和《三体》</h4>
+<p><strong>主持人：</strong> 最后几个大问题。最近三到六个月，AI 里你改变的最大判断是什么？</p>
+<p><strong>Movva：</strong> 扩展网络的重要性。刚开公司时想，世界应该全部走异步，可以用很低的速度回传，互连和高带宽的重要性就低，更多用高效并行。现在我们修正了，用户要一段速度范围，机架互连的价值比预计大。先在客户现在的工作方式里服务，再逐步移到异步。</p>
+<p><strong>主持人：</strong> 长期非实时负载会增加，现在低延迟 token 的比例恐怕在局部高点。但客户希望只有一个推理供应方，而不是快慢任务各找一家？</p>
+<p><strong>Movva：</strong> 正是。第一次切到 Sail 要尽量少惊喜。要是客户一发请求，二十分钟才回来，反馈就很差。成熟客户能改流程，改成异步也很快，以前只是没有财务激励。初次接入还是要接住原来的需求。</p>
+<p><strong>主持人：</strong> 你长远不打算赢低延迟市场，可人们现在就要。创始人怎么分资源？</p>
+<p><strong>Movva：</strong> 很难。这是我的一成对冲。</p>
+<p><strong>主持人：</strong> 相当于你把 TPU 卖给 Anthropic。</p>
+<p><strong>Movva：</strong> 对。需要多少就先给多少，让客户先迁到 Sail，再通过经济激励让他们看到为什么可以转到异步。我不会去争最快的 token 供应商。</p>
+<p><strong>主持人：</strong> 现在市场都盯着 Anthropic 的年化收入。未来三到六个月，你还有哪些观察指标？</p>
+<p><strong>Movva：</strong> 我喜欢 OpenRouter 的年度报告。平台一年做了约三千万亿 token，增幅很大，他们预期下一年还可能是百倍。报告有一个可以朝两头理解的数据：前沿实验室从流量超过 70% 降到约 30%，开放模型拿了约 70% 的 token，但收入占比反过来，前沿约 70%，开放约 30%。这和我刚才说的一样。我们不会赢每兆瓦收入的竞赛，目标是用不一样的兆瓦。开放模型的价值在经济性。如果还高价收 token，就等于假设客户会被锁死，下一年还在买同样的 Kimi K3。会有这样的小客户，我更想要每个月都换模型、逼我们降成本的客户。模型领域需求太多，可用方法也多。我不认为能靠某个模型长期垄断。我们最想做的是在供给端形成优势。我喜欢硬件，以前对供给端投入的注意还太少。</p>
+<p><strong>主持人：</strong> 大家都想做模型路由，没那么多人想做算力路由。</p>
+<p><strong>Movva：</strong> 算力路由更细致，很难标准化。要用好各地的机器、长尾的芯片和不同来源的电，才能做到更高效率。</p>
+<p><strong>主持人：</strong> 还有哪种流行说法让你觉得不对？</p>
+<p><strong>Movva：</strong> 对前沿模型拉开差距的恐慌。行业已经有公众沟通问题，有人在网上发模糊消息说 RSA 已被破解，只会添麻烦。要让普通人在 AI 上有参与感。我们更愿意公开地说，希望让所有人获得更多可用算力。我不喜欢少数人掌握技术，然后用极端的方式来描述它。</p>
+<p><strong>主持人：</strong> 模型开发方面，最近什么最让你兴奋？</p>
+<p><strong>Movva：</strong> 预训练又回到中心。实验室开始分享损失曲线，大家重新在意架构。我怀疑 Anthropic 招股文件里所谓模型自我改进曲线的部分进步，可能只是硬件利用率提高。它本来也会有一条 S 形曲线，还有别的方法。模型和芯片互相协同设计，用有限的电和算力做得更多，我觉得会再受到重视。作为工程师，这是我一直想做的，Sail 已从推理侧优化中见到好处。</p>
+<p><strong>主持人：</strong> 最喜欢的书？</p>
+<p><strong>Movva：</strong> 我读的科幻不多，很喜欢《三体》三部曲。有些神经科学的朋友转做 AI 研究，他们说我们开始接触一种先验和想法全然不同的智能，要花时间和它相处才会理解。书里外星人不知道说谎是什么，让我想起现在的模型。模型太轻信，也爱接受你的设定。这使它在整理收件箱时做得很差。一封不起眼的活动邀约，它可能就当成不得了的邀请，提醒你一定要去。</p>
+<p><strong>Effron：</strong> 聊得很过瘾。谢谢你上节目。</p>
+<p><strong>Movva：</strong> 谢谢邀请。</p>
+<p><strong>Effron：</strong> 我是 Jacob Effron，这里是《Unsupervised Learning》。节目是我做 Redpoint 投资工作的业余项目。谢谢大家收听，下期再见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
