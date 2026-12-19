@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>a16z｜Blue Owl 联席 CEO Marc Lipschultz 谈 Meta 数据中心与长期融资</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=ed2170f67953"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=ed2170f67953" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-19<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>a16z｜Blue Owl 联席 CEO Marc Lipschultz 谈 Meta 数据中心与长期融资</h2>
+<div class="metaline">a16z · David Haber 对谈 Marc Lipschultz · 2026-12-18 · <a href="https://www.youtube.com/watch?v=TBuAG_EuwH4" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：AI资本开支；融资估值；算力采购；Blue Owl；Marc Lipschultz；Meta</p>
+<h3>要点</h3>
+<ul><li>Blue Owl 用长期净租赁承接数据中心建设，云厂商则可以把腾出的资本投向芯片和模型人才。</li><li>Lipschultz 比较了金融危机前的期限错配、私募信贷和当前数字基建的投资级付款方，并说明公募与私募资金为何都需参与。</li></ul>
+<p>对话录制于十一月中旬，12 月 18 日发布。上市、管理层及融资进度按录制时的讨论译写。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜从 KKR 到 Owl Rock</a></li><li><a href="#chapter-2">04:30｜银行持有贷款转向银团分销</a></li><li><a href="#chapter-3">08:20｜软件债叙事如何扩散</a></li><li><a href="#chapter-4">13:00｜Dyal、GP 股权和投资机构的护城河</a></li><li><a href="#chapter-5">19:14｜Oak Street 与三净租赁</a></li><li><a href="#chapter-6">26:08｜数据中心的融资成本与建设约束</a></li><li><a href="#chapter-7">32:27｜数万亿美元从哪里来</a></li><li><a href="#chapter-8">43:30｜硅谷和华尔街的资金如何接上</a></li></ul></details>
+<h4 id="chapter-1">00:00｜从 KKR 到 Owl Rock</h4>
+<p><strong>Marc Lipschultz</strong>　能不能筹足建设数字基础设施所需的资本，在我们看来无疑关系到经济能否成功。</p>
+<p><strong>David Haber</strong>　大多数人管理基金，很少有人建立一家公司。</p>
+<p><strong>Lipschultz</strong>　我们这一行要把公司做大，你必须既能做出色的投资，又能创业。现在 Blue Owl 管理 3,300 亿美元，业务是信贷、实物资产和 GP 战略资本。</p>
+<p><strong>Haber</strong>　建设需要的资本从哪里来？</p>
+<p><strong>Lipschultz</strong>　全美国现有数据中心加起来，用水少于洗车场。美国金融体系特别的地方在于，如果全世界有某个地方能审慎地组织好所需资本，那就是这里。</p>
+<p><strong>Haber</strong>　公众对私募信贷还有哪些误解？我们做这个节目，就是想和世界上出色的投资公司创办人聊聊。Blue Owl 是横跨多类资产的大型另类管理机构，你们一开始没这么大。你在 KKR 做了很久，后来和 Doug、Craig 等人一道创业。你和团队过去的哪些经历决定了 Owl Rock 最早要做什么？</p>
+<p><strong>Lipschultz</strong>　我很幸运，1995 年加入 KKR。那时和今天完全不同。它已经是个很了不起的机构，但还是很小的一家公司。我们只有一只基金，只做一类事。那只基金也是当时全球最大的，有 30 亿美元。你可以和现在你们自己的基金规模比一比。</p>
+<p>我在那儿待了二十一年。首先学到的是文化和领导力的基本原则。Henry Kravis、George Roberts 是杰出的企业家，跟你们合作的很多人一样，是开辟新路、想到旁人没想过的点子的人。现在另类投资和私募股权再熟悉不过，当时完全不同。很多人觉得我们做事像某种魔法。归根到底要给投资者拿到结果。人愿意和自己喜欢、信任、尊重的人做生意。这些基本原则都是我在 KKR 学到的。当然，我也在那里学怎样成为真正好的投资者。</p>
+<p><strong>Haber</strong>　你怎么认识 Doug、Craig 等几位合伙人的？最早促使你们成立 Owl Rock 的因素是什么，当时要把公司做成什么样？</p>
+<p><strong>Lipschultz</strong>　从刚才说的几个要素讲起。那时圈子窄，另类投资还没成为一个大概念。从 1995 年到我们 2015 年决定成立 Owl Rock、2016 年启动，再成为 Blue Owl，这二十年主要是私募股权及各类股权策略大幅扩张，包括风投，其他另类资产那时才刚起步。私募股权那套组织方式给投资者带来了出色回报，很启发我们。但那个行业增长很大一部分针对的是分布右尾。我们想给投资者一个能补充这类资产的业务，也可以借用私募股权的一些组织设计。</p>
+<p>Blue Owl 的三个「P」是可预测性、保密性和伙伴关系。能同时做到这三点，优质用资方会愿意付溢价，因为它们有价值。把这两个设想像双螺旋一样绞在一起，就是我们创办时和现在一脉相承的东西。</p>
+<h4 id="chapter-2">04:30｜银行持有贷款转向银团分销</h4>
+<p><strong>Haber</strong>　我很想谈 GP 股权和实物资产。前者能让人从很有意思的角度看到另类投资生态。先说私募信贷。以前有人把它看成风险更高的一池资金，现在公募和私募的区别或许主要是市场形式，私募信贷内部也有完整的风险光谱。你认同吗？这个行业怎么走到今天？</p>
+<p><strong>Lipschultz</strong>　这个问题问得很准确。信贷有很长的历史。Blue Owl 成立时不是新事物，今天也一样，美第奇家族据说就很擅长。那二十年变的是银行的判断。银行发现做中介可以赚更多。可以向你承诺十亿美元会到位，资金最后由其他人提供，银行收安排费。这是回报很高的业务，那样选是讲得通的。从 1995 年到全球金融危机，银行一路从买入持有贷款转向银团分销。</p>
+<p><strong>Haber</strong>　主要做搬运，少做仓储。</p>
+<p><strong>Lipschultz</strong>　是，早就在发生。危机一来，大家开始清醒地看两件事。你把单笔有风险的贷款放进有政府、纳税人兜底的机构，同时又让机构加很多杠杆。危机前银行可能有三十倍杠杆，每一美元股本支撑三十美元。现在降了很多。我们举例是用一倍杠杆，一美元自有资本配一美元借款。管理风险和隔绝传染的方式很不同。为了不重演上次危机，后来做了不少事，硅谷银行还是出问题。它持有的是国债，也没有因为坏贷款爆雷。资金一天就可能被取走，投资期限却按年算，两者很难匹配。</p>
+<p>私募信贷最终做的事其实简单，回到了人们以为传统银行做的业务。把安排资金和持有资产放在一起，为客户提供一站式资本，也当客户的长期伙伴。我们用期限极长的资本，有时是永久资本，可以无限期留在那儿。这解决了经济中的一个问题，是健康的演进。取决于资本性质，以及出事时谁承担风险。我们和投资者用较低杠杆，愿意承担一笔认为合适的风险。风险最终在投资人、管理人和用资方之间分担。</p>
+<p><strong>Haber</strong>　现在大家还误解什么？大约一年前有一轮「SaaS 末日」交易。Blue Owl 出现在头条，但我觉得叙事被误读了。私募资产没有每天流动的按市值报价，没有一根实时跳动的价格。有人觉得这是缺点，也有人觉得能避免做错决定。你是当事人，我是旁观者。你能讲讲那段时间发生了什么、外界错在哪、现在走到哪了吗？</p>
+<h4 id="chapter-3">08:20｜软件债叙事如何扩散</h4>
+<p><strong>Lipschultz</strong>　从一年前到现在，中间也讲清。原来有三条共识。第一，利率在降，还会降。第二，利差低，可能更低。第三，开始有人说违约潮要来了，大量贷款会坏。我们也可能过于相信数学关系，觉得股权不出问题，高级贷款就很难先出大问题。美国约 80% 的公司是非上市公司。按理说这两种事不该这么脱节，市场叙事却转成了那样。</p>
+<p>当时地上的枯叶已经很干。行业没意识到有多干，这是我们自己没判断好的地方。最早的火星可能是 First Brands。它和大家说的私募信贷不是一回事。</p>
+<p><strong>Haber</strong>　那是资产支持融资。</p>
+<p><strong>Lipschultz</strong>　对，还有欺诈指控。许多特征没法推广到别的业务。可它是颗火星，落在易燃的地上。许多人不了解叫「私募信贷」的新事物。既然这里出了坏事，会不会是那一类？我们应该担起责任，把业务讲清，不能怪听众。接着「SaaS 末日」的叙事像往火上倒了汽油。最后说私募债市场要接连出问题的人越来越多。</p>
+<p><strong>Haber</strong>　有点讽刺。Claude Code 大概在今年一二月进入大家的讨论。市场话题很多围绕私募信贷，尤其少谈软件私募股权。我的一个猜测是，私募信贷里有许多零售资金，所以关注度更高。但照你的理解，要出问题，股权会更早承担损失。</p>
+<p><strong>Lipschultz</strong>　就看「SaaS 末日」涉及的同一批私人企业，相关债务可能有几千亿美元，劣后于这批债务的股权约有五千亿美元。后一层的规模更大，可能缩水的空间也大得多，当时几乎没人谈。不过这个故事还是传开了。我们回头数了每周的报道。</p>
+<p><strong>Lipschultz</strong>　2025 年十月，全球媒体每周关于私募信贷大约有六百篇报道。到三月是三千篇。</p>
+<p><strong>Haber</strong>　三千篇，确实惊人。</p>
+<p><strong>Lipschultz</strong>　到今天，利率上去了，利差也上去了。在我们这儿，以及普遍而言，在管理得当的大型贷款机构，唯独违约没有上去。问题贷款数没随两者上升。这一行业经历了真实的压力。银行重新分配信贷，投资者赎回，流入资金少了，再融资也没过去容易。压力测试算是已经做过了。一个重要发现是体系很稳。利率升、利差升、违约不升，对于浮息信贷恰好是值得做生意的时期，而这正是我们的一项业务。</p>
+<h4 id="chapter-4">13:00｜Dyal、GP 股权和投资机构的护城河</h4>
+<p><strong>Haber</strong>　你们还有别的业务。后来你们和 Dyal 合并。在我看来，那是很好的、但常被人低估的一门生意。买别家投资公司的股权，以前没被当成一种资产类别。Dyal 和 Owl Rock 有些独特渊源，能说说两家怎样合到一起、以 Blue Owl 上市吗？</p>
+<p><strong>Lipschultz</strong>　Dyal 是今天 Blue Owl 的 GP 股权业务。笼统说这行叫华尔街或金融，其实一直有很多创新。Michael Rees 和团队创业时看到，拿一家优质资管机构的少数股权，如果其资本期限很长，就能收到有吸引力的收入流。大家也看得到，金融业给很多人带来过很好的回报，我们中不少人很幸运。这说明行业有创造收入和回报的能力。大胆一点说，假如我能在经济利益上成为 a16z 的合伙人，我会很高兴。能在几家全球顶尖机构这样做，把股权组合起来，这种收益就有耐久性。这些业务相当可预测。</p>
+<p>关系还有两个方向。大家在同一个私募股权生态里。持股让你认识合伙人，理解他们怎么运作，知道谁做得好。放贷也需要同样的关系和知识。先做贷款，熟悉以后可能想入股；先持股，也能看清他们管理的水平，再决定怎样融资。我们承保时不仅看公司，也看背后的业主。这样另类资管或私募股权机构要各种东西，都能从同一个伙伴这里找方案。</p>
+<p><strong>Haber</strong>　这些对话有一个主题，是做公司还是做基金。我喜欢介于投资和创业之间的位置。听你描述 Blue Owl 和 KKR，大概也一样。多数人管理基金，很少有人搭公司。基金的目标可能是用最少的人、最短的时间做出最多业绩分成。公司当然也要有好回报，这是一项前提。另一项特别有意思的是，怎样建立会持续积累的竞争优势。把 Blue Owl 或 a16z 看成一家公司，护城河在哪？这是创业者的问题。Dyal 对另类投资行业看得很广，怎样挑你们要入股的管理人，最看哪些特征？</p>
+<p><strong>Lipschultz</strong>　我们看杰出的企业家，这是那些公司成功、我们也投得成功的共同因素。要把投资公司做好，人要兼具投资和创业能力。在 Dyal 投资的「合伙管理人」里，也就是我们通过各种基金入少数股权的公司，能看到另类投资的广泛面貌。它们为什么跑赢？既有把回报做出来的本事，也能建立日后重复这一表现的条件。这就是护城河。有时是行业知识，有时是深厚的人脉，想想专注于某一类资产的机构。你希望对方要的是你的钱，愿意认你这个合作方。除了钱，还需要关系和知识。手上只有钱，某时可能也能拿到好回报，久了大多只能拿到市场回报。</p>
+<p>产品内部有些环节可以复杂，但为什么能赚超额回报，应该能说得简单。解释不出来也有可能是真的。很多量化策略我们看不懂，也做得很好。多数情形下，我还是应该能很快说出，是什么让我能比市场赚得好。从这个问题倒推要建什么护城河。我们每个业务的出发点相似，投资者要求在很多种环境下都能有持久、可预测的回报。我们就要给客户能增值的资本方案，建立喜欢、信任和尊重的关系。做实物资产和数据中心如此，做 GP 股权如此，和 PayPal、SoFi 合作资产支持信贷也是这样。</p>
+<h4 id="chapter-5">19:14｜Oak Street 与三净租赁</h4>
+<p><strong>Haber</strong>　我不确定你们是否这样定位。我想，Dyal 给 Blue Owl 带来的一个特别优势，是能看见私募另类投资里最好的管理人。我跟 Mark Zar 聊过，他很擅长创业。</p>
+<p><strong>Lipschultz</strong>　确实是个很好的企业家。</p>
+<p><strong>Haber</strong>　我原先没意识到 Oak Street 有多好，也没想到 Dyal 和这一圈联系这么紧。我的理解是 Dyal 买过 Owl Rock 少量 GP 股权。Mark 回想给 Oak Street 找下一步时，跟 Michael 或许也跟你谈过。那时你们正要合并上市，没做成。后来又回来收购了 Oak Street，它成了实物资产业务。这种关系链是你们战略的一环吗？</p>
+<p><strong>Lipschultz</strong>　我会说优势在于和生态真正有联系。你讲的是几个很好的例子。Dyal 买 Owl Rock 股权时没想过两家合并。Dyal 当初见 Oak Street，也只是日常寻找入股机会。等我们合在一起，就会想稳定收入和现有禀赋还能放到哪个大市场上，于是想到了 Oak Street。它如今是 Blue Owl 房地产、实物资产业务的一部分，也是增长最快的业务。Oak Street 连同此后在同一基础上做起来和纳入的业务，合计约占我们的 30% 资产。</p>
+<p><strong>Haber</strong>　很惊人，而且收购也没多久。</p>
+<p><strong>Lipschultz</strong>　按硅谷创业的尺度或许有点时间，按一般公司的尺度没多久。我们找的是既会投资又会搭团队做生意的人。买、合并或内部发展一门业务，投资策略好的部分要留着，投资本身要做到一流。可以让各业务之间共同找生意入口，为同一客户多解决几个问题。要贷款，我们有方案；你其实想要房地产方案，我们也有。这是联通带来的价值。身在这个生态，能看到什么行得通、什么不行、为什么、投资者喜欢什么。这些给了我们很多线索，有时就会有 Oak Street 这样的结果。</p>
+<p><strong>Haber</strong>　介绍一下净租赁吧。我觉得这门投资业务很好，过去几年也确实成长很快。</p>
+<p><strong>Lipschultz</strong>　我们擅长和投资级企业合作。他们手里有楼或别的资本资产。我估算，美国投资级企业账面的不动产、厂房与设备约有 15 万亿美元，这就是能看的市场规模。</p>
+<p><strong>Haber</strong>　商业地产、医院之类都在里面。</p>
+<p><strong>Lipschultz</strong>　看看周围，所有这些总有业主。我们尤其留意配送中心、医疗设施等对使用者至关重要的资产。企业原本不必经营房地产。我们受让资产、交给企业一笔资金，然后长期回租。企业不用搬出大楼，未来有很强的可预见性，通常一签就是二十年。「三净租赁」的意思是租户向我们付租金，其他开支由租户承担。通胀时期一些费用变高，风险由租户承担。日常使用像是他们还持有楼，重要的变化是他们腾出很多资金用于核心业务。</p>
+<p><strong>Haber</strong>　比如电力开支和其他费用由他们承担。</p>
+<p><strong>Lipschultz</strong>　最极端也增长最快的例子是大型云厂商的数据中心，涉及的资本尤其大。</p>
+<p><strong>Lipschultz</strong>　这些云商把资本用在芯片和训练模型的人才上，回报肯定比持有一栋楼高，钱能用到影响更大的地方。他们得到可以投向高回报业务的资本。我们从稳定的合作方那里得到很长的租约。二十年的租金流和调租安排都很可预测。亚马逊、谷歌、Meta、微软、甲骨文都是管理出色的企业。哪些算力投资划算，我更信他们的判断。</p>
+<p>我们做投资还是回到原来的原则。我们对怎样写租约很有把握，也懂得怎样合作建设全球规模最大的那一类实物资产。这种本领能拿到报酬，前提是客户有能力付账。某个数据中心盈利与否，收益或损失归那家公司，我预期更多是收益；我们看的是他们能不能交租。你若想参与 AI 改变世界，也可以同时配置不同风险。组合里一部分可以博增长曲线的斜率，曲线可能是弯的，甚至呈抛物线。投这条曲线的形状，是一种重要策略，有人已经赚到了非常高的回报，也会有很多项目走不通。</p>
+<h4 id="chapter-6">26:08｜数据中心的融资成本与建设约束</h4>
+<p><strong>Haber</strong>　再深入聊建设。你们收购了 IPI 业务，也自己建数据中心。我弟弟在 Jefferies 看高收益市场的 AI 基础设施融资，昨天他来跟我们团队讲市场结构。我没想到已经这么大，可能超过学生贷款市场，但没到美国住房抵押贷款市场那么大。这些钱到底如何流进来？我看资金成本在上升。SpaceX 刚完成银团分销的 400 亿美元 GPU 融资，股权层或者最低评级那层票据，我记得利率在 8.5% 左右。这么出色的公司也是这个价格，往下一层资金会更贵。你怎么看支持 AI 基础设施的信用市场？</p>
+<p><strong>Lipschultz</strong>　信贷需求很大。数字基础设施所需的资本，在我看来关系到经济能不能成功。大家在高速公路上撞了坑，或看见火车站、机场、手机网络出问题，就会抱怨，原因是基础设施不足。数字经济不能再犯一遍同样的错。数据中心、发电、光纤、卫星及相关生态都需要投入，否则就又到处是坑，开车从纽约去康涅狄格，手机一路断线。你我都经历过，和长期高增长的经济不相容。</p>
+<p>所需资本会是我们没见过的数量级。某一周的具体预测会变，谈的总量还是数万亿美元。整个数字基础设施建设的累计投入占经济的比重，可能比过去任何一轮技术性建设都大。古罗马花了多少我没研究，说的是现代美国。</p>
+<p><strong>Haber</strong>　已经超过铁路了。</p>
+<p><strong>Lipschultz</strong>　超过铁路和电气化，也会超过公路系统。投入很大且很重要。要弄清用什么钱、把项目放在哪儿。我们之所以是几家大云厂商优先选择的合作方之一，就是能共同解决现实问题。在哪建，怎么接入电力才能不损害本地用户，怎样和地方官员合作。项目也能带来经济收益。我们和 Meta 共同建造 Hyperion，当地税收会大幅增加，例如能给教师更高的薪水。还有什么人比教师更值得多拿一点？</p>
+<p>看看弗吉尼亚州劳登县。每个地方都会有利有弊，但我记得当地数据中心群现在承担约三成税收，用掉的土地只占一小部分。做好了有很大价值。有些社区反对，我能理解。不能指望把事实往桌上一放就能说服人。做好了会让电网更有韧性。电价本来普遍在涨，人们把这两件事混在一起。我认为在可比条件下，数据中心能帮助降低电价。现代数据中心的耗水量与办公楼相当。如果把美国所有数据中心加起来，我认为耗水比洗车场总量还少。要把问题谈清，理解大家担心什么。在能认可经济收益、项目也能处理风险的社区推进，把风险从消费者身上拿走。</p>
+<p>我们有 STACK 和 Beale 这些团队，与企业用户和超大云厂商一起开发，员工超过一千人。说投资规模超过公路系统，讲的是实实在在的大工程，和在屏幕上划资金不同。以 Hyperion 单个项目看，按推进程度它可能是历史上最大的一项资本工程，可以拿水坝、机场来比。SpaceX 等公司也有大型计划。复杂就是机会所在。我们的报酬来自把资金、建设能力和客户长期信任放到一起，让对方放心找你当二十年以上的房东。这就是这门投资能挣钱的原因。</p>
+<h4 id="chapter-7">32:27｜数万亿美元从哪里来</h4>
+<p><strong>Haber</strong>　数万亿美元怎么凑？一部分可以来自巨头带杠杆的自由现金流，更大一部分可能要靠保险公司资产负债表、私募市场和部分公募市场。发行端很集中，贷给的不是几百家，可能就一二十家大额资本开支主体。保险的监管资本规则也限制高收益债、投资级债或者单个细分行业的集中度。未来会资金短缺，还是会有我没考虑到的资金进入？</p>
+<p><strong>Lipschultz</strong>　由于市场对数据中心的担心，也由于需求规模，资本成本确实在升。要找足够的资金来建这些东西很不容易。如果世界上某地能以审慎的方式组织这么多资本，那就是美国。中国取得和使用资本的方式和我们很不一样。美国有专门从资本市场组织资金的投资公司。我们的工作是提前想到，创业和建护城河的道理也在这里。现在做全球数字基础设施的 IPI，十年前就在做。我们大多数人还没讲过「超大规模数据中心」时，他们就看见了。原来做传统数据中心的人，突然碰到一家叫亚马逊的公司造更大的数据中心，就是 AWS，那时和 AI 还没有关系。十年前已经需要开发能力、掌握技术、组织资本，现在资金需求又陡然上了一个台阶。</p>
+<p>要集合股权出资，像我们这样的公司得动用很多管理精力。债务出资要公募和私募都参与。常有人让两者对立，其实互补。我们和银行做大量业务，也喜欢银团市场。银行经营得很出色，业务形态不同，是刚才讲的，多做搬运，我们多做持有。很多时候刚好互补。建设需要整个市场的力量。不过，如果实际情况和预期不一样，怎么办？</p>
+<p><strong>Lipschultz</strong>　这一轮和 2000 年、2007 年都有一点相当不同。现在建设数字基础设施，把算力给 Anthropic、OpenAI，也给各自的内部应用，链条中间是全球最大的公司。它们资本结构好，即使完全撇开 AI，核心业务已经盈利丰厚、现金流很强。回到 1999、2000 年，铺完光纤签合同的对方可能根本没有信用。一出问题，合同就一文不值。微软能付账，我极有信心。仍然需要防止自满，但顺着这条链追到最后，确实有人负担得起。这对保险资金、公募债、私募债、股权市场都很稳定。仍需管理集中度，问资产本身能否挣钱。不过，最终对手方是全球信用评级最好的公司，这是以前少见的缓冲。</p>
+<p>2000 年市值最大的是思科，它到现在才刚回到二十六年前的市值。但那二十六年它都把账付了，业务一直在。现在把思科换成微软、谷歌、Meta。它们股票值多少可以争论。对社会影响更大的情形，是它们不能按约付款，冲击再传到体系里。回去想想思科，微软今天的业务比当年的思科大得多。</p>
+<p><strong>Haber</strong>　录制时在十一月中旬。有两件事的后续影响我还在消化。一是这次选举出现一波蓝潮，政治风向变了，数据中心建设是竞选中的大议题。二是黄仁勋当时离开英伟达。说得俗一点，他有些像 AI 的央行行长。既出于英伟达利益，也因为他确实想建立更多元的买家生态。他会借芯片给独立算力云，等于为非超大厂商的客户提供资金。换成一个非创始人来掌舵，我想很难以同样方式动用资产负债表。</p>
+<p>因此独立算力云的资金成本可能显著上行，建数据中心也更贵。供给更难增加，你们现有数据中心的股权价值也许会上升。与此同时，芯片、租金和资本成本都可能涨。Anthropic 按录制时的消息大概明天上市。按每 token 看，他们还有大约 85% 的利润率，我这里说的是毛利一类的口径。也许成本会传给他们。你怎么理解这两个冲击，它们会在 AI 供应链哪一段显现？</p>
+<p><strong>Lipschultz</strong>　资金成本确实上升了。外部资本需求更大、如今渠道变少的企业，涨得尤其明显，独立算力云就是例子。因为广泛担忧，同时也因为投资者会实实在在地问，我只有这么多额度，愿意在某类信用资产上集中多少？AA 级公司和风投、高收益信贷不一样，分散的作用也不完全相同，但风险管理还是离不开分散。</p>
+<p>价格涨，需求就会比原来少。数据中心的政治约束和融资成本两项都加上去，建成的量会比此前设想的少。只从我们自己立场想，我很高兴已经有不少数据中心，也有当地愿意接纳、可以直接开工的地块。作为投资人这是好事。我也明白为什么有人紧张，关于 AI 的确有人说了挺吓人的话。但人们要继续收邮件、看 YouTube 和 TikTok、搜索和提问，仍需要大量基础设施。</p>
+<p>所以我说「数字基础设施」。看我们的资产组合和大部分已有、在建的数据中心，其主要工作是云计算。模型训练只占一部分。亚马逊、谷歌、微软的业绩都说明云业务增速仍非常快，单是支撑经济日常运转就要大量云服务，还没算推动模型前沿。提高这些服务的成本会传到整个经济，物价压力已经很多了。大家有共同利益继续组织资本，也把项目是什么说清楚。就是一座供电的建筑，要说明电从哪里来、用户会不会多出钱、用水多少、为什么选这个位置。就像很大的工厂，里面有许多芯片，多数在支撑日常生活，并不在训练最前沿模型。行业得更好地解释，这些设备支撑的是日常生活和经济的基础。前沿 AI 的风险和收益当然值得争论，它在整个数字基础设施中只占一小块。</p>
+<h4 id="chapter-8">43:30｜硅谷和华尔街的资金如何接上</h4>
+<p><strong>Haber</strong>　我很喜欢一句话，机会在不同专长的交界处。它既是投资理念，也可以想职业。硅谷和华尔街、创业者和投资人，我的答案是都可以。十年前要问两边，Blue Owl 和 a16z 有多少重合，可能会说不多。那时风投行业小得多。Marc Andreessen 说软件在吞噬世界，后来确实发生了，AI 又往前推了一步。你看我们两家业务的交集会有哪些机会，两个行业怎么继续汇合？</p>
+<p><strong>Lipschultz</strong>　「汇合」这个词很合适。我们都在资本生态里，给投资人不同的预期回报，给公司结构不同的资金。最终都是给资本去建企业、做增长和收购。很长一段时间，硅谷科技基本是轻资产。投入很少，利润率和回报很高，其中许多过去和现在都是好生意。估值和增速可能有变，仍在经济中扮演重要角色。我们擅长长时间提供大笔资本，所以当时交集有限。</p>
+<p>a16z 很早就看出 SaaS 会扮演什么角色。后来这些企业长大了，销售、营销、研发，连收购它们，都要大笔钱。公司变大，接上私募股权和其他私募资金，继续保持未上市，两个市场自然就汇合了。疫情时有个很好的例子。私募市场韧性更强，周期更长、波动幅度较小。市场热时条款有利一点，冷时差一点。公募市场价格变化更突然。当时公开市场融资一度关掉，我们还在积极投，给 DoorDash、Toast、Airbnb 等公司提供了相当规模的资金。它们今天都很大。当时达到下一步规模所需的资金超过硅谷原有资金可以合理提供的额度，公开市场也用不上。公私两套市场都强，企业的选择就更多。</p>
+<p>如今问题越来越复杂，交界处更会出现新机会。我很幸运在斯坦福董事会。斯坦福特别善于做跨学科研究。当前重大问题要不同领域的人一起做。比如医疗问题，仅凭一位生物学家通常解决不了，需要生物学、物理、机械工程，再用上 AI。要让科学家借助 AI 解决未来医疗问题，就需要回到刚谈的数字基础设施。如果你们和我们各自负责的事都没人做，就没有那一层工具来支持科学突破。事情的规模使协作是必要的，也能带来更好的结果。我们的高管团队经常相互交流，听进不同观点通常会比自己闭门决策更好。这也是同一个道理。</p>
+<p><strong>Haber</strong>　非常同意。Marc，多谢今天来。我们过去确实多投轻资产公司，现在也通过 American Dynamism 投国防相关公司、能源、供应链制造等。对这些企业来说，长期只用股权融资可能并不合适，公募和私募市场有哪些资本可以用，变得非常值得理解。谢谢你来讲 Blue Owl。</p>
+<p><strong>Lipschultz</strong>　我也很感谢。你们支持前沿创新、建设经济，对大家都有价值。希望双方今后一起做更多事。</p>
+<p><strong>Haber</strong>　多谢。</p>
+<p><strong>Lipschultz</strong>　谢谢。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
