@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>All-In｜英伟达定价权、AI 人均营收与亚马逊配送成本</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=6d9623eb8252"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=6d9623eb8252" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-20<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>All-In｜英伟达定价权、AI 人均营收与亚马逊配送成本</h2>
+<div class="metaline">All-In Podcast · Jason Calacanis、Chamath Palihapitiya、David Sacks、David Friedberg · 2026-12-18 · <a href="https://www.youtube.com/watch?v=5MY_uE3aTmk" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文节选精翻</div>
+<p class="kw">关键词：英伟达；内存股；芯片估值；Anthropic；代理吞吐；人均营收；亚马逊；配送成本</p>
+<h3>要点</h3>
+<ul><li>周播节选覆盖 23:22–49:55 的芯片估值、AI 生产率及亚马逊配送讨论。视频于美东 12 月 18 日发布，音频于 12 月 19 日发布。</li><li>Chamath 用硬件溢价是否可持续来解释英伟达和内存股的估值分岔。他也给出每百万美元营收所需人数的观察指标。文中按 Anthropic 原报告校注其 3.8 小时数据解读。</li><li>圆桌围绕纽约新规辩论。Calacanis 强调承包用工的事故责任，Palihapitiya 提出用 Prime 会员流失和订单量检验配送成本上升的净影响。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">23:22｜英伟达的利润和硬件的定价权</a></li><li><a href="#chapter-2">27:02｜任务吞吐、技术扩散和算力投入</a></li><li><a href="#chapter-3">36:01｜人均营收能否反映 AI 带来的生产率</a></li><li><a href="#chapter-4">40:35｜亚马逊配送外包的成本与责任</a></li></ul></details>
+<h4 id="chapter-1">23:22｜英伟达的利润和硬件的定价权</h4>
+<p><strong>Jason Calacanis</strong>　Chamath，这件事有什么教训？你对 2027 年的英伟达怎么看？也说说跟中国的整体关系。我们需要那里的矿产，彼此也需要维持能办成事的关系。有人猜测，主张对华强硬的人把消息给了《纽约时报》。这是一种说法。我们会在这个问题上结束第一部分。</p>
+<p><strong>Chamath Palihapitiya</strong>　我有两点。第一是硬件。股市在判断 Friedberg 刚才说的对不对。用市场上的说法，英伟达过去的盈利有没有高过可持续水平？这个阶段是不是结束了？如果没有，因为英伟达手里确实有独一份的东西，股价就有机会回到九、十月的位置，把 Sacks 刚才提过的约 3 万亿美元损失收回来。反过来，如果市场认为 Friedberg 说得对，软件越来越能把硬件差异压平，硬件的重要性持续下降，那么原来靠硬件赚到超额利润的股票，就要吐回很多涨幅。投资者不会再相信这种利润守得住。内存股和 AI 芯片股眼前就是这么一个岔路口。</p>
+<p>要判断往哪边走，得回答软件的问题。软件能力是不是已经强到能大幅削弱硬件的差异？Nick，我发给你的图可以放出来。Friedberg 提到递归自我改进。我说说我的理解。它是一轮接一轮，按一下按钮就可以离开，之后这个循环不再由你控制。第一版做出第二版，第二版做出第三版，再到第四版，此后不断继续。你也可以问，过去需要很久做完的事情，今天还需要多久？系统可以很快再做一遍、再改进一次。</p>
+<p>这是 Anthropic 发的一张图，我们换了种画法。按我的读法，Anthropic 三月份整个月做的活，也就是 5,300 人在 31 天里做的工作，十月份用 3.8 小时就能重现。我的看法是技术会沿这个方向不靠人继续进步。如果接受 Friedberg 的判断，这就会影响芯片和内存股票的估值，因为软件进步得越快，硬件差异越没那么要紧。这件事当然可以争，但在我看来要先回答它。</p>
+<blockquote>译注：Anthropic 报告图 8 中的 3.8 小时，是按十月活跃代理的总吞吐量推算出的等量时间，参照的是三月份代理完成的工作量。图中工作量用模型估计的人工用时折算，并受模型、软件、代理数量及团队规模变化影响。报告明确说明，十月份的代理也无法在一个下午原样完成三月份所有项目。<a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener noreferrer">Anthropic 原报告</a></blockquote>
+<h4 id="chapter-2">27:02｜任务吞吐、技术扩散和算力投入</h4>
+<p><strong>Chamath</strong>　也就不难理解为什么政府想管这件事。按我的推算，再过几个月，至多一年，一个月的活可能几分钟就做完。想象一下那意味着能做什么，规模能有多大。图上的柱子在向零靠。沿着这条线极限外推，纳秒之内就能做无限多的工作，当然是这个趋势的说法。能做的工作多，成本又会越来越低，大家自然争谁管、由谁分配。我觉得图上的变化会让很多人受益，Anthropic 只是其中之一。而且变化已经发生。即使围绕开放模型出台规定，技术产生的影响也还在，变的是在哪里能用上它。</p>
+<p><strong>David Friedberg</strong>　对。</p>
+<p><strong>Chamath</strong>　技术会到很多地方，也会到很多人手里。现在的选择是把它用在美国，还是让美国人坐飞机去另一国才能用。可能是为了家人的癌症治疗研究，可能是改善自己的生意，或把一个以前做不起的创意低成本做出来。关键是你能不能真把这种能力圈在国境线里。</p>
+<p><strong>Jason</strong>　你能限制到什么程度？</p>
+<p><strong>Chamath</strong>　即使真能限制，大家也能去了别处再用。想想当年美国网上扑克。大概是 2011 年 4 月 15 日，大家说「黑色星期五」。网上扑克停了，玩家就搬到蒙特利尔、温哥华、多伦多和墨西哥，去那里继续打。我举的例子很小，但道理一样。选择会改变活动发生的地方。</p>
+<p><strong>Friedberg</strong>　我同意。AI 软件已经达到类似火箭脱离引力的速度。人和机器把从世界乃至宇宙收集的资料交给计算系统，它能算出这些资料对未来意味着什么，让我们有机会重新规划和改变整个人类的发展方向。我觉得这非常了不起。可大家的注意力更多被恐慌占住，有人想把这种技术重新关起来，由自己决定谁在什么时候能用。实际上，一个人在地下室里也能做以前做不了的东西。这种个人能动性，是我觉得技术最有力量的地方。就算立法取得进展，软件的能力已经到了这里。</p>
+<p><strong>David Sacks</strong>　你说做了也白做，让我想起 Gina Raimondo 最后以商务部长身份接受《华尔街日报》采访。我记得是 2024 年十二月，她说试图靠芯片出口管制阻止中国，到头来只能给对方增加一点阻力。但我跟你有一点分歧。管制短期确实可能很重要。要确保我们有更好的芯片，算力也充裕得多。问题是长期还管多大用，短期到底有多久。美国企业研究所有位很支持出口管制的研究员 Ryan Fedasiuk。他估计，美国的实际优势窗口也就两三年，到 2030 年华为和中国有望在芯片制造上实现自给。这仍是预测。</p>
+<p><strong>Chamath</strong>　我押比两三年更短。人很难把握指数变化和复利。按我读图的说法，Anthropic 现在用不到四小时做过去一个月的活。几个月后可能不到四分钟。</p>
+<p><strong>Friedberg</strong>　计算所需的时间可能短到不值得专门记。至于芯片，设想用先进的 X 射线设备拿到芯片的结构数据，AI 再据此生成设计模型，拿到晶圆厂去生产。这是我设想的路径。</p>
+<p><strong>圆桌嘉宾</strong>　还可以让工厂用 7 纳米这类风险小一些的成熟工艺来做。</p>
+<p><strong>Sacks</strong>　中国在绕开技术瓶颈、做出创新这件事上经常超出我们预期。记得 DeepSeek 出来时吗？本来有人说我们领先两三年，后来大家一下改口说差不多是半年。看来我们确实低估了追赶速度。你们押更短的时间也可能对。我认为出口管制有两三年的窗口，但它只是给竞争对手增加一些阻力，两边都还可能赢。合理的做法是用这段时间补短板。</p>
+<p><strong>Friedberg</strong>　能源和创新。该多建发电设施和基础设施。</p>
+<p><strong>圆桌嘉宾</strong>　还有稀土。</p>
+<p><strong>Friedberg</strong>　按我在节目里看到的说法，中期选举期间谈到的 41 个数据中心项目，有 40 个取消了。公众不喜欢当地建数据中心。</p>
+<p><strong>Sacks</strong>　如果目标是让美国与中国的算力差距保持在对美国有利的水平，最重要的是在美国把算力建出来。我很难相信有人一边想停建数据中心，一边又说要拉开算力差距。</p>
+<p><strong>Friedberg</strong>　如果你主张先进芯片留在这里，就得有地方把它们用起来。</p>
+<p><strong>Sacks</strong>　是。Elizabeth Warren 在美国外交关系协会的一次讲话里提出，要把先积累的领先用在 AI 安全上，放缓开发节奏。部分支持出口管制的人也是这个思路。我认为这样用掉窗口并不会让竞争结束。</p>
+<h4 id="chapter-3">36:01｜人均营收能否反映 AI 带来的生产率</h4>
+<p><strong>Chamath</strong>　谈一个我们能实际跟踪的指标。拿我做的 8090 来举例，Jason，你知道我觉得衡量递归改进有没有产生效果，最值得盯的是什么吗？</p>
+<p><strong>Jason</strong>　说来听听。</p>
+<p><strong>Chamath</strong>　每做出 100 万美元营收，需要几个人来支撑。</p>
+<p><strong>Jason</strong>　也就是人均营收，我们聊过。</p>
+<p><strong>Chamath</strong>　我预计这个人数会降得很快，明显低于每 100 万美元营收配一人。对经营企业的人，这意味着能以越来越低的成本提供有价值的服务。节省下来的钱可以让一部分给客户，价格降了，业务可能长得更快。如果不能在这里做，我可能就得把业务移到别的地方。我不觉得那有必要。在美国付高薪，也能让客户公司做得更好。战略上，我认为特朗普政府和 Sacks 在这一年采取的做法，让更多人可以使用 AI。我认为将来回看，这一年很关键。一年前如果上了那些限制，现在谈的可能是另一回事。这些能力一旦到了许多人手里，很难收回。</p>
+<p><strong>Sacks</strong>　我同意。限制出口能产生一些帮助，但它不能决定谁会赢。有人希望把研发放慢，又强调芯片出口的争议，因为他们相信只要限制出口，就可以放心加任何国内规定。我觉得管制可以帮到美国，但定不了输赢。中国会找办法解决。2030 年可以实现芯片独立，是我引用的美国企业研究所那位支持管制的研究者的判断。</p>
+<p><strong>圆桌嘉宾</strong>　进展可能已经比我们知道的多。如果他们不接收这些芯片，也许已经找到了自己的替代品。</p>
+<p><strong>Jason</strong>　说回人均营收。比如微软，每名员工对应四五十万美元营收，有机会到两百万。如果员工能创造更多收入，算生产率提高吗？</p>
+<p><strong>Chamath</strong>　可以这么看。一支团队不用继续扩编，产出还能上去。</p>
+<p><strong>Friedberg</strong>　也不一定要在公司里才做得到。个人有了工具，就能独立做出产出、拿到收入，不用先进入某个组织。</p>
+<p><strong>圆桌嘉宾</strong>　一个人也可能赚到 100 万美元。这是我看重的变化。</p>
+<p><strong>Jason</strong>　播客、YouTube 创作者已经有过这种变化，像 MrBeast。</p>
+<p><strong>圆桌嘉宾</strong>　Instagram、OnlyFans 也有类似例子。原来上网就能独立做出收入，这样的例子还可能多出几个数量级。这一轮给人的除了带宽和分发渠道，还有处理问题的能力。</p>
+<p><strong>Sacks</strong>　节目这一时点失业率在 4.1% 至 4.2% 左右，初次申领失业金的人数也在低位。节目里有人称这是五六十年来的低点。如果就业还好，人均营收继续升，那是很好的组合。</p>
+<p><strong>Friedberg</strong>　我希望最后能体现为收入和生活水平一起改善。</p>
+<p><strong>圆桌嘉宾</strong>　工资和通胀之间还是有问题，很多人收入赶不上生活成本。</p>
+<p><strong>Jason</strong>　下面这条正好有关系。</p>
+<h4 id="chapter-4">40:35｜亚马逊配送外包的成本与责任</h4>
+<p><strong>Jason</strong>　刚才我们录制时，纽约市通过了《配送保护法案》，将监管大型平台的配送业务。亚马逊反对。它的 DSP 是配送服务合作商，承包亚马逊的包裹配送。我看到纽约约有 40 家，全国大约 4,500 家。项目 2018 年开始，亚马逊说是为了应对需求激增。我觉得还有好处，能减少平台在事故中的责任，也能限制工会的影响。纽约议员的看法是，亚马逊可以控制许多作业细节，却不用担承包商的安全责任。法案要求承包商拥有真正的独立性，新增牌照、安全和年度认证要求。按我看到的比较，这些配送商的安全记录比其他服务商差。</p>
+<p>目前亚马逊排路线、要求用公司的制服和车，还能跟踪司机。法案会限制它直接安排路线及监控个人司机。亚马逊方面称，如果法案最终通过，它可能停止在纽约市运营自己的配送业务，消费者每单多付 5 美元，配送变慢，节目上提到约 5,000 个配送岗位可能受影响。这是亚马逊一方的预测。</p>
+<p><strong>Chamath</strong>　Jason，我不用亚马逊。作为听众，我为什么要关心？这件事代表什么？</p>
+<p><strong>Jason</strong>　Friedberg，你刚访问了 Andy Jassy。我也想参加，但也许我问得比较尖锐。你问过他这个问题，他怎么看？</p>
+<p><strong>Friedberg</strong>　我有机会可以教你怎么采访，大家就会多请你去。开个玩笑。谈得还不错，他解释了自己的观点。这件事可能增加消费成本。支持承包做法的人会举 Uber 和 DoorDash 的例子，人可以决定自己在哪些时段接活、接哪条路线和哪单。这样的工作安排对一些人比较灵活。限制之后，送货成本可能会上升。</p>
+<p><strong>Chamath</strong>　如果支持法案的人相信它会帮到低收入劳动者，而你认为会让他们负担更多，应该在实行前后都量一量，看看结果。</p>
+<p><strong>Jason</strong>　亚马逊的 DSP 我觉得有区别。它用这套结构把事故责任放在别处。工伤不少。我看到的资料说，配送服务合作商司机的工伤率约是行业平均水平的两倍半。小承包商又把配送压力传给司机，并不能由他们自己决定怎么跑。早在 2013 年，亚马逊首任首席财务官 Joy Covey 就在骑自行车时遇到送货车辆事故去世。当时是为亚马逊工作的承包商，地点是 Woodside。她去世时五十岁。这甚至发生在 DSP 项目正式推出以前。</p>
+<p><strong>圆桌嘉宾</strong>　我第一次听到她的事故和亚马逊配送有关。你说正式雇用司机，亚马逊就要为事故承担责任？</p>
+<p><strong>Jason</strong>　是。ProPublica、哈佛等做过研究。我引用的配送成本差别，从每件便宜 15 美分到 2 美元都有。调查看到司机穿亚马逊制服、全职为亚马逊送件，但享受不到同等员工福利，亚马逊也借此隔开部分责任。若真是独立生意，他们可以决定给谁干活、怎么走路线、要不要穿制服。我十年前问 Travis Kalanick 为什么 Uber 司机不穿统一的衣服，他说因为那些司机是独立承包人。亚马逊这边却仍然控制作业。我很喜欢这家公司，也是从很早就持股的股东。我希望配送员能进亚马逊、有晋升机会、福利和股票。即使一个包裹多付一美元，它依旧很便宜。我认为这种做法会让公众反感大平台，甚至反感资本主义。我说的是权贵资本主义。有责任约束的公司雇用，对配送员应该是有价值的。</p>
+<p><strong>Chamath</strong>　我替亚马逊作一点经济上的辩护。他们可能观察到配送成本与 Prime 会员流失有关。如果价格上涨、总体购买减少，对业务造成的损失可能超过每单那点钱。这或许是这样设计的原因。我并没有把所有情况弄清。政府可以立规则，也应该测量实行前后的结果，谁决策错了就由谁负责。</p>
+<p><strong>Jason</strong>　我看核心还是事故与用工责任。让送件的人加入公司，本可以是改善亚马逊服务体验的机会。设想星巴克把负责给你做咖啡的人都外包出去。</p>
+<p><strong>圆桌嘉宾</strong>　我不同意。你刚才已经讲了很长一段。你没被请去采访就把它说成这个样子。采访对象不想花半小时挨骂。</p>
+<p><strong>Jason</strong>　我说的是提难答的问题，答案出来还可以追问。他能应付。</p>
+<p><strong>圆桌嘉宾</strong>　你刚才已经顾不上主持了，站在台上光顾着发表自己的观点。</p>
+<p><strong>Jason</strong>　我可以在节目里说自己的观点，也可以主持，两件事可以一起做。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
