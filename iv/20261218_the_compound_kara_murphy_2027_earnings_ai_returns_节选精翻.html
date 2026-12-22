@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>The Compound and Friends｜Kara Murphy 谈 2027 年美股盈利与 AI 投资回报</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=28582ca3fe60"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=28582ca3fe60" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-22<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>The Compound and Friends｜Kara Murphy 谈 2027 年美股盈利与 AI 投资回报</h2>
+<div class="metaline">The Compound and Friends · Kara Murphy、Josh Brown、Michael Batnick · 2026-12-18 · <a href="https://www.youtube.com/watch?v=x6oBQTnzT3M" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文节选精翻</div>
+<p class="kw">关键词：AI资本开支；AI回报；盈利预期；估值；信用利差；Kara Murphy；Josh Brown</p>
+<h3>要点</h3>
+<ul><li>Kara Murphy 认为，科技股的主要风险在于盈利能否兑现。她用半导体经营利润率预期和标普 500 盈利敏感度说明股价面临的条件。</li><li>圆桌从订单、债务融资和财报指引讨论 AI 开支是否接近峰值，并比较芯片、云厂商及使用 AI 的企业怎样获得回报。</li><li>三人讨论银行股抛售、价值轮动和等权标普，分析资金成本上升和大盘集中度如何改变选股机会。</li></ul>
+<p>节选时段为 06:20–09:38 和 11:56–1:19:02。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">06:20｜反弹的资金背景与年末卖盘</a></li><li><a href="#chapter-2">11:56｜Kara Murphy 与大盘内部的分化</a></li><li><a href="#chapter-3">15:00｜估值在降，市场在担心什么</a></li><li><a href="#chapter-4">18:01｜明年的关键在市盈率里的「盈」</a></li><li><a href="#chapter-5">21:01｜从建设方到使用方，利润能否接得上</a></li><li><a href="#chapter-6">24:40｜平台之间的边界、信任和网络安全预算</a></li><li><a href="#chapter-7">28:46｜英伟达估值、芯片需求与算力开支</a></li><li><a href="#chapter-8">33:00｜资本开支见顶的共识与收入情景</a></li><li><a href="#chapter-9">36:00｜AI 为何是全年持续的市场主题</a></li><li><a href="#chapter-10">39:01｜AI 情绪、可见收益与 IPO 供给</a></li><li><a href="#chapter-11">42:01｜股权融资、回购和借款分化</a></li><li><a href="#chapter-12">43:50｜银行抛售、网络安全投入与收益率曲线</a></li><li><a href="#chapter-13">48:28｜Anthropic 上市后的承接与 OpenAI 的窗口</a></li><li><a href="#chapter-14">51:01｜OpenAI 收入、私募二级报价和 Anthropic 目标价</a></li><li><a href="#chapter-15">52:46｜SaaS 的分化与公司自建软件</a></li><li><a href="#chapter-16">57:01｜行业工作流、合规与半导体持仓</a></li><li><a href="#chapter-17">01:00:00｜AMD、博通与公用事业估值</a></li><li><a href="#chapter-18">01:03:00｜利润率情景怎样改变标普盈利</a></li><li><a href="#chapter-19">01:06:01｜加息定价、信用供给和价值轮动</a></li><li><a href="#chapter-20">01:09:00｜资金去了哪，以及非科技资本开支</a></li><li><a href="#chapter-21">01:12:00｜企业采用的配套工作与 2027 年选股</a></li><li><a href="#chapter-22">01:15:00｜指数涨幅放慢时，等权与个股机会</a></li><li><a href="#chapter-23">01:18:00｜节目收尾</a></li></ul></details>
+<h4 id="chapter-1">06:20｜反弹的资金背景与年末卖盘</h4>
+<p><strong>主持人</strong>　今天市场为什么涨这么多？盘前就涨了，昨天反弹也很大。市场是提前交易卢特尼克听证吗？</p>
+<p><strong>主持人</strong>　声明出来以后，没有更坏的消息，也没有一锤定音的新证据。可能这样就够了。</p>
+<p><strong>Kara Murphy</strong>　我更倾向于从资本市场解释。过去几天公布了几笔交易。此前担忧一方面与英伟达有关，另一方面来自融资趋紧。现在这方面开始缓和，有几笔债务融资落地，企业之间也达成了别的交易。加上市场之前卖得很厉害，年底情绪又差，这些因素碰到一起。</p>
+<p><strong>主持人</strong>　终于等到圣诞行情。团队的 Matt 把每个月分上半月和下半月统计，十二月下半月出现正回报的比例最高。今天是十七号，倒是来得准时。</p>
+<p><strong>主持人</strong>　市场真会拖到最后。我周二直播还在问，圣诞行情到底去哪了。都年底了，大家还这么悲观。</p>
+<p><strong>Murphy</strong>　明天道指也可能跌一千点。下一周很多人休假，量会很小，移动价格用不了多少资金。过去两天开始前情绪很差，走到年底可能影响短线市场。</p>
+<p><strong>主持人</strong>　今年为抵税而兑现亏损的卖盘，比前几年猛烈。大家确实在持有的主流股票上亏了钱。前几年能拿来抵税的亏损少得可怜。我在电视上说，都发展到发明产品找亏损了。所谓 130/30、140/40、150/50 的多空策略产品，华尔街有数百亿美元流入这类产品。大伙儿连着几年持仓赚钱，今年情况变了。</p>
+<p><strong>主持人</strong>　处理税负大致有几种途径。可以缴，大家都不喜欢。可以捐出去。这稍好一点。还有人选择一直持有，等到身后。</p>
+<p><strong>主持人</strong>　这几个选择都不怎么受欢迎。再就是市场先替你把浮盈抹掉。今年很多人遇到了这一种。亏损也没有只发生在冷门角落，比如建房商。除了苹果，超大市值股里很多仓位出现了大额损失。英伟达八周少了大约 2.5 万亿美元市值。兑现的亏损真有这么多，往后几年都可能要用到结转。这算是少数好处之一。</p>
+<h4 id="chapter-2">11:56｜Kara Murphy 与大盘内部的分化</h4>
+<p><strong>Josh Brown</strong>　欢迎回到 The Compound and Friends。今天第一次请到 Kara Murphy。她是 CFA 持证人、Kestra Investment Management 总裁兼首席投资官。此前她是 Goldman Sachs Personal Financial Management 的首席投资官兼董事总经理。这家机构以前叫 United Capital，当时她负责约 260 亿美元客户资产。她也担任过 AIG Funds 的首席投资官，写每周市场评论《Money with Murphy》，经常上 CNBC 和彭博。你今天是第一次来，紧张吗？</p>
+<p><strong>Murphy</strong>　不紧张。你们穿得这么隆重，我也没什么好紧张的。</p>
+<p><strong>Brown</strong>　早上你还跟 Andrew Ross Sorkin 上了《Squawk Box》，聊得怎么样？</p>
+<p><strong>Murphy</strong>　很好。早上六点、外面还是黑的，他们就能那么清醒。</p>
+<p><strong>Brown</strong>　他们做这行很久了。你们聊的是英伟达？</p>
+<p><strong>Murphy</strong>　聊的是 AI。现在人人都想谈 AI 交易，其他事情都没什么人问。今天市场涨了，可能很快就能换些话题。</p>
+<p><strong>Brown</strong>　这周大盘年初至今一度跌成负数。今天总算回到正值，随后还会变。这里用价格回报，没加股息。拿到的数字是纳指 100 年内约涨 8%，标普 500 涨 4.78%，道指涨幅最小，只有 1.59%。请看图 A，标普成分股有多少距离各自 52 周高点跌了 20%、30%、40% 或 50%。我觉得今年的大主题是股票表现分化，轮动非常猛烈。最扎眼的是，约 40% 的成分股已比高点跌了至少 20%。你怎么看？</p>
+<p><strong>Murphy</strong>　回想 2023 年到 2025 年底，回报基本来自七巨头里的少数公司。这种局面终究会松动，调整过程很难平顺。2026 年初，按头部公司的市值份额等口径看，市场集中度高到上一次得追溯到二十世纪六十年代。眼下的行情，可以理解为此前三年高度集中的后续调整。</p>
+<h4 id="chapter-3">15:00｜估值在降，市场在担心什么</h4>
+<p><strong>Brown</strong>　等权标普或者剔掉七巨头的其余 493 家，走势一度好一些。不过像图上那样，最近几周几乎到处都受了冲击。</p>
+<p><strong>Murphy</strong>　很多跌幅确实发生在最近。我早上也在想，年初与现在的差别是金融条件收紧，过去一两个月明显加快。油价上涨推高通胀，信用利差开始扩大。再加上有关英伟达会不会继续像 AI 领域的融资后盾那样出钱、私募信贷会不会更难做的担忧，企业获得资金更难了。这些变化让市场重新衡量原来很乐观的情景。</p>
+<p><strong>主持人</strong>　还有一个变化，股市变便宜了，有些地方很便宜。看图 B。如果 AI 交易没有彻底崩掉，循环融资、消费走弱和联储把经济推入衰退这些担忧没有全部兑现，那么股价已经替你消化了相当多的坏预期。跌幅超过 30% 的股票数，已经达到去年所谓「解放日」那一轮的水平。这确实是一次抛售。有人等 VIX 冲到 50 才认底，这次没有出现，但市场预期已经压下来很多。标普 500 约三分之二的股票低于 20 倍预期盈利。图 C，超过 35 倍预期盈利的股票数量低到疫情恐慌后的少见水平。至少在今天这个时点，市场兴奋度很低。</p>
+<p><strong>Murphy</strong>　作为买方，能用低一点的价格买盈利，当然希望如此。</p>
+<p><strong>主持人</strong>　得看它为什么便宜。</p>
+<p><strong>Murphy</strong>　对，如果两家公司摆在面前，能少付一点总是好事。市场确实已经反映了很多忧虑，所以我比这轮调整前更放心一点。不过单靠估值判断市场很容易误判。我担心的是盈利。互联网泡沫时，估值很高、实际盈利很少，有些所谓盈利也站不住脚。金融危机时，有大量杠杆需要解除，估值本来也高。现在的核心风险是利润能不能维持。</p>
+<h4 id="chapter-4">18:01｜明年的关键在市盈率里的「盈」</h4>
+<p><strong>Murphy</strong>　如果看整个标普 500，公司净资产收益率处在很高的位置。市场预测半导体企业明年经营利润率能到 60%，是过去峰值的两倍。股价似乎在说，企业未必做得到。</p>
+<p><strong>主持人</strong>　或者即便做到了，也维持不住。</p>
+<p><strong>Murphy</strong>　是。投资者可能已经在看 2028 年利润率恢复常态的情景。</p>
+<p><strong>Brown</strong>　市场从六月、七月就开始按盈利进入峰值交易了。我同意你的判断。</p>
+<p><strong>Murphy</strong>　英伟达在黄仁勋相关的那些消息之前就开始转弱，市场更早就在琢磨盈利能不能维持，时间早于那些耸动标题。</p>
+<p><strong>Brown</strong>　我们今天最想听你的就是这个。我觉得 2027 年表现，全看这个利润能不能兑现。假如市盈率从 17 倍降到 14 倍，那还只是估值倍数。现在的问题是公式里的盈利到底有多少。看《金融时报》的华尔街策略师预测。这些是指数目标位。假如自下而上的分析师下修盈利预期，跟他们坐在同一层楼的卖方策略师也很难原样保留目标。最高的看起来是德银或者瑞银，报 9,000 点。太可观了。表上似乎全部高过现价。一旦盈利预测下调，这些目标就会变。你怎么看？</p>
+<p><strong>Murphy</strong>　同意，但涉及实际业绩之前，没人急着大砍 2027 年底的预测。</p>
+<p><strong>主持人</strong>　要等到一月底或者二月。</p>
+<p><strong>Murphy</strong>　等第四季度财报开始出来，管理层讲一线情况，市场才有机会说，之前对需求太乐观了。另一种情景是企业宣布订单增加、上调资本开支，还把前面卡着的发债交易做成了，行情重新加速。</p>
+<p><strong>Brown</strong>　你更偏向哪一种？</p>
+<p><strong>Murphy</strong>　我更谨慎。AI 链条有些环节目前的盈利超出了可持续水平，之后可能回到更常见的水平。看铁路、电力、个人电脑这些技术，最初得益的是建设它们的人，随后是提供配套、把系统接通的人，最终才轮到使用它的人。</p>
+<h4 id="chapter-5">21:01｜从建设方到使用方，利润能否接得上</h4>
+<p><strong>Murphy</strong>　如果 AI 的变革性确实有大家说的那么强，最后受益更多的会是使用者。使用者就是各行各业，很多都是市场几年没怎么关注的股票。</p>
+<p><strong>主持人</strong>　金融、医疗保健这类公司都算。它们在为算力和使用量付钱，终归得得到回报。</p>
+<p><strong>Murphy</strong>　需要拿到回报。要是 AI 没法带来足够价值，AI 公司也拿不到我们现在预期的收入。</p>
+<p><strong>主持人</strong>　买方就会停下投入。那会不会有个空档，在企业真正能说出支出成效以前，上一轮投入已经慢下来了？</p>
+<p><strong>Murphy</strong>　这正是风险。大家希望交接顺利。之前从做 AI 的企业到提供基础设施的企业，过渡已经相当顺。但新技术带来的生产率改善往往需要时间。我们也常用 AI。有时想把一个工作流程改过来，反倒被这件事拖慢，这种情况时常发生。</p>
+<p><strong>主持人</strong>　我们一天到晚都在用。我知道它有帮助，有些事光靠更小的团队就能办到，或者能办得更快。要量化就难了。财务总监现在还不能说，这个月单靠 AI 又省了 20%。你同意吗？</p>
+<p><strong>Murphy</strong>　同意。明年我可能还不能因为 AI 就少雇一个客户服务助理。我相信也许到 2028 年，到了 2029 年更有可能，我们会开始看到可量化的好处。现在还不好量。</p>
+<p><strong>主持人</strong>　就业数据里，AI 的影响也很难找。不过有些细分领域很明显，比如年轻的计算机专业人士求职变难了。变化快得让人意外。</p>
+<p><strong>主持人</strong>　感觉像一夜之间。也就是说，学编程这条建议现在没那么稳妥了？有些孩子刚进大学，计算机还是拿高薪的门票，毕业时岗位已经少了。AI 公司自己总还得招人吧？</p>
+<p><strong>Murphy</strong>　也招。我看过把计算机专业人员按年龄拆开的就业数据，最近几个月还没再看，可能有变化。当时看到，最年轻一组的岗位数在下降，年龄较大的人反而有更多新增岗位。一种解释是，过去一位资深工程师找三位初级员工，现在有代理帮忙，可能只要一位，甚至不用。这还没有很广泛地扩散到其他领域。</p>
+<p><strong>主持人</strong>　我要是现在刚进大学，可能会读艺术史。给以前在 Anthropic 工作、如今有好几处住宅的亿万富翁挑艺术品。至少可以打个比方。我越来越觉得经典、人文、英语、传播这些以前常被问能找什么工作的专业，还能教给人一些机器不太擅长的东西。</p>
+<p><strong>Murphy</strong>　人文学科学到的审美、联系不同领域的能力、批判性思考和表达，都很难交给 AI。在大家更常用机器人帮忙的环境里，这些能力会更重要，也会更稀缺。</p>
+<h4 id="chapter-6">24:40｜平台之间的边界、信任和网络安全预算</h4>
+<p><strong>主持人</strong>　我看明年还有一个大主题是平台互相划地盘。亚马逊拦了 Muse，大家都在拦对方。昨天 Andrew Amon 发帖称，从 2 月 1 日起，谷歌会要求 Claude、ChatGPT 和建立在它们之上的应用在 30 天后清除从 Gmail 和 Drive 学到的资料。按他的说法，过了期限，你用的 AI 要么知道得少一些，要么贵很多。这可能是明年很大一部分故事。我昨天还和一位更熟悉这个行业的人聊过。当机器人和代理比人还多，广告主无法判断钱花下去有没有回报，大家又开始怀疑互联网资料的可信度，这对整个商业模式意味着什么？</p>
+<p><strong>Murphy</strong>　我想的范围还更广，这涉及社会里的信任。我一直想写一篇文章谈它，因为信任越来越稀缺。社交媒体已经让我们难辨真假，AI 很容易把生成的内容做得像真的。我们最近收到朋友一张圣诞卡，上面四张照片。我让孩子来看，女儿说其中有一张是 AI 做的。她一眼指出右上角，我完全看不出来。我问儿子，他也说是右上角。</p>
+<p><strong>主持人</strong>　为什么他们看得出来？</p>
+<p><strong>Murphy</strong>　他们比我年轻，也更聪明，而且一直在接触这些内容，已经习惯分辨。信任减少确实是风险。不过使用得越多，分辨的能力也可能变强，人学得很快。</p>
+<p><strong>主持人</strong>　平台争夺会由标普 500 里最大的那几家公司来打。所有公司没法同时赢，也很难都合作。但消费者希望它们互通。现在还不知道各家愿意开放到什么程度。过去大概十五年，风险资本支持的平台为消费者提供了很顺滑的体验。以后有些功能互相不兼容，用户可能会觉得很烦。</p>
+<p><strong>Murphy</strong>　系统之间多一道摩擦，商业转化就可能下降。浏览耗时更久、试购商品更难、配送更慢，人们就会少买。这原来是 Instagram 和 Facebook 这类平台的优势，它们把购物做得很容易。还有安全和隐私。人们会把大量个人信息放进这些聊天工具，比如健康资料。如果随后看到依据这些资料推送的广告，很多人会不舒服。</p>
+<p><strong>Brown</strong>　网络安全股今年在软件和整个股市里都表现突出，很多时候纳指怎样走，它们也照样走自己的。行业还有并购，比如节目中提到 CrowdStrike 收购 Zscaler。明年似乎仍是这一方向，这是长期需求。董事会读到现在的新闻，谁会开会说要砍网络安全预算？估值并不便宜，股价每年如何还得看定价。但过去几年我投 CrowdStrike，遇到问题以后最终也有再创新高的时候。Palo Alto 等公司也让我觉得这条需求相当直接。</p>
+<p><strong>主持人</strong>　那些计算机专业的应届毕业生，可以去做网络安全。</p>
+<h4 id="chapter-7">28:46｜英伟达估值、芯片需求与算力开支</h4>
+<p><strong>主持人</strong>　我很想看下一批财报，真要见分晓了。请看图 16。英伟达股价反映的既有盈利减速，还有黄仁勋相关的不确定性。市值损失接近两万亿美元，按 Josh 的说法，口径放宽可到约三万亿。图 18 的统计区间是过去十二个月。前瞻市盈率降了 81%，现在是约 8.5 倍，预测盈利却上升 425%。以前真见过这个组合吗？</p>
+<p><strong>主持人</strong>　我想股市历史上都很少见。</p>
+<p><strong>主持人</strong>　英伟达会出来再上调预期吗？按我理解，它可能面临部分中国销售减少，所以我怀疑。股价已经消化了多少风险，而且下一次发布时股价怎么反应，得等出来再看。</p>
+<p><strong>Brown</strong>　以股价目前的定价，他们其实已经不必上调那么多。</p>
+<p><strong>Murphy</strong>　我没有一个针对英伟达股价的具体判断。市场的顾虑是，英伟达一度像 AI 产业里的「美联储」，在自己的产业链上承担了很强的融资支持和风险承担角色。即使黄仁勋个人层面的不确定性完全解除，可能也很难像年初那样承担那么多风险。</p>
+<p><strong>Brown</strong>　从股东角度看，这点说得很对。大家熟悉我在 CNBC《Halftime Report》上长期看英伟达。它今天涨得很好，现在盘中大约涨 12%，到了 138 美元，全天都在往上。我理解大家为什么兴奋。不过还有州检察长等后续程序，相关信息也可能继续出来。英伟达并没有因此完全摆脱不确定性。如果想逢低配置 AI，我会看 AMD 等其他股票。博通也明显走强。</p>
+<p>假设黄仁勋的问题完全解决了，假设出口管制事项以一笔英伟达付得起的 500 亿美元罚款结束，这只是设想。仍有更大的问题：新建数据中心暂停的风险，以及是不是把本来分三年的建设预期都提前到这一年兑现了。2027、2028 年资本开支是否变少、芯片也会少买？眼下会不会已经是最好的时候？我们不知道。</p>
+<p><strong>Murphy</strong>　再加上数据中心项目放缓、总体利率更高、利差更大、资金更难拿到，几项因素会叠加。</p>
+<p><strong>主持人</strong>　模型效率也在提高，可能节省 token 和 GPU。</p>
+<p><strong>Murphy</strong>　效率更高的模型追得很快。我不需要最前沿的，半年前的模型对我就够用。很多人也会下调所用的模型档次。不同模型已经开始打价格战，收入情况会因此变化。新技术里这很典型，企业都在争最后能站住的地位。问题确实很多。好处是，经历这些约束后，AI 基础设施建设可能更能持续。</p>
+<p><strong>主持人</strong>　通胀压力也可能减轻一些。</p>
+<p><strong>Murphy</strong>　当天还有联储官员谈到，AI 对这些组件的需求本身就在形成通胀压力。</p>
+<h4 id="chapter-8">33:00｜资本开支见顶的共识与收入情景</h4>
+<p><strong>主持人</strong>　我觉得这已经成了共识。按增速说，大家似乎都认为峰值过了。像 SanDisk 交易在三倍盈利附近，定价显示市场怀疑这种盈利能不能持续。</p>
+<p><strong>Murphy</strong>　这比一两个月前变化很大。当时在一屋子人面前这样说，恐怕会被笑出去。</p>
+<p><strong>主持人</strong>　那时大家说，算力会永远短缺。说或许在走向够用，硅谷就会有人告诉你，一辈子都不会有足够算力。</p>
+<p><strong>Murphy</strong>　实际情况可能在中间。增速一直上去是很难的，终究会遇到阻力，现在已出现几种制约。再想想，过去几年大家对几年后的资本开支预测准过吗？</p>
+<p><strong>主持人</strong>　几乎一直不准，估得太低。</p>
+<p><strong>Murphy</strong>　误差可以向两边。到某个时候，预测也可能太乐观，超过实际建出来的规模。</p>
+<p><strong>主持人</strong>　我已经两三次听 Andy Jassy 说，他认为 AWS 收入有机会做到一万亿美元。他在 All-In 上又说了一遍。虽然他也不能预知未来，到底是最了解这门生意的人之一。</p>
+<p><strong>Murphy</strong>　有些公司的收入很高，照样没能留下好利润。</p>
+<p><strong>主持人</strong>　即使做到一万亿美元收入，也得看利润。但云业务本身相当赚钱。</p>
+<p><strong>Murphy</strong>　云这部分确实赚钱。我在《经济学人》看到过另一项测算，具体数字记不全。按我记得的说法，要用收入解释现在这轮基础设施建设，可能要找到相当于经合组织各国员工薪酬减少 10% 的经济价值。</p>
+<p><strong>主持人</strong>　指的是人类员工的薪酬。这个听着就很难。</p>
+<p><strong>Murphy</strong>　也未必那么容易实现。像刚才聊计算机工程师，可能需要的人少一些，医疗、建筑等领域还是需要人。</p>
+<p><strong>主持人</strong>　这些变量一直变。用「必须占全球某项开支的固定百分比」去推，需要假设两年后的经济还是今天的形态，变化可能很大。</p>
+<p><strong>Murphy</strong>　所以我没有把这些公司看成糟糕的企业，也没主张做空。我的看法是，尤其在两个月前，预期已经走到了前面。</p>
+<p><strong>主持人</strong>　拿来交易我喜欢，波动大，公司质量也高，一时被套不至于觉得自己买了很糟的东西。</p>
+<p><strong>主持人</strong>　正说到这儿，Anthropic 现在到 140 美元了。</p>
+<p><strong>主持人</strong>　我有多头。看图 3，2026 年各类新闻议题是怎么变的？</p>
+<h4 id="chapter-9">36:00｜AI 为何是全年持续的市场主题</h4>
+<p><strong>Murphy</strong>　图里统计媒体讨论不同主题的次数。三月关于油价和中东冲突的报道猛增，此后一路减少。油价可没有跟着报道次数回落，只是大家关心得少了。另一个有意思的是 AI，它几乎是全年都在前列的唯一话题。日本、美债市场也一阵阵受到关注，又淡了下去，基本面问题却可能还在。</p>
+<p><strong>主持人</strong>　还有关税。记得我们当时多在意吗？还有一阵十年期利率天天在涨，像是九、十月。那时大家只谈这一件事。</p>
+<p><strong>Murphy</strong>　图上八月那一块就很大。我平时很少被问债券，有两个月却总被问。</p>
+<p><strong>主持人</strong>　当时的话题是云巨头的债务会不会挤出美债需求，还有人在谈扭转操作。后来大家很快就换了主题。中期选举确实带来全年一轮大波动，那次分两步。期货先大幅波动，跟 2016 年特朗普第一次当选时有点像，隔天又反转。这次 AI 股遭遇抛售之后一直没完全恢复。</p>
+<p><strong>Murphy</strong>　就像前面说的，选前那些公司的股票已经落后，我把后来的跌势理解为原有卖压的延续。</p>
+<p><strong>主持人</strong>　很多都是夏天就见顶，像 GE、卡特彼勒、Verisk、Ciena。请看 Joe Weisenthal 转的那张图，汇丰说自 2022 年开始跟踪以来，对 AI 的情绪还没有这么负面过。</p>
+<h4 id="chapter-10">39:01｜AI 情绪、可见收益与 IPO 供给</h4>
+<p><strong>主持人</strong>　这个结果符合感受，我原以为情绪还能更差。一般人对 AI 要么负面，要么不在意。除非有件事能让人直接感到好处，比如真的帮人治病。Moderna 可能是最接近的例子，虽然我也不知道那些药物试验里是否用了 AI。它有个个体化癌症疫苗项目。原来大家关心一种癌症，这周消息把适用研究范围扩展到了膀胱癌。我记得全球患者是六十多万量级。如果有药企能说，用 AI 缩短了一项救命疗法的获批时间，公众好感也许会上升。你怎么想？</p>
+<p><strong>Murphy</strong>　我刚想到，可能因为 AI 的收益分配太不对称。少数人这些年迅速变得非常富有。一般人也会用它，可能是做一张有趣的照片。另一些人家附近就建了机房，电费在涨，直接感受到的是成本。真正感受到大好处的人还很少。</p>
+<p><strong>主持人</strong>　失业率还在 4% 左右，我们还没有看到这种影响演变成大范围裁员。像你说的，如果有人想「这可能救我的命」，感受会很不同。</p>
+<p><strong>主持人</strong>　Moderna 早在十年前就着手做这类研究，当时的环境又不一样，我并没有把它归功于 AI。我想举的是人们能切身感到有帮助的情形。</p>
+<p><strong>Murphy</strong>　医疗保健是我感觉比较有意思的一个板块。它低迷多年，看起来有不少可以应用 AI 的地方，市场一直不太愿意提前给它估值。</p>
+<p><strong>主持人</strong>　SpaceX 这么抗跌、Anthropic 刚才到 140 美元，你惊讶吗？请放图 6，彭博计算的股权净发行额占市场市值比例。这个口径要用市值调整，才看得出规模。按这张图，股权发行占比已经是互联网泡沫之后的高位。大家还在持续买 Anthropic。即使别的股票被卖、AI 情绪降温，SpaceX 也守得相当好。</p>
+<p><strong>主持人</strong>　我们刚刚消化了堪称美国股市史上排名最靠前的几个 IPO。年初，这可是排在前几位的看空理由。</p>
+<h4 id="chapter-11">42:01｜股权融资、回购和借款分化</h4>
+<p><strong>Murphy</strong>　我住奥斯汀，不少 SpaceX 股东可能就是我的邻居，讲话得当心。但我同意，市场担心的是，股权供应多，又集中在同一行业的几家公司。以前很少有这样大笔的资金集中到几个名字上。行业整体情绪差，它们还撑住了，我觉得是个好迹象。</p>
+<p><strong>主持人</strong>　股票回购的方向也变了。过去有人说这一切都靠回购撑起来。可是亚马逊和 Alphabet 发了大量股票，Meta 也一样。它们从买股票变成卖股票。相关股价没创新高，也没有跌掉一半。在过去十五年「美国公司回购撑住股市」的说法下，这算是一个很大的意外。企业抽走了那部分买盘，市场还承受住了。</p>
+<p><strong>Murphy</strong>　科技公司增发股票，也在借债。部分公司的信用利差已经显著扩大。我看到的是市场很挑，甲骨文和 Alphabet 的待遇就不一样。资产负债表原本就弱，债务还背得太多，市场会要求更多补偿。原本现金流很充足、现阶段只是少了一些的公司，投资者相对能接受。</p>
+<h4 id="chapter-12">43:50｜银行抛售、网络安全投入与收益率曲线</h4>
+<p><strong>Brown</strong>　那银行股呢？过去几周跌得很厉害。像第一资本这样主要承受美国消费信用风险的股票，一度跌了 35%，美国银行、摩根士丹利、高盛都往下。这让你担心吗？</p>
+<p><strong>Murphy</strong>　当然会。我做过大约十年金融行业研究。全球金融危机之后，金融股很少顺风。现在有网络安全成本，还有业务被其他渠道替代的顾虑。</p>
+<p><strong>主持人</strong>　能排个先后吗？银行股卖压更多是怕美联储犯错，还是怕安全事件？</p>
+<p><strong>Murphy</strong>　我的判断更偏向联储。</p>
+<p><strong>主持人</strong>　我觉得两者都有。</p>
+<p><strong>Brown</strong>　我把安全成本排得更靠前。美元和联储过紧都会有影响。我也留意 Principal Financial Group 的事。部分 401(k) 账户持有人两周进不去账户，这类事也可能发生在其他机构。摩根大通还要减少回购。银行当然不希望再加息，不过隔夜利率较高也能给它们带来一些收益，所以我不确定单靠这个能解释股价。我担心的是金融机构在 2027 年突然多出一项资本开支周期，要花钱应对更强的 AI 和未来加密体系升级。那会影响利润。</p>
+<p><strong>Murphy</strong>　这个想法有道理。金融危机后，资本标准一下变高，银行回报被拖累了。如果再碰到一轮资本开支，对盈利也会有类似影响，这回是机构要为保护自己付钱。</p>
+<p><strong>Brown</strong>　我做个预测，明年会有一家出严重的安全事件。不一定是钱被偷，事件本身就可能令人震惊。我不知道哪一家，但金融设施一直受到大量攻击尝试。如果真有重大事件，引来国会听证和追加投资要求，这就是 2027 年要关注的东西。</p>
+<p><strong>Murphy</strong>　银行的资本、监管和后盾也应计入判断。它们有存款保险机构 FDIC、美联储等多层机制。万一出事，向来很少有其他行业有这么多层支撑。</p>
+<p><strong>Brown</strong>　摩根大通三周从 360 美元跌到 280 美元。我觉得光靠 Kevin Warsh 很难解释。</p>
+<p><strong>Murphy</strong>　我注意到，十年期和两年期收益率的曲线已经很平。明年可能倒挂。我今天算过，再多加一次息，利差就可能进到负值。</p>
+<p><strong>主持人</strong>　这种情况下，你看好明年金融股吗？</p>
+<p><strong>Murphy</strong>　以这条曲线，我暂时偏谨慎。</p>
+<p><strong>主持人</strong>　如果环境持续，银行股可能继续跑输。什么会改变这个情况？</p>
+<p><strong>Murphy</strong>　如果中东冲突解决，能有把握说油价持续往下，联储可以转向宽松，变化可能很快。</p>
+<p><strong>主持人</strong>　那么得提前交易。一旦联储出来说加息结束，可能跳空上涨。</p>
+<p><strong>Murphy</strong>　我下一年暂按冲突延续做判断。油价也许会稍微缓和，能不能持续在低位还没有多少把握。</p>
+<h4 id="chapter-13">48:28｜Anthropic 上市后的承接与 OpenAI 的窗口</h4>
+<p><strong>主持人</strong>　谈谈 OpenAI 和 Anthropic。Anthropic 的上市非常成功。我不是说大家应该去买这只股票，是说它几乎做成了一件很难的事。若把超额配售这些都计进去，我在节目里估计募资接近 1,000 亿美元。当时联储在加息，油价在高位，VIX 也不是只有八。市场这么动荡，IPO 仍然确定了价格，很多人愿意申购。股价后来跌过，我记得已经经过两三轮解禁，市场又多了不少供应，可它涨上来了，现在在指数里的分量也更大。这能说明什么？OpenAI 第一季度会上市吗，能得到同样的承接吗？</p>
+<p><strong>Murphy</strong>　就像 Michael 之前说的，市场面对这么多阻力，还能消化那么多股权供给，说明它有韧性。就我个人而言，我不喜欢一开始就参与 IPO。历史数据里的经验是，新股第一年的表现往往不好。买这种公司，我通常让价格先走一走，稳定下来再判断。至于 OpenAI，它有筹资和上市需求。假如投资人真的开始讨论资本开支周期见顶，上市时点最好能离高点尽量近。等开支放缓再挂牌，承接可能不同。我怀疑他们在后悔年内没更早做。如果是我，会倾向尽快推进。</p>
+<p><strong>主持人</strong>　Anthropic 和 SpaceX 都从高位猛跌过。以前常常要等半年才碰上这种回落。</p>
+<p><strong>Murphy</strong>　并不少见，这次发生得快了。</p>
+<p><strong>主持人</strong>　这次大概六小时。SpaceX 从 200 美元掉到 110，很快有人买回去，没留三个星期给你慢慢决定。Anthropic 开在八十多美元，到了 120 附近，又回到 70 左右。想在当天低位买，可能只剩一小时。现在它比低位将近翻倍了。</p>
+<p><strong>主持人</strong>　上周末《华尔街日报》提到 OpenAI 的内部资料。按报道，其企业产品距离四季度内部收入目标还差 42% 左右。这些数字接下来值得逐项看。</p>
+<h4 id="chapter-14">51:01｜OpenAI 收入、私募二级报价和 Anthropic 目标价</h4>
+<p><strong>主持人</strong>　从十月到十一月，对企业的销售仅增长 1%，对消费者的业务增了 6%，整体增了 3%。这都来自节目转引的 OpenAI 内部资料。我去看了私募二级市场的报价。它还没有公开上市，可那里也有一定成交。行情或许在反映 Anthropic 上市后的涨势，对应估值仍约为 1.4 万亿美元。</p>
+<p><strong>Murphy</strong>　我其实没想到还能维持在这个估值附近。</p>
+<p><strong>主持人</strong>　我也以为它会跌。这个私募报价确实会波动，但这次撑住了。节目看到的是今天的数，也包括过去几天的反弹。也许想买 OpenAI 的人确实很多。</p>
+<p>再看图 7，Anthropic 上市后分析师开始覆盖时的目标价。股价在图上是 123 美元，现在高了一点，所以这张图有些滞后。花旗在上端，给了 185 美元。多数机构集中在 150 到 160 美元。</p>
+<p><strong>Murphy</strong>　我有点吃惊，原以为会出非常高的目标价。</p>
+<p><strong>主持人</strong>　你说的是两百多美元？那可能对应近三万亿美元。这几年大家已经逐渐习惯听到这些数字。两三年内，Anthropic 如果按收入排进标普 500 前十，你会很意外吗？</p>
+<p><strong>Murphy</strong>　排到前列不意外，比这个情景低很多也不意外。这家公司的结果分布太宽了。</p>
+<p><strong>Brown</strong>　假如它成为指数里收入最大的公司之一，我猜会有五家或十家公开上市的软件商，股权价值所剩无几。钱需要从某些预算账户转过来。企业版 Claude 做的毕竟是企业业务。看看 Adobe，它是在 52 周低位，还是十年低位？如果 Anthropic 真成为最大的几家软件商，有些现有公司就很难恢复。</p>
+<h4 id="chapter-15">52:46｜SaaS 的分化与公司自建软件</h4>
+<p><strong>主持人</strong>　以 Adobe 为例，途中会有熊市反弹，可能三周涨 30%。但我对这类股票的长期趋势相当谨慎，甚至觉得两百日均线可能很多年都往下走。</p>
+<p><strong>主持人</strong>　你觉得整个软件板块都是这样吗？像 Salesforce 这类覆盖许多客户的 SaaS 呢？</p>
+<p><strong>Murphy</strong>　我有两方面想法。只有一个功能、和现有工具又接不好的应用，确实容易被替代。Salesforce 那类生意则有客户的数据集成、定制工作，还有内部人员和顾问教你怎么用。这些能力复制起来很难。</p>
+<p><strong>主持人</strong>　我同意它的集成有价值，但我觉得收入以后也许很难再超过每年 7% 的增速。</p>
+<p><strong>Murphy</strong>　有可能。</p>
+<p><strong>Brown</strong>　我讲个自己公司的故事。你以前在 United Capital，做财富管理，对我们这行很熟悉。我们的默认财务规划软件来自一个被收购的品牌，收购方本来就是我们的供应商，对我们说可以顺手用它的规划软件。软件还可以，我们也一直在看替代品，要不要换这个、换那个。现在我们不再找了。</p>
+<p>原因是我们开始用 Ethos 旗下的 Hazel，又签了 Claude 企业合同。Claude 在公司的数据湖之上运行，Hazel 又接上了各家托管机构。现在看来，我们可以往自建财务规划软件的方向走，已经走了一部分。原来谁能拿到我们未来这笔收入不好说，现在我们连供应商的会议都不怎么约了。</p>
+<p>我们明白理财顾问需要什么、客户习惯什么，自己做可能反倒更省事。这不是我当 CEO 拍板要求所有人自研，而是实际工作让这个选择变得顺手。我们只是金融服务业里一个很小门类的一家公司。如果很多企业也在想「为什么不直接用 Claude 做一个」，就能明白为什么这些垂直 SaaS 股票最近很难有人接。它未必影响每家公司，但肯定会影响一些。你怎么看？</p>
+<p><strong>Murphy</strong>　我同意，这就是现在比较看得清的变化。同时也会产生新岗位，有人得去管理那些代理，需要一套专门技能。也许需要雇一个人，同时能省下原来很大的一笔软件账单。</p>
+<p><strong>Brown</strong>　我们这里有一位很能折腾数据的同事，Nick Maggiulli。</p>
+<p><strong>Murphy</strong>　他会非常忙。要协调所有这些东西，也可能要重做网站，让它更适合 AI。各套工具如何一起工作会越来越难，跟我们前面说的平台互通问题一样。</p>
+<h4 id="chapter-16">57:01｜行业工作流、合规与半导体持仓</h4>
+<p><strong>Murphy</strong>　苹果的体系可以打比方。我们家每台设备都是苹果，三个孩子、两个大人，这样统一管理省事。很多 AI 模型公司也希望成为这样一个平台，什么事都通过它办，你在上面自己做软件。最后，许多东西又会绑定在同一个体系里。</p>
+<p><strong>主持人</strong>　按 Josh 之前说的，你觉得大家在 2027 年谈的仍会是今年这些话题，还是一年后德银的叙事图会很不一样？</p>
+<p><strong>Murphy</strong>　对我来说，要看人们能多快把现有工作流程改成以 AI 为基础的流程。这个速度还很难确定。我们自己做过，知道要花多少力气，已经投入了不少时间，试着把它想清楚，也有了一些进展。</p>
+<p><strong>主持人</strong>　你们平台上有多少顾问？</p>
+<p><strong>Murphy</strong>　约 1,500 位，其中很多是独立顾问，也有自己的员工。总部员工约 600 名，所以总共有两千多人。能从这些人身上学到很多。但在受监管行业里难度也更高，要考虑安全、隐私和合规，还承担受托责任，不能让社会保障号码等个人资料出问题。这和临时搭个销售奶昔的购物车差别很大。</p>
+<p><strong>主持人</strong>　看图 8，半导体股价反映出市场怀疑预测盈利。我们前面聊过，这是今年最大的主题之一。你从图里看到了什么？</p>
+<p><strong>Murphy</strong>　几个月前我担心大家对半导体太兴奋。现在市场自己消化了一部分。当时预测的盈利本身还没下调，明年的利润率预期仍在 60% 左右。它会降回前一轮峰值，还是低于前一轮峰值，都不清楚。确实已经跌过一轮，我还想先看到 2027 年盈利数字开始下修，心里才更踏实。</p>
+<p>以前一谈半导体几乎都谈英伟达。去年后半段以来，英伟达以外的半导体股已经开始领跑，这个趋势延续到今年。行业的竞争者多了，英伟达不会一直是唯一的 AI 芯片供应商。现在的定价比之前好一些，但我还在等盈利预测变化。</p>
+<h4 id="chapter-17">01:00:00｜AMD、博通与公用事业估值</h4>
+<p><strong>主持人</strong>　我冒险说个判断。除非估值重新扩张，或者至少结束压缩，否则我觉得 2027 年半导体板块很难回到今年六月、七月的高点。持续超指引、再加回购的话，可能有机会。</p>
+<p><strong>主持人</strong>　我觉得有可能回去。</p>
+<p><strong>主持人</strong>　你是说整个板块，还是个股？</p>
+<p><strong>主持人</strong>　整个板块。英伟达我觉得未必创新高，博通和 AMD 可能带上去。</p>
+<p><strong>主持人</strong>　要选一个的话，我觉得 AMD 最有机会。AMD 的走势挺干净，博通也在突破。</p>
+<p><strong>Murphy</strong>　是它们开始和占据近垄断地位的英伟达竞争吗？</p>
+<p><strong>主持人</strong>　它们从更小的业务基数开始增长，持有起来也没有英伟达那么多争议。另一点是，Anthropic 承诺的采购金额不小，以后会贡献大量算力需求。它在文件里说过，在 AMD 环境里运行得已经很顺。这会改变行业。我看到的是以前戴尔服务器配英伟达芯片那套常见组合，现在还出现了惠普和 AMD 的 Helios 组合。</p>
+<p><strong>Murphy</strong>　这是关键。企业会控制客户集中度，也会控制供应商集中度。模型公司也有动力把算力来源分散。</p>
+<p><strong>主持人</strong>　看图 9，公用事业股比科技股还贵。你不觉得这对科技股是个机会吗？</p>
+<p><strong>Murphy</strong>　我从中看到，市场对支撑科技股当前市盈率的盈利数字没有把握。公用事业不太会出现盈利跳升，不过基础设施投资最近让这个板块受欢迎了一些。</p>
+<p><strong>主持人</strong>　如果明年盈利不是增 32%，只是增 26%，Meta 却只按 17 倍盈利交易，这对股价怎么会不算好事？谷歌也只到 16 倍前瞻盈利。估值不能解释一切，但我觉得坏预期已经消化了许多。</p>
+<p><strong>Murphy</strong>　我同意相当多风险已反映。前面情绪那么差，股价反弹并不让我奇怪，随后继续反弹也不奇怪。我还在观察，这个过程是否已经走完。</p>
+<h4 id="chapter-18">01:03:00｜利润率情景怎样改变标普盈利</h4>
+<p><strong>Murphy</strong>　我觉得 2027 年的科技股，要实际交出业绩才能说服市场。公司得让大家看到盈利能兑现。</p>
+<p><strong>主持人</strong>　它们此前确实交过很好的成绩。</p>
+<p><strong>Murphy</strong>　对，还得继续交。</p>
+<p><strong>主持人</strong>　哪次交不出来，股价可能马上跌 20%。</p>
+<p><strong>Murphy</strong>　前些时候，好些公司只要宣布要上调资本开支，股价就能涨。那段不用太费力的日子已经过了。</p>
+<p><strong>主持人</strong>　以前拆个股也能涨 10%。看图 10，科技业利润率大幅上升。</p>
+<p><strong>Murphy</strong>　这就是我担心的地方。</p>
+<p><strong>主持人</strong>　谁也没有十足把握它能维持。我很喜欢金色那条线略微向上，那是非科技行业。会不会也有一点 AI 的效果？如果科技之外的行业利润率也在提高，就很值得看。</p>
+<p><strong>Murphy</strong>　我希望能确认，但我只能说它可能是原因之一。过去三十年，几项因素推高了整体标普的回报率和利润率。公司税率下降、利率下降，还有科技公司在指数里占比上升。</p>
+<p><strong>主持人</strong>　巨头还有很强的市场地位，一些经营条件是早期大公司没享受过的。</p>
+<p><strong>Murphy</strong>　它们的定价权确实大，新增业务的边际利润很高。这些条件持续，相关利润也可能留住。</p>
+<p><strong>主持人</strong>　但光看上升的斜率，还是挺夸张。下一张图是，如果利润率回归常态，标普盈利会怎样？给我们讲讲那个情景。</p>
+<p><strong>Murphy</strong>　市场一致预期是 2027 年盈利增长 18%。现在在表格里改一个假设，让公司利润率回到过去四年的均值。按这张表，每股盈利就会从增长 18% 变成下降 19%。</p>
+<p><strong>主持人</strong>　变化这么大。要是按二十年均值算，恐怕要做成大萧条的图了。</p>
+<p><strong>Murphy</strong>　那只是为了展示敏感度。我没在预测这样的跌幅。</p>
+<p><strong>主持人</strong>　我也想不出利润率回到 2006 年水平的经济故事。不过接下来还能不能像此前那样每年提高一个百分点？恐怕很难。</p>
+<p><strong>Murphy</strong>　科技板块尤为明显，整个标普其实也搭了这股顺风。此外，过去高回报的一项支撑是利率较低。现在利率持续处在更高的水平，和三十年历史比并不算特别高，对企业仍是阻力。</p>
+<h4 id="chapter-19">01:06:01｜加息定价、信用供给和价值轮动</h4>
+<p><strong>主持人</strong>　你很关注利率和资本成本上升，也写过这个话题。总体怎么看？</p>
+<p><strong>Murphy</strong>　我入行 27 年，早早就记住「别跟联储对着干」。这条经验当然不会每次都准。2026 年它的影响出现得很隐蔽，市场有很长时间没把它当回事。年初大家预计联储降息两次，随后油价上涨、通胀上行，市场一开始说都是暂时的。Warsh 上任时，大家觉得会降息，后来他没有沿这个方向走。大约半年，预期就从降两次转到加两次。大盘最初撑住了。到夏天快结束时，一些涨得很高的科技股开始回落，也正是许多公司要到市场筹钱的时候。</p>
+<p>投资级公司债发行里有很大一部分来自科技公司，这些公司过去在这个市场没那么活跃。按我刚才引用的彭博综合债券指数口径，投资级信用规模现在已经超过市政债。总的来说，企业的资本需求正好碰上资金变贵。</p>
+<p><strong>主持人</strong>　再说说今年价值相对成长的轮动。这也是隐蔽地发生的。我觉得是好事，哪怕不少人持有英伟达的规模比可口可乐大。</p>
+<p><strong>Murphy</strong>　我也认为很健康。图 20 用的是几天前的数据，回升后没有图里那么极端。这里画的是成长减价值。柱子落在下面，表示价值跑赢。看年初至今，年底还剩两周。</p>
+<p><strong>主持人</strong>　幅度看着像互联网泡沫破裂的时候。</p>
+<p><strong>Murphy</strong>　那以后，价值又跑赢了几年，幅度小得多。到金融危机后，成长股转强。</p>
+<p><strong>主持人</strong>　让我比较放心的是图 27。标普 500 科技板块对 MSCI 美国防御股指数的相对表现，差距是互联网泡沫破裂以来少见的。资金已经明显按坏结果在布防。也许明年真的大跌，这些担心都会兑现；也许跌势有限，回头看谷歌和 Meta 十七倍附近的估值很便宜。</p>
+<p><strong>Murphy</strong>　图和前面那张很像。价值与成长的变化，很大一部分表现为资金流入流出科技股。</p>
+<h4 id="chapter-20">01:09:00｜资金去了哪，以及非科技资本开支</h4>
+<p><strong>Murphy</strong>　我们今天一直在说，市场对未来盈利的信心下降。投资人通过持仓表达意见，价格里已经反映了不少。</p>
+<p><strong>主持人</strong>　Josh 常说，卖了这些，就得去买那些。苹果今年成了回避 AI 开支的交易。跟礼来一样，它是少数没有重度参与这轮 AI 基础设施建设的大市值成长股。看美国银行的图 26，他们列了 Costco、沃尔玛、礼来、伯克希尔、苹果、宝洁、Biogen、Visa 和 Mastercard。这一篮子从十月初涨了 19%。</p>
+<p><strong>Brown</strong>　这是大家躲波动的地方。一些人卖了科技股，钱没全去现金或债券，也去了这些股票。</p>
+<p><strong>Murphy</strong>　这轮涨得很陡，像风险偏好降低时大家一起买国债，不太分个股。图表作者还有个判断，如果资金总体减股票，会先从这里撤。我觉得可能会先卖高贝塔的公司。不过如果 AI 持续反弹，买入防御股的资金确实有可能卖掉它们。资金得有来源。</p>
+<p><strong>主持人</strong>　卖 Costco，买回 AMD 之类的。再看图 21，非科技资本开支接近历史低位。它未来能够回升，接住技术资本开支的放缓吗？还是说没有 AI 投资支撑，经济会弱很多？</p>
+<p><strong>Murphy</strong>　我也不知道答案，但这个现象值得追踪。科技资本开支已经在极高位置，预测未来几年还会翻倍。这张图画的是经济其余部分。上世纪九十年代，非技术开支会和技术开支一起上升。我不确定是什么驱动的。</p>
+<p><strong>主持人</strong>　克林顿时期 GDP 增速可能在 4% 左右，本来就是扩张阶段。</p>
+<p><strong>Murphy</strong>　这是一个解释。现在 AI 投资规模前所未有，有些资金是从其他项目调过来的。跟刚才谈买卖股票一样，要多投入这项，其他项目可能就少投一些。</p>
+<h4 id="chapter-21">01:12:00｜企业采用的配套工作与 2027 年选股</h4>
+<p><strong>主持人</strong>　我不确定 AI 开支下降就会带来别的投资回升。和上一轮非科技资本开支周期相比，经济已经数字化了很多，我们生活中越来越多事在网上完成。当然，也可能证明我错了。以前图上的另一个高峰，是页岩油气和能源基建，特定时期另有自己的驱动因素。</p>
+<p><strong>Murphy</strong>　长期趋势可能解释其中一部分。还有一点，公司说部署 AI 遇到困难时，问题往往出在配套的老系统。像前面说的，收益从创建模型的人传到提供配套的人，再传到使用者。数据中心之外，还要接好系统、清理数据、把旧的流程整理好，才能让 AI 有效率地工作。资金会不会在这些环节重新增加，我还没把握。但按图上的口径，非科技开支已接近几十年低位。</p>
+<p><strong>主持人</strong>　所以总体来说，你看好 2027 年、偏中性，还是看空？</p>
+<p><strong>Murphy</strong>　我其实比较积极。未来几年回报可能低于大家最近习惯的水平，市场也可能没过去那么集中。有很大一片股票这些年没得到关注。</p>
+<p><strong>主持人</strong>　你是说住房相关公司吗？还有哪些？</p>
+<p><strong>Murphy</strong>　住房得等利率真正帮上忙。价值股是一类例子。按刚才比较的价值和成长指数，价值股的公司数量大约是成长股的三倍，单家体量又小一些。市场太集中在科技和成长股，其他公司的估值较低，盈利增速原来也弱。部署好 AI，可能给这些经营长期缺乏关注的企业带来一部分盈利改善。</p>
+<p><strong>主持人</strong>　资产管理人会希望你说对。今天做主动管理，很大一部分工作就是在七巨头以外找到股票，希望这些判断生效。</p>
+<p><strong>Murphy</strong>　到目前为止一直不容易。今年比去年好些，但据我记得，到 2025 年有一项统计说大约 99% 的主动经理落后。这段时间确实很难。</p>
+<h4 id="chapter-22">01:15:00｜指数涨幅放慢时，等权与个股机会</h4>
+<p><strong>主持人</strong>　我喜欢你的判断。如果大盘指数不怎么涨，但上千只过去十年没人关注的股票能拿到两位数收益，单看标普指数不显眼，投资人还是可能过得不错。</p>
+<p><strong>Murphy</strong>　我很喜欢观察等权标普。里面相对小一些的大盘股没站在聚光灯下，盈利增长还不错，有些领域很值得看。</p>
+<p><strong>主持人</strong>　对我来说，不确定性很少这么大。今天大涨，明天是不是全部跌回去，谁也不知道。变化快的不只是股价，还有影响股价的事。</p>
+<p><strong>Murphy</strong>　AI 交易的性质就是这样，任何人把相关公司未来盈利讲得太确定，我都会谨慎。预测到现在更多是低估，有个阶段可能会往相反的方向错。变化太快，所以我也觉得，投资推进慢一点，反而可能更持久。现在财务总监可以挑的项目少了，最终继续建造的机房很可能比放弃的项目有更高回报。这对项目质量是好事。</p>
+<p><strong>主持人</strong>　不过芯片供应商未必能同样受益。按我采用的估算，数据中心成本约一半是技术设备，也就是服务器和芯片。先锁定算力的企业有优势。SpaceX、亚马逊这样的企业，明年少建一些也能接受。如果像戴尔一样向建设中的数据中心销售，情况就没那么好。但这种结果市场能承受。</p>
+<p><strong>Murphy</strong>　我想到的另一项风险是与中国的竞争。要是双方都放慢，影响也有变化。我对此没有一些人那么担心，但还得看实际进展。</p>
+<h4 id="chapter-23">01:18:00｜节目收尾</h4>
+<p><strong>主持人</strong>　谢谢你今天过来，你的图我们学到不少。想读你的后续研究，去哪里找？</p>
+<p><strong>Murphy</strong>　我的 LinkedIn 专栏叫《Money with Murphy》，有文字，也有视频。我父母都是英语老师，我自己也喜欢写作。还要谢谢 Dylan Phillips，他帮我做了这些图，也是你们的听众。</p>
+<p><strong>主持人</strong>　谢谢 Dylan，也谢谢 Kara。之后有机会再请你回来。各位圣诞快乐，新年快乐。应该在新年前还会见，那就先祝大家圣诞快乐，回头聊。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
