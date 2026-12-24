@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>iConnections｜中美机器人投资、灵巧手与规模化部署</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=009ceaba845c"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=009ceaba845c" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-24<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>iConnections｜中美机器人投资、灵巧手与规模化部署</h2>
+<div class="metaline">iConnections · Global Alts Asia · Vincent Au（ALPS 首席投资官）、Mark Nicholas Cutis（阿布扎比投资委员会战略项目高级顾问）、Jason Panyang（SynapX 联合创始人） · 2026-12-23 · <a href="https://www.youtube.com/watch?v=8oLr-cmMPos" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Vincent Au；Mark Nicholas Cutis；Jason Panyang；机器人；具身智能；灵巧手；物理AI；中美AI竞赛；资本开支；机器人数据；SynapX</p>
+<h3>要点</h3>
+<ul><li>嘉宾判断中国在零部件、规模与制造成本上有优势，美国在模型创新上占优。Cutis 估算上一年投向机器人领域的资金，中国约 130 亿美元，美国约 120 亿美元。</li><li>Panyang 解释模组、模型和数据如何配合，并现场演示一只用逾 2,000 个零件的腱驱灵巧手。配置者区分了眼下已有收入的零部件公司、采集真实作业数据的机会与仍待验证的整机需求。</li><li>嘉宾给出 2029 年前后、2030 年和三至五年等家用落地判断。家庭、工厂及服务场景的复杂度和经济性各不相同。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜片头摘录</a></li><li><a href="#chapter-2">00:37｜机器人会改变多大范围的生产活动</a></li><li><a href="#chapter-3">03:17｜从自动驾驶到机器人的手和大脑</a></li><li><a href="#chapter-4">06:13｜主权资金为什么关注机器人</a></li><li><a href="#chapter-5">07:44｜亚洲制造、美国模型与欧洲应用</a></li><li><a href="#chapter-6">11:04｜2,000 多个零件与软硬件共同设计</a></li><li><a href="#chapter-7">14:04｜演示腱驱动灵巧手</a></li><li><a href="#chapter-8">15:33｜零部件、真实数据和整机的价值</a></li><li><a href="#chapter-9">18:29｜投资筛选与产业伙伴</a></li><li><a href="#chapter-10">22:17｜落地年份、场景和数据瓶颈</a></li><li><a href="#chapter-11">26:09｜产品价值、售价与技术风险</a></li><li><a href="#chapter-12">27:50｜通用平台与部署速度</a></li></ul></details>
+<h4 id="chapter-1">00:00｜片头摘录</h4>
+<p><strong>Panyang</strong>　机器人是乘法，可能把现在的 GDP 乘以十倍、二十倍。</p>
+<p><strong>Cutis</strong>　机器人的那个时刻还没有到。上一年在中国配置给机器人的资金更多，约 130 亿美元，美国是 120 亿美元。</p>
+<p><strong>Au</strong>　雇很多人戴着护目镜和手套，就在那里工作，收集数据。</p>
+<p><strong>嘉宾</strong>　表演很好看，功夫嘛。可你最终要让它做什么？</p>
+<h4 id="chapter-2">00:37｜机器人会改变多大范围的生产活动</h4>
+<p><strong>主持人</strong>　欢迎各位。很高兴聊机器人。第一个问题，接下来几年机器人可能对整个经济带来多大变化？Jason，要不从你开始？</p>
+<p><strong>Jason Panyang</strong>　我认为机器人会从根本上改变人类的生产力。我们做机器人，看到的机会和影响比互联网或第一波 AI 革命大得多。互联网在我看来像是减法，或让 GDP、生产力提高 20% 或 50%。我设想的机器人是乘法，把今天的 GDP 乘以十倍、二十倍。地球、火星、太空，跨行星都可以想象。这是我的看法。</p>
+<p><strong>Vincent Au</strong>　从资金配置者角度看，可能性非常多。理论上，世界上各种工作最终都有机会被替代。最大的问题是技术能做到什么程度，机器人能适应多广的任务。如果做得到，影响很大。</p>
+<p><strong>主持人</strong>　比大语言模型、比现在的 AI 还大？</p>
+<p><strong>Au</strong>　完全有可能。</p>
+<p><strong>Mark Nicholas Cutis</strong>　我也认同潜力。只是机器人还没迎来自己的突破时刻。目前还有很大成分停留在概念上，普及程度也不及其他很多技术。真正到了那一步会很明显，因为会有大规模落地。</p>
+<p><strong>主持人</strong>　那为什么现在适合创业？Jason，你为什么现在做 SynapX？过去两年有什么变化，让你觉得它像七八年前做 AI？</p>
+<h4 id="chapter-3">03:17｜从自动驾驶到机器人的手和大脑</h4>
+<p><strong>Panyang</strong>　我们从自动驾驶起步。有人称自动驾驶为轮子上的机器人：四个轮子，车自己开。它是现实世界里物理 AI 的一种主要形态，已经量产。那是一次成功的经历，公司也上市了。但机器人机会更广，不只改变汽车制造或乘用车行业。凡是人力做得到的地方，都有机会。</p>
+<p>我们为什么在今年较早时候开始做？大语言模型已经像人一样通用，有时还更聪明。它能写出比人更好的代码，解决我们解决不了的数学猜想，甚至诗也写得不错。很少有人能像这种模型一样通用。数字世界已经从根本上改变，很多人每天都有 AI 智能体或助手。物理世界还没有发生同样的事。</p>
+<p>我们觉得瓶颈在于模型与现实接触的接口。一是手，做事需要灵巧的双手。还需要足够聪明、具有通用性的大脑指挥手，理解因果和工作的性质，才能把数字世界的进展带进物理世界。SynapX 做的就是机器人手和大脑，作为一个平台。我们标志上有一只小章鱼也是为了好懂。章鱼看上去只有头和手，却是自然界操控东西很灵巧的一类生物。</p>
+<h4 id="chapter-4">06:13｜主权资金为什么关注机器人</h4>
+<p><strong>主持人</strong>　Mark，主权投资机构现在为什么要配置机器人？</p>
+<p><strong>Cutis</strong>　这符合当下的投资主题。中国已经把机器人列为重点。我看见数字时很惊讶。上一年在中国投向机器人的资金大约 130 亿美元，美国大约 120 亿。你可以把公司数量激增看成问题或机会。我们跟踪约 140 家机器人公司，还是有人不断向我们介绍没听过的公司，远不止 140 家。金融市场可以把每个主题炒成一阵风，现在人人都在谈机器人。长远看，在座各位大概都认同这会是很大的领域。眼下这么热，很大程度上也因为中国很多省份都想有自己的机器人制造商，活动自然特别多。</p>
+<h4 id="chapter-5">07:44｜亚洲制造、美国模型与欧洲应用</h4>
+<p><strong>主持人</strong>　你提到了亚洲和美国。各地区会怎么发展？会不会像语言模型一样，主要是 Anthropic、OpenAI 这样的美国公司在建？</p>
+<p><strong>Cutis</strong>　我试着答。按制造业每万名工人使用的机器人来算，使用密度最高的是韩国、新加坡、日本。美国第八，中国第十九。另一位嘉宾前面说过，中国的人力成本更低，所以从人工转去机器人没有那么快。机器人在制造业替代更多人力时，如果欧洲接过这项任务，我不会惊讶。这看法有点反常，大多数人会猜美国或中国。</p>
+<p><strong>主持人</strong>　你说的是在整个价值链上用机器人，还是欧洲企业会从零开始造机器？</p>
+<p><strong>Cutis</strong>　说的是使用，拿来做各种工作。再岔开一句，机器人应当很适合干脏活，在管道上作业、去沙漠作业等。我们也得看到这类事情发生。我猜会有一些现在没得到多少关注的欧洲公司出来应对这个挑战。</p>
+<p><strong>主持人</strong>　Vincent 呢？</p>
+<p><strong>Au</strong>　制造历来是中国的强项。机器人的实体制造，中国显然有规模和成本优势。一个机器人有大脑、实体，还需要数据。我认为在大脑这块，美国在创新和模型上有优势。配置资金不能忽略任何一边，两边都需要。经常有人问地缘政治。对配置者来说，那是既定条件，我改不了，只能依据自身所处环境作相应的配置，最后还得分散风险。我就跟着钱和能力走，生产做得强的地方看生产，做模型强的地方看模型。</p>
+<h4 id="chapter-6">11:04｜2,000 多个零件与软硬件共同设计</h4>
+<p><strong>主持人</strong>　Jason，说说你们的设计思路。你们把重点放在数据、大脑、硬件还是软件？</p>
+<p><strong>Panyang</strong>　机器人是个复杂系统，让整套系统运转起来，最重要的是软硬件共同设计。这往往也是有技术难度、能做出竞争优势的地方。就硬件的地域分工而言，亚洲有供应链优势。以手为例，手是物理世界的 AI 编码工具，是一个接口。工具由手做出来，也是给手用的。在一个很小的空间里，我们放了 2,000 多个零件。这是机器人制造中精密度很高、进入门槛很高的一类工程，它又有通用性，可以做平台。</p>
+<p>只有手，就是个零件。它太复杂，需要一个强大又通用的大脑，让它真正动起来、去完成任务。大脑越通用，就越容易跨行业工作。基础模型足够强、足够通用，就能少做一些后训练，把手和系统部署到具体场景。</p>
+<p>打个比方，人靠手和大脑造出现在的世界。海豚、鲸也很聪明，脑容量和生理构造都很惊人。不过它们没有手去操作现实环境，没法这样造工具，再用工具去改进。这种生产力循环就没有形成。人有灵巧手，也有大脑，两者在一个循环里互相促进。长期要让机器人从跑、跳、表演走向工作，形成这个循环是最重要的前提。</p>
+<h4 id="chapter-7">14:04｜演示腱驱动灵巧手</h4>
+<p><strong>主持人</strong>　这里也有演示。我想这是最新的原型。能不能解释一下我们在看什么？</p>
+<p><strong>Panyang</strong>　这是八个月做出来的，按创业公司的节奏也算很快。这是一件很先进的手部工程产品。它是腱驱动的，和人手类似，执行器和传动机构放在前臂，手部机械结构就可以做得比较简洁。它能持续使用三个月以上，在当时行业里属于寿命比较长的一类。手是和基础模型、应用模型一起设计的，整个机构因此更精简，也更适合所用场景。它是为干活设计的，是机器人领域耐用性和机械复杂度都较高的一类产品。</p>
+<p><strong>主持人</strong>　好。</p>
+<h4 id="chapter-8">15:33｜零部件、真实数据和整机的价值</h4>
+<p><strong>主持人</strong>　回到资金配置。我们已经说过数据、大脑、实体硬件和手。沿着整个产业链看，大部分价值会留在哪一环？</p>
+<p><strong>Cutis</strong>　我认为是能完成任务的整机。大家都相信这是一场革命，很少有人觉得它转眼就会过去。但还需要看到成品。我不是回避你的问题，数据显然非常重要。数据越多越好。世界模型还比较早，发展速度或许会像语言模型一样，比我们估计的快得多。但大家需要看到成品做出来，进入市场，进入工作场所和家庭。除工业机器人外，眼下还没有发生。</p>
+<p><strong>Au</strong>　成品当然重要。问眼下哪里已经有收益，生产零部件的公司显然是利润来源。采集数据也重要。我最近在中国看到，有公司建很大的仓库，雇许多人戴护目镜、手套，在里面实际操作并收集数据。</p>
+<p>我还跟中国一家数据采集中心聊过。他们想向不同公寓提供很便宜的清洁服务，带机器人上门提供清洁，同时采数据。可以想象，这会让他们很快积累数据。西方未必能照搬。隐私和保密要求可能妨碍人员上门采集，但这些公司确实在试。过不了太久，卖数据也可能很有价值。现在的钱主要在零部件。下一步是解决数据，再训练大脑，最终做成产品。</p>
+<h4 id="chapter-9">18:29｜投资筛选与产业伙伴</h4>
+<p><strong>主持人</strong>　从配置方的角度，怎么评估投机器人领域的基金经理？早期、成长期都可以讲。</p>
+<p><strong>Cutis</strong>　美国那些大家熟悉的机构都单独划了一块做机器人。很多部件在中国做，我不确定这些机构能像在其他赛道一样拥有深厚的领域经验。我们在美国以外，尤其在亚洲，看到了更多能力。</p>
+<p><strong>嘉宾</strong>　能再说一遍问题吗？</p>
+<p><strong>主持人</strong>　作为配置者，挑管理人时看哪些东西？</p>
+<p><strong>Au</strong>　首先看产品。看到机器人跳舞会觉得很有意思，但能不能持续工作，产品有没有用？一直跳舞观众也会腻，得办些实事。第二，看管理人怎么找到项目，找到了又怎么投进去，成功率怎么样，也要搞清他们为什么丢单。第三，看后续怎么投。找到了有意思的公司，你准备怎么做？十八个月后会不会再来要一笔钱？要弄清楚。最后，我们是来投资的，要看已分配资金相对实缴资本的比例，关心的是实际回款。分配政策是什么、怎么退出、买家是谁，都是重要问题。</p>
+<p><strong>主持人</strong>　Jason，你的股东里除了风险投资或私募，也有产业投资人。这有多重要？</p>
+<p><strong>Panyang</strong>　初创公司最好有一个财务投资人与战略投资人相对平衡的组合。我们引入了小米、美的等硬件和科技企业。我们瞄准全球市场，中国和其他地方的产业伙伴都很重要。把各地供应链、算法、模型和人才的优势合在一起，市场机会才更大。战略投资人带来资金，也带来能长期学习和倚重的经验与专业能力。</p>
+<h4 id="chapter-10">22:17｜落地年份、场景和数据瓶颈</h4>
+<p><strong>主持人</strong>　下面快问快答。各位都可以接，尽量简短。哪一年，人形机器人会在家里无监督地做有用的工作？买来开箱就能干活。Jason 先来？</p>
+<p><strong>嘉宾</strong>　三到五年。</p>
+<p><strong>嘉宾</strong>　可能更快。三年，2029 年吧。</p>
+<p><strong>主持人</strong>　2029 年。</p>
+<p><strong>嘉宾</strong>　我觉得 2030 年可以，也是三到五年的范围。</p>
+<p><strong>主持人</strong>　从投资角度，主要场景是工厂、仓库、家庭，还是别的地方？</p>
+<p><strong>嘉宾</strong>　工厂。</p>
+<p><strong>嘉宾</strong>　我的顺序是仓库、工厂，然后才是家庭。</p>
+<p><strong>Panyang</strong>　仓库和工厂已经有自动化，我选服务业。</p>
+<p><strong>主持人</strong>　能展开说说吗？</p>
+<p><strong>Panyang</strong>　要做出通用的大脑和系统，需要覆盖各种场景的数据。服务业介于任务固定的场景和家庭之间。家庭极其复杂，每户布局和规矩都不同。工厂和仓库的区域和操作对象都有限。餐厅、咖啡馆之类处于两者之间，人在这些地方也容易操作一些，通常不要求工厂那样的精度和节拍。</p>
+<p><strong>主持人</strong>　工厂有必要用人形吗？</p>
+<p><strong>Cutis</strong>　没有。</p>
+<p><strong>主持人</strong>　Mark 说没有。专用机器人就够了？</p>
+<p><strong>Au</strong>　对。上次在中国有人跟我说，人形机器人主要适合消费产品，人更容易跟它建立联系，感觉也亲切。在工厂、仓库里，从技术上没有必要做人形。</p>
+<p><strong>主持人</strong>　下一个问题。最大瓶颈是数据、硬件，还是模型？</p>
+<p><strong>Panyang</strong>　这三个都是。真正有价值的是把三者连成一个生产力循环，像 Anthropic 在数字世界里做的那样。把 AI 编码、模型和居中的数据联系起来，形成一个自我改进的循环，让模型不断进化。对我而言，怎样形成这个循环就是瓶颈。</p>
+<p><strong>主持人</strong>　所以你看重一家公司整合三项能力？</p>
+<p><strong>嘉宾</strong>　起步的话先从数据做，先把循环启动。</p>
+<p><strong>主持人</strong>　模拟数据还是真实世界数据？</p>
+<p><strong>众嘉宾</strong>　真实世界数据。</p>
+<h4 id="chapter-11">26:09｜产品价值、售价与技术风险</h4>
+<p><strong>主持人</strong>　机器人里被炒得最过头的是哪一类？</p>
+<p><strong>嘉宾</strong>　跳舞的机器人。</p>
+<p><strong>嘉宾</strong>　同意。看了太多了。功夫好看，可你到底要用它做什么？</p>
+<p><strong>主持人</strong>　要在全球大规模普及，人形机器人价格得多低？</p>
+<p><strong>嘉宾</strong>　5,000 美元或以下。</p>
+<p><strong>Au</strong>　现在宇树有款机器人已经是差不多 1 万元人民币了吧，约合 1,500 美元。不过得看讨论的是什么，是否真能替代某些服务。</p>
+<p><strong>嘉宾</strong>　那台机器人做得了什么？</p>
+<p><strong>Au</strong>　对，我正是这个意思。得看它能干什么。</p>
+<p><strong>主持人</strong>　看能创造的价值和使用场景。那最大的风险是什么？技术、资金还是地缘政治？特别是对审查投资标的的配置者来说。</p>
+<p><strong>Au</strong>　目前我还是选技术。东西得真正做出来、能工作，现在还在验证。地缘政治像我说的，只能把它作为给定条件。</p>
+<p><strong>Cutis</strong>　技术也一样，还没走到那一步。一旦达到，大家自然会看出，就像当年的 ChatGPT 时刻。</p>
+<h4 id="chapter-12">27:50｜通用平台与部署速度</h4>
+<p><strong>主持人</strong>　机器人领域有什么最被低估？</p>
+<p><strong>Panyang</strong>　现在很多人做垂直整合，快速解决一个问题。横向的通用平台长远来看很有价值，会加快整个行业的发展。</p>
+<p><strong>主持人</strong>　横向平台是什么意思？</p>
+<p><strong>Panyang</strong>　类似操作系统。对我来说，是大脑加上手。长期技术风险会高于其他风险，因为这里涉及人与人形机器人的关系，涉及人类和一种不同于自身的对象互动。</p>
+<p><strong>主持人</strong>　Mark 呢？</p>
+<p><strong>Cutis</strong>　我倒觉得有一件事被高估了，机器人的部署速度。工业通常很保守，家庭就更需要想一想。所以在那个突破时刻到来前，采用过程可能比预期更长。这是个让人振奋的领域，大家也喜欢这个想法。不过它能不能像大家期待的那样快地推广，我并不确定。</p>
+<p><strong>主持人</strong>　谢谢几位抽时间。请大家一起感谢各位嘉宾，谢谢。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

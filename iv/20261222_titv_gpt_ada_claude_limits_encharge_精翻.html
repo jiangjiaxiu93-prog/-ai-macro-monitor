@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>The Information TITV｜GPT-Ada、Claude 研发限制与 AI 芯片能效</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=009ceaba845c"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=009ceaba845c" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-24<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>The Information TITV｜GPT-Ada、Claude 研发限制与 AI 芯片能效</h2>
+<div class="metaline">The Information · TITV · Stephanie Palazzolo（《AI Agenda》作者）、Rocket Drew（AI 与机器人记者）、Naveen Verma（EnCharge AI 联合创始人兼 CEO） · 2026-12-22 · <a href="https://www.youtube.com/watch?v=i4o6RBjOi7w" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：GPT-Ada；Kimi；中美AI模型成本；推理效率；Anthropic；芯片出口管制；模拟存内计算</p>
+<h3>要点</h3>
+<ul><li>GPT-Ada 通过付费计划定向开放。Palazzolo 对比 Kimi 等开放权重模型与闭源模型时，区分每 token 价格和完成同一任务所用的 token 数。</li><li>Drew 解释 Claude 研发限制的适用范围，梳理安全、竞争及外部安全研究的争论，并讨论初创公司自研小模型可能受到的影响。</li><li>Verma 以供电、机柜散热和每单位算力成本解释能效瓶颈，交代端侧芯片已经交给客户、仍需整合到终端系统的进度。</li></ul>
+<p>节目于美东 12 月 22 日直播，YouTube 档案显示 12 月 23 日。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">01:15｜开场与本期议题</a></li><li><a href="#chapter-2">02:57｜GPT-Ada 为什么只向少数付费客户开放</a></li><li><a href="#chapter-3">06:01｜推理能力与监测难度</a></li><li><a href="#chapter-4">09:01｜前沿实验室会怎样开放下一代模型</a></li><li><a href="#chapter-5">10:27｜Kimi 的价格与单次任务成本</a></li><li><a href="#chapter-6">14:24｜Anthropic 限制模型研发用途</a></li><li><a href="#chapter-7">18:00｜安全、前沿节奏与竞争壁垒</a></li><li><a href="#chapter-8">21:59｜限制会波及哪些应用公司</a></li><li><a href="#chapter-9">27:28｜出口管制与芯片初创公司</a></li><li><a href="#chapter-10">30:13｜从端侧推理到数据中心</a></li><li><a href="#chapter-11">34:51｜数据中心供电、机柜散热与每单位算力的成本</a></li><li><a href="#chapter-12">39:23｜芯片安全如何进入软硬件共同设计</a></li><li><a href="#chapter-13">43:26｜节目结束</a></li></ul></details>
+<h4 id="chapter-1">01:15｜开场与本期议题</h4>
+<p><strong>Akash Pasricha</strong>　欢迎收看 The Information 的《TITV》。我是 Akash Pasricha。今天是 12 月 22 日，星期二。先介绍 The Information Pro 研究主管 Eric Bellomo 的一份新报告。他发现，最受追捧的初创公司从首轮融资到估值达到 10 亿美元，最快一批现在约需一年半。2019 至 2021 年首融的公司，这段时间曾经超过四年。</p>
+<p>今天我们先请同事 Stephanie Palazzolo 分析本周发布的 AI 模型，再讨论 Anthropic 为什么限制研究用途。最后请一家芯片初创公司的联合创始人谈端侧芯片，以及已经送交总统审议的新芯片出口管制法案。</p>
+<p>假期前的这一周，模型发布很密集。OpenAI 让部分合作伙伴提前用 GPT-Ada，这是它现阶段能力最强的模型。Anthropic 发布了 Opus 5.6 和 Sonnet 5.6。月之暗面推出低成本的 Kimi K3.2 Flash，和 DeepSeek 竞争。《AI Agenda》作者 Stephanie Palazzolo 又来作客。Stephanie，见到你很高兴。Ada 是这么念吗？这是 OpenAI 手里最好的模型？</p>
+<p><strong>Stephanie Palazzolo</strong>　是这么念。内部应该还有更强的模型。在目前已对外提供使用机会的模型里，GPT-Ada 表现最好，不过开放范围很小，等会儿我们会谈到。</p>
+<h4 id="chapter-2">02:57｜GPT-Ada 为什么只向少数付费客户开放</h4>
+<p><strong>Pasricha</strong>　为什么没有广泛开放？它有什么危险，值得采取这种限量发布方式？</p>
+<p><strong>Palazzolo</strong>　OpenAI 昨天宣布，只允许选定的客户通过一个叫 Voyager 的计划使用 GPT-Ada，客户还要付费。原因有几方面。从 OpenAI 的介绍看，这个模型在网络安全、软件工程、动画和科学等领域能力很强。OpenAI 希望客户试用、给反馈，用它做些新的发现，同时避免向全世界开放后被人恶意利用。我觉得这是最主要的原因。</p>
+<p>我们也听到了其他解释。达到 GPT-Ada 那种能力的模型可能规模很大，提供服务的成本也很高。这样安排，可以先让客户测试和反馈，同时把为大量用户运行大模型的开支控制住。我看这都是到目前为止没有广泛发布的原因。</p>
+<p><strong>Pasricha</strong>　我想说你最后提到的成本。运行这些模型很贵，OpenAI 上市前当然希望尽量控制利润率。我们谈谈做出这个模型的技术。你以前介绍过循环式 Transformer，能再讲一遍吗？它好在哪里？他们是怎么做到的？</p>
+<p><strong>Palazzolo</strong>　昨天很多人都在想 GPT-Ada 为什么这么强。我们没有确切答案，但昨天的发布材料里确实有几个有意思的线索。GPT-Ada 有一份系统卡，就是发布细节很多的一份说明。里面有第三方 Epoch AI 的测试，想看 GPT-Ada 在没有输出 token 的情况下能做多少推理。换句话说，面对一个难题，它在不把解题过程写出来时，究竟能推演到什么程度。写出来的那些步骤就是通常所说的思维链。</p>
+<h4 id="chapter-3">06:01｜推理能力与监测难度</h4>
+<p><strong>Pasricha</strong>　就像在 ChatGPT 里提一个问题，它显示自己在思考，点开下拉框可以看到写出来的一部分过程，对吗？</p>
+<p><strong>Palazzolo</strong>　对。这件事对安全很重要。按你说的那个例子，研究人员可以看看模型怎样得出答案，用来判断运行过程中有没有出现问题。Epoch AI 的测试发现，比起 OpenAI 以前的 Astra 等模型，以及 Anthropic 和谷歌的模型，GPT-Ada 即使不写出推理过程，也能完成更多推理。这说明它可能在没有外显步骤的情况下，做了更长时间的推演。科学和软件工程里的难题可能因此做得更好。同时研究人员更难看到模型的行为。模型若在解题过程中跑偏，试图对企业系统做未经授权的操作，就难以及时察觉。</p>
+<p>这对应我们刚提到的循环式 Transformer。这类方式可以让模型做更长的内部推演，输出的推理过程不必随之变长。OpenAI 内外的安全研究人员对它一直有争论。</p>
+<p><strong>Pasricha</strong>　所以限量发布是否同时考虑到模型太强、运行又更难监测？你早先报道 OpenAI 要走这条路线时，网上反应很大。听起来这次发布方式，某种程度上就是对那场争论的回答。</p>
+<p><strong>Palazzolo</strong>　我们并不确定，但更难监测 GPT-Ada，确实可能是 OpenAI 限制开放的一项原因。公司可以先把它放在范围更小的环境里，知道谁在使用，也大致了解客户在做什么。在弄清哪些能力能用于今后广泛发布的模型之前，这是一个折中安排。</p>
+<h4 id="chapter-4">09:01｜前沿实验室会怎样开放下一代模型</h4>
+<p><strong>Pasricha</strong>　以后会向公众发布吗？还是一直保持现在这种方式？</p>
+<p><strong>Palazzolo</strong>　这是我过去几个月一直在想的事。夏天我写过一篇文章，设想有一天 OpenAI 和 Anthropic 可能干脆把最先进的模型留在内部，甚至不通过 API 提供。现在的动向有点像是在往那边走。</p>
+<p><strong>Pasricha</strong>　这周就看到了这个趋势。</p>
+<p><strong>Palazzolo</strong>　是的，已经有不少迹象。GPT-Ada 先限在很小一批用户。Rocket 后面会讲 Anthropic 上周的公告，当时很多人反对。它决定把用 AI 做 AI 研究的最先进能力留住。模型越来越强，实验室以安全为由，对外放出的前沿能力可能会越来越少。更怀疑的人会说，也有竞争考虑，公司想把最强的能力留给自己。但 OpenAI 说，它希望用 GPT-Ada 和 Voyager 测试用户喜欢哪些能力，随后把至少一部分放进真正发布的模型。</p>
+<h4 id="chapter-5">10:27｜Kimi 的价格与单次任务成本</h4>
+<p><strong>Pasricha</strong>　我们快速转到月之暗面。Anthropic 的两款 5.6 模型稍后和 Rocket 再聊。月之暗面刚推出 Kimi K3.2 Flash，向 DeepSeek 发起挑战。你问到的用户觉得怎么样？从成本看，它对 DeepSeek 或前沿模型构成多大竞争？</p>
+<p><strong>Palazzolo</strong>　刚发布一天左右，还会有更多反馈。和我聊过的人觉得它做得不错。以前，支持开源模型的一大理由是成本低于闭源模型。现在这条理由没那么充分。以这款 Kimi 为例，很多情况下，它的公开报价比 OpenAI 和 Anthropic 最便宜的档位 Luna、Haiku 还高。像 Kimi 这样的开源模型，并不会自动比能买到的闭源模型便宜。</p>
+<p>其中一个很大的原因是，以往开源模型的低价已经迫使 OpenAI 和 Anthropic 把价格降下来。还有一个口径是每个 token 的价格。有些模型虽然每 token 贵一些，但得到同样答案所需的 token 更少，整项任务反而花得更少。所以开放与闭源之争中，价格这一项要按具体任务计算。</p>
+<p><strong>Pasricha</strong>　定价对这些前沿实验室很重要。大家一直在问，实验室和其他 AI 公司目前在多大程度上补贴价格，最终能不能按现在的价格提供服务。从你听到的情况看，Anthropic 和 OpenAI 的价格更有竞争力。这是暂时的，还是技术确实进步到了可以持续的程度？</p>
+<p><strong>Palazzolo</strong>　你问的是单价，还是……</p>
+<p><strong>Pasricha</strong>　使用模型的价格和 token 效率。效率好像不是补贴能改变的，是模型本身的能力。</p>
+<p><strong>Palazzolo</strong>　对。Anthropic 已经公开财务数据，尽管一直在降价，利润率看来还不错。OpenAI 的情况没那么清楚，它降价比 Anthropic 更积极，但我们拿不到它的利润率，不清楚有多少是公司在补贴。很难判断。</p>
+<p>不过，我认为 OpenAI 目前已经很难涨价。市场非常激烈，放弃价格优势会很伤。它需要设法把成本降到现在的价格水平。已经吸引开发者进来，再突然宣布要涨价，这条路恐怕走不通。</p>
+<p><strong>Pasricha</strong>　Stephanie，谢谢你，像往常一样很有意思。你的简报里还有更多细节，欢迎大家去看。刚才是 The Information《AI Agenda》的作者 Stephanie Palazzolo。</p>
+<h4 id="chapter-6">14:24｜Anthropic 限制模型研发用途</h4>
+<p><strong>Pasricha</strong>　Anthropic 正在限制 Claude 帮用户训练自有 AI 模型的能力。这在依赖这项技术的初创公司、投资人和研究人员中引发了批评和争论。请 Rocket Drew 来分析。Rocket，欢迎回来。</p>
+<p><strong>Rocket Drew</strong>　谢谢，Akash，很高兴回来。</p>
+<p><strong>Pasricha</strong>　我的理解是，Anthropic 要把最先进的能力留给自己。其中一些能力可以用于 AI 研究，其他人就不能用这些功能了。是这样吗？</p>
+<p><strong>Drew</strong>　对。它说，刚发布的 Sonnet 5.6 和 Opus 5.6 会加上一些限制，避免开发者用它们研究、训练自己的模型。特别是 Opus 5.6，大家普遍认为各方面都很强。新限制是，用户要是用它研究预训练和部分相邻领域，就会被切换到上一代、能力较弱的模型。这些研究就无法使用最前沿的能力。</p>
+<p><strong>Pasricha</strong>　具体用起来，仍然能用这个模型，只是某条提示一提交就会弹出提醒，说这件事它不能替你做。像有时候问健康问题，它会停下来一样？</p>
+<p><strong>Drew</strong>　对。这次会提示说，这项请求不符合政策，问你要不要用较弱的模型再试一次。然后你或许可以用较弱的模型继续。</p>
+<p><strong>Pasricha</strong>　这事引起了轩然大波。有人很生气，说它在限制竞争。你怎么看？你听过的双方理由里，哪些最站得住脚？</p>
+<p><strong>Drew</strong>　确实有很多人很生气。某种程度上也不意外。对 Anthropic 的不满已经累积了一段时间。有人觉得它把模型和最重要的能力掌握在自己手里。此前网络安全领域也有过类似的争论。防守方想获得最前沿的工具来加固系统，Anthropic 等公司又担心同样的能力落到攻击者手里。这就是双重用途，技术既能用于正当防御，也能用于攻击。生物学也涉及双重用途。现在 Anthropic 主张，研究和开发自己的 AI 模型也有这种性质。</p>
+<h4 id="chapter-7">18:00｜安全、前沿节奏与竞争壁垒</h4>
+<p><strong>Drew</strong>　Anthropic 公开给出的第一个理由是，能开发 AI 模型的人，也可能做出没有安全护栏的模型。它可能愿意协助网络攻击或生物武器研发，不具备 Anthropic 的防护。</p>
+<p><strong>Pasricha</strong>　明白。</p>
+<p><strong>Drew</strong>　第二是给自己争取时间。它希望把领先优势拉得尽可能大，好控制前沿能力推进的节奏。这是最近争得很热的话题。</p>
+<p><strong>Pasricha</strong>　就是先跑一段。</p>
+<p><strong>Drew</strong>　对。有足够大的领先优势，就能控制节奏。究竟该怎么控制、衡量的又是什么，大家还在争。它的说法是，如果人人都能训练出很好的模型，初创公司就会赶上来，在中国的 AI 实验室尤其如此，它能调整节奏的余地就会缩小。这些是公开给出的理由。像 Stephanie 刚才说的，也有人从商业动机解读。把同样的工具交给初创公司和开源厂商，就相当于给竞争对手添了一把力。企业自然有理由不这么做。这是 Anthropic 这一边的立场。</p>
+<p><strong>Pasricha</strong>　另一边就是说，把模型给我们用。</p>
+<p><strong>Drew</strong>　对。外部研究者会说，他们在做重要研究，包括安全研究。和网络安全防守方的论点一样，他们说，如果 Anthropic 真把安全研究放在优先位置，就该给他们同样的工具。现在相当广的一类安全研究无法使用最新模型。</p>
+<p><strong>Pasricha</strong>　有意思的是，大家长时间以来都说，模型最终会变成标准化商品，差异来自应用层和你能拿模型做些什么。这一直威胁实验室的商业模式。人们也因此解释 Anthropic 为什么要做生物学应用、办公产品和文档等。大家都在做相似的事。现在从商业上看，尽管 Anthropic 不会承认，我觉得它是在守住自己手上的牌。靠最好的模型维持一种商业模式，以后也许会放开，但先留在自家一段时间。</p>
+<p><strong>Drew</strong>　对，所以大家不满，希望用上最新能力。这也说明双方都觉得关乎自身存续。Anthropic 把能力说成一种事关整个文明的危险，几乎像在说核武器，是它们造出了一类新的危险东西。批评 Anthropic 的人则认为，未来经济中能否获得智能，关乎自己的生计。AI 足够强、什么都能像人一样做时，得不到这种智能的人可能会失去自主权，劳动可能变得不那么值钱。那要怎么制衡 Anthropic 和 OpenAI 这类公司的权力集中？能感觉到有些人很焦虑。这也是他们拥抱开源的部分原因。在他们看来，这同样关系到整个文明。双方都不太可能轻易让步。</p>
+<h4 id="chapter-8">21:59｜限制会波及哪些应用公司</h4>
+<p><strong>Pasricha</strong>　实际一点。如果是新成立的模型实验室，或者你自己在研究模型，我明白会受影响。那应用层公司呢？有不少公司自己用开放权重模型，做一些后训练，也会和数据标注公司合作。我们节目里聊到那么多初创公司，有多少在做那么深入的 AI 研究？这对多少家公司真有影响？</p>
+<p><strong>Drew</strong>　还有待观察。这次政策范围扩大了，但 Anthropic 以前就会拦截一些相关活动。实际波及多大还不明确。我听到有人说，过去没被拦的某些研究现在被拦了。就像你讲的，眼下主要是深入做 AI 研究、试图理解基础数学的人。但往后也可能影响想从头开发特定用途的小模型的公司。它们未必要做大模型和 Claude 正面竞争，可能只为某个具体任务服务，甚至不是文本，而是视频、图像、生物数据或三维数据。这些工作也可能落入同一类别。只要涉及从头预训练，就可能被新政策覆盖。拿别人现有模型做定制或微调，是另一种情况。具体执行还得看。</p>
+<p><strong>Pasricha</strong>　最后一个问题。你觉得 Anthropic 会收回这项政策吗？过去它撤回过一些做法。</p>
+<p><strong>Drew</strong>　上一次挺值得比较。今年 6 月推出第一代 Claude Fable 时，它宣布会限制 AI 研发能力，和现在类似，不过当时准备静默降级。用户不会知道自己被换到了上一个模型。有人担心，最坏的情况下，Claude 写的代码出了问题，自己却因为不知道降级而没发现。反对声很大，它才答应让这个变化可见。至少换模型时要通知用户。那一次确实作了让步。</p>
+<p>这次会不会？我不知道。反弹至少和上次差不多大。但这次 Anthropic 似乎更有准备。它没有只在模型政策里加一行字，而是由负责审慎扩展的主管出面发了一整份公告解释决定，像是已经准备好辩论了。我也看到有些人说要“去掉 Claude 的爪子”，也就是发起抵制 Claude 的行动，直接回应这项政策。这股压力也许最后会比上次更大。不过 Anthropic 看起来不喜欢在被胁迫的情况下作决定。年初它跟国防部交锋，国防部试图让它让步，它当时选择坚持，这回也许会一样。所以我不会指望它很快撤回政策。</p>
+<p><strong>Pasricha</strong>　你说着我就在想，X 做年终回顾工具的话，我希望有一个争论追踪功能，看看每轮争论能引起多少互动。哪怕只是统计转发最多的内容也行。</p>
+<p><strong>Drew</strong>　我会喜欢的。也许我们可以做做看。不知道你知不知道，我以前参加辩论。</p>
+<p><strong>Pasricha</strong>　真的？我以为你玩的是戏剧。</p>
+<p><strong>Drew</strong>　都做过。不过辩论一直打到大学。</p>
+<p><strong>Pasricha</strong>　什么都做过。Rocket，感谢你来。跟你聊得一如既往地开心。刚才是 The Information 的 AI 和机器人记者 Rocket Drew。</p>
+<p><strong>Drew</strong>　谢谢。</p>
+<h4 id="chapter-9">27:28｜出口管制与芯片初创公司</h4>
+<p><strong>Pasricha</strong>　一项新的芯片出口管制法案已经送交总统。英伟达的风波之后，美国政府继续收紧对最先进芯片的限制。我一直在想，这除了影响芯片巨头，会怎样影响在硅谷融到很多风险资本、业务已有进展的芯片初创公司？请其中一家公司的联合创始人兼 CEO，EnCharge AI 的 Naveen Verma 来谈谈。Naveen，欢迎。</p>
+<p><strong>Naveen Verma</strong>　Akash，很高兴来。</p>
+<p><strong>Pasricha</strong>　我说硅谷，但你跟普林斯顿渊源很深。你在东海岸。</p>
+<p><strong>Verma</strong>　我常驻普林斯顿。我们的办公室在圣克拉拉，我现在回来了。</p>
+<p><strong>Pasricha</strong>　事情好像都发生在西海岸，有机会也得提提东海岸的创业者。可以聊的话题有不少，先说你的行业。新的出口管制法案到了总统那里，还要看签不签。对你们公司、你们能做的事，或者你们这个规模的初创公司会有什么影响？</p>
+<p><strong>Verma</strong>　这种措施会影响所有人。凡是在做所涉及的芯片，都得了解。即使一家芯片公司是在发展到后面、开始和国内外客户接触时才遇到这些规定，也应该养成习惯，关注政府各方的态度和政策走向，提前准备。前几个月英伟达经历的事也给人一个提醒，合规非常重要，政府各部门都高度关注这类公司，我认为这样关注有道理。因此影响是有的，眼下未必是直接的。很多初创公司还在建立合作伙伴网络，把产品部署起来，看看产品能带来什么新能力。伙伴往往是国内公司，或者已经能够妥善应对这些规定的公司。这不妨碍我们从现在起就留意并作安排。</p>
+<h4 id="chapter-10">30:13｜从端侧推理到数据中心</h4>
+<p><strong>Pasricha</strong>　再请你说说，你们做哪种芯片，开发到哪一步，客户是谁？</p>
+<p><strong>Verma</strong>　我们做 AI 推理芯片。问题很重要，很多公司都在做，这是好事。不同地方部署推理都有价值。EnCharge 从一项我们认为是技术突破的成果出发，希望既能解决当前部署遇到的瓶颈，也能让一些今天受能效限制的部署成为可能。</p>
+<p><strong>Pasricha</strong>　突破是什么？</p>
+<p><strong>Verma</strong>　模拟存内计算，目标是大幅提高能效。我们的判断是，今天 AI 的部署受到功耗限制，长远看各种 AI 部署都会遇到这个约束。原因还可以展开谈。</p>
+<p><strong>Pasricha</strong>　你们做的东西也包括设备本地运行，是吗？</p>
+<p><strong>Verma</strong>　对，第一批产品围绕端侧 AI 做。技术如果能大幅提高能效，特别是对初创公司，就得问哪里需要、哪里现在就需要，才能找到合适的伙伴，做真正能解决问题的产品。我们起步时，能效的主要瓶颈在边缘端。那时候 ChatGPT 发展很快，主要部署在数据中心，但不同问题已经开始浮现。所以大家开始推动把 AI 移到离数据中心下一层、用于访问数据中心的设备上。也就是台式机、笔记本这类客户端设备。这是我们最先做的方向。我们和关键伙伴一起做出首批产品、架构、软硬件。能效后来也成了数据中心重要的制约，甚至可能是首要制约。我们想到过会这样，只是来得比预想快。现在公司很重视用这些架构解决数据中心的用电问题。</p>
+<p><strong>Pasricha</strong>　先让观众有个概念。你们已经可以向客户提供芯片了？现在终端用户手里有多少产品？</p>
+<p><strong>Verma</strong>　我们有采用完整架构的芯片。外观、使用方式和测试方法都与一般芯片相同，也经过极端温度和工艺条件的测试。要把半导体应用到大批量场景，都要做这种验证。我们在围绕这些芯片和客户合作，他们已经能拿去用，并推进系统集成。芯片做出来到最终进入用户可见的设备，要经过一整套整合流程。我们目前就在这个阶段。实验室有实物，客户也已经拿到芯片。</p>
+<p><strong>Pasricha</strong>　我想给大家这个背景，是因为有些 AI 芯片公司仍在开发或流片。你们已经有芯片，放到了客户手里。</p>
+<p><strong>Verma</strong>　对，和一般芯片一样能上手，内部通过模拟计算获得能效，外围有完整架构。</p>
+<h4 id="chapter-11">34:51｜数据中心供电、机柜散热与每单位算力的成本</h4>
+<p><strong>Pasricha</strong>　回到电力。大家都在建大数据中心，要用很多电。一条路是想办法把电送到设施，另一条路是让设施里的技术更高效，从源头减少用电。你们走的像是后一条。最难的是哪一环？节目常谈成本和效率。是把所有东西做小、塞进更小的空间，还是别的办法？</p>
+<p><strong>Verma</strong>　提升能效有很多途径。我会说我们采取的办法，但可以先问，你在哪些地方会遇上能耗问题？计算系统处处依赖电力，几层都会受它约束。第一层，要建数据中心，可能是一座吉瓦级的设施。你先得解决怎么供电，从电网取电还是用表后电源。供电能力限制了你能不能把基础设施建起来。</p>
+<p>到了运行阶段，就要问总拥有成本是多少，运行设施并给客户产出有用的 token 要花多少。要获得最划算的方案，希望每个机柜能放尽可能多的算力。机柜本身很贵，配了冷却、供电、联网。算力越多，就有越多产出去摊销固定开支。如今机柜能装多少算力，又受散热限制。于是又碰到功耗问题，也牵涉单位性能的资本开支和运营开支。</p>
+<p>再往外看，今天主要把 AI 放在数据中心这样集中的平台上。我相信要覆盖各种用途，最终还得把 AI 部署到企业私有环境、新型云、主权算力设施和边缘设备。在这些地方，也会在类似的层级碰上用电与能效问题。</p>
+<p><strong>Pasricha</strong>　前面提到 OpenAI 的新模型 Ada。它宣传的用途之一是协助设计芯片。既然它有机会帮到你们，你会申请 Voyager 吗？这些最先进的模型迄今帮你们做了多少开发工作？</p>
+<p><strong>Verma</strong>　现在的趋势是用 AI 模型处理最重大的难题。设计能效更高、性能更强的芯片无疑是其中之一，在很多方面都很关键。EnCharge 确实在有选择地使用这些模型。软件开发里，很多提效环节已经用上它们。硬件也用得越来越多。我们谈 AI 帮助改进 AI，硬件是这个循环的关键一层，因为 AI 得在硬件上运行。把硬件也纳入这个迭代过程会是优先事项。这样的循环会把行业带到哪里，还有很多问题可问。</p>
+<h4 id="chapter-12">39:23｜芯片安全如何进入软硬件共同设计</h4>
+<p><strong>Pasricha</strong>　再把范围放宽一点，网络安全呢？我知道这未必是你的重点，芯片初创公司有没有办法做出一些能帮助应对近期安全问题的芯片？</p>
+<p><strong>Verma</strong>　有，而且安全得从那里做起。如果把必要的能力直接做进硅片里，处理问题就能更全面。硬件安全有可用的架构，应该得到更广泛的应用。难点是传统硬件开发慢、成本高，现有基础设施该怎么补上这些能力？AI 会加快更新，也有机会提高做硬件的效率，让人从设计开始就考虑安全，在功耗和性能之外专门为它投入。AI 帮人改进架构，也会有利于构建硬件安全。再有，威胁方式变了，范式也变了。除了把安全架构贯彻到硬件层，还需要主动研究怎么应对。</p>
+<p><strong>Pasricha</strong>　会不会出现专门干安全的芯片？</p>
+<p><strong>Verma</strong>　我的猜测是，凡是承担实际功能的芯片，多半都得把安全做到里面。安全不会只是旁边再加一块协处理器。很多运算都会涉及安全，硬件和软件得一起考虑、一起设计。</p>
+<p><strong>Pasricha</strong>　我觉得挺有意思。我们曾经有实体防火墙，进入云时代后，大家不太考虑物理层的安全了，交给云厂商。现在又回到要知道底层是什么硬件，因为得在硬件上保护自己。几十年过去，历史又绕了回来。</p>
+<p><strong>Verma</strong>　确实。它们都是实实在在的问题，自然不会消失。好消息是硬件安全本来就是一个专业领域，也有实际架构。需要留意的是，随着我们预想会发生、或者已经看到的 AI 相关攻击出现，问题在迅速变化。现在要以这些变化为出发点，主动审视现有架构。</p>
+<h4 id="chapter-13">43:26｜节目结束</h4>
+<p><strong>Pasricha</strong>　谢谢你来，很愉快的一次谈话。刚才在《TITV》的是 EnCharge AI 联合创始人兼 CEO Naveen Verma。今天就到这里。提醒大家，我们周一到周五太平洋时间上午 10 点、美东下午 1 点直播。赶不上直播，可以去 theinformation.com、我们的 YouTube 频道或常用播客平台收看。也请在 X、Instagram、TikTok 和 LinkedIn 关注我们。已经开始期待明天的节目了。祝各位周二愉快，再见。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
