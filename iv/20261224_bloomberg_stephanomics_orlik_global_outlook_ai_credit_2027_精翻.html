@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Stephanomics｜2027 年全球增长面临哪些风险，AI 投资如何传到信用市场</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=9946c340e1dd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=9946c340e1dd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-25<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>Stephanomics｜2027 年全球增长面临哪些风险，AI 投资如何传到信用市场</h2>
+<div class="metaline">Bloomberg Stephanomics · Stephanie Flanders（主持人）、Tom Orlik（Bloomberg Economics 首席经济学家）、Parmy Olson（科技专栏作者）、Jennifer Welch（地缘经济团队负责人）、Antonio Barroso（欧洲地缘经济高级分析师） · 2026-12-24 · <a href="https://www.youtube.com/watch?v=rj9VdojQod4" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：全球经济展望；AI资本开支；生产率；信用市场；美债；法国国债；出口管制；中美AI竞争</p>
+<h3>要点</h3>
+<ul><li>Orlik 把年内油价冲击与 AI 建设需求放在一起看。他区分短期建设拉动、长期生产率提升，以及股票估值重估向信用扩散的条件。</li><li>圆桌讨论欧债与议会结构、中美芯片供应和开放模型、石油风险，以及 AI 开支如何通过广告、企业安全和监管转化为收入或成本。</li></ul>
+<p>节目于 12 月 18 日录制，12 月 24 日发布。政策进展和预测按录制当天的发言保留。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:05｜年度回顾与四位嘉宾</a></li><li><a href="#chapter-2">06:00｜石油逆风和 AI 顺风同时减弱</a></li><li><a href="#chapter-3">11:51｜法国利差要看能否组成议会多数</a></li><li><a href="#chapter-4">13:55｜外需、关税与暂缓安排的期限</a></li><li><a href="#chapter-5">18:03｜中国出口增速和欧洲进口限制</a></li><li><a href="#chapter-6">22:09｜芯片管制与开放模型的用户分层</a></li><li><a href="#chapter-7">26:36｜ASML、欧洲权限与过剩产能的价格影响</a></li><li><a href="#chapter-8">31:50｜欧洲选举、美国预算与政策空间</a></li><li><a href="#chapter-9">36:35｜冲突如何改变经济前景</a></li><li><a href="#chapter-10">38:44｜AI 的能力加速、监管与防御成本</a></li><li><a href="#chapter-11">43:21｜来年快速预测</a></li></ul></details>
+<h4 id="chapter-1">00:05｜年度回顾与四位嘉宾</h4>
+<p><strong>Stephanie Flanders</strong>　我是 Bloomberg Economics 的 Stephanie Flanders。欢迎收听《Stephanomics》全球经济来年展望。今天是 12 月 18 日星期五，我们有四位彭博同事和一个水晶球。一年前我们问了三个问题：AI 泡沫会破吗？AI 会变成选举议题吗？新的美联储主席会做什么？回看答案，泡沫某种程度上破了，选举当然谈到了 AI，联储加息两次。这些相对好猜。没人想到伊朗战争会扰乱霍尔木兹海峡和很多别的事，也没人想到英国会换首相。</p>
+<p>全球经济还是增长了约 3.3%。Bloomberg Economics 预计明年只略低一些。增长来自哪里？最大的风险是什么？恐怕很难绕开 AI。AI 是增长引擎，还是最大的风险？《经济学人》最近有张封面说「中国制造一切」，其他国家能接受吗？中国能不把生产的绝大部分东西卖出去吗？到了明年年底，AI 会不会拥有一些由人制定的护栏？法国、意大利、乃至英国可能举行的选举，又会带来多大影响？</p>
+<p>Tom Orlik 是 Bloomberg Economics 首席经济学家，常来做年度展望，我们可以追问他上一次说过什么。科技专栏作者 Parmy Olson 写了《Supremacy》，本周还说 AI 找到下一个重要用途，是处理它自己在网络安全方面带来的问题。Jennifer Welch 负责彭博地缘经济团队，曾在美国国家安全委员会为拜登总统提供台湾等议题的建议。Antonio Barroso 是我们负责欧洲的高级分析师，一直在研究选举及其经济影响。欢迎各位。按惯例每人一句，讲讲 2026 年最难忘的一件事。Antonio，你是相对新来的，先请你。</p>
+<p><strong>Antonio Barroso</strong>　肯定是围绕格陵兰岛的跨大西洋争执。你觉得欧美关系已经不能更坏，结果又到了一个低点。</p>
+<p><strong>Flanders</strong>　对。我记得年初在世界经济论坛，大家听说总统给挪威首相发了条让人吃惊的短信，都没反应过来。Jenny，你呢？</p>
+<p><strong>Jennifer Welch</strong>　有两件，一早醒来得知美国进入委内瑞拉抓捕当时的总统 Nicolás Maduro，或者得知美国和以色列对伊朗发起打击。</p>
+<p><strong>Flanders</strong>　特朗普的事总有不少可以选。Tom 呢？</p>
+<p><strong>Tom Orlik</strong>　四月我和 Jenny 都在华盛顿参加白宫记者协会晚宴。在那里，大家每年聚在一起庆祝《第一修正案》，经常有喜剧演员和总统本人互相调侃。今年有人试图闯入会场。看着 FBI 涌进场保护总统，那个画面很难忘，也令人看到美国党争和政治暴力的现实。</p>
+<p><strong>Flanders</strong>　估计还会跟着我们很多年。Parmy？</p>
+<p><strong>Parmy Olson</strong>　没想到黄仁勋被董事会免职后这么快回到英伟达。前面好几个人说的是特朗普，讲到这里又有他。我认为黄仁勋得到特朗普的支持才如此快地回来。这个行业的力量可见一斑，市场和权势人物都在推动它。</p>
+<p><strong>Flanders</strong>　其他几位提到的都值得记。但我也忘不了黄仁勋那件事，尤其是他到参议院作证时，共和党参议员 John Kennedy 问他：「你觉得 Elvis 还活着吗？如果是在晚上，你觉得可以在太阳上着陆吗？」它很滑稽，也让我觉得黄仁勋在回答里要么过分天真，要么对关键事实缺少坦诚。很多人觉得世界发展的很大一部分取决于他。Tom，先给我们一个全球经济的概览。今年出了很多突发事件，尤其是伊朗战争和霍尔木兹海峡受阻，当时大家预计全球增长会遭到重创，通胀和油价也确实受影响。最后全球增长还不错，美国稍好一些。明年似乎也差不多，会是这样吗？</p>
+<h4 id="chapter-2">06:00｜石油逆风和 AI 顺风同时减弱</h4>
+<p><strong>Orlik</strong>　2026 年，伊朗战争推高油价和通胀、压低增长，是股很强的逆风。AI 推动增长，引发对生产率突破的期待，把市场推至高位，又是一股强顺风。我们对 2027 年的判断是，两股风都弱些。我们没有预计伊朗会实现和平，也没预计战事会持续或恢复到 2026 年上半年那种强度。AI 两面都有风险，基准是革命继续，但增速温和放慢。放在一起，全球经济仍增长，稍弱于今年。通胀仍高于央行希望的水平，较今年油价冲高时会回落一些。</p>
+<p><strong>Flanders</strong>　Parmy，你不是经济学家，不过一直在看这类争论。AI 既被看作市场的救星，又被认为风险很大。按相对 GDP 的规模，这波投资或许已超过十九世纪铺铁路的高潮。明年有多少支出其实已定，又能给经济多大支撑？</p>
+<p><strong>Olson</strong>　可能还会支撑 GDP。有估算把美国 GDP 增量中约三成到九成归于数据中心等基础设施建设，各种口径算出来的差异很大。它不能永远维持，但未来几年的确是提振。英国最近也有统计把一部分经济增长和数据中心建设联系起来。长期真正决定回报的是知识工作者、办公室和企业生产率能提高多少。各方衡量方式很多，答案还不清楚。起码一开始，它很明显提振了经济，我觉得明年仍然会。</p>
+<p><strong>Flanders</strong>　同事 Anna Andrade 分析过各国的 AI 敞口。英国、美国、韩国和台湾地区享受到了建设的实物需求，还没有进入劳动力市场和经济明显受扰动的阶段。科技估值里的泡沫已经消掉了不少，预期标普 2027 年大创新高的策略师也不多。Tom，这轮疲软会不会到年底变成经济风险，央行到时得降息？</p>
+<p><strong>Orlik</strong>　以十年或二十年看，AI 有很多乐观理由。像互联网、电气化、十九世纪铁路一样，它能改善大多数人的生产率和生活。但十年二十年很长。现在是一轮罕见的资本开支高潮，钱流向一项看着能改变经济的技术，利润会有多大、分到谁手里、何时到来，都不知道。很可能有投资者犯了大错。等有 OpenAI 的招股书，或已上市的 Anthropic 发布季度业绩，市场就有机会逐步分辨谁看对了。</p>
+<p>如果出现互联网泡沫式调整，股票上过又下来，投资人会痛，经济也不好受，但那还不是灾难。真正的难题是压力传到信用市场。如果到了那一步，央行才可能需要紧急降息，情形就更接近 2008 年全球金融危机。</p>
+<p><strong>Flanders</strong>　我们还看了美国以外的敞口。挪威出人意料，主权基金在这些股票上投了很多钱，可能也会受伤。</p>
+<h4 id="chapter-3">11:51｜法国利差要看能否组成议会多数</h4>
+<p><strong>Flanders</strong>　Antonio，欧洲明年有很多政治事件。只看经济的话，增长最大的风险是什么？</p>
+<p><strong>Barroso</strong>　中东战事如果再次升级，生活成本压力可能上升，这已经是欧洲 2026 年的主要问题之一。从政治经济看，也很难绕开法国大选会否把国债收益率推到令人担忧的水平。同事 Jean Dalbar 一直说得很清楚。如果 Marine Le Pen 胜出，法国财政的高债务、高赤字会再受关注。各党派没有就降低赤字达成一致，养老金赤字也在扩大，没看到解决方案。</p>
+<p>也有市场相对乐观的路线。戛纳市长 David Lisnard 是中间偏右候选人，有人认为他可能胜出。但无论谁当选，最重要的还是有没有议会多数。马克龙 2022 年赢得总统选举，后来失去多数。就算 Le Pen 赢，影响国债利差的也会是她实际上能不能执政、能不能获得多数席位。</p>
+<p><strong>Flanders</strong>　其他选举稍后再说。这个区别很重要。</p>
+<h4 id="chapter-4">13:55｜外需、关税与暂缓安排的期限</h4>
+<p><strong>Flanders</strong>　Jenny，谈中国。稍后会和 Tom 聊基本面。整个经济很依赖出口，走进 2027 年，这在政治上能维持多久？</p>
+<p><strong>Welch</strong>　经济方面 Tom 可以展开。从北京的角度，最近中央经济工作会议也强调，明年重点是稳定。稳定一向排在前面，但 2027 年还有五年一次的党代会，重要程度更高。我们预计最高层不会交接，周边会有新一轮人事调整，所以内部要尽量确保稳定。</p>
+<p>外部风险在增加，欧洲担心中国出口，美国也一样。就在本周，国会通过针对中国联网汽车的法案，还有几项加强出口限制的提案在走流程，要看能否在假期前通过。谈话录制时，贸易暂缓安排将在一月上旬到期，领导人明年也还没有排好会晤。</p>
+<p><strong>Flanders</strong>　休战有多牢固？两个最大经济体的关系在很大程度上靠两国领导人之间的沟通。中国的稀土影响力现在谁都看到了。国会对华更强硬，暂缓安排会不会被一点点侵蚀？</p>
+<p><strong>Welch</strong>　基础从一开始就不太牢，它让很多大的摩擦暂时搁在一边。两人今年见面的次数创纪录，战略稳定性却没有随着见面次数提高。每一场的议程和预期都在缩小。双方都释放了要续期的信号，多次会晤后还没给出延长多久的细节。摩擦很大，各自希望保留筹码，见面能达成的成果有限。明年还有机会见，可能要等到十一月。中间任何事都可能发生，领导层的会晤如果少了，也减少了及时释放压力的机会。</p>
+<h4 id="chapter-5">18:03｜中国出口增速和欧洲进口限制</h4>
+<p><strong>Flanders</strong>　Tom，按最近的数据，十一月出口涨 30%，零售销售涨 0.5%，投资跌近 10%，而投资以前是增长的一个大引擎。我们总拿你的书来问你，中国泡沫不破。哪怕其他国家没有大幅反制，过去一年的增长模式本身能维持吗？</p>
+<p><strong>Orlik</strong>　几周前在北京，街上听到的是「一年不如一年」。不过也可能过于悲观。经济偏弱，有些方面生活水平还在提高。价格下降对宏观是坏消息，对买东西却可以是好事。刚才所说的出口 30%、消费接近零增长、投资下降，说明当前相对有限的增长依靠全球需求。如果中美暂缓安排瓦解，欧洲更用力地限制中国商品，眼下还撑着的外需也会弱下去。到那时，一年不如一年可能就真了。</p>
+<p><strong>Flanders</strong>　Antonio，欧洲会在多大程度上限制中国进口？本周美国国会表决限制中国电动车很多年，我记得大约十年。实际它们本来就很难上美国道路，这次进一步明确并扩大限制。欧洲工业界和政界，对保护本地产业有多一致？</p>
+<p><strong>Barroso</strong>　如果刚才可以选第二个难忘事件，我会选柏林的政策转向。德国多年反对更强硬的做法，今年却加入法国，联名要求欧委会采取更多措施。夏季漫长谈判后，欧盟和中国谈出针对中国混合动力车的保障限制。我预计欧盟会继续逐步推进、边谈边做。二十国集团峰会上，欧委会主席 Ursula von der Leyen、欧洲理事会主席 António Costa 和中方会谈，双方都愿继续谈。欧盟想逐步减少来自中国的进口。</p>
+<p>风险是中方某一天认为欧洲走得太远，升级成贸易战。如果北京限制稀土出口，欧洲很多行业都会受影响。这个风险仍在。欧洲目前更愿按逐步收紧的路径来走。</p>
+<h4 id="chapter-6">22:09｜芯片管制与开放模型的用户分层</h4>
+<p><strong>Flanders</strong>　我有一次采访 Scholz，竟然说他听着像特朗普。同事说，那是他上任以来少有的一次笑，我看他已经有点累了。Jenny，除了贸易威胁，谈到竞争和可能的反制，还有 AI 芯片管制。黄仁勋的听证会很多人记得。商务部长也坚持商务部在落实某些出口规则上的做法。结合国会、商务部和政府其他部门的表态，美国眼下对输往中国的先进 AI 技术到底是什么政策？</p>
+<p><strong>Welch</strong>　正在过渡。稀土影响力让美国此前一段时间放慢了执法和新规则的推出。去年秋天美国出台新出口规则，中国增加稀土限制，双方连着谈，最后有了釜山会晤和贸易暂缓安排。此后华盛顿在出口控制和其他一些问题上动得不多，个别例外而已。春天 Mythos 发布是一个转折。模型展示出更强的能力，华盛顿更希望保持领先。围绕黄仁勋的争议又加快了这件事，国会给政府更多压力。最近几周，政府已经发布一些酝酿了很久的限制，现在还面临加强执法的压力。国会有几项提案和国防授权法案绑在一起。法案本身复杂，可能有别的障碍，不过本届或下一届国会有望通过。即便法案有变化，国会也还会关注出口控制，既关注中国，也会继续要求政府执行。</p>
+<p><strong>Flanders</strong>　Parmy，你跟硅谷很多人聊过，也看到华盛顿的争论，你认为政策会往哪里走？</p>
+<p><strong>Olson</strong>　2026 年多数时间大家都说中国 AI 在追赶硅谷。2027 年这件事可能有变化，中国的前沿能力也许会落后一些。有两个理由。一个是美国对芯片出口趋强硬，如果中国公司拿不到那些芯片，把模型训得更强就会难。另一个是 Anthropic 和 OpenAI 等公司过去一年注意到有人蒸馏它们的模型，希望做出自己的版本。这些公司在阻止蒸馏方面也变得更有经验。两件事一起，2027 年能力差距可能扩大，除非中国又出现 DeepSeek 那样的突破。</p>
+<p>但中国模型在中小企业中越来越受欢迎。即便和美国的前沿能力拉开，企业也未必要花最高价买能做最难数学题的那个模型。够好、能把任务做完的 AI，可能就是更多企业想买的东西。</p>
+<h4 id="chapter-7">26:36｜ASML、欧洲权限与过剩产能的价格影响</h4>
+<p><strong>Flanders</strong>　欧洲在 AI 产业里能卡到的环节不多，一个是荷兰的 ASML。它能做先进芯片需要的独特设备。美国国会正在审议的 MATCH 法案，会涉及对 ASML 向中资相关公司销售的限制，中国认为这一步走得太远。荷兰和欧洲在 G20 上也为此表达反对。欧洲夹在中间，位置有点尴尬。</p>
+<p><strong>Barroso</strong>　确实有两个难处。一是跨大西洋联盟内，美国希望欧洲公司出于地缘原因让出市场份额，欧洲却得不到补偿。这在美欧对华合作里常见，一方希望另一方马上配合。假如中国对欧洲企业加强稀土出口限制，美国会帮欧洲企业填上损失吗？可能不会。</p>
+<p>另一个是欧洲自己的制度。出口控制权仍在各国，大家虽然觉得现在该在欧洲层面讨论，决定还是各国单独做。有时要介入，本国缺少合适的法律工具。今年荷兰干预安世半导体，用的就是 1952 年的法律。欧盟有一种阻断法规，可以保护欧洲公司免受某些美国立法影响。真用会加剧美欧摩擦，欧盟很多国家未必愿意这样做。所以有工具，关键是愿不愿用。</p>
+<p><strong>Flanders</strong>　Tom，你刚去过中国。听了几位的讨论，中国一侧怎么讲技术竞争，会多强烈地反对 ASML 等领域的管制？</p>
+<p><strong>Orlik</strong>　华盛顿、布鲁塞尔和北京有点各说各话。美欧说中国产能过剩压制它们的制造业和中产生活，也挤压中国自己的利润和市场。中国认同美欧感受到压力，却觉得富余产能有助于国家发展。我觉得中方对产业效果的判断大体正确。过去十年、二十年投资中国公司，回报未必理想，竞争和多余供给都压低了利润率。但这种策略帮助中国建成全球有竞争力的产业。起初是钢铁、铜等重工业，后来是高铁、可持续能源和电动车。扩大供给、压低价格、争取全球市场，也可能在 AI 行得通，并挤压美欧一些更先进的公司。这给美国科技领军企业的远期利润和当前估值又增加了一项风险。</p>
+<h4 id="chapter-8">31:50｜欧洲选举、美国预算与政策空间</h4>
+<p><strong>Flanders</strong>　Antonio，除了法国，欧洲还有几场选举。结果会改变多少？</p>
+<p><strong>Barroso</strong>　意大利、波兰也都是大经济体。意大利特别有意思，总理 Giorgia Meloni 争取连任，推动选举规则让得票最多的联盟多拿一些议席，以便获胜后更容易执政。现在右翼内部有不少分歧，民调虽然在前，她未必能得到多数，所以也可能形成僵局。波兰议会也很碎片化。总理 Donald Tusk 的政党民调领先，疑欧派和中间派继续竞争，要看能不能组出过半联盟。德国还有五场州选，现任执政联盟为改革愈发不和，而且 AfD 在多项民调领跑。明年执政联盟推进事情会更难。</p>
+<p><strong>Flanders</strong>　再看美国，现在国会和白宫分属不同阵营。这几年美国也输出很多政治风险，明年两党可能陆续冒出总统候选人。Jenny，你眼里的意外变量是什么？</p>
+<p><strong>Welch</strong>　行政部门和国会会更紧张。国会是平等的政府分支，但手里的办法有限。民主党希望限制特朗普海外军事活动，包括伊朗战争，却没有很多工具。预算争执很可能更多，也可能停摆。过去民主党很反对停摆，但即将接管国会两院的党内领导层态度有变化。特朗普任内他们已经愿意让政府停摆，而且那一次推动停摆的一方似乎没有在政治上吃大亏，可能让他们更敢做。</p>
+<p>要说一项不确定的判断，我觉得特朗普有相当大的可能把精力放到个人政治遗产，包括白宫宴会厅改建、华盛顿的纪念建筑等。</p>
+<p><strong>Flanders</strong>　不是古巴？如果在拉丁美洲，可能会很关注古巴。</p>
+<p><strong>Welch</strong>　我不觉得。谁知道他明天怎么想？但他近几个月提到古巴的次数少了。如果他更想保证自己的政治遗产，古巴这一项结果很难控制。历史因素使得做错的代价，就算跟委内瑞拉相比，也格外大。还要看 Marco Rubio 怎么做。如果这位国务卿打算竞选 2028 年，他理论上会比较早离任。他是特朗普政府所谓「Donroe Doctrine」和拉美政策的主要设计者之一，尤其涉及古巴，掌握了一部分推进节奏。他如果不在，出现重大动作的可能还低一些。</p>
+<h4 id="chapter-9">36:35｜冲突如何改变经济前景</h4>
+<p><strong>Flanders</strong>　Tom，问你全球冲突这个大题。年初伊朗战争来得很突然，影响了全球经济。欧洲还有战事，霍尔木兹海峡仍有对峙。实际军事冲突明年会继续决定经济走势吗？</p>
+<p><strong>Orlik</strong>　先说一句，我骑车上班刚好经过拟建纪念拱门的地点，也会经过新宴会厅。如果你愿意，节目可以全年高频跟踪一下 Jenny 的这个判断。</p>
+<p>至于冲突，我觉得遗憾的是会。俄罗斯入侵乌克兰现在不是市场最关注的，但当初是决定欧洲前景的重要因素。伊朗战争也稍微淡出市场想象，我们估计冲突还会持续，德黑兰和华盛顿很难找到共同点。大背景是大国力量在改变。美国仍是最大的经济体，也是最强的经济体，但中国上升，美国相对地位下降，还在重新考虑国际承诺。这种环境中，冲突发生并影响全球经济、市场和央行决定的概率都更高。</p>
+<h4 id="chapter-10">38:44｜AI 的能力加速、监管与防御成本</h4>
+<p><strong>Flanders</strong>　Parmy，把 Tom 刚才的话换一组主语，让 AI 和人类处在这种力量变动中，会不会担心人失去控制？很多人一开场就会问，光是 AI 的能力，会不会在明年把生活翻过来？</p>
+<p><strong>Olson</strong>　几周前我和一位认识十多年的计算机学者聊。他向来怀疑 AI 炒作，那是我第一次听他担心系统真的可能失控。他甚至说，以前预测生存风险的悲观派，可能是有道理的。最近几个月模型进步很快，能力还在加速。两年前有人以为模型会到平台期，现在它们能做的事增长得更快。Anthropic、OpenAI 和一定程度上的 Google 在用 AI 做 AI，所谓递归自我改进。Demis Hassabis 说过，我们已经到了奇点的山脚下，就是系统进入反馈循环，能力越高，能力进一步增长越快，可能达到所谓智能爆发。没人知道那会是什么样，但行业里已经有人担心。过去一年也有多位从 Anthropic、OpenAI 离开的研究员发出警告。</p>
+<p>英国首相 Andy Burnham 对护栏和让人掌握控制权的态度也变了。年初他好像还不太关心 AI。最近去佛罗里达开 G20 时，他说自己在看《舞动奇迹》，一位科技界人士给他打电话，把他惊到了，觉得得做点什么。然后他继续去看节目。不过电话确实影响了他。我认为 2027 年会推动一些国际合作。加拿大 Mark Carney 一直在推，Burnham 想把它放在英国担任 G20 主席国的中心位置。他谈到 2027 年十一月的「曼彻斯特协定」。</p>
+<p><strong>Flanders</strong>　真着急的话，十一月还挺远。</p>
+<p><strong>Olson</strong>　对，我当时想，为什么不一月就做？要真有那么严重，现在就做。美国州议员也在推各种措施，特朗普政府则希望联邦少干预。总体上会更认真地建立护栏。</p>
+<p><strong>Flanders</strong>　你写专栏说，前沿公司会在网络安全产品投入很多。刻薄一点说，是自己点了火，再卖更好的灭火器。这也牵涉到恢复公众信任和经营许可。</p>
+<p><strong>Olson</strong>　信任重要，不过到了 2027 年，企业也许已经没有余地先问自己喜不喜欢、信不信任这些供应商。风险在增长，就得买得到的防御工具。企业投资智能体、Copilot 等编程工具得到一些生产率收益，又得增加支出保护自己免受用 AI 的违法者侵害。增量安全开支会不会抵消很大一部分收益，是个实在的问题。</p>
+<h4 id="chapter-11">43:21｜来年快速预测</h4>
+<p><strong>Flanders</strong>　今天的话题有很大一部分被 AI 占据了，明年也许继续请你来。最后请每位快速说一条来年预测。</p>
+<p><strong>Welch</strong>　美中紧张关系会比较明显地升温，但贸易暂缓安排可能仍以某种程度维持。</p>
+<p><strong>Barroso</strong>　预测集体行动很难。欧洲生活成本压力会持续，民众对政治不满，很多年轻人对住房、教育条件不满意。可以关注欧洲会不会出现更多抗议，法国尤其值得关注。</p>
+<p><strong>Orlik</strong>　如果奇点真的出现，明年圣诞这期节目可能连 Parmy 都不用请了。我想到五六十年代的英国，虽不能完全类比，也有一些相似处。苏伊士危机让英国意识到已经很难按从前的方式投射力量，让人想到美国在霍尔木兹的经历。英国还有普罗富莫风波，部长的私人关系牵涉苏联间谍指称，也让我想到最近英伟达和黄仁勋的新闻。所以明年的风险是什么？借英国前首相 Harold Macmillan 的话。记者问他最害怕什么，他说：「事情啊，孩子，事情。」</p>
+<p><strong>Flanders</strong>　绕得很漂亮，等于留了个很大的口子。我接受。Parmy，你其实已经讲了几个预测，还有一条吗？</p>
+<p><strong>Olson</strong>　就挑 Google。搜索曾是大家上网的入口。过去几年它把 AI 摘要放在搜索结果前面。用户越来越少点开外链，直接就读 Google 给的答案。这在我看来是个很奇怪的决定，它在动一个历史上极其成功的赚钱模式。搜索和搜索广告原来可以大量变现。2027 年 Google 难在怎么把广告放进 AI 答案。OpenAI 可能也会尝试。里面涉及人的心理，两家公司不见得很擅长。</p>
+<p><strong>Flanders</strong>　从非常具体到什么事都可能发生，我们都听到了。我最近和 Danny Dorling 聊完后的一个预测是，如果美英净移民转负，明年两国总人口可能绝对减少。到那时，大家可能开始担心人口越来越少到底意味着什么。反对移民的政治态度也许会多年首次松动，政治人物也可能谈给家庭发钱鼓励生育。Parmy Olson、Jennifer Welch、Antonio Barroso、Tom Orlik，非常感谢。</p>
+<p>感谢收听 Bloomberg 的《Stephanomics》。我是 Stephanie Flanders。谢谢今年的制作和编辑团队，也祝大家新年快乐。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

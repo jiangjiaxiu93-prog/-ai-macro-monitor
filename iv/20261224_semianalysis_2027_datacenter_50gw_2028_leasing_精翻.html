@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>SemiAnalysis Weekly｜2027 年新增 50 吉瓦之后，数据中心订单和融资怎么看</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=9946c340e1dd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=9946c340e1dd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-25<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>SemiAnalysis Weekly｜2027 年新增 50 吉瓦之后，数据中心订单和融资怎么看</h2>
+<div class="metaline">SemiAnalysis Weekly · Jordan Nanos（主持人）、Jeremie Eliahou Ontiveros、Reyk Knuhtsen（数据中心分析师） · 2026-12-24 · <a href="https://www.youtube.com/watch?v=ak0hRffAS_0" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：数据中心；资本开支；租赁；CoreWeave；SpaceX；GPU租金；AI融资；SemiAnalysis</p>
+<h3>要点</h3>
+<ul><li>SemiAnalysis 估计 2027 年中国以外新增约 50 吉瓦数据中心容量。分析师认为，新增租赁的领先信号开始转弱，供给仍在扩张，2028 年的供需值得关注。</li><li>Knuhtsen 看好 CoreWeave 的客户、交付与融资安排。圆桌区分一年期 H100/H200 租约、即期租金和百兆瓦级 GB300 集群，指出它们的价格可能分化。</li></ul>
+<p>12 月 21 日录制，12 月 24 日发布。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:14｜50 吉瓦进入共识</a></li><li><a href="#chapter-2">03:01｜从 2025 年底回看实验室收入和新型云</a></li><li><a href="#chapter-3">06:03｜签约是资本开支的领先指标</a></li><li><a href="#chapter-4">09:02｜研究流程从本地工具转到 Slack</a></li><li><a href="#chapter-5">12:00｜模型产品与资本市场数据</a></li><li><a href="#chapter-6">16:18｜2027 年预算与网络安全支出</a></li><li><a href="#chapter-7">20:42｜新型云的融资分化</a></li><li><a href="#chapter-8">23:55｜先分清期限和产品，再押租金方向</a></li></ul></details>
+<h4 id="chapter-1">00:14｜50 吉瓦进入共识</h4>
+<p><strong>Jordan Nanos</strong>　欢迎回到《SemiAnalysis Weekly》。今天还是几位老朋友，回顾这一年的数据中心和建设周期。Jeremie、Reyk，欢迎回来。今天是 12 月 21 日。聊完 2026 年，也给明年做些预测。你们好吗？</p>
+<p><strong>Jeremie Eliahou Ontiveros</strong>　很高兴回来。这一年不错，我们做了不少好节目。</p>
+<p><strong>Nanos</strong>　Reyk，你最关心什么？</p>
+<p><strong>Reyk Knuhtsen</strong>　2026 年不错。现在大家都在问 2028 年会怎样。过去几期有个变化，大家开始把我们的观点当成共识了。我们说 2027 年 50 吉瓦时，你还记得吧？现在跟我聊的人都说，这当然是 50 吉瓦。马斯克也是，以前说他不可能建 10 吉瓦，现在问的是，等他把 10 吉瓦建出来，需求在哪里？我们刚发表时大家很反对，现在看法在靠过来。很多判断看来是对的，希望对 2028 年也能再多看对一些。</p>
+<p><strong>Nanos</strong>　至少在数据中心这块，2026 年 SemiAnalysis 进入了主流视野。Jeremie，同意吗？</p>
+<p><strong>Ontiveros</strong>　肯定比以前有进展。其实我们几乎每年都是这样。共识通常是一个看上去合理的数，可现实经常高很多或低很多。在这种资本开支上行的周期行业，投资要么大幅增长，要么暂停，然后相当明显地下降。当时人们觉得数字太大，不可能再上。我们觉得有可能，因为我们已经看到加速的信号。现在其他人差不多追上我们当时的判断了。</p>
+<p>接下来要看 2028 年。领先指标已经开始转弱。我们写过不少内容，新建数据中心的边际需求在降，2026 年撑着市场的一些公司开始减弱。同时供给还在变强。SpaceX 建得更多，我预计它 2027 年会是全球建设最多的公司，会超过亚马逊。</p>
+<h4 id="chapter-2">03:01｜从 2025 年底回看实验室收入和新型云</h4>
+<p><strong>Nanos</strong>　马斯克的云服务。还有什么变化？</p>
+<p><strong>Ontiveros</strong>　中国公司过去是美国以外一股重要需求，从头部大厂到一批稍小的公司。现在这部分需求在减弱，原来为它们建的一些供给会进入市场。突然有了更多可用容量，恰好有些需求在放缓。</p>
+<p><strong>Nanos</strong>　回想一下 2025 年底。当时谈到 2026 年，我首先想到 CoreWeave 和 Nebius。新型云开始出现交付延迟，也在摸索怎么把项目跑起来。微软大规模暂停也逐渐显现。那时大家的首要话题肯定没有 SpaceX 吧？</p>
+<p><strong>Ontiveros</strong>　没有。关于实验室收入与支出，那时倒也在争同一个问题。2025 年底 Anthropic 的年化经常性收入大概八九十亿美元？它每月新增约 10 亿美元，OpenAI 我记得可能是 10 亿到 20 亿美元，相差没有那么远。沿那个速度外推，2026、2027 年的资本开支看着完全说不通。结果 Anthropic 大幅超过预期，OpenAI 大致达到或略高于预期。如今又回到这个问题，只是量级大概变成四倍，所以看起来更疯狂。</p>
+<p><strong>Nanos</strong>　Reyk，你呢？</p>
+<p><strong>Knuhtsen</strong>　我也会想到新型云。那时很多人才意识到这些企业确实会把集群建起来，愿意按市场价买算力。大家想知道它们最终会到哪里。我们跟了一整年，现在确实出现了一些问题，早期就指出了其中多数。我们看好 CoreWeave 的执行，确实不错。我们估计 Nebius、IREN 会遇到麻烦，后来也遇到了。另一个转折是 Claude Code。Jeremie 刚说了年化收入增长，它也很快改变了我们的工作量。现在我感觉一直在带 20 个实习生。它们做得其实很好，但你还得像带实习生那样管理它们。</p>
+<h4 id="chapter-3">06:03｜签约是资本开支的领先指标</h4>
+<p><strong>Knuhtsen</strong>　研究流程明显提速。行业里大家重新接单，租赁一季度接一季度创纪录。2026 年可以看到需求加速，以及它怎样传到产业链的其他环节。</p>
+<p><strong>Ontiveros</strong>　这里补两点。基础设施需求激增始于 2025 年下半年，最早是甲骨文，主要是 Stargate。我们喜欢看每季度新签数据中心租约。通常签约后约一年半，设施就会投运，因此这能提前告诉你资本开支怎样走。2025 年中某个季度，新签规模是前一季的四倍。第四季度比第三季度稍低，因为 Stargate 大部分已经签完，其他买方有所接力。那时大家不确定会维持这个速度，还是往下走。即使维持，2026 年全年也会比 2025 年大，因为会有完整四个季度。结果还加速了，几乎每家公司都加入。OpenAI 与 SB Energy 单笔签了 8 吉瓦。此前最大的也就约 1.5 吉瓦。</p>
+<p>去年下半年另一个问题是，大型云厂商怎样演变、与实验室的关系怎么变。芯片也有很多疑问。TPU 作为硬件卖还在早期，Trainium 对外卖硬件也刚起步。客户会是谁？直接买还是自己建？也是那个时候，实验室开始自建和直接租赁。我们当时的判断是，这些关系会明显多元化，TPU 会被更多人用，Trainium 也会多找到几家客户。相比去年大家还不知道谁会和谁签、用哪种芯片，现在这些大项目的供给地图清楚多了。</p>
+<h4 id="chapter-4">09:02｜研究流程从本地工具转到 Slack</h4>
+<p><strong>Nanos</strong>　我是 2025 年下半年开始用 Claude Code 的。很多人也是。我们一月写过《Claude Code 的拐点》，后来做年终回顾时，我跟几个人都聊过这件事。你们的具体工作怎么变了？</p>
+<p><strong>Knuhtsen</strong>　我、Jeremie 和数据中心团队一开始就一口气发 20 个智能体去做同一件事。任务未必多重要，先看看能做到什么。它做得比预期多很多。平常要查一周的东西，可能三四小时就查完，还可以把这个做法推到所有项目。我们找到了新站点，换了收集站点信息的方法，也提高了预测项目或回溯历史的能力。</p>
+<p>后来我们开始接入更好的运行框架和应用。比如 Perplexity Computer。我们社媒上提过很多，不过这些帖子是其他同事发的。它确实好用。现在 Jeremie 和我几乎可以在手机上完成所有工作。在 Slack 里管理智能体，让 Computer 修改模型、出图、生成 Word、送合规审核再发布，整条链都能做。</p>
+<p><strong>Nanos</strong>　你们是什么时候从笔记本上的 Claude Code 命令行切到 Slack 的？以前要打开电脑，远程控制也费劲。现在每个会话默认公开给团队看，在远程沙箱里跑。</p>
+<p><strong>Knuhtsen</strong>　主要是 Perplexity Computer。它其实早就有了，我们大概 2026 年 6 月接进来。</p>
+<p><strong>Nanos</strong>　我也想说是夏天。一二月是 Claude Code 拐点。默认把会话放在 Slack 里、能用标签协作，是夏天的另一项变化。Jeremie，你怎么看？</p>
+<p><strong>Ontiveros</strong>　我几个月前才把工作全部迁到 Slack 和 Computer。此前我更常用命令行，在台式机上做。我从金融行业出来，只会建 Excel 模型，还挺擅长建很大的。原来的数据中心模型是一张巨大的表，结构还挺清楚，就是运行很慢。</p>
+<h4 id="chapter-5">12:00｜模型产品与资本市场数据</h4>
+<p><strong>Ontiveros</strong>　现在我基本不用 Excel 了。今年已经交付不少产品，还有更多项目和想法。我觉得 2027 年会陆续交付更多。我们在学习怎样用工具做出可靠产品，工具也在进步。行业的标准都在上升，别人也有这些工具，信息更容易取得，这对大家都是好事。</p>
+<p><strong>Nanos</strong>　今年交付过哪些？我印象里能源模型是 2025 年底，工业模型是 2026 年，然后中国数据中心模型到年底出来。能梳理一下时间，再透露点明年的安排吗？</p>
+<p><strong>Ontiveros</strong>　能源模型也是 2026 年，第二季度初交付，此后改进很多。工业模型大概是年初，中国模型是年中。数据中心转成了仪表板，工具也模块化，可以按不同维度拆。我们增加了不少覆盖，对交易条款知道得更多，包括高性能计算租约、信用支持和合同规模。明年还有一个大的租约追踪产品。许可、电网接入和电力申报这些数据也好得多。手上还有很多项目很快会交付。</p>
+<p><strong>Nanos</strong>　资本市场侧也做了很多。资金正在成为最大的瓶颈，研究模型会更紧密地接到资本市场上，具体哪个地区需要多少钱，多条路径交叉核对。Reyk，这差不多总结了 2026 年吗？还是直接聊预测？</p>
+<p><strong>Knuhtsen</strong>　总结得差不多。数据中心和相关团队转上仪表板、把工作搬到 AI 上做，还挺快的。Jeremie 会说，现在还用 Excel 的人拖后腿了。</p>
+<p><strong>Nanos</strong>　我们一下得罪了好些同事和客户。</p>
+<p><strong>Knuhtsen</strong>　不过仪表板确实便捷。谢谢 IT 团队的 Charles、Kyle 和 Gabrielle，把各个模型在后台接起来。最终能把信息串在一起，我估计 2027 年能做完。到时候手里的数据量会相当惊人。</p>
+<p><strong>Nanos</strong>　2027 年，SemiAnalysis 做统一数据库的一年。好，说预测。给出时间和数字，好让别人跟你押反方向。Jeremie 先来？</p>
+<h4 id="chapter-6">16:18｜2027 年预算与网络安全支出</h4>
+<p><strong>Ontiveros</strong>　首要问题还是供需。到 2027 年底，我认为网络安全会变得非常大，大到要拿政府支出或 GDP 作分母讨论。</p>
+<p><strong>Nanos</strong>　怎么衡量？政府与 OpenAI、Anthropic、Google 签网络安全合同的金额，占 GDP 的比例？</p>
+<p><strong>Ontiveros</strong>　现在正是企业做预算的阶段。去年是粗估，很多企业的实际开支超过预算三倍左右。今年 AI 对很多企业已经是一笔很大的实际费用，软件工程尤其明显，预算也会更认真。政府也是逐年编预算。等风险够大，就得公开讨论愿意花多少钱来保障安全，至少军方会有这个问题。</p>
+<p><strong>Nanos</strong>　我这周发过一张图。美国国防部门申请 2027 财年 460 亿美元算力支出，不全是网络安全，但应该会有一部分用于相关工作。你觉得其他国家也会有类似的预算？</p>
+<p><strong>Ontiveros</strong>　会。也可能先花上几年讨论监管，等政策定下来又赶不上问题。所以我们先定一个可以衡量的数。</p>
+<p><strong>Nanos</strong>　要不看政府预算中的百分比，0.1% 或 1%？我也不知道现在是多少。</p>
+<p><strong>Ontiveros</strong>　2027 年做预算、2028 年花钱。以法国为例，我估计到明年底，单法国就可能开始讨论 100 亿这个量级。</p>
+<p><strong>Nanos</strong>　那按现有网络安全开支的倍数。假如现在是 10 亿，你押两倍、三倍、五倍还是十倍？</p>
+<p><strong>Ontiveros</strong>　十倍。</p>
+<p><strong>Nanos</strong>　那我押九倍或以下。明年底回头核对，基数就是现在的网络安全支出。我怀疑这么多钱能不能真的部署出去。</p>
+<p><strong>Ontiveros</strong>　所以才值得聊怎么落地，最后可能变成政治讨论。也许会有一部分钱直接花在 token 上。</p>
+<h4 id="chapter-7">20:42｜新型云的融资分化</h4>
+<p><strong>Nanos</strong>　Reyk，轮到你的 2027 年判断。</p>
+<p><strong>Knuhtsen</strong>　有些新型云会遇到困难，尤其是开工前才去找资金的。对客户来说，你这样也没有时间优势。拿着已通电土地的公司，2027 年可能比 2026 年难做得多。CoreWeave 则可能得到市场重新认可。2025 年、2026 年有人说它签五年合同的价格低，太保守，按当时的市场价本可多赚很多。但 2027 年约有 3 吉瓦已经降低了风险，客户质量也好，执行的把握比较大。这个分化会很明显。CoreWeave 和其他有一定资产负债表实力的公司能降低执行风险，只拿着土地再找钱的难度大。</p>
+<p><strong>Ontiveros</strong>　我猜会有大量并购、资产出售。已经动工或开发了一部分的企业会发现，别处拿不到钱。那对做这些交易的投行和律师倒是好事。</p>
+<p><strong>Nanos</strong>　该用什么数字检验？没有开发的项目每兆瓦地价会跌，还是 GPU 租金会跌？表面看，你们两个的预测有冲突。Jeremie 预计网络安全开支增加十倍，Reyk 说新型云整合、GPU 租金面临压力，这怎么同时成立？</p>
+<p><strong>Knuhtsen</strong>　GPU 定价现在很混乱。团队内部既有人觉得该跌，也有人觉得该涨。SpaceX 集群的价格下来了。东南亚集群空出来，有人又说需求多，可以涨价。我本来觉得要跌，但看到的报价上涨居多。Oracle 的 H100 合同最近续签还上涨了 12%，我也没完全弄明白。</p>
+<h4 id="chapter-8">23:55｜先分清期限和产品，再押租金方向</h4>
+<p><strong>Ontiveros</strong>　我刚才说反了。东南亚现在重新拿出来卖的合同，价格可能低于现行市场价，却仍比此前签下的合同高，因为市场价已经涨了那么多。</p>
+<p><strong>Knuhtsen</strong>　那能解释过去几周现货和按需价格一起涨吗？大量 GPU 释放出来，为什么价格还在上？</p>
+<p><strong>Ontiveros</strong>　那些容量并没有投到按需现货市场。期限和产品不同，价格表现也不同。100 兆瓦的大型 GB300 集群在涨。机房建不了那么多，已经有不少容量被预订了。</p>
+<p><strong>Nanos</strong>　我再提一个可能把它们串起来的因素。新成立的模型实验室明年可能很难过。我不知道还没挣钱的公司怎么继续融这么多钱，它们又是一块不小的需求。</p>
+<p><strong>Knuhtsen</strong>　靠风投支持的那一块会难。</p>
+<p><strong>Ontiveros</strong>　那我押 H100 或 H200 到明年底跌约 20%。</p>
+<p><strong>Nanos</strong>　哪个期限？</p>
+<p><strong>Ontiveros</strong>　就一年期。到明年底比今天的一年期合同低 20%。</p>
+<p><strong>Nanos</strong>　我站另一边。想知道我们的依据，去看总拥有成本模型。Reyk，同意吗？</p>
+<p><strong>Knuhtsen</strong>　我同意会跌。</p>
+<p><strong>Nanos</strong>　那明年回来对账。输了怎么办，公开道歉？</p>
+<p><strong>嘉宾</strong>　也可以给赢的人发奖，或者输的人大冬天去跳水。SemiAnalysis 有人以前挑战 AMD 的 Anush，如果 MI455X 年底能服务生产环境的 token，就去跳水。我记得条件已经成了。没答应的话，或许可以生成一段他跳水的视频。</p>
+<p><strong>Nanos</strong>　好，今天就到这里。谢谢你们来。</p>
+<p><strong>嘉宾</strong>　新年快乐，节日快乐。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

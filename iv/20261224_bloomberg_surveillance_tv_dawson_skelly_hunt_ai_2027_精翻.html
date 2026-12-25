@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bloomberg Surveillance TV｜美股盈利共识、加息预期与 AI 资本开支的三种判断</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=9946c340e1dd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=9946c340e1dd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-25<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>Bloomberg Surveillance TV｜美股盈利共识、加息预期与 AI 资本开支的三种判断</h2>
+<div class="metaline">Bloomberg Surveillance TV · Cameron Dawson（NewEdge Wealth 首席投资官）、Dan Skelly（摩根士丹利财富管理董事总经理）、Sarah Hunt（Alpine Saxon Woods 首席市场策略师） · 2026-12-24 · <a href="https://www.youtube.com/watch?v=jATWNpR_LVA" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：美股；美债；标普500；半导体；AI资本开支；风险溢价；美联储</p>
+<h3>要点</h3>
+<ul><li>Dawson 认为估值已压低，但盈利共识仍高。Skelly 更看重科技股抛售后的机会，认为建设放缓有助于延长周期。</li><li>Hunt 将 2027 年已经获得许可的建设和 2028 年尚待确定的支出分开，关注算力价格、客户用量和融资对现金流的影响。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:02｜Cameron Dawson：盈利预期还没跟随估值下修</a></li><li><a href="#chapter-2">03:43｜两次加息的共识与金融条件</a></li><li><a href="#chapter-3">07:29｜Dan Skelly：抛售过后的科技股机会</a></li><li><a href="#chapter-4">12:43｜通胀会自然回落吗</a></li><li><a href="#chapter-5">16:52｜Sarah Hunt：2028 年要面对新的融资与回报计算</a></li><li><a href="#chapter-6">20:39｜信用企稳能否让 AI 重新带动市场</a></li></ul></details>
+<h4 id="chapter-1">00:02｜Cameron Dawson：盈利预期还没跟随估值下修</h4>
+<p><strong>Jonathan Ferro</strong>　这里是《Bloomberg Surveillance》，我是 Jonathan Ferro，和 Lisa Abramowicz、Annmarie Hordern 一起主持。</p>
+<p><strong>主持人</strong>　NewEdge Wealth 的 Cameron Dawson 写道，看多 2027 年的理由很多，但已经广为人知，想超预期得跨过更高的门槛。节日快乐。我很喜欢你写的那句，唯一可怕的是大家已经不怕了。你担心这种自满到什么程度？也许还没反映在盘面上，但在大家对明年的预期里呢？</p>
+<p><strong>Cameron Dawson</strong>　走进 2027 年，有不少乐观理由，不过都很显眼，共识已经充分考虑进去。卖方的标普 500 目标是 8,300 点。股债估值都已调整，起点比较好。部分仓位已经撤下，机构中主要是 CTA，现在相对低配，年初如果涨起来可能追买。这些市场都懂。</p>
+<p>刚才说估值下来了，股票大概到 17.5 倍。一般出现这么大的估值调整，乐观情绪、增速预测都会受损。这次市场一度按增长担忧交易，大家却没怎么下调增长预测。共识仍预计标普每股盈利在明年到 2028 年这段时间增长 15% 左右，GDP 增长预期也在 2.4%。这些数字未必会大幅下降，不过超预期的空间比 2026 年小得多。</p>
+<p><strong>主持人</strong>　也许大家并没有那么悲观。不过确实出现了一些缓和。昨天下午三点四十、三点五十几分，市场还在担心中国会取消稀土出口。后来贝森特表示，双方把安排延长六个月。为什么市场没有涨得更多？</p>
+<p><strong>Dawson</strong>　也可能只是年底交易清淡。紧张风险还在，芯片法案还要等总统签署或否决，也不知道中国会不会在稀土等方面回应。市场预计半导体会贡献 2027 年标普盈利增量的一半。行业收入预期这么强，你还能低配吗？一部分增长取决于出口能力。如果要砍这些企业的预测，就要开始下调标普的预测。延期争取了时间，所以投资者依然谨慎。</p>
+<h4 id="chapter-2">03:43｜两次加息的共识与金融条件</h4>
+<p><strong>主持人</strong>　每年年底出明年展望时，我有位导师教我做一个叫「科斯坦萨交易」的练习。先找最常见的判断，比如标普要到 8,000 点，或者经济会出现通缩，然后做反方向。按过去的经验，大概 67% 的共识交易走不出来，时间点当然各不相同。你看过不少卖方展望，明年大家最趋同的交易是什么？</p>
+<p><strong>Dawson</strong>　最突出的是卖方相信通胀随着年份推进会放缓。这个信念支撑了「再加两次就结束」的共识，余下时间不再加，年底甚至可能降息。你看 2 年期收益率，离新高只差几个基点。真创新高，可能说明债市开始计入两次以上的加息。上半年核心通胀也有超预期的风险。昨天公布的 PCE 里，剔除住房的核心服务价格又加快了，美联储不愿看到这种情况。年初如果通胀偏高，美联储也可能比预期更紧，会让原来预期政策温和一些的卖方措手不及。</p>
+<p><strong>主持人</strong>　沃什过去一年都在讲，他希望市场替美联储做一些工作，委员会内部当然还有不同意见。我也觉得一二月会重签很多合同。褐皮书、ISM 都有企业说，这回会把更多关税成本传下去，年初通胀可能更强。收益率当然要反应。市场先收紧金融条件，是否反而会限制后面三四季度要计入的加息幅度？</p>
+<p><strong>Dawson</strong>　这归根结底是金融条件得紧到什么程度才能让通胀往下。沃什说得很清楚，他看广义金融条件，里面有股市、信用利差、债券收益率，也有美元。条件已经收紧了一些，按不同指标衡量，紧的程度不同。美联储的 FCI-G 会显示处于温和限制区间，彭博指标就没有显示进入限制区间。如果美联储希望通过更高利率、更大的股市波动和可能更低的估值来压低通胀，信用和风险资产就可能继续波动。所谓美联储托底，可能在更久以后，要低得多的市场水平才会触发。</p>
+<h4 id="chapter-3">07:29｜Dan Skelly：抛售过后的科技股机会</h4>
+<p><strong>主持人</strong>　摩根士丹利的 Dan Skelly 写道，尽管市场近期波动，长期投资人的机会显著增加。他们在感恩节前决定主动买入 AI 股票，现在仍坚持。Dan，欢迎来现场，圣诞快乐。经历了这样一年，有多少人反对你对 2027 年的乐观看法？</p>
+<p><strong>Dan Skelly</strong>　节日快乐。市场对科技股，尤其是用杠杆交易的人，仍有很强的恐惧和厌恶。这块仓位来回摆动很大。像 Michael 说的，我们已经连续强了好几年，今年入场预期很高，结果科技、半导体和防御板块之间大幅轮动。感恩节前，有些股票出现明显的割肉抛售，这让我们有信心转向进攻。</p>
+<p><strong>主持人</strong>　仍有不少不确定性，这个判断能走多远？除了贸易和地缘风险，国会也释放了要给建设降温的信号。</p>
+<p><strong>Skelly</strong>　此前的做空逻辑，是建设过多过快，引起信用事件，重演 1999 年。我们看中选结果和出口限制所引出的公司治理争议，觉得两者也可能利好信用。它们有机会拉长周期。慢一些、平稳一些，周期更健康。</p>
+<p><strong>主持人</strong>　美国私人国内需求仍强，先不看受进口波动影响的 GDP。昨天三季度数据还有上修，消费看着健康。共识预计 2027 年减速。那价值股会不会跑输？大家重新去做 AI 的长期主线、回到科技成长，还可能把高质量因子卖掉去追动量。</p>
+<p><strong>Skelly</strong>　很好的观察。价值里表现最好的其实是分红股，大家在那里找安全、低贝塔和防御性。我们同意，2027 年有点像 AI 周期刚启动的 2023 年。如果开支减速，反过来可能对一直承担这些支出压力的七大科技股有利。涨势覆盖面也许收窄，由七巨头里高质量的成长股领涨。</p>
+<p><strong>主持人</strong>　还有回购。过去推动股价的一个因素是回购，尤其是大市值公司。今年回购减弱，涨幅也没有那么大。如果 AI 资本开支摊到更长时间，原来领头买回股票的企业会有更多回购余地吗？</p>
+<p><strong>Skelly</strong>　会。四年前这个周期启动时，七巨头账上有净现金。如果面前是一个一代人未必能遇到一次的机会，我希望管理层去投，至少试一把。它们十年没怎么增加投入，一直在大量回购。反过来看，接下来可能加大回购的是芯片公司。近几次财报显示它们积了很多现金流，我们觉得这些钱会回流到回购上，也能减轻此前一些人把半导体回撤视作盈利质量低的疑虑。</p>
+<p><strong>主持人</strong>　英伟达也开始用这个办法稳定信心。换个角度，今年不少最大、最强的企业因这些投入而出现负自由现金流。明年稍有克制，自由现金流会转正吗？还是大型云厂商会继续全力投，净股权供给继续压估值？</p>
+<p><strong>Skelly</strong>　明年上半年开支应该仍有当前的势头。到了新一届国会，特别是得州议会换届后的下半年至 2028 年，项目可能延迟或减速。现金流拐点最早也要到 2028 年。近期下跌的一些芯片、硬件和其他支出受益者，明年仍可能有机会。</p>
+<h4 id="chapter-4">12:43｜通胀会自然回落吗</h4>
+<p><strong>主持人</strong>　支撑市场乐观的还有货币政策共识。你的同事 Mike Wilson 说，美联储一季度后可能停止加息，甚至转为降息。Dawson 认为这有些自满，通胀一直高于预期，经济如果真的很强，通胀为什么会自然回落？</p>
+<p><strong>Skelly</strong>　从中选和以色列政治变化读到的信号，是局势在缓和。乌克兰圣诞停火也是好消息。油价影响可能已经过峰值，利率一直跟油价跟得很紧，缓和是利好。第二，关税冲击的基数效应逐渐消退，也会有所帮助。我们完全同意 Mike 的说法，市场对美联储最鹰派的看法可能已到拐点。市场通常先看到变化。最好的印证是，联储表示还会加息，2 年期收益率反而下降。年初股票是 22 倍远期盈利，11 月低点到 16 倍，现在反弹后约 17 倍。考虑到利率、油价和地缘风险的波动，我不会说 17 倍的市场仓位很自满。</p>
+<p><strong>主持人</strong>　回到 AI。选举后第一天股市涨，民主党大胜后来还是成了逆风。交易员和基金经理很担心网络安全，难对冲，变化又很快。可它成了国家安全问题，会不会反而支持 AI 投入？就像我们谈鹰派预期见顶一样，反对数据中心的情绪也到了峰值吗？</p>
+<p><strong>Skelly</strong>　11 月再下跌那一段，确实有这种感觉。网络风险很重要，部分生产率红利可能延后。现在已经看到几乎每个行业都有 AI 采用提升生产率的迹象，我们还在早期。可以类比十年前云迁移，结构性好处很多，人们还是担心数据安全。疫情时我们和彭博都第一次让大型设施支持大量团队在家工作，数据安全措施当时承受了考验，整体没有出大的差错。风险还要继续看。不过那个交易里最恐慌的时期可能已经过去。</p>
+<p><strong>主持人</strong>　Dan 已经准备好过圣诞了，领带也是圣诞的。和家人有什么安排？</p>
+<p><strong>Skelly</strong>　就在长岛轻松过。经历这一年，想歇口气，和亲友聚聚。</p>
+<p><strong>主持人</strong>　路上注意安全。</p>
+<h4 id="chapter-5">16:52｜Sarah Hunt：2028 年要面对新的融资与回报计算</h4>
+<p><strong>主持人</strong>　Alpine Saxon Woods 的 Sarah Hunt 提醒我们，2027 年的资本开支还有不少问题。这几个月市场已经经历了那么多，你为什么觉得仍可能有新的冲击？</p>
+<p><strong>Sarah Hunt</strong>　2027 年很多事情可能已经落实，许可给了，建设也允许了。变数更多在 2028 年。年初大家追捧的外围受益股已经回撤很多，公用事业、一些核能股都跌了。政策环境、利率和现金流都在变，企业到底愿花多少？如果我是云厂商，我的开支就是英伟达的现金流。芯片厂商吸走现金，云巨头在花钱，这个分化明显扩大，要看两者什么时候平衡。</p>
+<p><strong>主持人</strong>　似乎共识是，明年反对 AI 建设的声音会压低资本开支，部分人也因此预计明年下半年通胀下行。市场既期待增长强劲，又对通胀回落很放心，会不会过度乐观？</p>
+<p><strong>Hunt</strong>　即使联储很鹰，通胀会降的预期仍深植在不少人心中。这是个大问题，因为许多成本还在上行。PJM 电网有报道说，一些备用能力被竞价拿走，电网反而不够用。明年这类问题会成为政治争议。新型云能不能融资、怎么融资也有疑问，高利率让它更难。还要看这些问题什么时候集中出现。2026 年盈利涨了很多，估值倍数压缩。如果没有太多外部冲击，明年或许会出现一部分预期中的好转。还有很多问题没解开，里面甚至还没算上 AI 技术本身引发的顾虑。</p>
+<p><strong>主持人</strong>　明年标普如果要创新高，估值倍数可能很关键。要让全市场、包括科技之外的股票提估值，主要等联储还是等 AI 担忧缓和？</p>
+<p><strong>Hunt</strong>　年初盈利上升后，人们太兴奋，直接把当时的增速往后外推。明年仍预计有盈利增长，但增速会低于今年。信息技术和半导体估值被砍，有人认为它们正处于超额盈利阶段，难持续。我做过大宗商品，这种事很常见。企业有了好年景，投资人也不愿为它支付更高估值，因为他们知道那是短缺造成的。云厂商以后能按什么价格卖算力，也有同样的疑问。很多变量还没有答案。资金大幅撤出这个板块，流向医疗等方向。2026 年已经出现两次大的板块轮动，还得看下一次怎么走。</p>
+<h4 id="chapter-6">20:39｜信用企稳能否让 AI 重新带动市场</h4>
+<p><strong>主持人</strong>　AI 链条里较弱的环节似乎企稳了。年底大家降低了很多风险。甲骨文财报让人对融资需求稍微放心，新型云拿到较好的预付款，2027 年盈利看着也稳一些。2028 年还是问号。我们是否正在看到最弱的环节先企稳，随后由信用市场确认，AI 再重新成为推动力？</p>
+<p><strong>Hunt</strong>　有些融资确实获得了额外支持，实力更强的资产负债表去支撑更弱的那一方，也引出融资是否过于循环的争议。AI 确实有人用。现在的问题是算力真正的成本是多少、token 价格会不会降、人们会不会用得更多。如果放慢建设，成本端会不会松一点，又会怎样影响其他开支？这些还没有答案。年初的预期很高，后来都降了下来，现在的仓位也很不一样。如果开始看到一些缓和、企业开始分享看到的新数字，结果可能更正面。企业说的没有事前预期的那么差。</p>
+<p><strong>主持人</strong>　我们前面说，中美把贸易安排延长，但大盘反应没有那么大。这原本是可能在一季度发生的一项尾部风险。这轮上行能持续，还是大家只是在等圣诞行情？</p>
+<p><strong>Hunt</strong>　为什么没有更正面？刚有国会行动，后面可能是国会和总统在贸易安排上继续角力。标普几周前是 7,000 点，现在约 7,460 点。年初如果有大的外来冲击，投资人仍会遇到问题。我觉得会有一点乐观，一些事情过去了，市场也会稍微松口气。很多事还在控制之外，但眼下乐观情绪比之前多一点。</p>
+<p><strong>主持人</strong>　假期要出门吗？</p>
+<p><strong>Hunt</strong>　坐地铁，就这点行程。</p>
+<p><strong>主持人</strong>　听说会有不少延误，这安排也不错。谢谢 Sarah，也谢谢各位收听。节日快乐。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

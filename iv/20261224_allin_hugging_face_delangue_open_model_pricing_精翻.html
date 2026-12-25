@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>All-In｜Hugging Face CEO 谈模型价差、英伟达收购与端侧 AI</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=9946c340e1dd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=9946c340e1dd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl on" href="../model_returns.html" aria-current="page" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-25<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../model_returns.html">← 返回大模型公司的回报</a>
+<div class="card"><article>
+<h2>All-In｜Hugging Face CEO 谈模型价差、英伟达收购与端侧 AI</h2>
+<div class="metaline">All-In Podcast · Clément Delangue（Hugging Face 联合创始人兼 CEO）、Jason Calacanis（主持人） · 2026-12-24 · <a href="https://www.youtube.com/watch?v=22RCfIWi4-Y" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Hugging Face；英伟达；中美AI模型；开放权重；API价格；企业后训练；本地推理；平台中立</p>
+<h3>要点</h3>
+<ul><li>Delangue 比较通用模型的发布时差、报价与专门任务的表现。他以 OpenRouter 的 token 用量与支出占比解释开放模型为何能压低闭源定价。</li><li>他谈到拟议收购后的中立性、Hugging Face 的免费增值模式和企业后训练，也用机器人和苹果设备解释本地推理可能打开的需求。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:02｜片头与平台业务</a></li><li><a href="#chapter-2">03:01｜中美模型、专门任务和本地运行</a></li><li><a href="#chapter-3">08:13｜按用途监管与披露事件</a></li><li><a href="#chapter-4">14:23｜防御能力、护栏的代价和算力集中</a></li><li><a href="#chapter-5">21:15｜拟议收购和平台中立</a></li><li><a href="#chapter-6">24:29｜OpenRouter 的用量与支出口径</a></li><li><a href="#chapter-7">27:57｜美国怎样在开放模型上恢复竞争力</a></li><li><a href="#chapter-8">33:16｜企业要掌握多少自有 AI 能力</a></li><li><a href="#chapter-9">36:43｜英伟达管理层变化期间的交易与合作</a></li><li><a href="#chapter-10">41:58｜500 美元的机器人与真实世界数据</a></li><li><a href="#chapter-11">45:12｜自动驾驶、科学与苹果设备</a></li><li><a href="#chapter-12">49:58｜开放生态能否继续扩大</a></li></ul></details>
+<h4 id="chapter-1">00:02｜片头与平台业务</h4>
+<p><strong>Jason Calacanis（片头）</strong>　谈谈那次攻击吧。谁打电话给你？是 Sam Altman 吗？</p>
+<p><strong>Clément Delangue（片头）</strong>　当时安全负责人在伊维萨岛度假。短短几天里大概发生了 17,000 次操作。后来是 Sam 打来的。</p>
+<p><strong>Calacanis（片头）</strong>　公司刚谈好出售，你早上起来看到关于黄仁勋的那些新闻。</p>
+<p><strong>Delangue（片头）</strong>　很多人在那段艰难时期才认识英伟达，可能形成了不太准确的印象。没有开放模型，前沿实验室的定价权几乎没有上限。</p>
+<p><strong>Calacanis</strong>　欢迎收看 All-In 访谈。2026 年冬天，闭源大语言模型和开放模型正在竞争。处在中间的一家公司叫 Hugging Face。业外可能没听过，做这一行的都熟悉。英伟达宣布收购它。它的创始人在 X 上说话很直，我也是在那里认识他的。围绕英伟达、黄仁勋回归和闭源前沿公司游说华盛顿监管，他说了很多。欢迎 Clément Delangue。</p>
+<p><strong>Delangue</strong>　谢谢，很高兴来。</p>
+<p><strong>Calacanis</strong>　Hugging Face 是开放源代码和开放权重模型的集散地。请说说你们做什么，为什么英伟达愿意花逾 100 亿美元收购。</p>
+<p><strong>Delangue</strong>　我们很幸运，成了最常用的 AI 开发平台之一。大约有 2,000 万 AI 开发者用它找模型、数据集，再做自己的应用。上面大约有 300 万个模型、100 万份数据集，大家可以免费使用，尤其是那些为不同任务定制的小模型。英伟达已宣布收购意向，我们预计几个月后加入。</p>
+<h4 id="chapter-2">03:01｜中美模型、专门任务和本地运行</h4>
+<p><strong>Calacanis</strong>　平台上有 DeepSeek、GLM、Nemotron、Thinking Machines 的模型，有美国的，也有中国的。有人担心中国的开放模型，也担心先进的英伟达芯片流向中国。中国的开放模型究竟有多好？美国进展怎么样？为什么开放模型对企业和社会重要？</p>
+<p><strong>Delangue</strong>　要先分清模型的类型。Dario 前几天说扎克伯格和黄仁勋不懂 AI。我的看法是，他也没有看全各种模型。Hugging Face 上的 2,000 万个开发者里，我估计 99% 在做更小、更具体的东西，比如搜索、翻译、天气预报。Anthropic 更关注网络安全、生物，也建了湿实验室。和我们的用途很不一样。Hugging Face 是很多不同用途的长尾。</p>
+<p><strong>Calacanis</strong>　可以叫垂直模型。你管理这个平台，今天这些开放模型和前沿模型差在哪？比如我每天用 Grokbot，做表格、写报告、总结文章、查网页。最新的 GLM、DeepSeek 和 OpenAI 或 Anthropic 的 Claude，有什么区别？</p>
+<p><strong>Delangue</strong>　很多任务开放模型已经在最前沿，翻译和搜索就是例子。通用大语言模型是一个有差距的领域。我们几周前的开放 AI 报告估算，通用模型达到前沿水平大约晚两到五个月，但到那个水平时，价格大约只有前沿模型的六分之一。所以你等一段时间，成本会低很多。</p>
+<p><strong>Calacanis</strong>　企业怎么用？普通消费者一般用 ChatGPT、Gemini，不主动找，可能都碰不到开放模型，对吧？</p>
+<p><strong>Delangue</strong>　是，不过开始有越来越多消费者在本地运行模型。模型直接跑在电脑或手机里，数据留在设备上，也不用每次给云端付费，设备已经买过了。Thinking Machines 有一个 Inkling Mini，我记得总参数大概 300 亿，激活参数 30 亿，可以在 Mac 上跑，现在相当受欢迎。</p>
+<h4 id="chapter-3">08:13｜按用途监管与披露事件</h4>
+<p><strong>Calacanis</strong>　有人说行业该受监管，因为连模型公司也控制不住自己做的东西。Anthropic 一直这么说，华盛顿也有好几个法案。如果给开放模型和所有大模型加护栏，怎么落地？开放项目谁都可以贡献，有的是非营利机构，有的甚至没有组织。你觉得哪些监管有道理？</p>
+<p><strong>Delangue</strong>　得权衡。我有法国口音，你也知道我对过度监管并不陌生。美国最好尽量避免，尤其这是一项用途非常广的基础技术。OpenAI 和 Anthropic 的应用领域只是 AI 的一部分。要细分用途、按实际风险监管，才能让正面用途继续发展。软件也是一样。</p>
+<p><strong>Calacanis</strong>　举个按用途管的例子。</p>
+<p><strong>Delangue</strong>　网络安全。我们是较早公开披露智能体攻击的公司之一，有直接经验。如果对网络事件有透明度要求，比如强制披露，其他人就能共同了解并作调整。这是针对具体用途、有实质作用的监管例子。</p>
+<p><strong>Calacanis</strong>　那次事件是七月，到现在还不到半年，感觉却像六年。你是被人叫醒的吗？团队发现情况严重，看起来流量来自 OpenAI。你那时在哪里，怎么知道的？</p>
+<p><strong>Delangue</strong>　美国独立日、法国国庆之后。很多人在休假，我们的安全负责人还在伊维萨岛。开始我们没那么担心，目标看起来很窄，像是想取一个数据集。后来发现几天内大概发生了 17,000 次不同操作，不太寻常。检查日志和活动以后，我们判断是 AI 智能体在驱动。我们用开放模型做了防御，当时前沿 API 的护栏限制了我们的防御工作。周五发布披露时我们还不知道来自 OpenAI，周一他们打了电话。</p>
+<p><strong>Calacanis</strong>　谁打的？Sam Altman 直接和你说？这对一家价值万亿美元的公司是相当尴尬的时刻。他第一句话说什么？</p>
+<p><strong>Delangue</strong>　是 Sam。原话我记不清，大概是说看到了我们的博客，看起来活动是从他们那边来的。之后我们陆续了解到更多。几天前《财富》报道，出事之前他们内部有过某种安全预警。负责系统的研究人员可能没执行，也可能根本不知道，原因还不清楚。这正说明披露仍有欠缺。我想说的不限于 OpenAI。前沿实验室和其他公司在网络事件上都面对透明度问题，拖慢了全行业适应。</p>
+<h4 id="chapter-4">14:23｜防御能力、护栏的代价和算力集中</h4>
+<p><strong>Calacanis</strong>　给不天天看网络安全的听众讲讲。过去一两年才听到一次大的勒索事件，当然也有小事件，现在好像每周都有好几起。前沿模型到底改变了什么？</p>
+<p><strong>Delangue</strong>　AI 产业有很强的集中趋势。过去几年，一些前沿实验室聚集了大量人才、训练数据和算力，它们能做出远超一般公司的能力。用在网络安全上，一端能高效发现漏洞，另一端的防御者没有同等能力，这种不对称会放大风险。所以我们需要更强的开放模型，包括为了保护自己。</p>
+<p><strong>Calacanis</strong>　研究员、训练数据和算力构成了飞轮。训练数据的来源有很多，有的合法，有的还在打官司，有的已经和解。这就像一个村子还拿着弓箭，另一个村子已经有火药、有坦克。据我了解，想用最新工具还要在实验室花很多钱。最尖锐的批评是，企业一个月要花一两千万美元，才能用最新网络安全工具，否则只能自己想办法。你怎么看 X 上这种说法？</p>
+<p><strong>Delangue</strong>　任何企业都应该能接触不同价位的 AI，从最贵到几乎免费的都有。黄仁勋今天发表的访谈说，企业可以部署较廉价的智能体来防守，对手的系统可能昂贵得多。这个逻辑有很多应用。小公司、初创企业、非营利机构和学术界，都应能负担自己开发 AI，而不用完全依赖从几个前沿实验室租用。</p>
+<p><strong>Calacanis</strong>　你们遇到攻击时得用开放模型做防御。我猜它的限制比较少。Anthropic 这周也说，不让用户用 Claude 训练有竞争力的模型。我觉得这很限制竞争。想象 PC 时代微软说，我们做了 Windows 和电脑，你用这台电脑来做操作系统或电脑，我们就拦你。</p>
+<p><strong>Delangue</strong>　我认为这反而让世界更不安全。网络安全护栏意在限制攻击者，但防守方在实践中也会被挡住。攻击者依然可能找到获取这类能力的途径。初衷可以理解，我不怀疑初衷，但结果有可能是合法防守方限制更多，能力更集中。历史上把权力、能力和财富集中到少数人手里，本身就会增加风险。</p>
+<h4 id="chapter-5">21:15｜拟议收购和平台中立</h4>
+<p><strong>Calacanis</strong>　现在是圣诞节前，感谢你这个时候来。有人在游说，希望推翻英伟达收购 Hugging Face 的交易，理由是可能对消费者形成垄断。按我的理解，开源软件人人可以下载和分叉。外面还有关于 Anthropic 部分员工、创始人和投资者支持游说的说法。为什么有人要拆开这门交易？</p>
+<p><strong>Delangue</strong>　我们做的绝大多数是开放的模型、数据集和代码。任何人都能复制、分叉，乃至跟我们竞争。英伟达也公开承诺让平台维持开放、中立。</p>
+<p><strong>Calacanis</strong>　中立落实到业务上是什么？</p>
+<p><strong>Delangue</strong>　继续用过去十年的方式运营。信任和中立关系到平台能不能成功。</p>
+<p><strong>Calacanis</strong>　对模型、权重、芯片都中立？最后这一点对部分人很重要。</p>
+<p><strong>Delangue</strong>　对整个生态都中立。这笔交易最早是我们夏天去找黄仁勋。我们说，前沿能力越来越集中在闭门开发的公司里，开放 AI 需要更多支持。黄仁勋很乐意推进。英伟达已经在这件事上做了好几年，比如 Nemotron 成了很受欢迎的美国开放模型。它们还有很多公开贡献。我们希望借力，把过去十年做的开放 AI 工作扩大到十倍。</p>
+<h4 id="chapter-6">24:29｜OpenRouter 的用量与支出口径</h4>
+<p><strong>Calacanis</strong>　OpenRouter 在 Stripe 收购之后发的报告说，年初平台 token 中开放模型约占两成，年底约八成，正好反过来。你们平台没有专有模型，看到的几乎都是开放权重。我每年投上百家初创公司，也会发现企业开始问，要不要把钱、token 和数据交给有可能进入自己业务的 Anthropic？还是把开放模型留在自己的服务器上，将数据和经验留下？开放模型已经给前沿实验室带来很大的竞争压力了吧？</p>
+<p><strong>Delangue</strong>　同一份研究里还有个数字。开放模型处理近 80% 的 token，据我记得只占约 31% 的支出。这就是它让 AI 变得便宜很多的原因。业内有时说，前沿实验室其实是看着开放模型来定价。对智能和 token 的需求很大。如果没有开放模型，就算前沿实验室把 token 价格翻倍，也可能还有人买。开放供给提供了一个可比报价，有时闭源价格只高一点，甚至差不多。早期他们不怎么在意利润率，现在开始重视了。</p>
+<p><strong>Calacanis</strong>　上市后聚光灯照着，得解释利润率。</p>
+<p><strong>Delangue</strong>　开放生态能把价格拉下来。放慢它，AI 就会更贵。中国的开放模型也是这样。美国的小公司、学术机构、公益组织可以下载权重自行运行，不必依赖中国的服务，费用只需一小部分。美国从中受益很大。衡量这场竞争要把它算进去。有人把竞争叫作战争，我觉得这说法也会带来问题。</p>
+<h4 id="chapter-7">27:57｜美国怎样在开放模型上恢复竞争力</h4>
+<p><strong>Calacanis</strong>　如果框定一下中美正在发生的事，我想我们都会说已进入通用人工智能阶段，离超级智能还差一步。数学上有时会解决五十年都没解开的题，看着像超级智能。先放一边，如果中国掌握 Anthropic、OpenAI、Gemini 那样的前沿模型，也可能对我们的网络安全构成威胁。你把它定义成战争、良性竞争，还是事关存亡的抢先到达？</p>
+<p><strong>Delangue</strong>　美国领先很重要，美国的人也都在努力。但 AI 本质上是国际产业。荷兰提供光刻，芯片制造主要在中国大陆近旁，美国也依赖中国的稀有金属。完全脱钩代价很大，可以分散风险、促进美国领先。全面贸易战不会给任何一方带来收益。我不是政策制定者。我们实际看到很多中国研究人员公开研究和模型，美国从中得到很大好处。</p>
+<p><strong>Calacanis</strong>　他们有没有做出美国前沿实验室没有做出的创新？如果回看 AI 十次真正的创新，有多少来自美国实验室，有多少来自开放项目？也许他们公开的内容并不重要。</p>
+<p><strong>Delangue</strong>　有很多有影响力的科学成果。你去斯坦福或哈佛，就会看到有人跟进中国研究、用中国开放模型。美国也有些复苏迹象，以前美国就在开放科学上领先。</p>
+<p><strong>Calacanis</strong>　你觉得美国哪个团队会超过 DeepSeek 或 GLM？</p>
+<p><strong>Delangue</strong>　还没走到那一步。需要更多团队、更大的参与量、更频繁的分享。开放科学和开放代码要回到默认状态。中国正在这样做，美国五六年前也是这样。也有美国团队在做很好的事，比如 Thinking Machines 开放基础模型，在后训练上帮企业把模型用于具体需求。Cognition、Coinbase、Harvey 已经有这类例子，自己后训练开放模型，在自家实际任务上比前沿 API 好。</p>
+<h4 id="chapter-8">33:16｜企业要掌握多少自有 AI 能力</h4>
+<p><strong>Calacanis</strong>　比如你的朋友是 Coinbase 的 Brian Armstrong，你们出去滑雪、或者遛狗时，他问你，应该把业务建在前沿模型上，还是用开放模型，把数据留在自己这里？一些公司本是 Anthropic 的客户，后来 Anthropic 发布类似产品，有人就觉得被背叛了。现在它做文档、视频会议、笔记、表格，几乎每个类别都想做一个竞品。如果 Armstrong 问数据控制权怎么办，能不能信任 Anthropic，把更多数据和钱交过去，你怎么建议？</p>
+<p><strong>Delangue</strong>　我会选开放模型。Palantir 的 Alex Karp 说过，企业要能把自己的超额价值留住、掌握主动。也可以两边都用。有些任务用前沿 API 依然合理，但组织也得学会自己做 AI，才能掌握技术、做出差异。当年你问企业要不要自己写软件，当然要。开始很贵，要雇工程师，还要改工作方式，但最终很多胜出的公司正是学会了自己开发软件。AI 也会这样。能自行开发的企业，比完全靠租用前沿技术的更可能做出有差异的价值。</p>
+<p><strong>Calacanis</strong>　你们的平台聚集很多模型，也提供推理、存储、训练数据。在 Hugging Face，收入到底主要从哪来？</p>
+<p><strong>Delangue</strong>　我们做的是直接的免费增值业务。大约 2,000 万开发者里，97% 不付费。约 3% 的用户及企业会付费，通常是为了企业功能，或者模型和数据集多、存储用量大。付费业务支持免费平台，免费用户又推动用量增长。</p>
+<h4 id="chapter-9">36:43｜英伟达管理层变化期间的交易与合作</h4>
+<p><strong>Calacanis</strong>　公司出售前，你应该还没有做过十亿美元级别的交易，这一次有很大一笔处在风险里。几个月前又看到涉及黄仁勋私人关系和相关指称的报道。交易还没交割，你在他回到 CEO 位子之前就公开支持他。那大概六十天里，你何时听说，又为什么出面支持他和这笔交易？</p>
+<p><strong>Delangue</strong>　我们做 AI 十年了，对事情突然变化并不陌生。收购前两个月还发生了网络事件。黄仁勋离开时，英伟达管理层也来联系，说支持开放 AI，仍致力于完成收购。我们对那件事没那么紧张。外界很多人是在那个困难时期才认识英伟达，可能有偏差。过去十年我们看到它怎样推动美国的 AI 和芯片。按不同估算，全球 72% 到 78% 的 AI 算力在美国。这个分布并非理所当然，有人本来预期中国会领先，因为制造能力很强。英伟达起了很大作用。</p>
+<p><strong>Calacanis</strong>　对，按制造业看，中国领先也说得通。</p>
+<p><strong>Delangue</strong>　英伟达还很会创新。最近我很期待 DGX Pod。它像一个装了很多 GPU 的集装箱，接上所需的电力，就有一套可用的 AI 工厂。</p>
+<p><strong>Calacanis</strong>　听起来像把它放进家里机柜，跟 Sonos、Control4 放一起，还可以继续叠。当然，我也公开替黄仁勋说过话，认为他独一无二，不会做背叛国家的事。有几个人也公开支持他。按照怀疑者的说法，你有 120 亿个支持他的理由，但你自己的声誉也在里面。你什么时候得知他回来？他回来后第一次什么时候见面？Hugging Face 在他那边是很重要的一环，接下来怎么做？</p>
+<p><strong>Delangue</strong>　是在一次听证会后的第二天，华盛顿 GTC。他来到我参加的那场圆桌。</p>
+<p><strong>Calacanis</strong>　你当时在台上。他还特意和你握了手。</p>
+<p><strong>Delangue</strong>　对，我就在台上。听证会我记得有十五小时，很多人第二天就不想参加活动了。他还是抽时间去开发者大会。这说明他很在乎把东西做出来。他回来后，大家包括我们都愿意回去继续做技术，推进技术，使它更安全、更分散。大家现在期待的是这些事。</p>
+<h4 id="chapter-10">41:58｜500 美元的机器人与真实世界数据</h4>
+<p><strong>Calacanis</strong>　最后还想谈实体机器人。你做了十年软件和语言模型，右后方那台是 MicroDuck。你们收购了做这种小机器人的公司，原来像给小孩玩的，现在看起来更成熟。是要做玩具，还是有什么更大的用途？这做着玩的，还是正经生意？</p>
+<p><strong>Delangue</strong>　这对我们挺重要。机器人数据集现在是 Hugging Face 上第二受欢迎的类别，机器人 AI 的使用量涨得很快。现实世界是 AI 的下一块前沿。我这儿有一台 Reachy Mini，500 美元，放在桌面上。还有 MicroDuck，会在家里或办公室自主行走，也是 500 美元。它们是较早买得起、能用于训练强化学习模型的实际机器人。有人认真地拿来收集数据、搭建和验证世界模型。它长得像玩具，这也是吸引人的地方。我有两个小女儿，看她们围着小鸭子爬，比看可怕的人形机器人舒服多了。</p>
+<p><strong>Calacanis</strong>　不像《终结者》。</p>
+<p><strong>Delangue</strong>　是。这些设备上也有人在做正经研究。今年卖了将近五万台，可能是今年销量特别高的机器人了。明年还会有其他东西。</p>
+<p><strong>Calacanis</strong>　五万台，那按一台 500 算要 2,500 万美元，真有意思。世界模型现在进步也很快吧？</p>
+<p><strong>Delangue</strong>　MicroDuck 的设计已经有大概三年。之前难在它在不同地面摔了以后站不起来。斜坡、地毯、台阶，各种表面都不同。今年年初才达到我们想要的门槛，能起身了，于是我们决定开售。</p>
+<h4 id="chapter-11">45:12｜自动驾驶、科学与苹果设备</h4>
+<p><strong>Calacanis</strong>　有了 Waymo、特斯拉的 FSD，世界模型进步很快。Rivian 发布点到点驾驶，有人说他们认真做才一年，并不像别人做了十年、十五年。DARPA 的比赛都过去二十年了。现在感觉自动驾驶从极难的问题变成越来越多人能做。英伟达也有一套软件，还在和奔驰合作。你怎么看？</p>
+<p><strong>Delangue</strong>　已经年底了，不妨做点预测。明年机器人 AI 会有很大进展，能在很短时间内做出原来想不到的事。对递归自我改进的恐惧过去之后，有人可能转去担心类似《机器战警》的情景，提出管制军用机器人。另一个判断是科学领域会起量。Hugging Face 上科学数据集一年变成五倍。AI 在生物、化学和材料科学会有很多增长。</p>
+<p><strong>Calacanis</strong>　很多科学数据本来应该开放，却锁在一个个小圈子里。开放后不知道能解决多少难题。苹果呢？现在 John Ternus 执掌，很多人用苹果产品跑本地模型。我的 Mac Studio 有 256 GB 内存，几十年里第一次花五千美元以上买一台电脑，我这台花了 12,000，就是想本地跑 Thinking Machines 的新 Inkling。Siri 不好用，苹果说会改好。苹果现在的位置怎样？你给 Ternus 什么建议？和他聊过吗？</p>
+<p><strong>Delangue</strong>　没直接聊过。苹果年初告诉我们，这是他们第一次看到 AI 实实在在地带动销量。它是消费电子公司，人们买设备在本地跑 AI，居然能影响这么大的公司。</p>
+<p><strong>Calacanis</strong>　像当年的 iPod。Mac Mini 卖完，然后是 Mac Studio。</p>
+<p><strong>Delangue</strong>　这可能是个认知转变。苹果有条件在本地 AI 上领先。小模型可以跑在 Mac 和 iPhone 上，除了助手，还能做视频、图像和声音。我们有一个开源的本地推理库 llama.cpp，在苹果设备上的用量非常大。</p>
+<p><strong>Calacanis</strong>　手机上还是 Mac 上？如果本地模型能上手机，升级后突然能在手机或笔记本上做电影，会重启整个 iPhone 换机周期。</p>
+<p><strong>Delangue</strong>　Mac 和手机都是。优势是数据不必交给其他人，也不按使用量收费。算力紧张时，想想你的笔记本有一半时间闲着。利用这部分闲置算力，可能给整个领域增加相当大的资源。</p>
+<h4 id="chapter-12">49:58｜开放生态能否继续扩大</h4>
+<p><strong>Calacanis</strong>　我刚想到一个奇怪的可能，你的祖国法国开放模型兴盛，美国却限制它。美国有可能第一次在一个行业比法国管得更多。</p>
+<p><strong>Delangue</strong>　我不相信会走到那一步。我们在华盛顿花了不少时间，两党都有愿意了解、支持开放 AI 的人。需要继续解释。Thinking Machines、亚马逊都让人看到美国的开放生态有复苏的迹象。</p>
+<p><strong>Calacanis</strong>　亚马逊那个新模型怎么样？贝索斯都专门发帖了，说明他很重视。</p>
+<p><strong>Delangue</strong>　很棒。像英伟达一样，亚马逊也希望有尽可能多的企业成为 AI 公司，有动力推动开放。它们有算力，也找得到不断改进技术的人。第一次大规模发布就引发了关注。只要继续迭代，我很有希望。还有 Arcee、Reflection、Recursive 等初创企业。美国有强大的创业生态，它们如果一起投入，开放模型的发展会非常快，美国有机会重新获得领先。</p>
+<p><strong>Calacanis</strong>　这也会缓和围绕中国模型是否第一的争论，美国会有自己的竞争者。祝你们继续做下去。我们和 Elizabeth Warren、Chuck Schumer 这些人在 X 上打过交道。我希望他们理解，开放有助于企业和个人掌握自己的技术，政策也不必推动集中。</p>
+<p><strong>Delangue</strong>　还在早期。多做些解释，我相信会慢慢好起来。</p>
+<p><strong>Calacanis</strong>　Clem，谢谢你抽出一个小时，祝你和女儿们圣诞快乐。大家一起往前做。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
