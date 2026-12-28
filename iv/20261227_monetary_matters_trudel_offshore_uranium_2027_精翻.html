@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Monetary Matters｜Léo-Pierre Trudel 谈 2027 年海上钻井、铀矿与 AI 动物药</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4cd39aa18304"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4cd39aa18304" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl on" href="../market_podcasts.html" aria-current="page" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-28<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../market_podcasts.html">← 返回美股和科技相关</a>
+<div class="card"><article>
+<h2>Monetary Matters｜Léo-Pierre Trudel 谈 2027 年海上钻井、铀矿与 AI 动物药</h2>
+<div class="metaline">Monetary Matters · Jack Farley（主持人）、Léo-Pierre Trudel（Aurelion Research 联合创始人） · 2026-12-27 · <a href="https://www.youtube.com/watch?v=IiUeL7bry88" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：美股；海上钻井；铀矿；动物用药；电子价签；银行；器械；卫星</p>
+<h3>要点</h3>
+<ul><li>Aurelion 已退出油轮股，转向新增设备较少的海上钻井。对铀矿股，Trudel 更看重长期合约和供应纪律。</li><li>他分别从研发周期、客户合同和成本改善看动物药、电子价签及法国银行，也谈了卫星、医疗器械和大宗商品在组合中的位置。</li></ul>
+<p>节目于 12 月 11 日录制，12 月 27 日发布，约 67 分钟。以下按节目顺序翻译。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜组合成绩与动物药的投资逻辑</a></li><li><a href="#chapter-2">09:55｜从油轮转向海上钻井</a></li><li><a href="#chapter-3">18:45｜质量、主题与一手研究</a></li><li><a href="#chapter-4">21:55｜电子货架标签与 Vusion 的估值</a></li><li><a href="#chapter-5">33:35｜法国银行的折价、成本和回购</a></li><li><a href="#chapter-6">37:15｜Cameco、Yellow Cake 与铀长期合同</a></li><li><a href="#chapter-7">42:55｜选航天股为什么看净利润和订单</a></li><li><a href="#chapter-8">49:45｜半导体的分化与配置</a></li><li><a href="#chapter-9">54:01｜Boston Scientific 的产品周期</a></li><li><a href="#chapter-10">58:50｜黄金看动能，油价看海峡与中国需求</a></li><li><a href="#chapter-11">63:20｜怎样检验一篮子交易</a></li></ul></details>
+<h4 id="chapter-1">00:00｜组合成绩与动物药的投资逻辑</h4>
+<p><strong>Jack Farley</strong>　过去几个月说明，投资者要获得超额收益，不能只指望买 AI 和科技硬件。Aurelion 很早就看到了这一点。这家独立主题研究机构 2025 年 7 月起编制的只做多指数，扣费前涨了超过一倍，接近同期 MSCI 世界指数涨幅的六倍，主要赢家包括油轮、矿业和医疗。2027 年，他们仍把目光放在 AI 之外，报告一共提出了 16 个交易想法，今天细谈其中几个。节目由 Sarmaya Partners 赞助，管理实物资产主题 ETF，代码 LENS，相关披露见节目说明。听众也可通过说明里的链接获得 Aurelion 年度订阅折扣。</p>
+<p>你们做得很好。有人营销很强，产品却差。我觉得你们实际做出来的产品很扎实。Aurelion 指数已经涨了超过 100%，对吧？</p>
+<p><strong>Léo-Pierre Trudel</strong>　对。我们的目标就是把产品做好。2025 年涨了约 65%，2026 年迄今涨了约 20% 到 25%。从 2025 年 7 月成立算起，共涨了 108%。</p>
+<p><strong>Farley</strong>　欢迎 Aurelion Research 的 Léo-Pierre Trudel 再来。我们这次有时间做一场长谈。你和你的搭档之前上过我搭档 Max 的节目。5 月我们还在 MTS 聊过，你当时看好的医疗股走势很好，对油轮的判断也很早。你为 2027 年写了一些交易想法，我想问海上钻井、铀矿，也可能聊航天。先说医疗。5 月你看临床和临床前试验，选的是 Medpace，此后涨得很好。2027 年的机会有点像，但面向动物用药。先讲讲 5 月的逻辑，再谈这次为什么选宠物药，以及和 AI 的关系。</p>
+<p><strong>Trudel</strong>　CRO，合同研究机构，替生物制药公司做实验和试验。上市的只有少数几家，这几家基本占据了市场，例如 Medpace、Charles River 和 IQVIA。2026 年初，大家担心 AI 会把其业务自动化，这些股票跌了 40% 到 50%。它们过去十到十五年是很好的复利型公司，尤其是我们决定买入的 Medpace。</p>
+<p>我们认为市场把方向看反了。参与者本来就少。假设医生说，有一种 Claude 或 Anthropic 做出来的药可能对你有用，没试过，你愿意服用吗？我不认为未来一两年 FDA 会允许 AI 找出的药直接用在人身上。AI 能找出一千种，甚至一百万种候选药，最后还是得做试验。试验昂贵、费时，CRO 才是瓶颈，需求及定价权可能提高。这批股票平均已涨了大约 70%。长期看仍然不错，但到了明年，我更看好宠物药的赔率。逻辑类似，相关股票还没有大涨，AI 给动物药带来的好处也许更明显。</p>
+<p>疫情期间人人养宠物，宠物公司的表现都很好。后来从 2023 年到 2026 年，需求连续低于预期，股票也跌了很多。Zoetis 和 Elanco，代码 ZTS 和 ELAN，都是开发动物药的。这些公司掌握两万多项临床试验数据，已开始用 AI 加快研发。我们的判断是，收入有望提高、成本有望下降，盈利可能好于市场定价。行业不振，估值很低。从研究和管理层说法看，2027 年可能处在周期底部。这笔交易有两股力量，一是行业见底，二是 AI 帮忙发现药物并降成本。它们约 13 倍市盈率，人用药里的同类标的可能是 30 倍。我认为重估可能在 2027 年发生。</p>
+<p><strong>Farley</strong>　2020 到 2022 年宠物和医疗用品需求都旺，生物制药尤其在 2020、2021 年很热。接着几年需求放缓、盈利几乎不增，估值溢价也消失。现在能用 13 倍买 Zoetis。可为什么看宠物药，而不选礼来之类也能靠 AI 找药的人用药公司？</p>
+<p><strong>Trudel</strong>　两类我都喜欢。动物药可以在目标动物上直接进行试验，监管流程让测试更快。当前 AI 的一个长处是找到更多候选药；如果能更快测试，Zoetis 就能更早把更多候选推入研发。已有 AI 找到的药在开发。我认为 13 倍的估值没有反映这种潜在收益。</p>
+<p><strong>Farley</strong>　我以前知道 Zoetis 和 IDEXX Laboratories，读你的文章才留意 Elanco。为什么选 Zoetis 而不选 IDEXX？Elanco 为什么也买？</p>
+<p><strong>Trudel</strong>　IDEXX 的业务不只是开发动物药，而且一直有很高的估值。假如已经是 20 倍 EBITDA 或 30 倍盈利，重估到 60 倍的空间要小得多。Zoetis 连跌三四年，赔率更大。Elanco 最近从 Zoetis 等公司赢得份额，股价开始走强，估值贵一点。我们倾向两家都选，Zoetis 侧重价值，Elanco 侧重动能。</p>
+<h4 id="chapter-2">09:55｜从油轮转向海上钻井</h4>
+<p><strong>Farley</strong>　你们对油轮的多头是全年最好的交易之一。我做的几期油轮访谈传播很广，今年也学了不少。你现在怎么看油轮？再谈谈深水钻井和油轮的区别。</p>
+<p><strong>Trudel</strong>　我们从 2025 年开始持有油轮，2026 年初把它叫年度交易，结果确实很好，波动也没有芯片股那么大。原先并未预见伊朗战争和霍尔木兹海峡关闭，后者只是让原已存在的供需缺口更大。我们的逻辑是新造船很少，很多船又要退役，而需求持平或增加，因此现货运价会升，船东会受益。</p>
+<p>约两个月前我们已退出。新船订单大量增加，供给上来会压运价，也会压船东的估值。此前运价一度到旧水平约 50 倍，谁看到都会想买船入行。现在船东非常赚钱，下一季财报或许也很好，但这就和一些 AI 交易相似：今天赚很多现金，不代表三年后还在赚。油价在下行，货流也有变化。我们宁可锁定收益，免得航道进一步开放后股价下跌 40%。</p>
+<p>海上钻井的形势像我们 2025 年看到的油轮。美国等大国动用了战略储备，需要补充，储备有些到了很低的水平。油流总体还可以，但补库可能是未来几年的趋势，我们看海上钻井能受益。钻井平台通常用 20 到 30 年，不少设备在退役，此前投资不足。我们有张图比较各种石油生产和运输设备，新油轮多，新增海上钻井设备的数量却只相当于存量约 1%。设备少，承包商可以收取溢价，日租金在 2026 年已经开始抬升。我们认为 2027 年有机会，各方要补储备，也希望有可靠的原油来源。</p>
+<p><strong>Farley</strong>　关键在供给不足，没人造新设备。此前有人觉得 20 年后都不用油了，何必造船？结果运费冲上去，VLCC 的订单涌进来。钻井船正处在此前那一阶段。海上钻井有自升式、半潜式、钻井船。你怎么看日租金？我理解 2014 到 2020 年很惨，有公司破产，之后租金回升。我是从很早布局这一笔交易的 Harris Kupperman 那里了解 Valaris 的，2023 年租金已经不错了，后来发生了什么？你们选了将收购 Valaris 的 Transocean。但 Transocean 名声一直不太好。</p>
+<p><strong>Trudel</strong>　这类公司债多，筛表时会觉得吓人，比如净债务是 EBITDA 的七倍。我的看法是，设备有长达几十年的盈利年限，在现金流能支撑时可以承担较多债。我们团队不是由我主跟钻井，细分设备的情况我未必全知道。Transocean 与 Valaris 合并后，更大的实体能消除部分悬而未决的压力，将精力放在争取更高的租约上。这是我们的逻辑。另一家我们讨论过的是 Borr。它和 Valaris 的设备组合不同。在我们的比较里，Borr 的债务风险更高，若想用比较低的风险参与这一周期，我偏向 Valaris 的资产。</p>
+<p><strong>Farley</strong>　交易标的是将收购 Valaris 的 Transocean，对吧？</p>
+<p><strong>Trudel</strong>　对，我们选择通过 Transocean 布局。</p>
+<h4 id="chapter-3">18:45｜质量、主题与一手研究</h4>
+<p><strong>Farley</strong>　说说你和搭档怎么把握主题与周期。</p>
+<p><strong>Trudel</strong>　我们找三到五年内有望带来好回报、管理层好、资本回报高、有机增长稳定、估值又合理的公司。再加一层，是油轮、海上钻井、AI 动物药这样的投资主题。主题能同时影响盈利和投资者情绪。好公司自身的复利，加上市场对主题的重新认识，有时能较快产生两倍或三倍的回报。我们希望有两条独立路径让判断成立。</p>
+<p>另一个重点是一手研究。现在让 AI 概述一只股票很容易，但观察管理层有没有信心、每季度如何答同一个问题，需要自己做。一次有各种借口，另一次回答得很有把握，多看几季能判断出差别。研究和组合是连在一起的。我们新看好的公司会加进组合，卖出就剔除。这个组合就是 Aurelion 指数。</p>
+<p><strong>Farley</strong>　订阅者具体得到什么？多频繁更新？</p>
+<p><strong>Trudel</strong>　可以看到完整组合、权重、持仓和研究。包括最初为什么选这家公司、现在还看不看好，以及为什么给某只股票较高权重。任何时候都可以看持仓。另有行业入门报告，例如把 AI 宠物药所有相关公司逐家研究，再找最好的标的。这篇可能很快会做。</p>
+<p><strong>Farley</strong>　我看你们的研究质量很高。我希望自己有点识别研究者的眼光。我不是说你们两三年后就能左右全球市场，但只要对主题研究感兴趣，我想订阅者会满意。听众可从节目说明找到年度订阅优惠。说说你亲自研究的一笔交易。</p>
+<h4 id="chapter-4">21:55｜电子货架标签与 Vusion 的估值</h4>
+<p><strong>Trudel</strong>　可以聊 Vusion。</p>
+<p><strong>Farley</strong>　太好了。我大概 20 秒就意识到这是个好选题，不过我没持有。我尊重的一位投资人以前跟我说过 Digimarc，想做二维码这类东西，但一直没做起来，亏了很多钱。我其实一直在找这类机会，所以看到 Vusion 就想，原来我要找的是这个。它做什么？</p>
+<p><strong>Trudel</strong>　它是商店电子价签的龙头。尤其在欧洲，超市货架上有些 2.50 欧元的标签看起来像纸，实际是电脑控制的。商家能掌握更多客户信息，也更容易改价。你不一定要频繁改价，但确实省去了逐个换标签的工作。Vusion 先卖标签，再靠软件订阅获得持续收入。</p>
+<p><strong>Farley</strong>　持续收入通常能拿到高估值。它的倍数是多少？</p>
+<p><strong>Trudel</strong>　大约八倍过去盈利。2026 年初，市场担心它给沃尔玛门店做数字化的合同开始进入后段，不知道剩余部分能否做完，也不知道之后收入从哪来。1 月又遭遇做空，跌了约 40%，空头仓位长期居高，现在开始反转，一些空头离开了。所谓「沃尔玛缺口」是关键争论。可这家公司不只给沃尔玛做，也在加拿大和墨西哥签单，我记得还有 Kroger 等客户，最近几个季度大概是两位数增长。持续收入每年增约 20% 或更多，利润率也在扩张。光是这部分就很有价值，我认为八倍太便宜。</p>
+<p><strong>Farley</strong>　我去街对面买东西，大概还是纸标签。电子标签和纸有什么区别？</p>
+<p><strong>Trudel</strong>　顾客看上去不会觉得差很多。标签一直留在货架上，店里可以随时改它的文字和价格。 <strong>Farley</strong>　这种显示技术会不会很贵，比方说十美元一个？</p>
+<p><strong>Trudel</strong>　远不到十美元。确数我没有，但肯定低得多。</p>
+<p><strong>Farley</strong>　有人会反感这种改价能力。例如遇到热浪，热得有人生病，商店把水价涨到三倍，这个担忧可以理解。先从商业上看，沃尔玛为什么想做就说得通了。Vusion 处于领先位置，也很有意思。</p>
+<p><strong>Trudel</strong>　我不知道你多久去一次欧洲，我近几次去法国和西班牙，大超市基本都有。在那里是大连锁的常见配置。我住加拿大，这里还没有铺开，美国在装。美国是最大的市场，增长不错。长期来看还有 AI。以摄像头很多的沃尔玛为例，未来可能分析顾客是不是觉得贵才把商品放回去，或者在什么价格下决定得更慢。能做的分析很多。</p>
+<p><strong>Farley</strong>　我只是判断这种情况会发生。比如绿湾包装工队赢得超级碗，第二天 AI 就建议调高球迷周边的售价。欧洲先普及，美国还没有，挺让人意外的。那空头怎么想？这股票八倍盈利，对冲基金敢做空，必然有人有自己的理由。</p>
+<p><strong>Trudel</strong>　一个理由正是你说的动态调价。如果监管不让沃尔玛这么做，它也许会更慢采用，愿意支付的价格可能下降，软件订阅的价值也会变小。即便如此，库存在系统中管理、让大卖场更快更新价签，本身能节约很多钱。店里人员正在减少，自动运作越来越多。对动态调价的限制会有影响，但我不认为足以把公司推入困境。</p>
+<p><strong>Farley</strong>　所以空头担心需求旺就涨奶价，这类差别定价会遇到社会和监管阻力。我听懂了。</p>
+<p><strong>Trudel</strong>　还有执行风险。公司有时达不到预期，不过我没看到明显的大偏差。最近投资者日给的目标是增长 15% 以上，利润率保持在健康水平。我想这会让市场更有信心。</p>
+<p><strong>Farley</strong>　八倍像市场给 Adobe 的定价，仿佛 AI 会取代它，一点增长都不剩。我不知道 Adobe 到底会怎样，但 Vusion 面对的长期趋势似乎是顺风。</p>
+<p><strong>Trudel</strong>　沃尔玛项目之后的收入和美国监管确实有不确定性。值不值八倍每个投资者自己判断。我们通常看五年后。我觉得公司可能变成现在的两倍大，大部分销售将来自持续收入，基础更稳，可能有提价空间。利润率和 AI 应用还有改善空间。</p>
+<p><strong>节目旁白</strong>　节目中段介绍了赞助方的主动管理 ETF LENS。管理人认为能源、矿业及金属投资长期不足，配置实物资产可分散部分通胀和地缘风险，并提醒投资者阅读基金招募说明书，投资可能损失本金。</p>
+<h4 id="chapter-5">33:35｜法国银行的折价、成本和回购</h4>
+<p><strong>Farley</strong>　节目很少谈法国。除了社会不稳定，法国国债收益率和 CDS 都在上升。你们对下次法国选举有什么判断？</p>
+<p><strong>Trudel</strong>　我是法裔加拿大人，我们关注法国。现在也有不少法国人来魁北克。法国有抗议和政治不稳定，并不新鲜，几年前有黄背心。移民争议也许加剧了它，但民众对不满意的事情大声表达，在法国很常见。收益率升了不少，银行受到影响，一些股票便宜到值得放进年度想法。我们看法国兴业银行和法国巴黎银行。它们是很强的综合银行，像欧洲的摩根大通。选举前可能一直有压力，马克龙离任后会有新胜选者。银行已经便宜，业务非常分散；破产并非不可能，我只是觉得概率低。相对于美国同类银行，折价处在近来的高位。</p>
+<p>它们收入增得不快，约每年 3% 到 4%，但机构庞大，IT 和 AI 给了它们削减成本的空间。我们的五年框架里，降成本可给盈利增速贡献大约 8 个百分点，合计可能是 11% 到 13%。它们现金流好、股价又低，回购量很大，再加上这一项，每股收益复合增速有机会到约 17% 至 18%。投资逻辑是选举不确定性已经很高，法国这种高强度的不稳定往往不会持续太久，便宜的估值也给了一点保护。</p>
+<h4 id="chapter-6">37:15｜Cameco、Yellow Cake 与铀长期合同</h4>
+<p><strong>Farley</strong>　谈谈铀。</p>
+<p><strong>Trudel</strong>　大概从 2026 年初开始看。AI 需要电、电网利用率已经很高、核电能供一部分，这是市场熟悉的逻辑。我们跟 Yellow Cake 的 CEO 聊过。这家公司买下并持有实物铀，股价大致跟着铀价。他提到公用事业通常要提前四年锁定铀，眼下已经要为 2030 年做准备。铀价也在上行。我们认为 2027 年可能是公用事业续签、锁定供应的一年，消息会推高价格。</p>
+<p><strong>Farley</strong>　2018 到 2024 年是铀现货大牛市，后来从 103 跌到 60，现在回到 90。现货跟算力现货有点像，占比很小，大头是长期合同。你掌握了什么？你们选的是行业龙头 Cameco，它有多少卖现货，多少以长约出售？</p>
+<p><strong>Trudel</strong>　Cameco 开发矿山再提取铀，直接受铀价影响。我们听了 Cameco、Yellow Cake 等公司的说明。公用事业应该开始锁定铀，但现在还没看到特别明显的需求推升，否则价格里应该已经反映。说实话，我觉得这本来该更早发生，价格也该再高一些。要满足 AI 数据中心所需的电，2027 年可能是锁量的最后时机。如果逻辑能兑现，我看就在 2027 年。Cameco 的资源大、运营历史很好，虽然最近一季有执行问题。如果是为了配置铀，我愿意买行业中质量较高的经营企业。有些投资者也可以买只跟铀价的 Yellow Cake。</p>
+<p><strong>Farley</strong>　所以你们两只都持有？</p>
+<p><strong>Trudel</strong>　对，分配了仓位。Cameco 的经营杠杆更大，执行好时，我们判断它会跑赢。Yellow Cake 主要是铀价敞口，两者搭在一起。</p>
+<p><strong>Farley</strong>　Yellow Cake 有点像持比特币的 MicroStrategy，只是持货换成了铀。核心逻辑是供给不足。Cameco 是蓝筹，如果把哈萨克斯坦的 Kazatomprom 比作埃克森美孚，Cameco 就像雪佛龙。但 CCJ 从高位跌了大约 40% 到 50%，为什么？盈利起伏也不小。按现在的铀价，它的现金本来应该更多吧？</p>
+<p><strong>Trudel</strong>　正在开发资产，自由现金流有起伏是预料之中。上季少见地卖得不理想，生产执行也有问题，我看像一次性的。公司对 2027 年并没有表现出悲观。过去 20 年做得很好，如果认可长期逻辑，短期失手可能正是入场时点。2026 年铀价涨得比我们原想的慢，Cameco 又出现问题，确实令人失望。2027 年如果执行恢复、铀价上升，两边都可能帮到股票。</p>
+<h4 id="chapter-7">42:55｜选航天股为什么看净利润和订单</h4>
+<p><strong>Farley</strong>　你还有一笔航天交易，MDA。你做了航天上市公司的利润率比较。图上是什么，为什么选 MDA？</p>
+<p><strong>Trudel</strong>　把上市航天企业的净利率排成柱状图，只有一两家是正的，MDA 在里面，其余大多烧钱。当然也可以很走运，短时间挣一倍。但我们看赔率，会选已有收入、能兑现业务的公司，其他企业能否执行还不知道。我住蒙特利尔，离 MDA 的设施和总部近，当地对它的热情很高。顶尖工程毕业生想去工作，法国、加拿大和部分美国工程师也被吸引过来。在加拿大，它被一些人视作本土版 SpaceX。卡尼政府想扩大国防与航天能力，首相公开提过 MDA。加拿大的本地企业一旦被视为有代表性的项目，政府领导人往往愿意在国际场合为它站台。</p>
+<p>整个航天逻辑下最重要的一张图，是把卫星送入太空的成本。SpaceX 使成本大幅下降，MDA 给卫星项目造设备，在不少供应链拿到合同，已经产生现金流若干年。它可能有约 20% 的增长，估值在我看来也可以。只要航天主题延续、加拿大继续投资，这套逻辑就有持续性。2027 年有不少卫星星座要投运，我也预计公司参与的星座业务会开始产生现金，少投入一些，能回购股票或在别处投资。我们判断会有更多公告。本地法语媒体采访管理层，他们公开说合同快来了。英文媒体似乎没有怎么报道。</p>
+<p><strong>Farley</strong>　它和 SpaceX 有多大竞争？我知道 Starlink 很赚钱，SpaceX 的发射业务本身盈利却不高。 <strong>Farley</strong>　和 Musk 在一个本来就不那么赚钱的业务里竞争，对我吸引力不大，例如 Rocket Lab。这家公司是与 SpaceX 竞争，还是把东西卖给它？我有时也做反向交易，例如过去模型组合因估值和 IPO 解禁做空过 SpaceX。但通常我不喜欢赌 Musk 会输。</p>
+<p><strong>Trudel</strong>　MDA 卖过东西给 SpaceX，但后者不是主要客户。MDA 不做火箭发射，也不做 Starlink 那样的普遍上网服务。它参与的是数据、一般的卫星、专门分析和连接服务，客户包括政府。国际空间站上的加拿大机械臂也是 MDA 做的。它按项目给 SpaceX 或其他公司做供应商，SpaceX 的收入起飞后 MDA 也增长了。我认为它更像发射成本下降的受益者。</p>
+<h4 id="chapter-8">49:45｜半导体的分化与配置</h4>
+<p><strong>Farley</strong>　你的点子没有直接押 AI，没有做多或做空半导体，也没做科技硬件的多空配对。Aurelion 是觉得这笔交易太难了吗？</p>
+<p><strong>Trudel</strong>　确实难。我们希望各个主题尽量不相关，可 2026 年相关性很高。比如我们持有拉美的 Nubank，和 AI 能有什么关系？AI 一条坏消息，它也像纳斯达克的股票一样跌 4%。所以我们把主题铺在多个领域。</p>
+<p>总体上，我们仍认为 AI 在 2027 年会表现不错，有些公司的估值很吸引人，但公司之间会严重分化。2026 年买数据主题基本就涨，谁看起来都像高手。2027 年原来就有护城河、还能继续受益于 AI 的公司会留在前面，仅有一阵收入激增的公司可能掉队。接下来三个月怎么走很难说，取决于有没有特别好的新模型、有没有大幅提效，以及大型云厂商是否超预期后继续增加开支。这些都由人决定。模型表现平平、云厂商不愿加钱，AI 交易就可能再跌。我们会同时评估回报和成功概率。如果预期回报一样，我对 Vusion 的成功概率判断高于半导体交易，就选 Vusion。想找与 AI 无关的工业股也找了很久，现在许多股票都受它驱动。长期打败市场的方法，在我看来还是跨领域挑好资产。</p>
+<p><strong>Farley</strong>　成立以来表现确实很好，约 108% 或 109%，72% 命中率，50 个赢家、19 个输家，夏普也很好。不过历史不到两年，偶然性还很大。接下来问医疗器械。过去四到六个月，医疗股跑赢半导体，既有基本面买盘，也有半导体大跌的原因。你怎么看 2027 年被打折的医疗器械股？</p>
+<h4 id="chapter-9">54:01｜Boston Scientific 的产品周期</h4>
+<p><strong>Trudel</strong>　有几家公司本来是市场喜欢长期持有的复利型公司，2026 年各自遇到一些问题，很多跌了 40%。如果问题是短期的，2027 年应该会改善。另一个理由是卖方一致预期里，整个医疗业的盈利增长在转向。2026 年几乎不增，2027 年盈利增速的改善可能是各行业中最大的，2028 年也应不错。</p>
+<p>先谈 Boston Scientific，代码 BSX。我以前在蒙特利尔一家基金工作，长期想买，但按我们的规则，25 倍 EBITDA 太贵。后来刷到股价跌了 45%，CEO 大约买入了 1000 万美元。按我联系的投资者关系部门的说法，这是医疗行业规模最大的内部人买入之一。我不清楚 CEO 有多少身家，但他确实投入了很多。最受欢迎的股票跌这么大，可能还要大跌，也可能很快修复，得去研究是哪一种。</p>
+<p>过去五年，Farapulse 和 Watchman 拉升了公司业绩。本来有机销售增长约 7%，两款产品让增速到了约 15%，因为利润率好，盈利增得还更快。2026 年两款龙头产品都走弱，一款面临更强的竞争，另一款的临床试验数据在公司看来容易让医生误解，医生不确定某些情形下是否应该采用，于是等待新数据。两项业务销售放慢，拖累了总增长。</p>
+<p>我回看管理层过去 20 年如何处理类似问题。有时产品后来恢复，有时仍然停滞，有时被新产品接替。很难精确判断两款产品能否超预期，那取决于医生 2027 年怎么选。公司给了大致持平的 2027 年预期。它多年习惯保守给指引，然后超过并上调。投资者关系部门和电话会的说法是，指引假设两款产品明年继续疲弱，同时内部人买了不少股票。我觉得有复苏的可能。就算 2027 年没有很多新品，到年中市场就会看 2028 年，届时一批新品将成为增长来源。即使原来两款产品仍显疲软，估值已经接近公司的历史低点。在我看来，这有可能是入场时机。</p>
+<h4 id="chapter-10">58:50｜黄金看动能，油价看海峡与中国需求</h4>
+<p><strong>Farley</strong>　前面聊到商品。加拿大投资者熟悉这些资产，你对油、金、铜有什么不同看法？</p>
+<p><strong>Trudel</strong>　黄金长期很好，短期我们不喜欢看到的变化，所以减了些敞口。2025 年开始时我们的多头做得不错。后来夏天由于利率较高，投资者又愿意买债，金价难做。商品里的动能很重要，我们学到的是等动能恢复。现在黄金看着便宜，问题是会不会继续跌。12 月看起来像在探底，得看接下来怎么走。我们长期仍看好，短期要等动能。</p>
+<p>油价方面，我们 9 月给的年末预测是 80 美元。现在 77 到 80 美元，以当前条件看相对合理。海上钻井的逻辑不用油价到 100 美元。如果伊朗方向再出问题，油价当然可能重新到 100，涨到极高水平的情形在我们看来概率很低。进入 2027 年，我们会更新对中国是否继续减少购买的判断，也会看伊朗和霍尔木兹海峡的实际情况。铜、镍、铝这类商品和黄金一样，我会先等动能。如果联储继续加息，我不会把组合高度押在有杠杆的金矿股上。商品可以增厚组合收益，但押错方向的影响也很大。我们的通常做法是只有在确信时，用一小部分仓位参加，例如现在需要等黄金恢复趋势。</p>
+<h4 id="chapter-11">63:20｜怎样检验一篮子交易</h4>
+<p><strong>Farley</strong>　节目说明里有 Aurelion 的订阅链接。还有什么想让听众知道？</p>
+<p><strong>Trudel</strong>　我们研究和组合挂钩，必须选出自己真正愿意承担结果的想法。组合每日有回报，预测是公开的，读者可以自己看记录。卖方有时发出观点，错了也没有可供追踪的仓位。我们希望提供更多透明度。</p>
+<p><strong>Farley</strong>　模型组合从 2025 年 7 月 1 日开始，截至 11 月 26 日涨了 108%。听众可以和标普、MSCI 世界指数自行比较。卖方研究有些很难转化为行动，或者结果难以追踪。我喜欢你们的做法。谢谢 Leo，也谢谢大家。</p>
+<p><strong>Trudel</strong>　谢谢 Jack。希望大家能找到有意思的点子。也请记得，这是交易想法。我们对组合里研究更久的公司确信程度更高，这份东西给读者的是 2027 年的新线索。数量这么多，肯定很难全对，我希望多数能对。我们把想法做成一篮子，由独立机构 Plutus 跟踪 2027 年全年表现。</p>
+<p><strong>Farley</strong>　也向 Plutus 打个招呼。我们会放 2027 年想法和投资理念的链接。谢谢。</p>
+<p><strong>Trudel</strong>　谢谢 Jack。</p>
+<p><strong>Farley</strong>　我们聊了 Aurelion 16 个想法中的七个，余下九个及组合资料见节目说明。感谢本期赞助方 Sarmaya 的 LENS ETF，相关信息和披露请见节目说明。谢谢收看。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

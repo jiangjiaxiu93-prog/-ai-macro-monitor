@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>MD MEETS｜Michael Moritz 谈 AI 融资退潮、中美竞争和科技公司的上市时点</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4cd39aa18304"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4cd39aa18304" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl on" href="../roi.html" aria-current="page" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-28<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../roi.html">← 返回云厂商的回报</a>
+<div class="card"><article>
+<h2>MD MEETS｜Michael Moritz 谈 AI 融资退潮、中美竞争和科技公司的上市时点</h2>
+<div class="metaline">MD MEETS · Mathias Döpfner（Axel Springer CEO、主持人）、Sir Michael Moritz（Sequoia Capital 前负责人、Google 早期投资人） · 2026-12-27 · <a href="https://www.youtube.com/watch?v=18bUU9QB8TY" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：硅谷；投资周期；AI融资；大型云厂商；IPO；中美AI竞争；欧洲科技</p>
+<h3>要点</h3>
+<ul><li>Moritz 预计，高烧钱企业 2027 年的融资会更难，尤其是部分新型云厂商。掌握 AI 工具的小企业和资产负债表较强的平台仍有机会。</li><li>他认为科技企业很晚才上市会改变私募和公众投资者之间的回报分配，也解释了为何他对中美芯片政策和欧洲科技的判断与主持人不同。</li></ul>
+<p>按原节目次序翻译，约 82 分钟。保留对 AI 与投资、美国政治和欧洲、个人经历及媒体的完整对谈。访谈中的估算和预测均保留发言人归属。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜关于 2027 年，最确定的是融资会变难</a></li><li><a href="#chapter-2">06:00｜机器人、成本与中美技术生态</a></li><li><a href="#chapter-3">12:20｜公众疑虑、监管与岗位</a></li><li><a href="#chapter-4">21:00｜风险投资过热与晚上市</a></li><li><a href="#chapter-5">25:35｜看错市场时点与挑创始人</a></li><li><a href="#chapter-6">30:00｜美国政治与企业的处境</a></li><li><a href="#chapter-7">42:00｜政治极化、政府绩效与个人自由</a></li><li><a href="#chapter-8">48:55｜欧洲科技企业面临的三项约束</a></li><li><a href="#chapter-9">55:40｜为什么入籍德国</a></li><li><a href="#chapter-10">66:25｜父亲留下的故土记忆</a></li><li><a href="#chapter-11">72:00｜十月七日之后与以色列的新政府</a></li><li><a href="#chapter-12">81:00｜最后一个问题</a></li></ul></details>
+<h4 id="chapter-1">00:00｜关于 2027 年，最确定的是融资会变难</h4>
+<p><strong>Mathias Döpfner</strong>　你现在是在旧金山吗？很高兴请到一位我心目中最成功的投资人。你曾负责 Sequoia，很早就投了 Yahoo、Google、PayPal 等公司。现在接近 2026 年末。尤其在 AI 上，你怎样回看这一年？到 2027 年底，我们会看到最悲观的人说对了，还是极度乐观的人说对了？</p>
+<p><strong>Michael Moritz</strong>　是，旧金山很冷，按旧金山标准是这样。你太客气了，把我说得很会预测。我也不自称是 AI 专家。我对 2027 年比较有把握的一点是，过去靠大量资本支持的公司，无论成熟一些，还是仍在创业期，融资都会难得多。市场更有资本纪律，高烧钱企业就会更难拿钱。我预计有些地方开始出现裂缝，会有一批公司撑不下去，尤其部分新型云企业可能逐步瓦解。硅谷的融资环境已经感受到寒意。至于 2027 年底的 AI 能力比今天到哪一步，我不知道。</p>
+<p><strong>Döpfner</strong>　先问三场大 IPO。SpaceX、Anthropic，还有或许在明年初的 OpenAI。有人怕完成上市以后估值就会拐头，甚至崩盘。你觉得可能吗？</p>
+<p><strong>Moritz</strong>　我看变化已经开始。过去几周，英伟达这家「银行」因为商业模式的变化，放钱没以前那么容易了。我记不清准确数字，印象中它在所谓的循环融资里担保了大约五千亿美元的贷款。大公司内部也会更仔细地审查资本开支。OpenAI 以低于它原先希望的价格筹钱，过去数月仍未完成，这一点外界也知道。对年轻公司而言，会是更冷静的阶段。大型云平台可能反而受益，原因是资产负债表更强，经营层面也都很赚钱。</p>
+<p><strong>Döpfner</strong>　有人说 AI 让权力、价值继续集中在少数人手里。有人说进入门槛下降，会催生大量小公司和更激烈的竞争。你倾向哪种？</p>
+<p><strong>Moritz</strong>　大平台会变强，同时熟练使用新工具的创业者可以用很少的人做很多事。会有一批小企业出现，可能在平常得不能再平常的行业。但前几轮融资估值达到 100 亿、200 亿甚至 300 亿美元的创业公司，未来再筹款可能很困难。</p>
+<h4 id="chapter-2">06:00｜机器人、成本与中美技术生态</h4>
+<p><strong>Döpfner</strong>　机器人、物理 AI 会在明年底广泛出现吗？会不会让一些现有 AI 平台落伍？</p>
+<p><strong>Moritz</strong>　现在去看中国的一些汽车厂，车间有大量机器人，几乎看不到人。日本、中国，以及欧洲某些低出生率、人口老龄化的地方，可能净受益。美国的情况或许没那么突出。中国由于独生子女政策等原因少了一批未来劳动力；日本和欧洲有各自的成因。机器人会填上一部分缺口。</p>
+<p><strong>Döpfner</strong>　我还觉得消费品价格可能明显下去。你有疑问？</p>
+<p><strong>Moritz</strong>　如果机器人主要用在制造业，而大规模使用多发生在供应链已经建好、美国一时难以复制的中国，我想生产成本的确会降。德国或美国消费者买到什么价格，很大程度还取决于关税环境。</p>
+<p><strong>Döpfner</strong>　中美 AI 是当今的一场大竞赛。美国的领先似乎缩小，中国加速，能使用的数据也面临不同的监管和伦理限制。三年后你押谁？</p>
+<p><strong>Moritz</strong>　我可能属于美国的少数派。我觉得美国要保持领先，最好的做法是允许中国得到先进设备，让尽可能多的中国技术和基础设施建立在美国系统上，特别是让设备供应仍有赖美国。按我的判断，由于国会里针对中国的情绪和认知，这不会发生。当前的技术政策会激励中国行动得更快、效率更高，最后也可能让它更强。</p>
+<p><strong>Döpfner</strong>　那还能想象两国在 AI 领导权上建立和平、建设性的关系吗？中国会接受规则吗？我说的可以是共同谈判并约定的规则，双方都得遵守。</p>
+<p><strong>Moritz</strong>　单方面制定的规则当然很难被接受，双方协商能否成功，我不知道。加入 WTO 的历史会影响人的判断。</p>
+<p><strong>Döpfner</strong>　我认为 2001 年让中国成为 WTO 正式成员，是西方犯过的一个大错。我觉得给出的豁免和特权让中国抢到优势，西方短期得益、长期承受损失。类似错误不能再犯。</p>
+<p><strong>Moritz</strong>　我理解这种看法。今天得面对既成现实。中国优秀且富有创造力的科学家、数学家、工程师的数量，将大大超过西方。过去已经改不了，该想下一步。若美国能保持半导体、也许还有大语言模型的领先，而且让这些技术继续进入中国，我认为长期美国更受益。我知道这样的观点在美国不受欢迎。</p>
+<h4 id="chapter-3">12:20｜公众疑虑、监管与岗位</h4>
+<p><strong>Döpfner</strong>　我喜欢听少数意见，尽管我不觉得这会奏效。美国民众对 AI 的情绪也意外地负面。最近民调里，超过 50% 的美国人觉得 AI 更像威胁，德国是 29%，后者往往才是较怀疑新技术的国家。为什么？创始人把自己的产品讲得像怪物，还是年轻人的担心本来就有道理？也有人提外部宣传。</p>
+<p><strong>Moritz</strong>　有对未知的恐惧，也有少数知名公司领导人的末日预言。科技相关财富越来越集中，全国各地建的大型数据中心产生很大的噪声，这些都在影响民意。民主党发现怀疑 AI、主张监管能引起共鸣，有些监管诉求我认为有道理。城市摄像头也给人带来隐私和第一修正案相关的担心。</p>
+<p><strong>Döpfner</strong>　所以下届总统选举会不会变成两党比谁更能保护公众免于 AI 的负面影响？</p>
+<p><strong>Moritz</strong>　我希望辩论更有希望，比如谁能给美国最好的未来。AI 只是一部分，还有许多地方失业偏高、大城市和西海岸住房成本很高、通胀等问题。候选人应该向选民解释怎样让下一代生活得更好。现在两党都没做好。</p>
+<p><strong>Döpfner</strong>　裁员最容易引起情绪。长期会有新岗位，还是这次真的不同，旧岗位永久消失？</p>
+<p><strong>Moritz</strong>　一年前我会说短期有错位，长期总就业更高。后来仔细听了 Bill Gates 的论证，第一次把认知能力变成可以大量取得的通用品，也许真的不同。我现在对总就业更没把握。但会使用工具的人确实能比以往更快、更有创造力地做很多事。AI 真人风格短剧在中国流行，西方也开始有。两三年前不可想象，这还只是小例子。其他行业里，有人用这些工具做更严肃的工作。</p>
+<p><strong>Döpfner</strong>　AI 能放大出色的人已经会做的事，也可能淘汰一批要求不那么高的岗位。</p>
+<p><strong>Moritz</strong>　同意。很多企业冻结招聘，美国大学毕业生尤其难。技能要求相对低的白领职位面临压力。</p>
+<p><strong>Döpfner</strong>　那还是回到 2027 年底，你究竟看多还是看空？会看到泡沫破裂、网络袭击和其他危险，还是新的价值创造让人乐观？</p>
+<p><strong>Moritz</strong>　这些应该都可能发生。一些公司会消失、失败或压力很大，网络袭击也可能增加。AI 的滥用风险还涉及生物安全。同时，许多领域会取得能让人感到振奋的进步。大概像我们经历过的许多年一样，有得有失。</p>
+<h4 id="chapter-4">21:00｜风险投资过热与晚上市</h4>
+<p><strong>Döpfner</strong>　你还是没选一边。那作为投资者，现在会下大注吗？</p>
+<p><strong>Moritz</strong>　我今天已经基本不在风投行业。眼下我也不想做，因为太热了。回想 25、26 年前互联网热潮及其后果，有很痛苦的记忆。现在甚至能看到首轮融资估值 500 亿美元的公司。我觉得两年后的风投环境对投资人更好。</p>
+<p><strong>Döpfner</strong>　你代表了很多人印象中的硅谷黄金期。现在这种模式会不会已经结束？</p>
+<p><strong>Moritz</strong>　风投向来有周期。个人电脑、生物科技都见过一段过度兴奋，九十年代末互联网最突出。许多公司以荒唐的价格融资，又倒下，之后风险投资恢复。类似的过程还可能发生。另一方面，这个行业和四十年前很不一样。今天的私人市场已经有许多估值很高的公司和很强的流动性，很多方面像原来的股票市场。 <strong>Moritz</strong>　举例说，微软上市时市值大约 4.5 亿美元，即便按通胀调，也很小。游戏公司 Electronic Arts 约 8000 万美元上市。今天有公司首轮就按 500 亿美元融资。私人市场的资金规模和我四十年前进入的小行业无从比较。这改变了美国企业如何获得融资，也改变了投资者回报的分配。很多机会已经在私募市场兑现，留给公开市场投资人的部分少了。</p>
+<p><strong>Döpfner</strong>　许多投资者、创始人从加州搬到得州或佛州。硅谷的最好日子是否过去了？</p>
+<p><strong>Moritz</strong>　确实有甲骨文迁总部、惠普、特别是 SpaceX 这样的例子。也有从得州起家的公司，有些去了佛州。迈阿密吸引了大量财富，也带去部分企业。但未来二十、二十五年，至少在我能预见的期限内，想在美国创办科技公司，硅谷仍是首选。</p>
+<h4 id="chapter-5">25:35｜看错市场时点与挑创始人</h4>
+<p><strong>Döpfner</strong>　你特别看重人，也找到了很多出色的创始人。什么样的人才算出色？</p>
+<p><strong>Moritz</strong>　我也错过很多，这类友好的访谈很少有人数那些错误。</p>
+<p><strong>Döpfner</strong>　那你认为最大的错误是什么？</p>
+<p><strong>Moritz</strong>　有两个，在同一个行业，隔了二十年。一个是九十年代末投的杂货配送公司 Webvan，业务像后来出现的 DoorDash、Instacart、Deliveroo。</p>
+<p><strong>Döpfner</strong>　是生意错了，还是人不对？</p>
+<p><strong>Moritz</strong>　我们错在时点，早了十五到二十年。那时还没有智能手机和配套技术。事后可以列出十五个 Webvan 失败而 Instacart、DoorDash 成功的原因。另一个是配送公司 Getir。它扩张过度，最终出问题还有许多原因。这是两项大的投资错误。</p>
+<p><strong>Döpfner</strong>　再回到人。</p>
+<p><strong>Moritz</strong>　投资者应该找能教会你某个完全陌生领域的年轻人。他对它极熟，几乎着迷，而且比年长三十岁的人更懂这种技术的潜力。这可能是最重要的。</p>
+<p><strong>Döpfner</strong>　好的创始人和好的政治领袖，需要的能力有什么异同？</p>
+<p><strong>Moritz</strong>　两项工作明显不同，共同点是会讲故事。政治人物要让人相信自己的提案能带来收益。创业者要招到最初两三个工程师、说服第一个客户买产品、说服第一位投资人，都得让别人看见什么有可能实现。</p>
+<p><strong>Döpfner</strong>　我希望两边讲的故事都要有东西支撑。</p>
+<p><strong>Moritz</strong>　我也希望如此，现实里也有满嘴空话的创业者、没有道德准则的政治人物。</p>
+<h4 id="chapter-6">30:00｜美国政治与企业的处境</h4>
+<p><strong>Döpfner</strong>　如果给现在的美国政府做一次尽职调查，结果如何？</p>
+<p><strong>Moritz</strong>　过去十年，我在硅谷尽力说服有影响力的人别给现任总统资金、选票或支持。我不回避这一立场。我对他的评价很差，知道有许多人不同意。他在我看来制造了混乱，用管理自己公司的方式治国，后果的范围更大。</p>
+<p><strong>Döpfner</strong>　有没有什么做对了，值得肯定？</p>
+<p><strong>Moritz</strong>　他有一种本事，很多话里都有一点真实，然后把那部分放大、扭曲。我认为他指出过若干真问题，例如欧洲在防务上搭美国便车、中国没有按约定行事、美国南部边境移民失序，以及一些进步主义做法走过头。我的批评是他处理这些问题的方式。</p>
+<p><strong>Döpfner</strong>　你觉得最大的错误、最坏的遗产是什么？</p>
+<p><strong>Moritz</strong>　他亲近并崇拜威权领导人。你在德国离乌克兰战事不远，在我看来那是最糟的一个例子。</p>
+<p><strong>Döpfner</strong>　为什么会那么理解普京？</p>
+<p><strong>Moritz</strong>　我也不理解。听最近二十国集团会议上那些比我了解得多的领导人，很多人也困惑他为何如此靠近普京。</p>
+<p><strong>Döpfner</strong>　你批评领袖的威权作风，又拒绝用法西斯或纳粹这样的词。你把界线放在哪里？</p>
+<p><strong>Moritz</strong>　威权统治有不同程度。二十世纪中叶欧洲经历了希特勒和斯大林统治，中东若干国家近几十年也出现了大量暴力和死亡。给人一贴就叫法西斯或纳粹太容易了。我不认为美国会接近德国三十年代发生的事，但认为总统有威权倾向。有些少数群体觉得不安全。在我看来，白人基督徒最容易感到被当局接纳。</p>
+<p><strong>Döpfner</strong>　中期选举的结果也许说明，美国制度仍很有韧性，与三十年代欧洲不同。</p>
+<p><strong>Moritz</strong>　是，美国制度这是很好的地方。我认为许多选民厌倦了总统的作风，也不喜欢伊朗战争、油价、杂货价格和通胀。这次投票还有他们反对腐败、拒绝执政方式的一面。</p>
+<p><strong>Döpfner</strong>　商业、地缘政治和政府的关系在这一届交织得很紧。作为投资人，你怎么看？</p>
+<p><strong>Moritz</strong>　我没有在管理一家公司，批评容易。微软、Alphabet 等企业负责人要保护股东，只好与政府维持礼貌关系，处境很难，我理解。这些大科技公司，今年合计资本支出可与美国国防部门相比。它们已经是一股地缘政治力量，必然和掌权者有很多联系。</p>
+<p><strong>Döpfner</strong>　我想挑战你的同情。越有经济独立性、越有特权的人，不是越应该发声吗？不能指望可能因此丢工作的工厂职员。美国商业精英中有人多年公开警告另一届特朗普政府会危险，就职典礼时却坐到了前排。</p>
+<p><strong>Moritz</strong>　我不确定人人都想坐在那里。有的人是被召去的。Michael Jordan 的鞋在 Nike 大卖时，有人劝他在政治上反对当时的共和党。他说，他的顾客有一半是共和党人。这种考虑也会有。但在我看来，企业更担心如果不配合，政府用权力伤害它们。他们只好把想法和行动分开。我形容这是保护费式的关系，甚至想到《黑道家族》的 Tony Soprano，只是规模大得多。</p>
+<p><strong>Döpfner</strong>　有句话说，企业的目的就是做生意。商业领导者需要做机会主义者吗？</p>
+<p><strong>Moritz</strong>　他们首先得让企业活下来，机会主义也会在里面。我认识一些被要求出席白宫晚宴、参加拍照的人，那是他们最不想去的地方。</p>
+<p><strong>Döpfner</strong>　如果钟摆摆到另一边，民主社会主义者崛起，政策结果会不会更糟？</p>
+<p><strong>Moritz</strong>　我确实担心。纽约市长就是个鲜明而聪明的例子。反特朗普情绪可能把美国推到很左的位置，也帮不了什么人。我希望能回到中心，为掉队的人提供保护，同时让经济有活力，让成功和资本主义带来的好处也能得到认可。</p>
+<h4 id="chapter-7">42:00｜政治极化、政府绩效与个人自由</h4>
+<p><strong>Döpfner</strong>　我担心各国开放社会都在这一方向走。英法政治分化，德国 AfD 变强，左派也获得更多年轻人支持，柏林的选举就是例子。有的主张企业国有化，一些言论还令我担忧反犹主义。先问整体极化。为什么中间力量越来越弱？</p>
+<p><strong>Moritz</strong>　你做媒体，在第一排看得到。今天各种极端声音更容易传出去。我在英国长大，伦敦海德公园有个演讲角，有人站在箱子上推销自己的观点，听众十几人、也许一百人。今天一样的人上网就可能说给几千万人听。</p>
+<p><strong>Döpfner</strong>　社交媒体让讨论更靠情绪和个人，越极端有时越吸引人。但只用传播机制解释也太简单。中间政党没解决一些真正的问题，像非法移民和融入不顺，在欧洲、美国都有影响。</p>
+<p><strong>Moritz</strong>　政府交不出结果，美国确有此事。以加州为例，预算在八年里高了 40%，但失业、住房、油价、电费里有多项处在全国高位，教育成绩有些也很差。我认为州政府辜负了民众。如果问近五十年哪个政府使大批人民生活明显改善，即使对它的治理方式有异议，中国让很多人摆脱贫困的结果也应该看到。</p>
+<p><strong>Döpfner</strong>　成就是一回事，代价是另一回事。带有国家主导的资本主义可能更有效率，但威权体制的代价是个人自由，批评有风险。我们不能从经济表现直接推出应该放弃中间立场和个人自由，走威权道路。 <strong>Moritz</strong>　我没有那个意思。我想的是西方政府可以更精简、更有效。欧美都得讨论什么水平的公共服务负担得起。德国有养老金和医疗成本、安全网保护到什么程度的问题，英国、美国、加州也面对类似取舍。</p>
+<h4 id="chapter-8">48:55｜欧洲科技企业面临的三项约束</h4>
+<p><strong>Döpfner</strong>　如果欧洲有合理的能源政策，德国重新使用核电，大幅降低行政与监管负担，再对非法移民和融入给出诚实可行的办法，我认为欧洲潜力很大，中间力量也会更强。到目前为止没有做到。欧洲还有机会重新吸引创业者和敢冒险的人吗？</p>
+<p><strong>Moritz</strong>　回答这件事我总有些难受。我在英国长大，很喜欢到欧洲大陆。从美国看，科技这一块前景很严峻。</p>
+<p><strong>Döpfner</strong>　这说得很重。我倒觉得欧洲对自己的讨论有时不够现实。为什么这么看，怎么才能扭转？</p>
+<p><strong>Moritz</strong>　你刚才讲的很多条件比我熟。我说的是更窄的科技领域。未来三十年，我不认为会有大量总部在欧洲的成功科技企业。第一，美国有统一、相对同质的市场，中国也有这个优势。在欧洲得适应每个国家的规则、监管、习惯和消费偏好，你经营全球企业，知道多难。第二，欧洲有很多人才，我认为科学家和工程师数量及规模仍不如美国或中国。第三，是董事会。</p>
+<p><strong>Döpfner</strong>　真是缺人才吗？会不会是缺机会、缺自由和承担风险的文化，很多有能力的人才去了美国或其他地方？</p>
+<p><strong>Moritz</strong>　各国不同。英国相比世纪初已经好些。说到董事会，美国科技公司常找科技从业者或有高速增长经验的人。他们知道怎样负责任地尽快行动。在欧洲不少企业里，这样的经验没那么常见。</p>
+<p><strong>Döpfner</strong>　假如你是德国总理，会做哪三件事？或者换一种问法，怎么样能让你在德国投放大量资本？</p>
+<p><strong>Moritz</strong>　我对德国了解不够，不想建议总理该做什么。但就投资来说，劳动力市场的限制让我没意愿。</p>
+<p><strong>Döpfner</strong>　所以第一项是劳动力市场放开。</p>
+<p><strong>Moritz</strong>　也要大幅减少欧盟的行政干预。多重政府结构叠在一起，在我看来，欧盟和布鲁塞尔对美国科技公司是很不友善的地方。让商品和符合条件的人员自由流动的共同市场有价值，欧洲行政机构后来变得太庞大，拖累了欧洲。</p>
+<p><strong>Döpfner</strong>　那对于没有意愿融入德国宪政秩序和欧洲社会的移民呢？我尤其担心伊斯兰主义极端派。</p>
+<p><strong>Moritz</strong>　我同意需要负责任的人员流动。我在英国待得最多。有大量人口迁入，一些群体与社会相隔离，在自己的圈子传播极端观念，又缺少融入意愿。我认为这对国家很坏。</p>
+<h4 id="chapter-9">55:40｜为什么入籍德国</h4>
+<p><strong>Döpfner</strong>　听了你对德国前景的评价，你刚入籍德国就更让人意外了。为什么？</p>
+<p><strong>Moritz</strong>　这是另外一回事，是情感上的。我最近写了一本原来没打算写的家族回忆录。我的父母是犹太人，十几岁时在三十年代离开了德国。他们的父母、我的舅公和姨婆等亲人，当初试图去美国、英国、新西兰。他们除了德国护照没有别的证件，也没有这些目的地的签证。多数亲属最终没有及时拿到离开德国和进入别国的许可。有的人等到申请时已太晚。</p>
+<p>从中我得到的教训是，作为少数群体的一员，要多给自己留一个选择。这话听起来轻巧，我是认真的。因为父母的血缘和出生地，我符合德国国籍条件，入籍也会打开去欧盟其他国家的路。我并没计划离开旧金山、加州或美国，也没打算去慕尼黑生活。我只是希望有这份保障。</p>
+<p><strong>Döpfner</strong>　读你的书，能理解那种家族和历史创伤。不过为什么选德国？现在的反犹问题不只来自极右，也见于过去被低估的极左，还有一些激进网络。柏林有过烧以色列旗帜的行为，十月七日之后甚至有人庆祝。政界表态多、行动少。柏林或德国真是安全的后备选择吗？</p>
+<p><strong>Moritz</strong>　我说的是多一个出口。我感到反犹主义让我更有韧性，不过这不减轻它的危害。过去几千年里它普遍存在。二战结束后约七十五年，犹太人曾经历相对好的一段时期。大屠杀前，各地反犹状况比战后严重。现在可悲之处是，情况可能往历史常态退。美国也有对会堂的袭击。美国地方大，感受可能不如英国那么直接，英国和德国都严重。在一些地方，犹太人的礼拜场所需要警察保护。旧金山也有人庆祝十月七日，还有示威者封路、喊从河到海的口号。澳大利亚邦迪海滩的悲剧也是例子。这是多国存在的问题。</p>
+<p><strong>Döpfner</strong>　我认为 1870 年到 1930 年那六十年，是欧洲犹太人在德国生活较好的时期。犹太人为德国繁荣和文化作出很大贡献，有人还在一战里为德国作战。你祖父似乎也因一战表现获得勋章。后来却发生大屠杀。如果真正把「绝不再发生」当回事，我想过给犹太人在德国或欧洲入籍的优待，让这里重新有足够大的犹太社群。你怎么看？</p>
+<p><strong>Moritz</strong>　谢谢你肯定他们的贡献。我父亲不大谈过去，但知道俾斯麦 1870 年后的改革让犹太人受益。许多德国犹太人对国家非常忠诚，也做了你说的贡献，很多地方仍有障碍。我不喜欢特别优待的方案，担心让其他群体产生更多嫉妒。你愿意这样想很善意。</p>
+<p><strong>Döpfner</strong>　有这个风险。不过如果犹太人在德国和欧洲其他国家都觉得不适，这也许能帮到一部分，考虑历史背景，放任这种情况也像退让。</p>
+<p><strong>Moritz</strong>　这又回到前面讲的公众人物表态。英国前首相 Tony Blair 对英国社会激进化、反犹主义增加讲得很明确。如果各界更多有名望的人也这样做，会有明显影响。一些名人，比如足球教练 Pep Guardiola，某些做法在我看来没有帮助。另一个问题是促进移民融入来到的社会，这件事也没做好。</p>
+<h4 id="chapter-10">66:25｜父亲留下的故土记忆</h4>
+<p><strong>Döpfner</strong>　几周前你在柏林犹太博物馆领奖时，演讲最后说，站在那里，感觉得到父亲手上的温度，也知道自己有一部分把德国当作 Heimat，故土。听完你之前的理性分析，我想请你解释一下这句背后的情感。</p>
+<p><strong>Moritz</strong>　那完全是感情。父亲出生在德国，逃到了英国。他第一次有机会回德国，就在 1947 年回去了，专为看一位曾在家里工作的女士。她叫 Anna Volk，当父亲和他弟弟的保姆，实际上像他们另一位母亲，感情很近。三十年代后期，她和丈夫在巴伐利亚阿尔高建了房。1935、1936、1937 年，对犹太人越来越苛刻、当地很不欢迎犹太人的时候，他们仍让父亲一家到那里度假。邻居很多不喜欢，他们也公开说过对纳粹的看法。后来我小时候，我们还回去探望她。 <strong>Moritz</strong>　五十年代末、六十年代初，我们好几个夏天住在她家。还有些叔伯辈是父亲战前认识的人，当年的态度很不一样。有个七月的早晨，我和父亲去农村小店拿面包，店里把牛奶装到小金属罐里。牧草刚割过，我拉着父亲的手走回去。那可能是我一生见他最快乐的时候。他记着那位女士，也看到糟糕的环境里有很多好人愿意做正确的事。这是我最温暖的回忆之一。确实是情绪，现在说起也感到温暖。</p>
+<p><strong>Döpfner</strong>　那种感情比祖父母等亲人死在德国集中营所带来的愤怒更强吗？</p>
+<p><strong>Moritz</strong>　我不确定自己是愤怒，我是非常悲伤。虽有你说的右派崛起、左派激进言论和柏林抗议，也有人要改课程，但迄今德国的教育体系认真面对了过去，二十、三十、四十年代发生的恶行没有被从课堂里抹掉。我认为德国在直面过去上比其他西方民主国家做得更好。美国、英国、法国、比利时和意大利的历史也有很大的污点，没有在学校充分讲解。这些恶行不专属于哪国或哪个民族，我们在哪里都要面对。这也是我谈起亲人时更多是悲伤的原因。</p>
+<h4 id="chapter-11">72:00｜十月七日之后与以色列的新政府</h4>
+<p><strong>Döpfner</strong>　通常一国爆发战争，人们会想离开。十月七日哈马斯袭击后，却有些人从各国飞回以色列。你是其中之一。为什么？</p>
+<p><strong>Moritz</strong>　我支持以色列这个国家，也一直对内塔尼亚胡政府的某些表现有很大意见。十月七日之后，我立刻感觉和以色列有很强的联系。我们在那里做过不少生意，我也有许多朋友。返回的人里很多是预备役军人、医生，可以帮上忙，我去不会比他们有用。那种感情部分来自宗教，也来自对袭击性质的震惊。这个国家创立的目的，是让人们不用再面对针对犹太人的暴行，而这样的事发生在它家门口。</p>
+<p><strong>Döpfner</strong>　你做了什么事帮助他们吗？</p>
+<p><strong>Moritz</strong>　我们捐了一些钱给服务伤员的机构。航班恢复后我就去了，见我的朋友们，告诉他们没有被忘记。</p>
+<p><strong>Döpfner</strong>　我难理解，这次袭击没有引发世界普遍的同情，反而出现了新一轮反犹行动。有人归咎以色列反应过度，我不认同。我认为以色列立国与长期的反犹历史有关。以色列刚有了新政府，把问题全归于内塔尼亚胡的人现在要再想想。你对新总理 Eisenkot 有什么期待？</p>
+<p><strong>Moritz</strong>　我希望他成功，保持执政很不容易。希望他能处理内部的问题。西方人似乎更多为加沙而愤怒，长期以来我则对约旦河西岸的问题有很大的意见。他要改变外界观感很难。如果电视一边是坦克和全副武装的士兵，另一边是住帐篷、挨饿的两岁小孩，以色列在这场舆论战里很难赢。我希望他能改善民意，但如果做得到，我会意外。</p>
+<p><strong>Döpfner</strong>　还有一种看法。他的儿子死于这场战争，他可能比内塔尼亚胡还强硬。</p>
+<p><strong>Moritz</strong>　我不知道。我更能理解以色列对加沙事态的反应。我理解的历史是，以色列政府两次试着把当地交由巴勒斯坦派别自治，最后都没有达到预期，后来又受到袭击。西方许多人不懂中东历史。我刚读完 Simon Sebag Montefiore 的《The Cauldron》，从 1900 年讲到今天，对复杂的区域政治有很好的拆解。我不明白，为什么柏林和旧金山的街头少有人抗议过去几十年发生在叙利亚、伊朗和部分黎巴嫩民众身上的暴行。我觉得许多喊「从河到海」的人不了解以色列周围这些国家过去半世纪的经历。</p>
+<p><strong>Döpfner</strong>　我也希望巴勒斯坦人自由，在我看来摆脱哈马斯会有帮助。</p>
+<p><strong>Moritz</strong>　说得好。补一句，1948 年前，有被称为巴勒斯坦人的犹太人，也有被这样称呼的阿拉伯人。1948 年之后前者成为以色列人，部分阿拉伯人也成了以色列公民。另有约八十万犹太人在此后从其他阿拉伯国家离开，许多人去了以色列或美国。这些是常被遗忘的历史。我最希望大家先获得充分的历史教育，再自行判断。有些当下的判断出于反犹偏见和种族偏见，也有很多出于不了解。</p>
+<h4 id="chapter-12">81:00｜最后一个问题</h4>
+<p><strong>Döpfner</strong>　Michael，最后问一个问题。你作为投资人、企业家和慈善家，有很多人梦寐以求的成就，也真的产生了影响。但你的书里写到了家族在大屠杀中的经历，今天又见到一些过去历史的回声。把这些都放在一起，你是个快乐的人吗？</p>
+<p><strong>Moritz</strong>　也许我们能期待的就是这些，已经绰绰有余了。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>David Senra｜Bret Taylor 谈企业 AI 代理如何成为客户入口</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=4cd39aa18304"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=4cd39aa18304" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-28<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>David Senra｜Bret Taylor 谈企业 AI 代理如何成为客户入口</h2>
+<div class="metaline">David Senra · Bret Taylor（Sierra 联合创始人兼 CEO、OpenAI 董事长） · 2026-12-27 · <a href="https://www.youtube.com/watch?v=SqWNNX5L-mA" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Sierra；OpenAI；企业代理；个人代理；获客成本；模型竞争；客户关系</p>
+<h3>要点</h3>
+<ul><li>Taylor 用房贷、订单查询和商家入驻说明，企业代理可以把原本需要人工跟进的流程做完。他称 Sierra 平台促成了数十亿美元房贷。</li><li>当个人代理开始替人购物、办理贷款和取消订阅，企业会争取保住直接服务客户的入口，也要能接待用户委托来的代理。</li></ul>
+<p>按原节目顺序翻译，约 69 分钟。广告转场保留与访谈有关的产品案例。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜乐观、创新与创作门槛</a></li><li><a href="#chapter-2">04:15｜Shopify、工程师的身份与软件价值</a></li><li><a href="#chapter-3">13:00｜放下身份，找出今天最重要的事</a></li><li><a href="#chapter-4">18:05｜公司越大，怎样听到外部说什么</a></li><li><a href="#chapter-5">27:10｜Sierra 的客户入口与商业顾问角色</a></li><li><a href="#chapter-6">31:45｜获客成本、会员体系与个人代理</a></li><li><a href="#chapter-7">44:30｜更低的电话成本能开发哪些新客户</a></li><li><a href="#chapter-8">49:35｜AI 扩散为何慢于技术演示</a></li><li><a href="#chapter-9">55:10｜联合创始人与咨询的价值</a></li><li><a href="#chapter-10">58:35｜在科技圈旁边成长，以及怎样留住客户</a></li><li><a href="#chapter-11">63:42｜为什么希望 Sierra 成为最后一家公司</a></li></ul></details>
+<h4 id="chapter-1">00:00｜乐观、创新与创作门槛</h4>
+<p><strong>David Senra</strong>　这期等了很久。我去年 11 月在 BDT 和 MSD 办的论坛上见到你，当场就说应该一起录一期，后来一直来回发短信。你同时有两份工作，也忙。我们刚才聊起来，发现很投缘。你说你从没见过悲观的创业者。</p>
+<p><strong>Bret Taylor</strong>　创业尤其在科技行业，有一千个失败的理由。天性悲观的人可能会在有想法时先审查自己，因为总能找到行不通的原因。一家有意义的新企业往往靠愿景、甚至一点不讲道理的执着出发。创业者得相信事情最后能成。我确实从没遇到过悲观的创业者。乐观的人未必都创业，创业者总要对自己想造出的东西有某种乐观的想象。</p>
+<p><strong>Senra</strong>　甚至是不太讲道理的乐观。你在 Robbie Gupta 的节目说过，AI 大幅降低了从头创造一件东西的门槛。创新史上经常有一个好奇心和决心都不寻常的人，看到别人还看不到的东西，即便遭嘲笑也要做。挡在这类人和想法之间的环节，都会拖慢下一次创新。</p>
+<p><strong>Taylor</strong>　我常想一个科技以外的例子，Christopher Nolan。听说他在职业生涯很早时就提出过《盗梦空间》这类野心很大的构想，是真的吗？</p>
+<p><strong>Senra</strong>　我另一档节目《Founders》第 313 期就是他。电影导演会构建世界，对创业者有启发。Nolan 上寄宿学校时，会在晚上闭着眼用随身听听配乐，做清醒梦，从那时起构思《盗梦空间》。后来用了大约二十年，才知道怎样把电影拍出来、把故事讲明白。</p>
+<p><strong>Taylor</strong>　他既要解决特效，也得先让出资者相信他。拍一部成本上亿美元的电影，票房可能要到五亿、十亿美元才有把握赚回投资。光有好点子还不够，他得有履历，可能得先拍出《蝙蝠侠：侠影之谜》。</p>
+<p><strong>Senra</strong>　票房大卖之后，资方才肯开一张空白支票。</p>
+<p><strong>Taylor</strong>　现在，如果电影学校里有下一个 Nolan，他可以用 AI 做后期和特效。好莱坞同意之前，他也有机会把点子做出来。我喜欢问，你的创意和世界之间还有几道关？云计算也是一次这样的变化。2007 年做第一家创业公司时，我们还要自己装服务器。后来能租云上的机器，今天可以让 AI 做后期，写代码也不一定要先成为程序专家。打通这些环节，有创造力的人就能把东西做出来，沿路能说「不」的人少了。这有点像给创意和执行做匹配。我很喜欢 Shopify 的 Tobi Lütke，因为服务创业者就是 Shopify 的身份。现在有创意的人以更少的专门技能就能做更多事，我期待看到好的作品和好公司。</p>
+<h4 id="chapter-2">04:15｜Shopify、工程师的身份与软件价值</h4>
+<p><strong>Senra</strong>　我以前不知道你当过 Shopify 董事。你从 Tobi 和它的生态里学到什么？</p>
+<p><strong>Taylor</strong>　我离开 Salesforce 后加入了一年左右，后来进了 OpenAI 董事会，两边没法同时兼顾。Tobi 和我一样特别喜欢钻技术。还写代码、又能长时间深入谈工程的 CEO 不多。我经常想，Shopify 的典型客户可能是个体经营者，现在或许稍大一点。它让不懂技术的人能接触全球客户，支撑这种贸易，我喜欢这个使命。加入主要是因为我喜欢和 Tobi 一起工作。我到了更在意把时间花在谁身上的阶段，他和他太太都很好。</p>
+<p><strong>Senra</strong>　他上过三次节目，比谁都多，几乎没有重复。我记得你说，在硅谷很多人都声称从第一性原理思考，他是真做到了。</p>
+<p><strong>Taylor</strong>　在这里这么说有时是一种身份表态。人有偏见、有自保的冲动，往往只肯在这些边界内重新推理。Tobi 智力上跟得上，数据变了也真会改变观点。他喜欢 AI，对它并不防御。我以前把自己看成程序员。有人觉得 AI 完全改变了这个工种，软件工程仍在，但做的事已差很多。Tobi 可以很自然地放下旧身份，再看什么新机会出现。软件曾经很难造，花大把时间做功能、调试，再尽可能为投入的劳动收费。现在代码越来越像可以低成本获得的通用品。如果还想保护三年前的价值分配，再把这种保护说成从第一性原理出发，业务很可能会被冲击。Tobi 对这种变化反而兴奋。他既保有技术能力，也愿意不带成见看问题。</p>
+<p><strong>Senra</strong>　他在我们节目说，有人以为掌握了某种窄工具就是能力，真正的能力是学会掌握有价值的工具。能学会 Ruby on Rails 的人，也能学 AI，现在这个工具更强。</p>
+<p><strong>Taylor</strong>　我觉得还深一层。工程师里面有擅长底层系统和难题调试的人，有前端，也有所谓全栈。以前自称全栈的人现在往往很高兴，因为很多人最喜欢的是做产品。在手机上说个想法，一两个小时就能造出别人能用的东西。对那些把懂冷门技术、会排冷门故障看成主要价值的人，有些本领变成了通用能力，身份会受到冲击。一部分人享受手工调试的过程，和喜欢为别人造产品是两种兴趣。以后你愿意专门手写代码，就像在车库做木工，有乐趣，经济价值未必还像过去。</p>
+<p>AI 最先冲击软件业本身，我觉得尤其有趣。历史上有多少行业创造了一种先冲击自己的技术？实验室的目标甚至包括为自己造 AI 研究员。Tobi 这类人习惯把变化视为机会，别人则会不舒服。身在其中，会看到这种不同。</p>
+<p><strong>Senra（节目转场）</strong>　我最近读了很多 SpaceX 的历史，它一直在追问成本。赞助方 Ramp 称其客户的中位数开支降了 5%、收入增了 16%。我也在用 ChatGPT 里的 Dot。例如我给它日历和邮件权限，它会在录制前 24 小时发来嘉宾访谈、文章和公开帖的链接，临录制前有新情况也会提醒我。</p>
+<h4 id="chapter-3">13:00｜放下身份，找出今天最重要的事</h4>
+<p><strong>Senra</strong>　你还有句话很打动我，想不遇到成长瓶颈，就得放下对某个身份的执着。</p>
+<p><strong>Taylor</strong>　这是我从 Facebook 学到的。29 岁当 CTO 时，我在 Facebook 还算相对年长。许多同事上大学就用了 Facebook，再年长些、大学时没用过的人，往往也不想来工作。我把自己看作技术专家，每天想着如何成为自己想象中最好的 CTO，实际工作做得并不好。Sheryl Sandberg 当时直接给了我反馈，公司里很多人都把她当导师。</p>
+<p>我后来改成每天问，今天为 Facebook 做什么最重要？例如我过去觉得招聘乏味，花了时间后发现它确实能产生影响，我也因为工作做得更好，愿意继续投入。那就不那么在意自己究竟是工程师还是产品人了。反馈刚来时就像被打了一巴掌，经历了否认、沮丧，后来我当面谢谢了 Sheryl。科技创业者通常是有产品愿景的人。公司长到 3000 或 1 万人，要上市，要应对华盛顿或监管问题，他得改变工作重点。优秀创业者能完成这个转变，因为工作归根结底是让公司成功。</p>
+<p><strong>Senra</strong>　你现在管理高速增长的 Sierra，有时还会周日早上折腾工具给公司用。你怎样在动手构建和管理之间切换？</p>
+<p><strong>Taylor</strong>　最难的是自律。我很想一个人坐在电脑前，因为现在做得比以前多，但这很少是 Sierra 最需要我做的事。我每天问今天最重要的工作是什么，也会和联合创始人 Clay 讨论，六个月后什么结果会让我们满意，今天要准备什么。现在很难看得比六个月更远。过去可能会展望十年。要比别人早一步，又不能做科幻。AI 像一盘立体棋，底下有算力建设，Sierra 做应用，实验室的变化影响我们的技术栈，还有对手和用户需求。我努力从这些方面判断今天最重要的一个决定。也有不那么自律的时候，你说 Bezos 早上喜欢漫无目的地转一转，我能理解。 <strong>Taylor</strong>　发现一件有创造性的事需要空间。没有人一直正确，你得允许自己试探。</p>
+<h4 id="chapter-4">18:05｜公司越大，怎样听到外部说什么</h4>
+<p><strong>Senra</strong>　论坛那次你见到 Bezos 了吗？有人以为他退休后什么都没做，却忘了亚马逊是多离谱的一项发明。我请他来节目讲讲自己正在造什么。他一直笑。我两周前又见过他，或许快约上了。《Founders》里我做过十五期跟他有关的节目，准备得很充分。说到能改变主意，你的偶像 Steve Jobs 也这样。大家说他固执，但只要给他更好的主意，有时几天之后就会转一百八十度。你还给他做过汇报吧？</p>
+<p><strong>Taylor</strong>　见过 Bezos，大约十分钟，了不起。把火箭送入太空当然也不算退休。Jobs 在苹果几乎是传奇。创始人深得员工信任，看起来是优势，也会带来一个问题：怎样免于被一群讨好你的人包围？Bezos、Jobs、Tobi 的想法经常是对的，但你错的时候，别人能否提出异议，你能否信任他们并修改决定？许多公司走下坡，常常是因为内部故事讲得太好，以至于大家自己信了。</p>
+<p>我做 Quip 时，Bill Gates 听说了我们，说想见面。去了微软园区，到处有人用 Windows Phone。外面那时候已经几乎见不到这种手机了。在等见 Gates 的地方，我问一个员工，为什么还在用，是要求用吗？那个人真心相信再过一阵就会超过 Android。我想到二战后还守在岛上、不知道战争结束的日本士兵。</p>
+<p><strong>Senra</strong>　Dan Carlin 的《Hardcore History》有类似开头。菲律宾到了七十年代还有人相信天皇不可能投降，以为战争还没结束。</p>
+<p><strong>Taylor</strong>　我在雷德蒙德就有那种感觉。微软有很多聪明人，为什么会有这种判断？一家公司有十万上下的员工，大多数熟人也是同事，很可能都用 Windows Phone，满脑子还是几个月就要追上 Android。走出园区一百码，机会已经过去就很明显。</p>
+<p>Clay 有个比喻，公司是球，球的体积是员工与组织的规模，球面是与客户的接触。体积增得比表面积快。大公司怎样继续听真话、别被自己写的故事关在里面，是最难的事之一。看 Sun Microsystems、Yahoo 之类的起落，也是内部故事的音量超过了客户。我觉得 Yahoo 最近也许有新气象，我看好 Jim 和他的团队，结果还要看。领导班子该找出到底怎样才能赢、怎样听到真话，而不是以取悦 CEO 为工作。科技公司鼎盛期很短。Sun、HP、GE 都长得很大，也经历了很大的下行。Google 接手了 Silicon Graphics 的园区，Facebook 接手了 Sun 的园区。大到造得起园区，也会大到被拆开处理。</p>
+<p><strong>Senra</strong>　Pixar 的 Ed Catmull 说，公司上市到迪士尼收购之间约十年，Jobs 换掉过两名董事，同一个理由，他们从不反对他。如果两个人只重复他已知道的事，就没有创造价值。UPS 创始人 Jim Casey 发现高管传不到实情，会坐车找街上棕色货车的司机，直接问送件的人。Sam Walton 也清晨四点到码头给卸货工人送甜甜圈，问老板做错了什么、别人有什么没告诉他。不同年代都得解决这个问题。</p>
+<p><strong>Taylor</strong>　更难的是让整个组织这样做。和沃尔玛领导团队谈，会发现大家都到门店去。如果只有 Walton 自己去，还是依赖一个人。好的公司能让接触客户变成各个层次日常做的事，别把力气花在对内表演、争夺组织地位上。这种文化很少见。</p>
+<p><strong>节目旁白</strong>　节目随后介绍赞助方 Deel 的跨境雇用和薪酬服务。</p>
+<h4 id="chapter-5">27:10｜Sierra 的客户入口与商业顾问角色</h4>
+<p><strong>Senra</strong>　怎么把这件事用到 Sierra？Shopify 的目标是给创业者工具，进而让更多人创业。你怎样想 Sierra 的目标？</p>
+<p><strong>Taylor</strong>　我们主要服务全球最大的约两千家企业。Shopify 有数以百万计的客户，我和 Sierra 的同事可以和大型客户建立很深的关系。我每年开数百场客户会议，没细数，可能有一千场。就像 Walton 去门店，我想直接知道客户要完成什么。</p>
+<p>Sierra 做的事说起来简单，帮企业造一个可以直接和客户对话的 AI 代理。它可以帮 Rocket Mortgage 办理房贷，或回答 Nordstrom 顾客的订单在哪里。1995 年企业建网站，希望那是线上入口。未来 AI 代理可能成为企业与客户互动最主要的数字入口，关系到获客和留存。业务模式也会变化。给订阅型企业的 CEO 提到 Muse 或 Instinct 这类个人代理，一方面是新渠道，另一方面，他们马上会问，用户会不会用它取消订阅？</p>
+<p><strong>Senra</strong>　会的。</p>
+<p><strong>Taylor</strong>　确实会。企业经历了网页和 Google 搜索、社交信息流、手机和应用商店，知道新的分发方式也会隔开自己和客户。个人代理可能进到两者之间，改变获取和留住客户的成本。我花时间接触客户，因为我希望 Sierra 能给企业可靠的 AI 建议，也能提供工具。客户遇到问题时，愿意先给我们打电话。</p>
+<p><strong>Senra</strong>　可靠的 AI 顾问具体做什么？</p>
+<p><strong>Taylor</strong>　客户会问怎么应对个人代理、在更强的 AI 到来后靠什么差异化。我想和他们一起弄清问题，再落到实施。在 AI 能生成代码的世界，这种关系和技术本身一样有价值。我希望上下都按这个方式工作。CEO 会找同行，也会找麦肯锡这样的顾问。Sierra 给约一半财富 50 强企业提供服务，帮他们做 AI 数字入口。很多客户改造的是与消费者的关系。我们可以从提问题时就参与。</p>
+<p><strong>Senra</strong>　也就是说，客户未必已经确定问题，或者知道应该买什么。</p>
+<p><strong>Taylor</strong>　两种都有。像 Rocket Mortgage，贷款业务正被改变。AI 可以像数字贷款专员一样处理发起流程，获客成本和贷后服务会如何变？我们愿意坐在房间里一起分析。SaaS 估值受冲击，也和 AI 让软件功能更容易复制有关。每家企业手里有不同的牌。我们帮它思考怎样加深护城河，再部署代理。我们的理论是，这类工作有不亚于技术的价值。我认为这解释了为什么我们能在自己的市场较快增长。</p>
+<h4 id="chapter-6">31:45｜获客成本、会员体系与个人代理</h4>
+<p><strong>Senra</strong>　刚才谈到客户获取成本会上升、留存会下降。你究竟怎么看？</p>
+<p><strong>Taylor</strong>　用 Shopify 的商户举例。如果完全靠 Instagram 或 TikTok 广告获客，生意会受平台算法摆布。或许有些自然曝光，但利润可能大部分花在付费找客户。少数零售商的品牌够强，消费者会主动装应用。对最忠诚的客户，它就不必每次都交一次获客费，你直接去找它。我猜你手机上有 Amazon，还可能有三四家。</p>
+<p><strong>Senra</strong>　更少。Bezos 在 2004 年左右就把我留住了，我手机里大概只有 Amazon 和 Shopify 的 Shop。</p>
+<p><strong>Taylor</strong>　我还有 Nike 等几家。买鞋我直接去 Nike，这让我成了它利润比较高的顾客。美国航空业也是一个例子。我没事先查数字，我印象中 Delta 和 United 拿了这个行业几乎全部利润。为什么？它们有联名卡、会员计划和枢纽。住旧金山常坐 United，住亚特兰大常坐 Delta。等级、选位和休息室又让你回来。Ben Thompson 会说，企业避免把所有客户关系都交出去，就能留下更多利润。通过聚合器排在一起，最后容易变成比价，而利润会被入口拿走。</p>
+<p>个人代理让消费者可以把决定委托出去，这对消费者很好，我自己也常用 Dot。企业如果全靠 Dot、Muse、Instinct 获客和留存，长期利润率可能吃亏，因为个人代理通常没有你那样看重你的品牌。若能靠服务和体验赢得忠诚客户的直接接触，就有机会像航空业里那些有会员关系的公司。</p>
+<p><strong>Senra</strong>　如果代理真的会做 99% 的购买决定，企业还怎么保住这种直接关系？</p>
+<p><strong>Taylor</strong>　我不确定会到 99%。例如我 16 岁的女儿穿什么，更在乎高中朋友怎么看。再说银行账户，你愿意委托给第三方多少？有些客户会更信任自家银行的代理，当然人与人不同。</p>
+<p><strong>Senra</strong>　Tobi 和 DJ 怕的是重演 Web 2.0，Google、Meta 主导互联网。实验室本身已经集中，如果之后人人都在用代理，却只有一两家主导呢？你的看法是，不同场景可能各有一个？</p>
+<p><strong>Taylor</strong>　我不知道最后会怎样。看看手机上的通讯软件，可能有 WhatsApp、iMessage、Signal 等多个。你头脑里大概有套选择方法，找这个人用一款，找英国或欧洲的朋友用另一款，特别注重隐私时用 Signal。最后既没剩一个，也没有一千个。</p>
+<p><strong>Senra</strong>　有人想来上节目，先把我拉进群，然后 iMessage、Signal、WhatsApp 各发一次。其实我第一条就收到了。你说的规则基本就是我在用的。</p>
+<p><strong>Taylor</strong>　切换多个代理未必有很大摩擦。随着能力逐渐接近，一个代理胜在方便，但还有信任。我是否让第三方代理动我的银行账户？这是银行把自己的体验做好的机会，也可能出现旅行等垂直代理。现在很多人就在用多种模型，我当然是 OpenAI 的拥护者，但我不觉得自然只会剩下一家。</p>
+<p><strong>Senra</strong>　Sierra 一开始是看准呼叫中心和客服代理吗？现在讲的是处理房贷等各种业务，还要做企业的顾问，最初是什么想法？ ### 39:00｜从客服电话到整条客户业务</p>
+<p><strong>Taylor</strong>　用亚马逊类比，先卖书，后来才变成什么都卖的商店。我们未来的 AWS 是什么，我不知道。起初我们相信 AI 能改善客服。说到客服，大家都是等半天、转了四次还没解决的经历。我们觉得电话这条渠道终于可以让 AI 来接待，每家公司可以立即接电话，听懂不同语言，把事情解决。我常开玩笑，直接给 Sundar 打电话可能比找 Google 客服容易。Google 一般消费者的人均收入比一次人工电话还低，在 AI 出来以前，很难给每个人配专门服务。</p>
+<p>AI 把相关成本降了几个数量级。Clay 和我从一开始就认为，最终企业的主要数字产品会是自己的 AI 代理，类似网站或 Uber 的应用。贷款公司可以替人发起贷款，银行能查余额或走 Zelle 转账。客服是个适合入场的项目，因为变快、变好、变便宜都容易看见。然后便能做更长的流程。我们还帮 Uber 给司机和配送员办入驻。</p>
+<p><strong>Senra</strong>　全靠语音吗？</p>
+<p><strong>Taylor</strong>　语音和聊天都有。语音短期尤其重要，因为兼容公共电话网，经济活动还有很多在电话里完成。长期看，体验会是多模态的。你看了 OpenAI 昨天演示的电脑操作吗？</p>
+<p><strong>Senra</strong>　叫 Skydive？你能不能让你的代理提醒你 OpenAI 内部的更新？</p>
+<p><strong>Taylor</strong>　我看过几次演示，昨天才知道名字。你试一下就知道，用嘴发指令效率很高，而读和看更快。让 AI 把网页念一遍很累。输入输出会混合起来。变化比我们当初预计的还快。通过平台已经促成数十亿美元的住房贷款，我们也做催收和市场平台商家的入驻。代理可以帮助获客、管理关系、留存，最后覆盖整个周期。</p>
+<p><strong>Senra</strong>　我明白了。刚才我以为你说的是 Muse、Instinct 或 Dot 作为中间人会怎样改变获客和留存。Sierra 给客户做的代理是直接服务终端客户的。</p>
+<p><strong>Taylor</strong>　对，也能和那些个人代理对接。Rocket Mortgage 的客户可以直接和它的代理聊贷款。我们开会时和 Rocket 一起演示，Muse 也可以跟 Rocket 的代理办预资格审查，两条路都通。一部分是技术，一部分是商业关系。有哪些零售应用能留在你的手机首屏，往往取决于哪些品牌赢得了那个位置。</p>
+<p><strong>节目旁白</strong>　节目介绍了广告赞助方 AppLovin 的移动游戏广告服务。</p>
+<h4 id="chapter-7">44:30｜更低的电话成本能开发哪些新客户</h4>
+<p><strong>Senra</strong>　改善服务为什么能减少流失，我理解了。它怎样降低获客成本？</p>
+<p><strong>Taylor</strong>　想想销售人员打电话的工资。主动给人打电话推销，或打给已经合格的意向客户，加起来成本很高。因此有一套账，线索要足够好才值这通电话。让 AI 在第一线拨出去，你很可能仍有销售团队，但第一轮接触的成本可能下降两个数量级，甚至更多。过去不值得打的线索也有机会接触了。很多东西数字化后，CEO 先问省多少钱，然后问能否增长得更快。早期互联网带来的变化就如此。一个 Shopify 店主可以跨地域接触买家，除了省钱，也扩大了能服务的市场。现在更多工作正经历这个过程。</p>
+<p><strong>Senra</strong>　过了客服，你们接着做的第一项业务是什么？</p>
+<p><strong>Taylor</strong>　订阅管理。订阅企业接到的大量来电是取消，有些人想取消就取消。但拿 SiriusXM 来说，一个听 Howard Stern 的老订户现在很少听了，可能不知道里面还有 NFL 比赛。如果他周日经常在路上，听到这个就可能续订。离客服最近的这项工作同时影响收入。后来我们又扩到销售、贷款等领域，代理才逐渐成了公司与伙伴、客户交互的入口。</p>
+<p><strong>Senra</strong>　最让你意外的用途是什么？</p>
+<p><strong>Taylor</strong>　还是电话。我不想给餐厅打电话订座，打不通甚至宁可换一家吃。但医疗收入周期管理是一整个行业。医院会打给保险公司协商理赔。Sierra 给很多医疗企业做代理，已经有一个代表医院的代理打给另一个代表付款方的代理，用英语协商一笔理赔。技术圈会讲 TCP/IP，我开玩笑说，AI 的协议是公共电话网上的英语。看起来很低效，能不能用 API？可是 AI 能走现实中已有的渠道，无需所有医院和保险公司重写系统。传真、电话都能处理。办公室没有 API，代理也能听交互式语音菜单，替你约诊。对经济来说，这意味着昂贵的旧基础设施不用先升级一遍。</p>
+<h4 id="chapter-8">49:35｜AI 扩散为何慢于技术演示</h4>
+<p><strong>Senra</strong>　人的习惯很难改。Sam Altman 上节目时，我问他开发这项技术，自己却有哪些意外地不用。他说二十年形成的电脑使用习惯很难变，明知有更好的方法，也未必立刻改得过来。</p>
+<p><strong>Taylor</strong>　我常想经济学家 Tyler Cowen 的说法，也许转述得不完全准确。旧金山的人生活在数字世界，看到 AI 就想它会改变世界，对我们的领域可能成立。但想想街边花店。AI 能让花店好多少？也许 5%，得看会计等环节花多少。看美国家庭钱包，前面是住房、交通、食物和教育。排到 AI 能大幅改变的消费时，可能已经很靠后。说到 GDP，短期不能把覆盖比例估计太高。软件、金融等部分会变得很大，花店、住房未必同样快。Sierra 也服务一些十九世纪创立的老公司。一家有 6000 间门店的公司接入高能力 AI，问题更多，路径更曲折，我恰恰喜欢研究这类问题。</p>
+<p><strong>Senra</strong>　前几周有场晚宴，Michael Dell 也在。绝大多数人来自实验室，有人说五年后没有医生也没有手机，大家戴头盔交流。我觉得实在离谱。Databricks 的 Ali Ghodsi 安静了一个小时，然后一个人反驳一桌。他说，你们有没有跟真实用户打交道？他的客户大多是财富 500 强，推广还很难。他连让自己的几千名工程师实施其中一些东西都觉得难。大家谈的时间表不对，行业刚起步。</p>
+<p><strong>Taylor</strong>　Ali 很直接，也聪明，像 Alex Karp 一样愿意激起争论。我跟 Sam 也谈过很多。我可能更接近 Ali。问题在于社会上很多环节限制扩散的因素不是技术本身。数学、物理和软件中的智能水平可以变得很强，实际落实还要时间。社会未必要立即吸收这么多变化。例如 AI 能更快找到候选分子，但治病仍需要临床试验和 FDA 审查，那些过程保护患者，不会因为模型更聪明就突然消失。讨论 AGI 的研究者应该更克制地说风险和收益。我很乐观，只是不相信它会一夜之间改变一切。</p>
+<h4 id="chapter-9">55:10｜联合创始人与咨询的价值</h4>
+<p><strong>Senra</strong>　企业找你们帮忙梳理问题。你又找谁？你说可以和 Tobi 聊很久，还有哪些人影响你建设 Sierra？</p>
+<p><strong>Taylor</strong>　我非常信联合创始人的作用。一个人创立公司很孤独。你采访的通常是已经做出成果的创业者，但中间有极暗的时段。你再自信，也会担心愿景成不了，对每个挫折都有情绪。共同创始人就像和你待在同一个战壕，知道发生了什么，也能说上话。Clay Bavor 是我现在的搭档。我创立过三家公司，和前两家的联合创始人仍很亲近。要给外人讲齐全部背景再问意见，往往很难，所以我喜欢找离实际工作足够近、了解背景的人。 <strong>Taylor</strong>　我也问其他创业者。从零到一、再扩大规模，有些问题不因行业而异。Tobi、Sam、Patrick Collison 这些人跟我熟，愿意接电话，给的意见我也会认真听。</p>
+<p><strong>Senra</strong>　有人评论 Tobi 第二次上节目，我说 Tobi 是你最喜欢的创始人最喜欢的创始人，Elon 回了个「对」。他偏偏不喜欢别人夸，上次说很喜欢 Sam 那期，但开头五分钟全在说他本人，直接跳过了。</p>
+<p><strong>Taylor</strong>　就像你最喜欢的一支乐队最爱的乐队，他是创业圈的 Pixies。</p>
+<h4 id="chapter-10">58:35｜在科技圈旁边成长，以及怎样留住客户</h4>
+<p><strong>Senra</strong>　我上周在迈阿密刚和 Daniel Ek 录了新一期。他说，Spotify 面对有海量资源的 Apple，对方请来 Dr. Dre、Jimmy Iovine 等人做流媒体，在地理上离硅谷远反而有利。他觉得 Tobi 也受益于这一点。</p>
+<p><strong>Taylor</strong>　有点像加拉帕戈斯群岛，独立演化，不那么受硅谷群体思维影响。也有代价。加拿大有些地方冬天冷，吸引人才不容易。企业想招的是认同使命的人，但旧金山公司密集、选择多，流动也高。优点是想法容易流通。眼下在旧金山做 AI，确实感觉有些事情提前四个月能看到，变化累积得很快。Spotify 和 Shopify 的名称老被弄混，它们各自文化很有特点，员工任期也较长。领导者得补自己所在地方的短板。离中心远就得多花时间招人，在旧金山则要过滤噪音，免得每个新亮点都去追。</p>
+<p>这里让我厌烦的是为逆向而逆向，把显得机灵看得比真正的判断还重。确实，许多巨大回报来自旁人没看到的事，但这不意味着凡事唱反调。还有把一切当成增长窍门。亚马逊这类公司用了很长时间，在扩大业务的同时高强度执行、关注细节，一点点积累。想靠几个技巧把企业推到亚马逊的规模，并不现实。</p>
+<p><strong>Senra</strong>　Jobs 不太关心宏观环境，他说只要在为客户交付价值，客户就会继续付钱。我最喜欢的商业定义是 Richard Branson 的，任何生意都始于一个让别人生活变好的想法。</p>
+<p><strong>Taylor</strong>　硅谷常问企业的护城河是什么。三年前有一个很重要的答案是功能。现在看看 Excel 的操作视频，AI 已能复刻不少功能。品牌、网络效应仍然有价值，但技术一直在削弱许多过去看得很强的护城河。Myspace 之后有 Facebook，后来又有 Instagram、TikTok 和 X。网络效应没有令市场止步。AI 把这种变化推得更快，也让大家回头看品牌和信任。Buffett 谈可口可乐的例子很有意思，成分不神奇，但只有一个可口可乐。</p>
+<p><strong>Senra</strong>　而且它的品牌积累了很久，比冰箱普及还早。</p>
+<p><strong>Taylor</strong>　你能否在长期内可靠地为客户交付价值，慢慢赢得信任？如果能做几十年，我认为这是非常强的护城河。</p>
+<p><strong>Senra</strong>　你说独立演化，我想到 Bending Spoons 的 Luca Ferrari。你跟他聊过吗？我去米兰录过一期，首次一起吃饭就想，他究竟从哪里得到这些想法？他几乎不看创始人传记，也没有历史偶像，公司在哥本哈根起步，后来到米兰，靠自己摸索。我觉得你们能聊一个小时。他是工程思维。你以前自称工程师，现在更像做东西的人。</p>
+<p><strong>Taylor</strong>　见过三次，很出色。他们确实有独立推理的方式。你对我现在的定义也差不多。</p>
+<h4 id="chapter-11">63:42｜为什么希望 Sierra 成为最后一家公司</h4>
+<p><strong>Senra</strong>　你提到使命型和逐利型员工。我猜你也不爱「连续创业者」这个称呼。</p>
+<p><strong>Taylor</strong>　没人一开始就想着下次再来。坦率说，我前两次失败了。财务结果很好，却没达到我当初的目标。我感谢 Sierra，因为它更有可能做到足以长期活下去的规模。我最希望 Clay 和我能造出一家在我们之后还会继续经营的企业，科技公司很少有这个结果。</p>
+<p><strong>Senra</strong>　所以希望 Sierra 是最后一家？我问过很多认识你的人，他们说你不认输、竞争心很强，尽管对外很友好。</p>
+<p><strong>Taylor</strong>　对，我希望这是最后一家。我们的公司价值观里就有强烈的竞争心。其他几条是信任、关注客户、重视手艺和家庭。很多公司价值观怎么说都对，放任何公司都可以。我们有意把争胜写进去。我认为大型科技企业往往诞生于平台转换，大型机、PC、互联网都是。即使 Larry 和 Sergey 没遇见，也会有搜索公司。他们把机会做成了。电子商务也不是 Jeff 发明的，是他赢过了 Buy.com 等其他选手。</p>
+<p>创立 Sierra 时 ChatGPT 已经出来了。我们梳理了编程、法律、客户体验这些市场，后来大体都出现了。如果我们不在这块赢，也会有其他人。我们想做的是让技术进入一个很重要的类别，就像 Google 做搜索、Amazon 做电商。类似想法别人也有，成为这一领域值得信任的品牌，要每天挣来。我们希望同事都愿意为此竞争。</p>
+<p><strong>Senra</strong>　你什么时候发现自己特别好胜？童年就这样？我看 Zach 和 Michael Dell 在台上被问家里谁最好胜，两人都脱口而出「妈妈」。</p>
+<p><strong>Taylor</strong>　我家开玩笑，说我小时候几乎不知道世上还有不急着争先的人。桌游、打牌和体育都玩得很认真。我太太也好胜，我身边有很多这样的人。我说不清深层原因。我相信资本、竞争和有创造力的人结合能带来好结果。竞争会逼人去发现自己没想到的事，也迫使企业把事情做得更好。Sierra 愿意把这种态度说出来。</p>
+<p><strong>Senra</strong>　很乐观的收尾。感谢你来，等这一年值得。</p>
+<p><strong>Taylor</strong>　我也很高兴。谢谢。</p>
+<p><strong>Senra</strong>　感谢收听。每期的想法和幕后照片可以在节目说明里的邮件订阅找到。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
