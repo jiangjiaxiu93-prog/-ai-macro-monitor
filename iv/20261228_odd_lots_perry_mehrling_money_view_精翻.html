@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bloomberg Odd Lots｜重读 Perry Mehrling：从货币层级到全球美元融资</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=d53303feba05"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=d53303feba05" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl on" href="../market_bonds.html" aria-current="page" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-29<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../market_bonds.html">← 返回美债相关</a>
+<div class="card"><article>
+<h2>Bloomberg Odd Lots｜重读 Perry Mehrling：从货币层级到全球美元融资</h2>
+<div class="metaline">Bloomberg Odd Lots · Tracy Alloway、Joe Weisenthal（主持人） · Iñaki Aldasoro、Brendan Greeley、Nathan Tankus（嘉宾） · 2026-12-28 · <a href="https://www.youtube.com/watch?v=Z0SdHFsDxVM" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Perry Mehrling；货币视角；清算；资产负债表；最后做市商；美元融资；外汇掉期；国库券</p>
+<h3>要点</h3>
+<ul><li>Aldasoro 从资产负债表和结算约束讲起，解释追加保证金怎样把流动性压力传给下一家机构。</li><li>Greeley 用居民存款、银行准备金和 2008 年回购抵押品说明，谁能把什么当作现金，取决于正在结算的是哪一笔账。</li><li>Tankus 用外汇掉期和「准国库券」讨论机构能对冲哪些风险，以及市场承压时套保资产为什么仍可能失去流动性。</li></ul>
+<p>按节目顺序翻译，时长 68 分 48 秒。</p>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:08｜为什么我们还在读 Perry Mehrling</a></li><li><a href="#chapter-2">03:10｜Iñaki Aldasoro：从国际美元融资认识 Mehrling</a></li><li><a href="#chapter-3">09:30｜什么是结算约束，为什么从这里出发</a></li><li><a href="#chapter-4">21:04｜一套框架怎样看追加保证金、掉期与稳定币</a></li><li><a href="#chapter-5">27:42｜Brendan Greeley：什么算现金，取决于你在哪一本账上</a></li><li><a href="#chapter-6">50:10｜Nathan Tankus：用衍生品造出来的安全资产，压力来了会怎样</a></li><li><a href="#chapter-7">01:04:00｜档案、现实与下一道问题</a></li></ul></details>
+<h4 id="chapter-1">00:08｜为什么我们还在读 Perry Mehrling</h4>
+<p><strong>Tracy Alloway</strong>　欢迎收听《Odd Lots》，我是 Tracy Alloway。</p>
+<p><strong>Joe Weisenthal</strong>　我是 Joe Weisenthal。经济学家、历史学者和教授 Perry Mehrling 是我们节目的朋友。他来过好几次。有一回是我们最早的现场节目之一，那时我们还不太知道怎么做，他就很热心地答应来了。</p>
+<p><strong>节目旧录音</strong></p>
+<p><strong>主持人</strong>　美元是什么？</p>
+<p><strong>Perry Mehrling</strong>　美元是什么？这是个很有意思的开场问题。</p>
+<p><strong>Alloway</strong>　Perry 在十月突然去世。今天我们做这期节目，纪念他的一生和著作，也想说清他给经济学思考带来了什么。</p>
+<p><strong>Weisenthal</strong>　你们中不少人可能知道，他最有代表性的理论叫「货币视角」。只要对经济学稍有兴趣，大概就听过。但回想九十年代后期他开始认真打磨、传播这套观点，其中的开创性令人吃惊。当时经济学家不太关心货币在经济中的作用，只把它当作让人能买东西的办法。</p>
+<p><strong>Alloway</strong>　在 Perry 的框架里，货币就在中心，不能把它从分析里抽去。他的一个重要洞见是，货币的可靠程度取决于背后的支付承诺，而一项承诺能否兑现，又取决于其他人有没有能力付款。</p>
+<p><strong>Mehrling（旧录音）</strong>　经济活动大部分由相互连结的资产负债表组织起来。里面是一项项支付承诺，承诺支付的东西是货币。</p>
+<p><strong>Weisenthal</strong>　现在听起来可能显而易见，当时却很新。</p>
+<p><strong>Alloway</strong>　而且影响很大。Perry 在 2008 年金融危机前已经把这些讲了出来。危机让全世界真正看到，应该把经济看成一张承诺网络。一方不能兑付，接下来会发生什么？</p>
+<p><strong>Weisenthal</strong>　他也是很出色的老师。我们在节目上学了很多，他教过的学生后来也有不少在学界和华尔街产生了影响。他的货币与银行课程已经很有名。</p>
+<p><strong>Mehrling（课程录音）</strong>　欢迎加入。你们就是明天的新经济思想家。现在开始。</p>
+<p><strong>Alloway</strong>　课程在网上免费。Joe 和我最后一次见他，是在 2025 年普林斯顿的一场会议，当时又录了一期。</p>
+<p><strong>节目旧录音</strong></p>
+<p><strong>主持人</strong>　Perry，谢谢你再来。</p>
+<p><strong>Mehrling</strong>　很高兴来。很难得能当面叙叙旧。</p>
+<p><strong>Alloway</strong>　他实际上是去介绍自己最新的创作计划。他把它看成毕生思考的汇总，想写一部以货币视角为中心、跨度很大的经济史。遗憾的是，他没有机会写完。留下的东西仍会继续影响我们和很多其他人理解货币及其塑造的世界。</p>
+<h4 id="chapter-2">03:10｜Iñaki Aldasoro：从国际美元融资认识 Mehrling</h4>
+<p><strong>Weisenthal</strong>　今天请来三位熟悉 Perry、向他学习或与他共事的人。先请国际清算银行首席经济学家 Iñaki Aldasoro，谈谈 Perry 的经济思想怎样在几本书里发展，又如何继续影响他在 BIS 的研究。</p>
+<p><strong>主持人</strong>　先请你说说在 BIS 做什么。</p>
+<p><strong>Iñaki Aldasoro</strong>　我们为中央银行界提供支持，希望有助于世界各地的货币与金融稳定。BIS 的股东是各国或地区的中央银行。我们做的是中央银行家关注的问题。有政策工作，比如起草讲话、做各类报告、为央行行长会议提供支持，也有相当一部分学术研究，希望最后发表在学术期刊。先说明，今天讲的是个人意见，不代表国际清算银行或其成员央行。</p>
+<p><strong>主持人</strong>　你最早是怎样接触 Perry 的研究的？</p>
+<p><strong>Aldasoro</strong>　是逐渐熟悉的。从某种意义上说，他也在逐渐找到我。当他的兴趣转向美元的国际角色，我那时就在研究这方面。我每隔一段时间发现，这个人写过对当下问题很有帮助的东西。一再回去翻同两三篇文章，对他就熟起来了。与此同时，前同事 Bob McCauley 告诉我，Perry 在课上用过我写的全球美元融资资料。我们在推特开始有更多交流，后来通信、合作写文章，在不同地方见面，也经常交谈。</p>
+<p>总体上是我先找到了他。他一直关心 BIS 对国际金融和国际宏观说了些什么：按他的说法，他更常从三万英尺上俯瞰，BIS 的研究更贴近日常市场和各种数据库。两种工作有互补性。最后一起写的是稳定币，与最初把我们凑在一起的美元融资题目不同。后来成了朋友。很多人没见过 Perry，已经把他当导师。我在见他以前就是，关系密切后更是如此。</p>
+<p><strong>主持人</strong>　再往前看。他接受过社会科学训练，认为经济学家研究社会的一个途径是从货币入手，写关于货币的论著。你怎么理解他对这件事的执着？</p>
+<p><strong>Aldasoro</strong>　他很看重经济思想史，也关注把经济思想形成并传播开来的人。他很早就明白货币在经济里有特殊作用，受到很强的吸引。同时，他接受的训练相当标准，在美国起步，读过偏计量和数学的硕士，然后回哈佛读博士。他喜欢提醒我，不用拿数学来吓我，我很熟。他早期写过一些相当主流的货币和信用论文，有几篇发在很好的期刊。但他始终觉得，课堂教的东西不足以解释外面实际运作的制度。博士毕业之后要尽早解决终身教职，他又有这个分歧，当然不容易。</p>
+<h4 id="chapter-3">09:30｜什么是结算约束，为什么从这里出发</h4>
+<p><strong>主持人</strong>　能具体说一下这层分歧吗？随机问一个路人经济学研究什么，他大概会先想到货币，以为经济学家就是研究钱怎么流动的。说 Perry 的特别之处是认真看货币，听起来甚至很难理解。为了留在学界，他还得认真对待主流观点。两者的张力在哪里？</p>
+<p><strong>Aldasoro</strong>　可以从第一本书说起。后来他称为货币视角的很多想法已经在里面。理解货币有两条传统，一条把货币看成覆盖在物物交换上的面纱，另一条认为它直接决定经济活动怎样进行。他从《货币利益与公共利益》开始讨论，也凭这项研究获得了终身教职。于是他可以更多地用教学来学习，也有自由追问自己的问题。这本书是我们最后一次录《Odd Lots》时他送我的，也是我最近读完的一本。</p>
+<p>书里已经有了货币与信用的区分，银行是清算系统，资产负债表是理解货币和金融制度的办法。经济中的任何主体，你、我、Tracy、银行、供应商，都有现金流入和流出。把这两边列清楚，再问到期时怎样履行财务义务。这样一来，结算就是核心，货币是能用来完成结算的东西。有的理论首先强调价值储藏，有的首先强调交换媒介，他总从结算出发。他也很坦率地说，这并不是自己从头发明的，有些由来已久的经济学传统后来退到了边缘。</p>
+<p>第一本书写三个人的思想传记。他说那是在寻找自己的思想先辈，选的总是不太寻常的人。拿到终身教职之后，他接着写 Fischer Black。要了解现代货币制度，也得理解现代金融。他想起参与提出布莱克–斯科尔斯期权定价公式的 Black。在我看来，Black 不会是一般人写金融史时的第一个选择，但 Perry 走了这条路。与此同时，他在纽约哥伦比亚大学的巴纳德学院打磨货币与银行课程，后来成为 Coursera 上很有名的一门课。他认真对待学生，靠教学接着学习、积累货币视角，这也解释了为什么很多学生愿意继续和他讨论。</p>
+<p>金融危机发生在 Coursera 课程之前。他应邀写了《新伦巴第街》，这可能是影响最大的一本。时机和语气正好，他第一次在书里直接说到「货币视角」，虽然论文等场合已经讲过。书里提出联储是「最后做市商」。接下来的课程把许多概念讲得更细，也带动了 Young Scholars Initiative。许多年轻人觉得受教育时学的工具解释不了现实，于是走近 Perry。这种吸引力也及于市场从业者和央行人士。</p>
+<p><strong>主持人</strong>　第一本跟随三位经济学家的生平，之后是 Fischer Black 传记。《新伦巴第街》某种程度上是联储传记，再后来通过 Charles Kindleberger 讲美元制度的来历。他为什么总从具体人物写起？</p>
+<p><strong>Aldasoro</strong>　我有个猜想。没有证据，但我本人也没什么疑问。他早期觉得自己是个局外人，理解问题的方法与主流不同，而他还得靠恰当的策略获得终身教职。从别人的视角写，也是在借他们发声。写第一本书的过程中，他发现自己很擅长，也很享受这一点。他喜欢来往信件、未发表的材料和档案，可以据此弄清特定时期的政治、社会、思想环境，以及身在其中的人怎样推理。后来写 Black 和 Charlie Kindleberger 也用了类似办法。</p>
+<p>他在这些对象身上多少看到自己，例如第一本书写的 Allyn Young，还有 Black 和 Kindleberger。他们是真正投入的学者，有时受到忽视或处于边缘。他借他们的生平讲经济思想史，也一点点建立自己的理论。开始时或许是为了学术生存，后来形成很独特的写法。最后一本未完成的书已有几章。我和他讲过，你一生写这么多书，都找别人当发言人。我读《货币与帝国》，有时分不清是 Kindleberger 还是你在说话。读第一本，又会觉得这里不是 Allyn Young 或 Alvin Hansen，而是我上周才交谈过的 Perry。我问他，为什么不用自己的声音直接写？论文和讲课里他当然这样做过，这个问题是针对他的书。</p>
+<h4 id="chapter-4">21:04｜一套框架怎样看追加保证金、掉期与稳定币</h4>
+<p><strong>主持人</strong>　这解答了我的一个疑问。我们手边就有他的几本书。我是从 Black 的传记认识他的，以前不知道这本书和整体工作有什么关系。回到货币视角，它究竟能回答什么问题？把货币当面纱也不是毫无用处。大家提供不同服务，有了流动性较好的钱，交换会容易些。把货币放在中心，哪些事情会看得更清楚？</p>
+<p><strong>Aldasoro</strong>　这套框架不是给具体问题配现成答案。2020 年 3 月追加保证金，现在谈的原子结算，货币和支付的拆分，稳定币，央行互换额度，这一串事都可以放进去理解。先问结算约束在哪个参与者身上起作用，再看各方的资产负债表。需要能结算的资产时，他会要求别人给什么？接下来的压力可能在哪里出现？我至少能有一个有根据的推断。谈央行互换额度时，也能用这个办法理解官方美元互换安排如何为美元融资成本设下限，让全球美元制度维持运作。</p>
+<p>两种货币观回答同一个问题，结论有时完全不同。这套思路把做市商怎么经营、央行怎么操作、后盾怎么稳定市场放到一起。遇到新的挑战者，也能想清它意味着什么、以前是否遇到过类似情形。真要回答，还是看具体问题。许多文章并不刻意推广货币视角，却与其理解相符。Perry 看了我的一些文章、同事的一些文章，说这里是个数据上的问题，他的框架可以理解，所以能接上。</p>
+<p><strong>主持人</strong>　听起来是反复往返的研究。他向那些向他学习的人学习，大家在持续对话。他几次来《Odd Lots》，包括我们很早在纽约的现场。说过从我们这儿学到什么吗？哪怕一件也好。这个问题挺自利。</p>
+<p><strong>Aldasoro</strong>　这是夸《Odd Lots》的时间。普林斯顿那次你们和他录过，我也在会议上。回纽约时我们一起坐火车，后来我住他家，一起吃饭。在车上我问聊了什么。他说你们有个主意，后来他提出把特朗普的「解放日」和新一轮尼克松冲击联系起来。那时流行的一些理论又回来了，像时间没过去一样。他觉得特朗普在把尼克松的做法放大十倍。Perry 说特别喜欢上你们节目，几位都熟悉讨论，不用花时间从头解释，感觉在与同行交谈。他也喜欢你们问问题的方式，一个眼神就知道对方下一步要问什么，能互相接上。他很愿意参加，我都不知道录过多少次。</p>
+<p><strong>主持人</strong>　我想那是他上的最后一期。Iñaki，非常感谢你。</p>
+<p><strong>Aldasoro</strong>　也谢谢你们做这期纪念节目，让大家记得 Perry 和他的贡献。能参加我很高兴。</p>
+<h4 id="chapter-5">27:42｜Brendan Greeley：什么算现金，取决于你在哪一本账上</h4>
+<p><strong>主持人</strong>　刚才是国际清算银行首席经济学家 Iñaki Aldasoro。他和我们谈了 Perry 的研究是怎么发展起来的。接下来是《全能美元：世界最强货币的五百年》的作者 Brendan Greeley。他来过我们节目，对货币的兴趣几乎和 Perry 一样浓，也深受 Perry 启发。Brendan，谢谢你回来和我们聊 Perry。</p>
+<p><strong>Greeley</strong>　当然。</p>
+<p><strong>主持人</strong>　你是怎么发现 Perry 的研究的？我觉得我们每个人的答案都不一样。2008 年危机之后，我经常写影子银行。那时还没什么人听过 Zoltan Pozsar，我已经很喜欢他的研究了。他告诉我，Perry 是对他影响最大的人之一。</p>
+<p><strong>Greeley</strong>　Perry 有点像 Justin Bieber。（笑）我是认真的。我以前读过一篇文章，说营销 Bieber 的团队很长一段时间只让他在 YouTube 上发制作简单的视频。找到他的每个人都觉得，是我自己发现了他，仿佛这个发现是属于我的。我不知道 Perry 是不是有意如此。他不是 Jason Furman 那种在公众面前说政治人物爱听的话的经济学家。Jason，你要是在听，抱歉。他认准一件事就会钻下去，谁也没法轻易把他的想法归进哪一派。这也是你找到他时，会觉得这个发现是你自己的原因。</p>
+<p>我找到他的方式说出来很不好意思。当时我在为一本美元史做研究。我像是患了某种病，Perry 则是最能诊断这种病的医生。我读过很多经济学，当过经济记者，想弄明白货币是怎么回事。可宏观经济学家教我的、美联储那些管理美国货币的人告诉我的，很多东西都解释不通。放到历史里尤其不通，和我查到的东西对不上。我翻十九世纪的资料，看到的全是账本：银行的账本、私人账本、百货商店和银行互相对得上的账本，以及本票、汇票背后那些没明写出来的往来账。商人有自己的账，这些账连在一起。你回去找商人的财务记录，就会看到这些东西。老实说，我是用 Google 搜到他那篇《货币的内在层级》的。</p>
+<p><strong>主持人</strong>　典型的经济学家会想，账最后都会净额结清，何必谈账本呢？</p>
+<p><strong>Greeley</strong>　可它们当然有结不掉的时候。恰恰到了那一刻，我们所有人都急着想弄明白哪里出了错。Perry 在那篇文章里画了很多漂亮的 T 字账户。他用银行家的眼光看世界，这非常有用。</p>
+<p><strong>主持人</strong>　稍停一下。听众可以查一下 T 字账户。这是从会计出发的一种画法。</p>
+<p><strong>Greeley</strong>　大家都在用模型，没必要看不起模型。要选的是适合自己正在观察的世界的那个。银行家看到的是资产负债表，左边是资产，右边是负债。两边大体要平衡，出了缺口你就得弄清原因。他把这些 T 字账户一张张连起来，我一下子就懂了。我跑美联储时一直想弄清这些关系，可我们基本不谈美联储的资产负债表。也谈，但讲美联储是怎么运作的，通常默认资产负债表的问题已经解决。2008 年以后不一样了。Perry 写许多这些东西的时候，我们还没有那种习惯。</p>
+<p>我最近重翻了好几套常用经济学课本的不同版本，写法差不多：货币从美联储流出来，接下来大家拿它做各种事。至于它究竟怎么出来的，有点像变戏法。美联储也乐于让人这样想。行里人当然知道自己是一家银行，有自己的资产负债表，可相信自己就是货币的源头，会让许多其他事情好讲得多。</p>
+<p>我还给那篇文章做了笔记。Perry 说，系统里的每个人，在自己所处的位置上，对现金的理解都不一样。我以前很难定义现金。交易员说「转成现金」，可能指转为他们在美联储持有的准备金，也可能把国债当现金，甚至把信用质量特别好的公司债当现金。</p>
+<p><strong>主持人</strong>　股票还有所谓的现货市场，英文也是 cash market。这个词的用法很多。</p>
+<p><strong>Greeley</strong>　你我眼里的现金又是另一回事。今天想到的也许是 Venmo 余额，但大概还是会先想到一张纸。看货币的图像史，迟至大萧条，人们想起现金、想起美元，脑子里还是银币。这个我们三个人以前已经录节目聊过了。我的意思是，现金的定义会变。我当时问，现金是什么，怎么定义？Perry 的回答相当于问你：你站在货币层级的哪一级？</p>
+<p>我们这些用银行账户的人，银行存款是现金，美联储发行的钞票也是。对银行，在美联储的准备金是现金。那对美联储呢？这就复杂一点了。我们曾把诺克斯堡的黄金当作最高层的现金。那套安排结束后，世界其他地方把美联储的准备金当现金，也把美国银行里有保障的存款当现金。这里有很多张相互交叠、又有上下层级的资产负债表。为了确认我书里有没有讲准，有次我给 Perry 发邮件，说它们是相互交叠的。他回我：「对，相互交叠。别忘了还有层级。」</p>
+<p><strong>主持人</strong>　这样就清楚多了。我早先读了他写 Fischer Black 的书，真正把我吸引到他整个研究里的是 Coursera 那门课。里面讲彼此扣在一起的资产负债表，讲每个人都得管好资产和负债的配合，从这个角度讲，我们多少都像一家银行。不过我还没听过像你刚才这样讲层级。现金的定义取决于你是谁。</p>
+<p><strong>Greeley</strong>　也取决于你活在什么时候。早期美国，十九世纪初，现金是墨西哥来的银元。后来银行体系逐渐稳定，可靠起来，人们开始用银行纸币来写合同，计价单位也就从银元换成了纸币。一样东西足够可靠，我们开始依赖它，现金的定义就会变。</p>
+<p>Perry 给了我一个以前一直没有的答案。美元底下原来垫着黄金，这个基础后来被一步步撤走。你可以把节点放在 1933 年，也可以放在 1971 年。照我们在宏观课上学的那套，这几乎像变戏法。</p>
+<p><strong>主持人</strong>　确实。我们叫它法定货币，解释起来好像还是一种魔法。</p>
+<p><strong>Greeley</strong>　我原来想不通，这怎么还能运转？按 Perry 的货币视角，这些互相连着的账本始终都在。黄金拿走了，账上那些资产还有价值。有实实在在的工业贷款，也有以实实在在的土地做抵押的按揭。所以黄金退出后，这些账合起来依然说得通。货币视角让我知道为什么。</p>
+<p><strong>主持人</strong>　反过来，理解 2008 年也离不开货币视角。原本有些被看作安全、几乎等同现金的资产。比如按揭债券可以拿去做回购，抵押折扣很小。突然间市场开始怀疑这类东西，它们一下就失去了近似现金的属性。后来的事我们都知道。</p>
+<p><strong>Greeley</strong>　对。他提供了一条把这件事讲清楚的路。从我们学过的理论回头看货币史学——我居然在节目里用了「史学」这个词。</p>
+<p><strong>主持人</strong>　放心说。（笑）听众可以查。</p>
+<p><strong>Greeley</strong>　长期以来有两种说法争论不休。一种说货币是商品，得在物质世界里有个根基。一种说货币是信用。用前面的话来讲，一边说钱来自你已经做过的工作，一边说钱来自信任。Perry 换了一种更有用的问法。我们往往把货币想成财富，想成过去做了什么而留下来的东西。洛克和马克思那里都能看到这种想法。人们付出劳动，接着争论赚来的东西该由谁持有。</p>
+<p>Perry 说，要看流动性。此时此刻，你能不能付钱给给你提供服务的人？可以交一枚硬币，可以给一张本票，可以借双方共同认可的账本上那些余额完成支付，也可以从银行借钱。这些做法都能产生流动性。流动性依托一整套制度，所以这套制度非常重要。2008 年就看到了结果：流动性突然消失了。</p>
+<p><strong>主持人</strong>　Zoltan 总爱引 Perry 那句话，流动性问题能很快要了你的命。凡是在市场里做过的人，大概都在某个时候想过这句话，或者意思相近的一句话。</p>
+<p><strong>Greeley</strong>　也不只市场从业者。我们三个人各自成为 Perry 的追随者，我觉得这也不是偶然。我先在《商业周刊》跑经济，后来去了彭博电视报道金融。我以为我懂金融，说来惭愧，我当时不懂。Perry 在 Coursera 上说，研究要和现实保持接触。他的办法就是去找银行家聊。等我每天都和银行家说话时，我才发现，我自己的那些模型跟他们日常做的事几乎完全脱节。我也用模型，人人都有，但我得从头学，货币市场究竟是什么。</p>
+<p><strong>主持人</strong>　这也很能解释我们为什么老找 Perry 来节目。我们一直想……</p>
+<p><strong>Greeley</strong>　听你这么说我很难过。他还在写书，我们再也读不到他写完的那本了。我和 Iñaki 聊了很多这件事。他和 Perry 共事，彼此很了解。你们来普林斯顿参加的那场会议，有个画面很美：两个人聊得太投入，干脆一起上火车回纽约，为的是继续聊。我很喜欢看他们就这么走去坐火车。我没跟他正式拜过师，有不懂的地方就去问他。他人非常好。我说我不懂，他就说，你可以这么想。</p>
+<p>正是这种慷慨，让我们都觉得自己和他有份独特的联系。你是从 Coursera 那门课认识他的，这点我也很喜欢。有点让人心酸的是，他在写的那本书，Iñaki 手里还有一些片段。我不知道会怎么处置，希望有机会面世。他管那本书叫一份「付款承诺」。不是说这就是书名。他是拿答应出版社交稿这事开玩笑。</p>
+<p><strong>主持人</strong>　拿来做书名也很好。（笑）</p>
+<p><strong>Greeley</strong>　太合适了。他是通过教课把自己的想法发展起来的。这一点和许多历史学家做研究的方式不一样，和很多经济学家也不一样。Coursera 那门课的样子不是碰巧形成的。他一直在试，怎样用具体而真实的办法，把货币市场到底发生了什么讲到学生能听懂。那是反复教过很多遍之后才提炼出来的东西。</p>
+<p><strong>主持人</strong>　我记得有篇论文里，他还在脚注里感谢上课的学生，是他们帮他把想法发展起来的。我还想问另一件事。2025 年春天，你在普林斯顿办了场很好的活动，讨论怎么写美元史，跟你的书也很契合。我们到了，Perry、Iñaki 都到了。你快拿博士了，马上就得叫你 Greeley 博士了。你读的是历史，Perry 教的是经济学，可他的工作方式看着很像历史学家。你能谈谈两门学科在实际研究方法上有什么区别吗？</p>
+<p><strong>Greeley</strong>　这些词说细了有点绕，不过拿来聊这件事有意义。首先，他虽然受的是经济学训练，但他是我们最好的思想史学者之一。他的工作方式非常了不起。我们一般说的经济史，通常是经济系做的历史：先有货币理论，再回去找数据，把数据代进原有理论和模型。有的结果很有用，有时我也会觉得不满足，想让他们多花些时间弄清楚那套制度实际怎么运作。Perry 在九十年代末就这样做，实在很不一般。那时大家对手上的模型特别有信心，IS–LM、DSGE 这类东西不怎么受质疑。我们报道过危机，知道对世界的那些模型哪里坏了。可在当时，它们看上去没坏。偏偏就在那时，他觉得这些模型解释不了自己看到的世界，想把世界弄明白一点。</p>
+<p>他谈自己是怎么写《货币利益与公共利益》的，有一段我很喜欢。他觉得金融史尤其有一种「伟人史观」，回头找亚当·斯密、马克思、凯恩斯，再从这些人一路顺下来。他想知道其他人都怎么想，就开始读别的人。读着读着，发现光读那些人写的还不行，还得读他们在读什么，那时的杂志、书都要看。我读到他前言那里就想，朋友，这就是思想史学者干的事。</p>
+<p><strong>主持人</strong>　研究范围就这么成倍往外扩。</p>
+<p><strong>Greeley</strong>　这种方法对我、对政策研究都有价值。保罗·萨缪尔森写的教科书养了几代经济学家，也是「经济学是一门会不断进步的科学」这种想法的源头之一。好比医学，你今天不会倒回去给人放血、放水蛭，经济学好像也用不着再用货币数量论。Perry 从历史里看到两件我觉得很重要的事。第一，旧思想依然有用。落败的观点有时是错在那个时候，有时是有权势的人希望别的观点赢下来，还有可能依然有可取之处。</p>
+<p>第二，货币的稀缺性和弹性始终有拉扯。他一点明这个关系，就到处都看得见。我回头读殖民地的历史，也能用这条线索。</p>
+<p><strong>主持人</strong>　举个例子，具体是什么意思？</p>
+<p><strong>Greeley</strong>　英属北美殖民时期，英国的皇家铸币厂、英格兰银行和议会合起来，有意让殖民地缺钱。南海泡沫之后，他们不肯给银行发特许状。皇家铸币厂也不想让殖民地设本地铸币厂。至于金银为什么从殖民地流回宗主国，也有很多原因。总之，货币稀缺是有意为之，背后某种程度上是休谟的想法：缺少金银是你自己的问题，因为你生产得还不够。把价格降下来，出口就能换回足够的金银，系统理应自己调节。</p>
+<p>但没有人愿意坐在那里，任由某套优美的理论来安排自己该怎么降价、怎么提高生产率。美洲人发现，得找办法造出供给能伸缩的本地货币，他们也真这么做了。从各个殖民地，到独立后、制定宪法前的各州，都找得到很多例子。一方说要有意让钱少一点，让物价降下去，让你自己变得更有生产力。另一方找许多变通办法，自己造钱，让货币供给跟得上需要。这种拉扯不断出现，换的只是名字。后来有白银自由铸造运动，大萧条时还有地方市政发行代用货币的办法。</p>
+<p>有了这个框架，你就知道去问：当时各方分别想要什么？经济学家写的经济史有时读起来像是在说，以前的人干了件荒唐事，后来停了，我们现在终于做对了。比如过去居然没有央行，还好现在有了。可当时抵制央行的人也许有自己的理由，也和货币稀缺性与弹性的长期拉扯有关。这就是 Perry 的思路。</p>
+<p><strong>主持人</strong>　说到分歧，Perry 对很多问题都有自己的判断，却能吸引立场、理论背景截然不同的人。我们最早的几场现场活动里，有一场是 Perry 和 Zoltan Pozsar 辩美元的储备地位。Zoltan 深受 Perry 影响，在这件事上却和他意见不一。为什么 Perry 的框架能够接纳这么多种声音？</p>
+<p><strong>Greeley</strong>　因为到了这块地方，争论会更有收获。大家先同意世界由一张张彼此扣着的账本构成。我自己有一套「大钱」和「小钱」的框架。「大钱」服务商人和富裕阶层，「小钱」方便日常零售支付。搞清这些都是相互关联的账本之后，我更想研究「小钱」账本和小额美元贷款。要让人们不用再跑到支票兑现店去拿钱，那是个很有美国特色的问题。这是我拿 Mehrling 的办法研究自己关心的事情。</p>
+<p>我可以就此和 Nathan Tankus 谈，也可以和 George Selgin 谈。大家都同意该去看账本，会争论哪张账本最重要、要多关注什么、美联储到哪一步才应该介入。比如 Nathan 和我有分歧，但我们都知道，美联储本身就是一本账，是一家银行。接下来该让它做什么，彼此确实意见不一，但可以谈得很有收获。中级宏观课上的框架就很难做到这一点。货币是外生的，由美联储创造，具体怎么创造无关紧要。我有时觉得，经济学家想说「这不关我们的事」的时候，就会用「外生」这个词。（笑）</p>
+<p>我其实是这么想 Perry 的。《南方公园》有一集拿动画创作本身开玩笑。做动画的人觉得，接在《辛普森一家》之后实在太难了。</p>
+<p><strong>主持人</strong>　《辛普森一家》早就做过了。</p>
+<p><strong>Greeley</strong>　对。我每次想出一套解释问题的框架，回头一看，Perry 已经做过，都写在那里了。就拿《货币利益与公共利益》来说。那是九十年代末，可以看到他的研究如何起步。Perry 写到 Alvin Hansen。五六十年代，Hansen 的学生们迷上了凯恩斯。他意识到，既然周围的人都在用凯恩斯的语言，自己要和他们对话，也得用那套语言。</p>
+<p>但 Hansen 真正想讲的一件事，当时没有讲清，我觉得现在依然如此：我们没能好好区分有生产性的投资和缺乏生产性的投资。政府做的资本投资，和按凯恩斯的思路刺激支出、在统计上抬高 GDP，这两件事也常混在一起。修路、建医院、建学校，这些是能长期提高生产率的资本投资。你也可以按凯恩斯的办法往经济里投一笔钱，让很多人受益，增速也上去了。我想这个问题想了好多年。美国为什么不设资本账户？为什么我们越来越分不清好的投资和坏的投资？好像都叫凯恩斯主义，把钱倒进去再看结果。我们应该举债修路建医院，现在却是什么都买。我原先以为这主意是我想出来的。结果和《辛普森一家》一样，Perry 早就讲过了。</p>
+<p><strong>主持人</strong>　Brendan，谢谢你来和我们谈 Perry 留下的东西。</p>
+<p><strong>Greeley</strong>　我很高兴你们录了这期，谢谢。</p>
+<h4 id="chapter-6">50:10｜Nathan Tankus：用衍生品造出来的安全资产，压力来了会怎样</h4>
+<p><strong>主持人</strong>　刚才是 Brendan Greeley。接下来是 《Notes on the Crisis》 通讯的作者 Nathan Tankus。我们也和他聊过很多年。他的思想背景和 Brendan、Iñaki 都不一样，却同样有一部分思想渊源可以追到 Perry。这也让我们看到 Perry 影响了多么不同的一群人。Nathan，谢谢你来参加这期纪念节目。你最早是怎么认识 Perry 的？</p>
+<p><strong>Tankus</strong>　先说一句，他去世这件事对我打击很大，我知道大家都很震惊。他是我那个圈子里的人，坦白说，也是经常和我起争论的人。他去世前几周，我刚想到，可以和朋友 Ndongo Samba Sylla 合写一篇关于国际货币层级的论文，其中一部分会批评 Perry 的观点。他就这样不在了，仍然让人觉得不真实。有许多场辩论，我大概永远不会觉得自己赢了。对面只剩 Perry 的学生和追随者了。他们当中有不少人很出色，可他们毕竟不是 Perry。</p>
+<p>至于第一次接触他，我想了很久，实在不大记得了。高中时我很早就读了 Minsky，后来读 Steve Keen，再通过 Keen 接触到现代货币理论。大家长期以来也把我和现代货币理论联系在一起。2009 年 1 月，你想找东西来学，想弄懂这场金融危机，真的没什么可用的。我的高中还挺不寻常，老师天天挑报纸上的文章给我们读。但当时要真想弄清出了什么事，能选什么？大学没有这样的课程，研究生没有，博士后也没有，更别说高中了。只能自己琢磨。</p>
+<p>Perry 对我有意思的地方是，他的《货币与银行》后来成了全世界都有人上的公开课，2012 年才放出来。那时我已经在自己学 T 字账户，按现代货币理论和 Minsky 的思路给自己出题。Minsky 很看重资产负债表，也很看重它们的层级关系。所以碰到 Perry，对我来说更像是终于找到了一群可以谈论这些问题的人。2013 年夏天我开始常去新经济思维研究所（INET）的办公室，有人邀请我参加活动，我才经常遇到 Perry 还有其他人。和 Perry 及其追随者待在一起，听到像 Yakov Feygin 他们的讨论，我才完全明白，眼下另有一套需要认真对待的货币观，就是 Perry 这套。我得认真读，弄清它强在哪里，自己又在哪里有不同看法。很多方面，这个过程到今天也还没结束。</p>
+<p>至于 Perry 这个人，他一直很慷慨，也很和气。我没有什么学历资历，在他看来这丝毫不构成轻视我本人或我的论点的理由。</p>
+<p><strong>主持人</strong>　这正是我下面想问的。你提到现代货币理论，也说是在高中自学的。你有很长时间其实是这些争论的局外人，可 Perry 认真对待了你。</p>
+<p><strong>Tankus</strong>　是的。他首先是一位特别好的老师。他知道，教得好，就要在思想上把眼前的人当回事，无论对方说的是什么。我想我多少也能提出几个像样的论点，可以比课堂上头五分钟举手问问题的学生聊得更深一点。可是那样的情形你在公开课里也看得到。学生上来就问他属于哪一派。这个问题真要谈得明白，至少得听完他的课，甚至得上过他一年的课。Perry 还是认真对待她，带她一步步想自己在讲什么，再看和其他学派在什么地方相关、什么地方没那么相关。</p>
+<p>Perry 向来如此。他的研究有过一段少有人问津的时间，后来突然那么多人听。能有人听、有人愿意学，愿意认真对待他看得很重、别人却多年不怎么在意的东西，他相当感激。我只是众多受到这种对待的人之一。Terry Jones 最后的电影之一，《Boom Bust Boom》，讲的是 Minsky 和金融不稳定。我和 Perry、Paul Krugman 等人都出镜受访。我这种人怎么也能和他们一起坐在那儿说话？说实话，我自己都觉得这有点不可思议。Perry 从来没觉得荒唐。</p>
+<p>他骨子里是个很温暖的人，这点体现在他做的每件事上。他既有这种温厚，又愿意说不讨好的话，无论会踩到谁的脚。两样东西能在一个人身上并存，是很有力量的。</p>
+<p><strong>主持人</strong>　顺便说一句，还没看过他公开课的人可以去看。我记得大约十几讲，全都免费。很多事情能讲清楚，花时间很值。刚才你说，你和他有一些持续多年的学术争论。能举一个例子吗？</p>
+<p><strong>Tankus</strong>　Perry 很不认同把资本主义、尤其金融资本主义，理解成由法律塑造的制度。你留意他写跨国金融时的说法，他总称「全球美元体系」，不说「国际美元体系」。这是有意的。他在主张，法域的重要性要往后放，基本的金融运转逻辑更重要，我的说法有一点简化。因为从我认识他前后，至少一直到疫情那段时间，这个观点都经历了很密集的挑战。哥伦比亚大学法学院的 Katharina Pistor 是很重要的对话者。Christine Desan 的影响相对小些，但她也一直在参与。过去十年逐渐有影响力的「法律与政治经济」项目也在挑战他。来自各个方向的意见都要求 Perry 把视野拓宽到别的学科。</p>
+<p>再往深一层说，Perry 欢迎这种挑战。他开设全球货币课时，让我旁听，还特意请经济学之外的人来，尤其是法律学者。这就是 Perry。别人说他的理论有个根本弱点，他就迎上去讨论。哪怕他不同意，哪怕他直到最后一刻也不会退让，他也希望把大家请到同一间屋子里争论，把对方最有力的理由听完整，再去回应最难应付的质疑。前几天我翻到他晚期的几份教学大纲，里面列了我刚才提到的朋友 Sylla。六十多岁还在找和自己研究路径很不一样的资料，从截然不同的方向看货币，没有因为自己已经是 Perry Mehrling 了就把那些观点打发掉。</p>
+<p>所以我和 Perry 本人辩论的时候，至少不觉得特别沮丧。跟他可以很快谈到很深的地方。更让人挫败的是和一些 Perry 的追随者争这些问题。2013 年，从法律构造的角度理解货币，还很不讨喜。十几年里这种观点慢慢有了更多读者，当时很多人只是说，好吧，随你。</p>
+<p><strong>主持人</strong>　这就是你想在和 Sylla 合写的论文里挑战的地方？</p>
+<p><strong>Tankus</strong>　一定程度上是。具体到国际货币层级，有许多法律构造上的因素，我觉得 Perry 看轻了，或者它们本来就不是他的关注重点。这些问题还要继续研究。但就像我说的，我不会有打赢这场争论的感觉了。我没机会把那篇论文发给 Perry，请他批评，说说他的意见。</p>
+<p><strong>主持人</strong>　你现在有自己的通讯 《Notes on the Crisis》，也写过一篇文章纪念 Perry。当中提到，你写通讯的方式深受他的影响。这层关系具体体现在哪里？</p>
+<p><strong>Tankus</strong>　Perry 去世以后，我才更多地回头想这件事。我天天跟踪危机，做着做着，对他的理解也越来越深。对我来说，可能从硅谷银行倒闭那会儿就开始了，去年尤其明显。这里最能说明问题的概念是「准国库券」。那是一篇多人合写的论文，作者有 Daniel Nielsen、Zoltan Pozsar、James Sweeney，还有其他几位。所谓准国库券，就是不管一个金融工具原来承受哪几种风险，有什么特殊之处，只要买足够多的衍生品，就能把它「变成」国库券。</p>
+<p><strong>主持人</strong>　也就是把它变成安全资产。</p>
+<p><strong>Tankus</strong>　你可以把这看成金融的一种愿景，我称它为金融衍生品的乌托邦。它想的是，只要买足够多的衍生品，你就能造出任意多的安全资产。「准」这个字相当有用，因为它承认在所谓「正常时期」，这件事确实做得到。可是持有安全资产，最指望它发挥作用的就是出事的时候。我 2023 年写这个问题时半开玩笑地说，根本没有什么流动性互换市场。即使有，谁来保证流动性互换市场本身有流动性？</p>
+<p><strong>主持人</strong>　而且最近几次危机，好像大多是某种大家觉得安全的资产，突然变得不安全了。</p>
+<p><strong>Tankus</strong>　对。去年跟踪特朗普关税引起的市场恐慌时，我对这个「准」字的理解更清楚了。你不必把它限定在一个问题上：买齐哪些衍生品，才能把某个资产做成准国库券？没有达到准国库券那一步的安排，也可以用这个字来理解。我关注跨境交易时，就会想到日本、台湾等地的机构投资者。他们想拿更高的回报，又不想承担汇率风险，就做外汇掉期，或者交叉货币基差互换。对他们而言，一项投在美国的资产通过这些衍生品做了套保，就在某种意义上变成一项准日元资产。他们可以把它看成以日元计的投资。</p>
+<p>现在由资产管理机构主导的资本主义，在不少方面就是搭在这套安排上的。机构跨境投资的资金流以万亿美元计。但这套做法一样可能在压力下失灵。特朗普关税引发恐慌时，已经见到压力极大的迹象，也包括由此波及并遭到抛售的、原本看起来互不相干的资产。</p>
+<h4 id="chapter-7">01:04:00｜档案、现实与下一道问题</h4>
+<p><strong>主持人</strong>　我们和 Brendan 谈了一点研究方法，也想听听你怎么想。你自己和 Brendan 都爱翻档案。很有意思的是，Perry 是经济学家，身份不专在经济史。你看来，他那种特别想翻旧文件、找旧书的劲头，有多罕见？</p>
+<p><strong>Tankus</strong>　他是真做档案研究的，确确实实是。</p>
+<p><strong>主持人</strong>　这有多难得？</p>
+<p><strong>Tankus</strong>　很难得。专职做经济思想史的人当然会做。可如果只看主要精力放在研究今天的问题、还做这种档案工作的人，他几乎是独一份。这也是我被 Perry 吸引的原因之一。另一位深深影响我的学者是 Fred Lee。他做定价和市场治理的理论，也研究资本主义怎么运作这类更大的问题。他同样把经济思想史当成理解问题的一种方法。</p>
+<p><strong>主持人</strong>　我觉得这点尤其了不起。他是真知道怎么教的人，公开课讲得很清楚。他又懂技术细节，还一直留意正在发生的新闻，而且能拿这些新闻帮大家理解事情。我们爱找他来的一大原因，就是他来时从来不会说，自己一直在学校里做研究，最近发生了什么没关注过。这几样本事他好像全有。</p>
+<p><strong>Tankus</strong>　他确实实打实地做了很多功课。</p>
+<p><strong>主持人</strong>　Nathan，你说现在很遗憾，再也没法在争论里赢过他了。先把这件事放一边。如果现在还有机会问他一个问题，你会问什么？</p>
+<p><strong>Tankus</strong>　我想我挑不出一个来。我和 Perry 聊天，总是聊着聊着就生出新的问题，很少是问一个问题拿一个答案。真要选，我可能会耍个小聪明，先跟他谈四个小时。等谈完了，就知道什么问题值得留下来继续想。</p>
+<p><strong>主持人</strong>　这就是好老师所做的一部分事。让学生带着新的问题离开，自己不用把话说全。</p>
+<p><strong>Tankus</strong>　是的。无论 Perry 怎么看自己那套见解的独到之处，或者觉得别人能从中学到多少，他都从没觉得学到他这里就可以止步。绝对不会。</p>
+<p><strong>主持人</strong>　Nathan，谢谢你参加这一期。</p>
+<p><strong>Tankus</strong>　很高兴见到你们。谢谢你们请我来。</p>
+<p><strong>Tracy Alloway</strong>　谢谢你收听这期《Odd Lots》特辑。如果还没读过 Perry 的著作，或者还没看过他的课，可以去找来读、找来看。谢谢 Perry 留下这么多研究，也谢谢他这些年花时间和我、Joe、Iñaki、Brendan、Nathan，还有数不清的人交流，教大家怎么想这些问题。我们就聊到这儿吧？</p>
+<p><strong>Joe Weisenthal</strong>　就到这儿吧。</p>
+<p><strong>Tracy Alloway</strong>　这里是《Odd Lots》，我是 Tracy Alloway，可以在社交平台上关注我。</p>
+<p><strong>Joe Weisenthal</strong>　我是 Joe Weisenthal，账号是 @TheStalwart。Perry 的著作和课都值得找来看看，上网一搜就能找到。也可以关注我们的制作人 Carmen Rodriguez、Dashiel Bennett、Kale Brooks 和 Kevin Lozano。想和其他听众聊经济史、经济思想史，可以到节目的 Discord。Tracy 和我每周一到周五都写通讯，在彭博《Odd Lots》的节目网站上可以订阅。喜欢这一期，欢迎在常用的播客平台留下好评。看视频的话，也欢迎点赞、留言或订阅。</p>
+<p><strong>Tracy Alloway</strong>　彭博订户可以收听无广告版本。在 Apple Podcasts 上打开彭博频道，按提示操作就行。</p>
+<p><strong>主持人</strong>　谢谢收听。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
