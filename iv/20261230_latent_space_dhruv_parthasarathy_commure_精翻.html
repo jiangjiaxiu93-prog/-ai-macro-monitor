@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Latent Space｜Dhruv Parthasarathy 谈 AI 怎样进入医疗收费与回款</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=7e5f4663b05a"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=7e5f4663b05a" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl on" href="../topics.html" aria-current="page" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2026-12-31<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../topics.html">← 返回应用层的回报</a>
+<div class="card"><article>
+<h2>Latent Space｜Dhruv Parthasarathy 谈 AI 怎样进入医疗收费与回款</h2>
+<div class="metaline">Latent Space · Dhruv Parthasarathy（Commure 联合创始人兼 CTO） · 2026-12-30 · <a href="https://www.youtube.com/watch?v=RlczppXDDs8" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Dhruv Parthasarathy、Commure、Athelas、医保索赔、医疗收费、AI代理、营收周期、电子病历</p>
+<h3>要点</h3>
+<ul><li>从居家血常规设备到整个诊所的收费系统，Commure 一步步进入医疗机构提供服务、提交索赔、处理拒赔和收回款项的流程。</li><li>Parthasarathy 称，成熟诊所首次索赔也可能有 15% 到 20% 遭拒，保险方付款后还须按合同核对少付和漏付。</li><li>据公司自报，代理会撰写并发送约 70% 的申诉，在部分保险门户完成约 90% 的核验决策。平台仍依赖人工监督与合同条件。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜起点：技术能不能降低医疗成本</a></li><li><a href="#chapter-2">03:21｜设备通过 FDA 审核后，医生还要能收费</a></li><li><a href="#chapter-3">06:16｜居家检测用在哪里，为什么与 Commure 合并</a></li><li><a href="#chapter-4">09:02｜患者接受服务，为什么医生要同保险方交涉</a></li><li><a href="#chapter-5">12:20｜独立医生为什么减少</a></li><li><a href="#chapter-6">15:15｜医疗并购的代价与政策两难</a></li><li><a href="#chapter-7">18:00｜门诊手术中心、设施费和政府费率</a></li><li><a href="#chapter-8">21:21｜私人保险为什么会给医院更高的费率</a></li><li><a href="#chapter-9">24:15｜单一付款和多元付款如何取舍</a></li><li><a href="#chapter-10">27:46｜高免赔额计划和就业绑定的代价</a></li><li><a href="#chapter-11">30:22｜成本涨在行政还是医生工资</a></li><li><a href="#chapter-12">33:02｜小诊所如何与医院竞争</a></li><li><a href="#chapter-13">36:00｜透明标价与面向诊所的一体化软件</a></li><li><a href="#chapter-14">38:51｜排班、电话、转诊与保险核验</a></li><li><a href="#chapter-15">41:52｜首次索赔为何仍有两成左右被拒</a></li><li><a href="#chapter-16">44:10｜就诊前准备与自动病历</a></li><li><a href="#chapter-17">48:25｜从医疗记录生成收费编码</a></li><li><a href="#chapter-18">51:16｜预收患者分摊，再把索赔投递给正确的计划</a></li><li><a href="#chapter-19">54:00｜索赔等待、少付核验和对账</a></li><li><a href="#chapter-20">57:01｜从付款通知到实际收钱</a></li><li><a href="#chapter-21">01:00:12｜为什么先提高首次通过率</a></li><li><a href="#chapter-22">01:03:07｜诊所拓客与合并的难点</a></li><li><a href="#chapter-23">01:06:00｜医院按采购周期买 AI，供应商很难自己创造一轮</a></li><li><a href="#chapter-24">01:09:46｜环境式病历之后的新采购波次</a></li><li><a href="#chapter-25">01:12:00｜综合平台和 Summa Health 的合作</a></li><li><a href="#chapter-26">01:15:52｜为什么不是所有创投资本都适合经营医疗</a></li><li><a href="#chapter-27">01:17:33｜他预计下一轮采购会回到电子病历底座</a></li><li><a href="#chapter-28">01:19:41｜AI 写代码快了，选错方向的成本也变高</a></li><li><a href="#chapter-29">01:22:01｜为什么派工程师到客户现场</a></li><li><a href="#chapter-30">01:24:16｜定制项目如何返回可复用的产品</a></li></ul></details>
+<h4 id="chapter-1">00:00｜起点：技术能不能降低医疗成本</h4>
+<p><strong>片头摘录</strong>：保险方会说按合同这项服务付你 20 美元，实际可能只付 15 美元，得你自己发现和争取。假设你膝盖出问题，整个治疗周期会花 100 美元，医院想的是怎样把其中 99% 留在院方的网络里。医疗债务是人们面临的大问题之一，我引用的估计是大约一半个人破产涉及医疗开支。今天我们的代理做大部分收费工作，比如大约 70% 的申诉由代理写好并发出，部分门户里的核验决策大约九成由代理完成。现在即便方向错了，也能跑得更快、更猛，做错决定的代价也大了很多。</p>
+<p><strong>主持人</strong>：今天请来 Dhruv Parthasarathy，Commure 的 CTO。公司名字是这么念的？</p>
+<p><strong>Dhruv Parthasarathy</strong>：对，我们内部这么念。</p>
+<p><strong>主持人</strong>：谢谢你来。能先介绍一下你怎么加入的，你们为什么创办公司？</p>
+<p><strong>Parthasarathy</strong>：我是联合创始人之一。我们差不多九到十年前创办的。当时有一种奥巴马时代的乐观气氛，大家会问技术能不能在社会上发挥正面作用。已经有很多应用和 SaaS 了，能不能在对日常生活影响很大的行业做点事情？医疗显然是一个有机会带来切实好处的领域。怎样把这些很先进的技术用到人的生活中，特别是健康上，一直是我们关心的事。过去二十年美国价格涨得特别厉害的领域，医疗是一个，另外还有教育和住房。技术能不能让医疗更便宜、更好获得？这就是动机。</p>
+<p><strong>主持人</strong>：你们从血液检测设备起步。时间表略有出入也没关系，我们从那里聊。最初的假设是什么，后来如何演变？</p>
+<p><strong>Parthasarathy</strong>：我们刚开始时，卷积神经网络正受到关注。我们看到可以用图像研究给血细胞分类、计数。于是做了一个设备，用一滴血制成血涂片，就像病理人员做的那样。设备完成病理人员在显微镜下做的事，给血细胞计数和分类，测出血常规项目，特别是白细胞、中性粒细胞、淋巴细胞、嗜酸性粒细胞等。</p>
+<h4 id="chapter-2">03:21｜设备通过 FDA 审核后，医生还要能收费</h4>
+<p><strong>主持人</strong>：以前是人工肉眼数吗？</p>
+<p><strong>Parthasarathy</strong>：有两条路。一种是流式细胞仪，把一管血送进设备，从光线散射来判断颗粒的大小和数量。还有人工病理，从样品制血涂片，计细胞，用显微镜拍照。我们的设备大体是一台配了摄像头的显微镜，在离线环境处理细胞图像。产品拿到了 FDA 的上市许可。做临床试验、设备怎么过 FDA，我们一项项摸索出来。今天全美还有几千位肿瘤患者在家用它了解血细胞计数。在我们开始以前，这样的家用产品基本没有。当时团队都是工程师，对技术那一边比商业更有兴趣。</p>
+<p>后来进了行业，我们去找小诊所，说你们可以拿设备监测病人。很快发现，医生要给用于这台设备的服务收费，否则业务上不成立。当时有个远程患者监测项目，让医疗机构可以为监测活动收费。我们就想能不能在提供设备之外，把收费也做了。医生无需再交给另一个人做，我们的收入也不依赖第三方收费商。</p>
+<p>做起来才知道，第一，比预料难很多。医疗中的交易看着简单，细节非常复杂。第二，行业没有解决这个问题。「我做完了服务」到「我能可靠收到钱」之间并没有直通的路径。我们先为自家产品做了收费平台，后来发现这是整个医疗机构都会碰到的问题，索性开始给诊所的全部业务做，确保提供的服务都能收到钱。这又继续发展。诊所需要收费平台，也需要病历记录平台、电子健康档案和接诊系统。把诊所运营好，需要的基础工具仍有很多缺口。我们一路学过来，也就一路做了进去。</p>
+<p><strong>主持人</strong>：从硬件转到软件，是出于商业原因？</p>
+<p><strong>Parthasarathy</strong>：哪个问题痛得更厉害，我们就到了哪里。医疗服务机构缺的是关键的软件工具，眼下并没有同样强烈地想买更多检测硬件。</p>
+<h4 id="chapter-3">06:16｜居家检测用在哪里，为什么与 Commure 合并</h4>
+<p><strong>主持人</strong>：显微镜产品卖给小诊所，是诊所自己用，还是把检测交给第三方化验室？</p>
+<p><strong>Parthasarathy</strong>：我们不做化验室那一块，直接做居家检测。诊所把设备给患者，由患者自己做。</p>
+<p><strong>主持人</strong>：为什么要自己做？我可能更愿意让化验室做。</p>
+<p><strong>Parthasarathy</strong>：某些患者要即时结果，适合在家测。比如做肿瘤化疗，副作用之一是血细胞计数会很低，有一种情况叫中性粒细胞减少。中性粒细胞太少，一次很简单的感染也可能致命。你身边如果有人化疗，会看到他们得隔离、格外小心。还有不同的疾病或用药会压低血细胞计数，比如某种治疗精神分裂症的药可能有这个副作用。对这些人，必须实时了解结果，不能等化验室。</p>
+<p><strong>主持人</strong>：你们当时叫 Athelas，从血液检测做到收费服务。后来什么时候跟 Commure 合并？</p>
+<p><strong>Parthasarathy</strong>：你那条时间线是对的，2023 年十月。</p>
+<p><strong>主持人</strong>：为什么合，原来的假设是什么？</p>
+<p><strong>Parthasarathy</strong>：Athelas 更多服务中型市场的独立医生诊所，可以想象由多达两百人一起工作的医生集团。Commure 是 General Catalyst 内部孵化的，面向全国规模最大的企业级医疗机构，早期客户有 HCA 和 Jefferson Hospital 等。合并是想用相近的一套产品覆盖两类市场。Athelas 长期想做企业市场，能不能借 Commure 做过的事跨过门槛？从 Commure 的角度看，这套产品对中型机构有用，对大机构也有吸引力，很多难题相同。能不能用 Athelas 的技术能力把产品推到大客户？双方这样合到了一起。</p>
+<h4 id="chapter-4">09:02｜患者接受服务，为什么医生要同保险方交涉</h4>
+<p><strong>主持人</strong>：合并后有很多 AI 的进展，等会儿再说。先讲美国医疗行业是什么样吧。我常听到付款方、医疗机构之类的词，我是新手。Claude 做了张图，或许能帮助对话。</p>
+<p><strong>Parthasarathy</strong>：最简单地讲，医疗服务和美国多数交易不同，接受服务的人不是唯一付款的人。你去接受医疗，费用通常有一部分是保险公司付。有些例外，比如肉毒素注射经常是现金自付，是另一个小市场。绝大多数服务按保险这一套走。基本概念不复杂，从里面看，经营影响却很大。</p>
+<p>假设你是个小诊所。餐馆里点了餐、付了钱，餐馆收钱，交易就完了。医疗复杂得多。第一，患者来了，做了服务，得确定他有没有资格接受这项服务，原先是否应该做。第二，患者欠多少，保险方欠多少。患者那一份最好先收，因为保险方会叫你找患者收。出了诊所，再从患者那里收钱难很多。第三，得和一个不见人、不见脸的机构打交道，可能在接下来的三个月里打无数个电话。</p>
+<p><strong>主持人</strong>：这里说的是提供服务的诊所。</p>
+<p><strong>Parthasarathy</strong>：对。第四，那家机构突然说患者没资格接受这项服务，或者不按你以为应得的金额赔付。你还得有办法申诉。最后，合同说一项服务付 20 美元，实际却可能只付 15 美元。你得自己发现，有时还得走法律程序去争，寸步不让。这就是医疗机构做生意的体验。也是美国社会一类问题的缩影，小机构和小企业主为已经做过的工作去和大公司争取款项。最后还有患者预期自己付一个数，结果另一个数，你得当中间人告诉他：我知道你以为付十美元，保险实际不赔这项，你得付五十或一百美元。里面非常复杂。</p>
+<h4 id="chapter-5">12:20｜独立医生为什么减少</h4>
+<p><strong>主持人</strong>：这会不会解释一张图上的趋势？2012 到 2024 年，独立执业医生的占比从约 60% 降到约 42%，归医院或私募股权拥有的诊所增加。</p>
+<p><strong>Parthasarathy</strong>：有几件事同时发生。第一，开诊所的行政负担太大，医生不想管，或者想卖了，回去专心行医。行政工作包括为了回款而走的繁文缛节、每次出错可能被告的法律风险、请够人手的困难。除了医生和其他治疗人员，还需要收费、资质核验等专业人员。运营越来越难，又没有新工具来帮忙。医生会想，自己进入这一行时，可没打算搞这些管理杂事。</p>
+<p>第二，医院过去二十年的商业模式有些变化，医院开始主动掌控客源入口。利润主要来自一部分大金额的手术和病例。肿瘤治疗是一条大业务线，心脏手术、膝关节手术也是。医院希望可能需要这类高金额治疗的人都来自己这里。于是买下周边门诊，告诉他们你现在是 Stanford 或我的医疗网络的一员。病人过来，默认或最简单的转诊路径就是送到总院。</p>
+<p>医院会跟踪「外流」。假设一个膝盖问题的全部疗程花 100 美元，医院希望 99% 都在自己网络里产生。这是医院所有的诊所变多的一部分原因，收购客源入口，让它能控制医疗系统的资金流向。与此同时，医生也在过劳，不想再运营自己的诊所。</p>
+<p><strong>主持人</strong>：你说的门诊，是急诊室吗？像各地急诊中心？</p>
+<p><strong>Parthasarathy</strong>：也有门诊式急诊，我说的还包括家庭诊所和全科，也就是初级保健医生。大体上，在医院楼外进行的就诊很多都算门诊。这类机构通常独立性更高。</p>
+<h4 id="chapter-6">15:15｜医疗并购的代价与政策两难</h4>
+<p><strong>主持人</strong>：你觉得这趋势好还是坏？</p>
+<p><strong>Parthasarathy</strong>：我觉得平衡已经偏了。医生越来越倦怠，觉得失去了工作目的。这和很多人在大机构的体验相同，作为一个齿轮，原来做医生的热情和目标都变淡，除非你本身就喜欢大公司。医生觉得自主性、权力、创意空间减少，也更难决定自己的职业怎么发展。</p>
+<p>另一边，患者觉得医疗越来越不个性化。三十年前，他们知道自己医生叫什么，可能在杂货店、社区中心或教堂还见得到。现在更像在和公司打交道。第三，大机构未必了解当地人的需求。它们有的很有效率，也确实提供很好的医疗。我们希望医生能再次把自己当作治疗者，自由选是进入大企业还是自己做，这类似很多工程师和创意职业拥有的自由。现在趋势往大机构这边走得过头。</p>
+<p><strong>主持人</strong>：政府在这当中做什么？会想压住这个趋势吗？大家好像很不喜欢私募股权，也不愿意医院被私募收购。法律和政府如何影响它？</p>
+<p><strong>Parthasarathy</strong>：政策首先面对的是：医疗支出太多，结果并不好。政策制定者想推动更便宜、质量一样的治疗。另一方面，医院往往是当地最大的雇主。比如内布拉斯加某选区，议员认识医院 CEO，因为医院是当地最大的雇主。政府需要处理多重目标，既要解决医疗支出实在太高，也得让本地居民感觉仍然能得到高质量的医疗。</p>
+<h4 id="chapter-7">18:00｜门诊手术中心、设施费和政府费率</h4>
+<p><strong>Parthasarathy</strong>：一停服务，大家马上会感受到。解决成本的一大做法是让更多治疗在门诊完成。同样的手术，在门诊手术中心 ASC 完成，价格可能只有大医院的一小部分。费用中有一项设施费，在大医院这里是很大的一块。政府想推动更多服务到低价的地方做，鼓励更多机构设这样的手术中心，也鼓励高免赔额保险，让患者直接感觉到在医院做手术贵多少、自己作决定。</p>
+<p>另一个方向是简化医疗系统，减少机构为收钱得闯过的关。这个政策议题很长期，我不认为近期能解决。还有一直在谈的医生该拿多少。由美国医疗保险和医疗补助服务中心 CMS 确定 Medicare 的费用表，往往是其他付款方谈同样服务时参考的基准。相关费率涨幅现在比通胀慢得多，这是政府控制医疗成本的有意安排。</p>
+<p><strong>主持人</strong>：能不能再解释一下？你是说 Medicaid 决定医疗成本？</p>
+<p><strong>Parthasarathy</strong>：CMS 是全国机构，它有一张费率表，可以想成合同价格。Medicare 是全美最大付款方。按这张表，有 Medicare 的患者在某个县接受一项服务，就按相应金额付给医疗机构。例如膝关节手术有一项对应费率。许多私人保险会在这个基础上谈，说我给你 Medicare 的 1.3 倍，或者 1.1 倍。这是一整套费率的基准。</p>
+<p>费率怎么定，还有很复杂的游说过程，各专科医生的利益也不一样。骨科医生说膝关节手术该多给，那些项目可以少给。全科医生会说自己收得太低，这会让医生不想做一般诊疗，都去做高度专科化的医疗。这个程序定下的费率，在很大程度上决定医院和小诊所能收多少。另外还有直接签合同这一层。比如联合健康会和想加入其服务网络的医生谈，哪些服务给多少钱。医生可以谈价格，怎么谈到高一点的费率，也有一整套做法。</p>
+<h4 id="chapter-8">21:21｜私人保险为什么会给医院更高的费率</h4>
+<p><strong>主持人</strong>：为什么私人保险给得比 Medicare 高？比如为什么给 1.3 倍？</p>
+<p><strong>Parthasarathy</strong>：保险公司希望让人相信，它的网络里有最好的服务方，得给好医生、好医院加入的理由，也想和优质品牌建立关系。</p>
+<p><strong>主持人</strong>：比如保险公司会因为 Stanford 的名气，而更想让 Stanford Health Care 加入网络？</p>
+<p><strong>Parthasarathy</strong>：对。想象你明天去办公司的医保，却发现不能再走 Stanford，而你过去十年都去那里。你就得换医生，这是个问题。Stanford 有谈判筹码，会争取较高的费率。对 CMS 则没有同样的议价空间。某种意义上是集体议价，大医疗系统的议价能力更强。</p>
+<p><strong>主持人</strong>：还有一张医疗开支分布图。Medicaid 大约占两成，抱歉，是 Medicare 约 22%。这就形成私人保险费率的一个基准。另有私人保险和自付。你觉得图里有什么值得留意？</p>
+<p><strong>Parthasarathy</strong>：私人保险和 Medicare 的分类会有交叠。Medicare Advantage 增长很快。满 65 岁以后，你可以直接用 Medicare，也可以选政府把相应的钱给一家私人保险公司，由它运营这份医疗保险、自己承担盈亏。政府按参保人给相应金额，你和保险公司通过私人一方订立保险关系，计划属于 Medicare Advantage。不知道这张图具体怎么划分，叫「私人保险」的一部分可能是政府出钱。Medicaid 也可由当地私人企业运营。例如 Molina 是它最大的运营方之一，但它是私人公司。钱从哪里来、由谁经办，是会交叉的。有的主体是私人，有的是公营。</p>
+<h4 id="chapter-9">24:15｜单一付款和多元付款如何取舍</h4>
+<p><strong>主持人</strong>：其他国家的医疗制度是个大话题。加拿大市场和美国的运营方式有什么不同？</p>
+<p><strong>Parthasarathy</strong>：我不是加拿大医疗专家，只能讲大体。它的主要制度是单一付款方。政府承担很大一部分支付并确定费率，居民直接通过公共系统得到医保，一般由税收支持，无需另向政府交订阅费。也有私人补充计划和自费项目。比如有些服务你自己付全额，有些私人计划愿意补助。加拿大、欧洲许多国家总体是由政府主导的公共付款，也通常少一些在中间经办保险的机构。政府或公共系统承担从出资、为医院提供资金到处理会员业务的许多环节。新加坡在我看来是公共医疗运行最好的地方之一，也有相似之处。加拿大还是有一小部分私人保险，印度也开始出现一批当地私人保险公司。</p>
+<p><strong>主持人</strong>：你会说单一付款方比多付款方好吗？</p>
+<p><strong>Parthasarathy</strong>：各有取舍，我不替它们排优劣。大家喜欢私人保险，一个原因是弹性较大，愿意多花钱可以买到更好的服务。医生也有较强议价能力、收入更高。很多医生移居美国，做同样的服务能拿到家乡两三倍的收入，原因就在这里。问题是美国花的钱比欧洲取得同样结果所需的多很多，成本飙升，结果没有相应变好。</p>
+<p><strong>主持人</strong>：也因此有人出国看病。</p>
+<p><strong>Parthasarathy</strong>：医疗旅行已经很普遍。美国最终还得给联邦政府很大的压力，让它想办法付这笔账。我觉得长期有撑不住的风险。其他国家也有类似财政问题，英国 NHS 正面临很大的资金困难，只能决定某类服务不做。一些它认为可以自选的项目，美国的保险却会赔付。公共付款的一套标准适用于大多数人，某些地方等待会更长，给医生的钱也更少，制度却更简单。私人体系灵活，但操作更混乱，融资还给政府造成很大压力。就像图上若干部分显示的，很多钱最终仍来自政府。</p>
+<h4 id="chapter-10">27:46｜高免赔额计划和就业绑定的代价</h4>
+<p><strong>Parthasarathy</strong>：有几项趋势。以前作为就医者，大家没有高免赔额的时候，不太需要直接面对医疗价格。过去五到十年，高免赔额变多，保险方和患者分摊更多费用。大家抱怨账单，因为直接感到负担，所以有人提全民 Medicare。另一个特殊之处是，你往往要通过雇主计划或当地 Medicaid 才能得到医保。许多其他国家，包括一些发展中国家，你辞职也知道医保还在。美国如果辞职或被裁了，有可能突然没有保障。这样的取舍很激烈，我觉得未来五到十年会改变。</p>
+<p><strong>主持人</strong>：为什么近五到十年高免赔额计划流行？</p>
+<p><strong>Parthasarathy</strong>：首先，总成本涨得相当多，行政、设施和大家期待的医疗都算。我们希望身边就有世界级癌症研究中心，这很贵。行政和医疗本身的支出都上去了。第二，保险市场变得像寡头，几家大机构控制市场，议价更强，可以更积极地把成本分给患者。第三，从保险方视角，它要让消费者感受到价格，避免人人都挑最贵的选项。刚才谈为什么鼓励到门诊做手术，就是让患者想：我有三千美元免赔额，不想一下花完，那去便宜很多的门诊吧。</p>
+<h4 id="chapter-11">30:22｜成本涨在行政还是医生工资</h4>
+<p><strong>主持人</strong>：我本可以画个图，钱怎么分。大头是否给了提供方，尤其实际看病的医生？</p>
+<p><strong>Parthasarathy</strong>：更有意思是哪里增长最快。大部分增长来自管理环节。按 CMS 医生费率看，医生的收入长期在社会头部百分之一。没有冒犯医生的意思，医生觉得自己该拿更多也有理由。但按通胀折算，收入没有增加很多。相比之下，行政人员和整个医疗官僚体系增长得非常快。</p>
+<p><strong>主持人</strong>：我在 X 上见过类似图表。行政人员怎么统计有点问题，趋势大体说得通。你能再讲一遍吗？</p>
+<p><strong>Parthasarathy</strong>：成本上升主要来自围绕医生的支出，行政、楼宇之类。医生本人剔除通胀后赚得没有多很多，仍然是社会上收入最高的一群人之一。</p>
+<p><strong>主持人</strong>：你们想降低美国医疗成本。有什么办法？</p>
+<p><strong>Parthasarathy</strong>：一个很直观的办法就是把行政成本压到接近没有。收服务费为什么难，患者管理为什么要招那么多人，电子病历要向供应商付多少钱，都可以逐项解决。希望开一家医疗机构，像开技术公司一样简单。现在技术创业可以订阅 Stripe、Rippling 等几家服务，就不用先招一个巨大团队。医疗还要招大团队、做资质审核，应付一大堆麻烦。把行政支出做得很低、很简单、可预期，这是第一步。</p>
+<p>第二是引入竞争。自己开诊所太难，竞争有限，医院常成为本地垄断方，有自己的价格体系，同时还被当地大保险公司制约。增加能独立经营、相互竞争的机构，它们可以在价格和透明度等方面竞争。</p>
+<h4 id="chapter-12">33:02｜小诊所如何与医院竞争</h4>
+<p><strong>主持人</strong>：小诊所怎么在价格上竞争？听起来有点反直觉。</p>
+<p><strong>Parthasarathy</strong>：想想初创企业，它们一直能比大公司卖得更便宜。人少、行政少、麻烦少，效率就高。小诊所会出现这种反向的规模效应。一家大医院做件简单的事可能要经手五十个人，有时一个人就能做完。小公司可以把收费做得更简单、更透明。第二是人与人接触和服务质量。大医院最终是很庞大的机构。人们喜欢小企业，因为觉得有个人在关心自己，会来跟进。这是小诊所能持续发挥的优势。</p>
+<p><strong>主持人</strong>：有人会担心门槛低了以后，会有坏行为者进来。毕竟做的是医疗，真的影响健康。是不是应该有很多监管把关？</p>
+<p><strong>Parthasarathy</strong>：这两件事能同时做。以前也有很多独立医生，关心医疗质量、遵守监管，做得很好。如果要我讲，我觉得有些私募股权投资人比医生更容易背离该做的事。技术可以让做对的事更容易。开小公司，能用会计软件把账做好，并不妨碍你合规。医疗也一样，工具合适，小诊所也可以严格按规则运营。</p>
+<p><strong>主持人</strong>：别国的制度里，你希望把什么移到美国？</p>
+<p><strong>Parthasarathy</strong>：如果我是总统，我赞成把就业和能不能获得基本医疗保障分开。假设你刚被裁，接下来三个月发生车祸。难道单因为恰好遇上这些事，你得把费用全自付？这样的制度很难理解。医疗债务是人们面临的一大问题。按我引用的估计，个人破产约有一半与医疗成本有关。这个问题应该设法解决。</p>
+<p><strong>主持人</strong>：这个数字真的惊人。</p>
+<h4 id="chapter-13">36:00｜透明标价与面向诊所的一体化软件</h4>
+<p><strong>Parthasarathy</strong>：即使在选举时，医疗成本也是最让人生气的问题之一。你本以为只是常规拍张 X 光，也可能拿到账单要付五万美元。要是没有保险，除非你很有钱，这很难承受。社会在讨论怎样更好地照顾孩子，现行安排却迫使人人得有工作，否则可能离因病破产只差一步。应该向其他国家学，想办法保护人们免受这种极端医疗费用冲击。</p>
+<p>第二是继续把服务引到最经济、最合适的地方。美国鼓励在门诊做更多医疗，这个方向做得对。第三是价格透明。人们进门前理应知道预计付多少钱，经济生活里其他地方一直有这种预期。医疗有价格透明法律，目前执行仍不够。透明了才能有价格竞争。相信市场经济，就得让价格看得见，才谈得上真正的竞争。</p>
+<p><strong>主持人</strong>：现在来谈 Commure 的产品。给我解释一下这张图。</p>
+<p><strong>Parthasarathy</strong>：屏幕上词有点多，我讲简单些。我们想做一套运营诊所和提供医疗服务的平台，从头按 AI 和自动化来设计，需要的东西在同一个平台。医生和诊所老板不是工程师，不想向二十家供应商买二十件东西，再想怎么把它们粘起来。实际接起来很痛苦。另外，只做就医流程的一处也不行，各环节紧密相关，要在整个就医过程中相互取得必要的信息。</p>
+<p>最先是接诊。患者打进来，是用 AI 呼叫中心接，还是短信服务？收到转诊传真，要判断接不接、怎样安排。这是我们叫作接诊的一块。</p>
+<p><strong>主持人</strong>：图上就是前端？</p>
+<p><strong>Parthasarathy</strong>：对。前端还有核实保险会不会覆盖，所以和整个医疗收费周期紧密相连。</p>
+<h4 id="chapter-14">38:51｜排班、电话、转诊与保险核验</h4>
+<p><strong>主持人</strong>：我们一步步来。</p>
+<p><strong>Parthasarathy</strong>：排班异乎寻常地复杂。每位医生都想管理自己的日程。有的不想同时排某两位病人，要把复杂患者放在星期一，有的要固定午休。Medicare 还会规定某种服务不能同时看两个人。日历有很多约束，要把病人妥善排进去。</p>
+<p><strong>主持人</strong>：现在是让行政人员排？</p>
+<p><strong>Parthasarathy</strong>：大量复杂的表格和许多行政人员。第二是电话。多数人还是打电话预约。你需要足够多的人接听，有时还要在下班后接。有一部分业务曾外包到菲律宾，现在有了 AI 服务，又回到美国本地。</p>
+<p><strong>主持人</strong>：所以你们在语音代理上花了很多时间。</p>
+<p><strong>Parthasarathy</strong>：对。预约和与患者沟通，其实是诊所获取客源的方式。不接一个来电，可能就丢掉一次转化机会。第三种患者来源是转诊：膝盖疼，你先看全科医生，医生认为需要找骨科，会给好几位骨科医生传真，问谁能帮忙看这个病人。骨科诊所收到传真，得先读，看看病人是否适合、保险能不能用、自己收不收这种保险，再联系患者并安排预约。这就像把获客线索转变成订单。</p>
+<p><strong>主持人</strong>：所以这从结构上解释了大医疗系统为什么会出现。转诊原来是外部业务，现在被圈在了一家网络里。</p>
+<p><strong>Parthasarathy</strong>：对，变成一个封闭体系。另外他们有很多员工，承接转诊会更快。谁第一个接到转诊，往往就得到患者。他们有更多人或更好的技术去做这件事。</p>
+<p><strong>主持人</strong>：下一步就是查保险覆盖。</p>
+<p><strong>Parthasarathy</strong>：保险并不自动承保所有服务，有些要保险公司先认可你确实需要这项服务，这叫事前授权。有的保险方不要求授权，可以直接看病。另一些会要求。核验的第一问是患者有没有要用的授权，或者是否免授权。第二是这份保险你接不接。并非所有机构都得接 Medicaid，有些说给的费用太低，不接。于是要查保单、你对自己的服务接不接受这种保险，以及这个时候是否接这种患者。多数其他国家没有这一套问题。</p>
+<h4 id="chapter-15">41:52｜首次索赔为何仍有两成左右被拒</h4>
+<p><strong>主持人</strong>：因为保险就把人挡在外面，也不好。</p>
+<p><strong>Parthasarathy</strong>：确实不好。现实是，国内最贫困的人很难得到质量最高的服务，这就是 Medicaid 要面对的问题。医生和服务机构也会说，政府得提高经费，不能指望他们长期亏钱服务这些患者。法律有不同要求，比如接受政府资金的医院必须收这类患者，门诊有时可以自己决定。</p>
+<p>患者说自己有某份保险，也可能过期了，资料里的保险不对，会员编号错了两位。要是没有先确认，基本上就是免费提供了服务。除非有人兜底，没人愿意。所以得逐项查保险有效吗、有没有过期、我接不接、它保不保我的服务。即便卡上写联合健康，下面可能有五千个细分计划，也要看这项服务是否在具体计划覆盖范围内。</p>
+<p><strong>主持人</strong>：医生已经做了项目，保险公司最后没付，多久发生一次？</p>
+<p><strong>Parthasarathy</strong>：经常发生，要看诊所。行业有个指标叫首次通过率，即第一次递交就获准的索赔占多少。运营好的机构通常是百分之八十几，意味着往往仍有至少约 15% 到 20% 的索赔直接被拒。</p>
+<p><strong>主持人</strong>：这 20% 会不会特别集中在复杂病例？</p>
+<p><strong>Parthasarathy</strong>：还是取决于业务类型。手术业务里，许多拒赔是认为患者缺乏做这些服务的医学依据。你做了膝盖手术，保险公司觉得病人用居家理疗就可以。你要拿出医疗记录来证明需要手术。</p>
+<p><strong>主持人</strong>：为了防欺诈？</p>
+<p><strong>Parthasarathy</strong>：对。有人会做昂贵的项目并从中获款，保险方需要一定的制约。能理解这套规则从哪里来，发展到今天却成了大家都不喜欢的繁琐流程。</p>
+<h4 id="chapter-16">44:10｜就诊前准备与自动病历</h4>
+<p><strong>主持人</strong>：到第三步了。</p>
+<p><strong>Parthasarathy</strong>：第三步是就诊和记录。假设要做个医疗项目，医生得知道谁把你转过来、为什么来、从你报告问题到今天发生了什么、做过哪些化验、有哪些重要信息，进房之前应该了解情况。现在的医生并不总能做到。他们进来问，能不能从头说说你为什么来。</p>
+<p><strong>主持人</strong>：他们还有一大堆病人要看。</p>
+<p><strong>Parthasarathy</strong>：是，信息时代大家都遇到资料太多。有些人索性放弃想掌握全部情况，先跟患者谈谈再说。但这样会错过重要细节。就诊前流程的第一项，是搞清病人为什么来。AI 能消化大量信息，让医生注意最重要的事。我们把电话、上一次就诊、化验、X 光的信息拉进来，给医生做一份简报，说明来由和要点。</p>
+<p>真正见到患者时，写病历有两个目的。一，留下事实依据，知道人为什么来、发生了什么，也让随后的医生能接上。二，我认为更重要的是回款。没有文档就无法证明服务的合理性。就诊和病历的一大部分，是为了留下足够记录，说明为什么要付这笔费用，还有很多合规规则。</p>
+<p>现在很多就诊能用环境式 AI 做记录。医生讲话，有一款应用在那里录音，再把完整语音转成医疗相关、能支持保险付款的病历。我们做了这样的产品。以往医生晚上还要写发生了什么。现在看完病，笔记基本就做完了。这是这轮 AI 转型给医生最有用的变化之一，客户很喜欢。</p>
+<p><strong>主持人</strong>：为什么有那么多初创都来做？问题太简单，像给模型套一层界面吗？</p>
+<p><strong>Parthasarathy</strong>：首先问题边界很清楚，其次它很有价值。医生时间可能是整个医疗系统里最贵的东西。拿一个边界清楚的产品解决最贵的一环，需求自然大。眼下这个市场大体已被占了，初创很难只靠这项进入。</p>
+<p><strong>主持人</strong>：你们作为综合平台还能做，单点产品很难单靠它做成公司。</p>
+<p><strong>Parthasarathy</strong>：三年前还少有人看见过这类产品，那时有机会。现在要成为大平台的一部分，电子病历厂商也开始提供了。机会不如从前。不过护理、就诊前准备、处理就诊后的工作，还有很多能做，方向上更像代理接手医生的工作流。机会仍存在，新进入者靠一个记录工具发展的空间已经小了。</p>
+<p><strong>主持人</strong>：哪些工作还在手工做？</p>
+<p><strong>Parthasarathy</strong>：就诊前梳理患者为什么来，还有开化验单、下药单、给转诊方发致谢和文档、解释患者为什么来。这些还可以自动化。其中大部分应该不多久就会自动化，但现在医生仍会做。</p>
+<h4 id="chapter-17">48:25｜从医疗记录生成收费编码</h4>
+<p><strong>主持人</strong>：下一步，编码。</p>
+<p><strong>Parthasarathy</strong>：编码就是给保险方开一张收费清单，说我做了这些服务。听着简单，实际复杂得很。一场就诊可以对应多种编码，代码可以按不同方式组合。有专门的一行人在研究，什么编码符合这次就诊，能够收到该收的费用。</p>
+<p><strong>主持人</strong>：把生成的全部病历变成服务账单。你要把它编码，因为保险方已经告诉你哪类服务付多少钱。</p>
+<p><strong>Parthasarathy</strong>：对。</p>
+<p><strong>主持人</strong>：听起来有人会钻空子。</p>
+<p><strong>Parthasarathy</strong>：难免有人想通过规则优化。各家保险对代码组合的支付条件也不同。这个领域有很多大家不公开说的做法。主要是医生本身不熟悉代码体系，不可能一直跟踪很细的变化到底怎样影响回款。行业有职业编码人员。现在越来越多的工作可以由 AI 给出一个编码建议。</p>
+<p><strong>主持人</strong>：做好编码，一般能把费用提高多少？</p>
+<p><strong>Parthasarathy</strong>：极端时会很明显。有些人一直把复杂程度编得过低。常见差异是中等复杂度和高复杂度手续。高复杂度的费率可能是另一档的 1.5 倍。问题在于记录是否支持高复杂度，有没有足够的病史资料表明患者符合那一档。这里有一定收益，我一般觉得没有增加患者数量的价值那么大，但也值得优化。医生最后得签署确认所有编码。工具只能给建议，哪项服务做过，由医生确认。</p>
+<p><strong>主持人</strong>：独立诊所医生把病历发给第三方编码，还是在公司里请人？</p>
+<p><strong>Parthasarathy</strong>：视情况。比如初级保健诊所每天比较标准，常用 99213、99214，基本是诊室就诊。医生熟悉自己常用的五到十个代码，反复用这些就行。如果做复杂工作，比如骨科手术，就可能要请编码员。</p>
+<h4 id="chapter-18">51:16｜预收患者分摊，再把索赔投递给正确的计划</h4>
+<p><strong>主持人</strong>：下一步是提交索赔。</p>
+<p><strong>Parthasarathy</strong>：图上有一步漏了。查完覆盖后，患者来了通常得先付一部分，叫就诊前应收额或患者责任金额。</p>
+<p><strong>主持人</strong>：比如定额共付。</p>
+<p><strong>Parthasarathy</strong>：可能是定额共付，可能按比例分担，也可能是免赔额。做自费项目时可能要付全款。有时一次就诊一部分自费、一部分保险付。比如理疗里有干针等项目，有些保险不付，但你会提供。要先收自费的部分，再找保险公司收另一部分。要算这次访问收多少、之前还有没有欠款、这次收多少以前的余额。如果患者有分期计划，就收当期要付的金额。</p>
+<p><strong>主持人</strong>：这由医生做？</p>
+<p><strong>Parthasarathy</strong>：通常是诊所前台的人做。</p>
+<p><strong>主持人</strong>：要收到患者的钱才能向保险提交？</p>
+<p><strong>Parthasarathy</strong>：可以先提交。但保险方可能回复说，你报了一百美元，患者欠三十，我欠七十，所以我付七十。患者已经不在了，你的应收账款还缺三十。可以给人打电话、发短信，可钱不一定收得回来。</p>
+<p><strong>主持人</strong>：送给债务催收公司。</p>
+<p><strong>Parthasarathy</strong>：催收也未必有用，这些债务通常只能按面值零头出售。经营得好的诊所，会尽量在事前收可以收的金额。</p>
+<p><strong>主持人</strong>：收了这部分，接着提交索赔？</p>
+<p><strong>Parthasarathy</strong>：然后就诊，再提交。拿到保险卡，还要判断向哪里递交。写着联合健康，不表示全都交到同一个地方。不同子计划可能有不同的地址。碰上工伤保险，有时还得邮寄纸质索赔。你得找到正确的渠道，再把索赔交过去。</p>
+<h4 id="chapter-19">54:00｜索赔等待、少付核验和对账</h4>
+<p><strong>Parthasarathy</strong>：一般会通过清算机构提交，尽量把医疗必要性的说明一并送上，证明做过哪些服务、为什么需要做。之后就交给保险方。</p>
+<p><strong>主持人</strong>：付款方决定付多少。通常要等多久？</p>
+<p><strong>Parthasarathy</strong>：很不一定。Medicare 通常三十天内会回，私人保险十五天内也可能回。长尾有的始终不回，你得去找，说你们这单一直没答复。工伤保险可能要六十天，跨度很大。</p>
+<p><strong>主持人</strong>：医生或诊所有一块专职团队去管。</p>
+<p><strong>Parthasarathy</strong>：有，那叫收费团队，负责跟踪应收款。</p>
+<p><strong>主持人</strong>：流程图里看来少了不少步骤。哪些最重要？</p>
+<p><strong>Parthasarathy</strong>：少了大概十五步。有时一个患者有好几份保险，主保险、次级保险，甚至还有第三级。假设孩子的父母都工作，都有医保，通常主保险负责保险方的份额，主保险算出来由患者承担的钱，可能还要找次级保险付。所以不能看到患者责任金额就直接向患者收，要在多方之间协调。</p>
+<p>付款方可能说已经付了，得核对金额是不是合同约定的，这叫少付核验。比如五项服务只付了三项，另两项留下，说那两项不给。</p>
+<p><strong>主持人</strong>：是保险公司的系统弄错了吗？</p>
+<p><strong>Parthasarathy</strong>：那是善意的理解。他们也可能有倾向于多拒一些、让你去争的政策。双方成本不对称，你的时间比他们的时间贵。他们可以拒赔，在一些单子上少付几美元，等你去追。</p>
+<p><strong>主持人</strong>：因为有的机构不会花全部时间追，这也成了商业模式的一部分。</p>
+<p><strong>Parthasarathy</strong>：对，累积起来金额不少。所有这些要跟着查，有时没有任何回应也得去问。最终保险方会发一份福利解释说明 EOB，或电子付款通知 ERA，大体一个可为纸质、一个是电子。里面可能说你报一百美元，超出合同费率的二十美元做合同调减，另二十美元归患者，我付了六十。</p>
+<h4 id="chapter-20">57:01｜从付款通知到实际收钱</h4>
+<p><strong>Parthasarathy</strong>：接下来还要看六十美元有没有真的出现在银行账户中。这是银行对账整个环节。账户里有联合健康的一张一万美元的支票，现在手里有一份六十美元的电子付款通知。那些明细加起来是否等于一万？不容易核，但要把账结掉就要做，否则钱会在中间不见。</p>
+<p>还要把到账和调整录进系统。保险方说二十美元是合同调减，永远不会付，诊所要决定接受吗。是当作按合同本来就不该收，还是我们本应收到但算了不追，是注销？还是继续争议，把余额留着？这些都要决策。最后账上要对齐，申报收费额等于已经收到的钱加上调整。做完这些账务，月底才有希望结账。</p>
+<p><strong>主持人</strong>：诊所和付款方日常怎么沟通，用邮件吗？有时还得寄东西？</p>
+<p><strong>Parthasarathy</strong>：日常通常不是邮件。清算机构有专门的数据文件格式，按那个格式发，按另一个格式收。有各家保险方的门户，可以登录获取信息，每家的操作不同。也可以打电话，常常等两个小时，接的人可能在海外，几乎不了解情况，只照屏幕读。追查款项是这样的体验。</p>
+<p><strong>主持人</strong>：现在好的一点是能让代理替你处理这些争议。</p>
+<p><strong>Parthasarathy</strong>：可以说是双边竞赛，对方也有代理接电话。工具确实让医疗机构对系统多了一点掌控，但双方还很难站在同一水平。</p>
+<p><strong>主持人</strong>：你们的代理做这些活，同时别人让自己的代理来应对？</p>
+<p><strong>Parthasarathy</strong>：这是军备竞赛。得跟上并用相应工具，否则很多钱拿不回来。</p>
+<p><strong>主持人</strong>：实践中有人上法庭挑战这种做法吗？难怪有人不喜欢保险公司。</p>
+<p><strong>Parthasarathy</strong>：不少诊所每月把未付的索赔收起来，去当地仲裁机构要求保险方付款。很多规模较大的诊所确实这么做，也在用法律系统争取。更高层面，你能集合许多小诊所和联合健康较量吗？很难，对方的钱比你多。除了受雇于保险的医生，很多医生对保险很不满，觉得找回应得的钱太难。</p>
+<h4 id="chapter-21">01:00:12｜为什么先提高首次通过率</h4>
+<p><strong>主持人</strong>：如果保险公司也设代理跟你们的代理周旋，但我可以全天跑代理，问题能不能解决？</p>
+<p><strong>Parthasarathy</strong>：有很多苦活可以省掉。我们的代理现在负责多数收费工作。大约七成申诉由代理撰写并发出，进入门户所做的核验决策，约九成是代理做的。</p>
+<p><strong>主持人</strong>：连电话也能打？</p>
+<p><strong>Parthasarathy</strong>：得谨慎。对方如果检测到是代理，而合同写明不能让机器人拨打，可能关掉你使用这套电话的权限。</p>
+<p><strong>主持人</strong>：这是新条件吗？</p>
+<p><strong>Parthasarathy</strong>：一直有。有的付款方不在意，有的在意。这是敏感地带，通常不该拿合同冒险。对方如果说，再两次发现机器人打电话就取消合同，你会知道不值得。</p>
+<p>而且打电话通常不是影响回款最大的环节。接电话的人离决策很远。有时能查到些信息，可有人一开始就想自动化电话，钱在别的地方。真正值得花时间的是把流程自动化、从开始就把索赔资料做正确，让它顺利出去。那是我们最花功夫的地方。</p>
+<p><strong>主持人</strong>：重点在提交本身。发生拒赔，回到一来一回那一段，已经很难补救。</p>
+<p><strong>Parthasarathy</strong>：一旦进了往返，你的索赔预期价值已经显著下降。问题是如何一开始就收到尽量多的应付额，此后每多拖一天，收回来的概率又低一些。</p>
+<p><strong>主持人</strong>：你们服务大医疗系统。有没有看到他们大规模砍掉收费部门？</p>
+<p><strong>Parthasarathy</strong>：明显看到收费团队生产率高了。更像是他们可以扩张，而不用招一大堆复杂工种，未必需要砍现有人手。多数医疗机构想发展，原来找不够收费人员，就做不大。这个阻碍缓解了，有的把员工转到前台、患者留存、获客等方面。花在收费团队的总钱变少，同时人力向别处转，整个流程更有效率。</p>
+<h4 id="chapter-22">01:03:07｜诊所拓客与合并的难点</h4>
+<p><strong>主持人</strong>：再讲讲获客？我曾替家里的朋友做过。以前来过、最近没来的病人，我们会发邮件或打电话，说，您有段时间没检查了，可以来看看。</p>
+<p><strong>Parthasarathy</strong>：这就是直接联系病人。也可以去找本地雇主。举例说，合作的一家中西部诊所旁边有政府实验室，是那个小城市最大的雇主。诊所会找实验室，说我是本地诊所，跟我合作，你的员工过来可以给一定折扣。当地大企业很大程度上影响医疗费用最终花到哪里，医疗机构因此有不少商务开拓可以做。</p>
+<p>专科诊所还可以发展转诊网络，说服其他医生把病人转过来，以及让患者满意，愿意在 Google 地图上留好评。这些需求拓展工作，很多诊所此前很少认真做。</p>
+<p><strong>主持人</strong>：你们约在 2024 年前后跟 Commure 合并，最大的挑战是什么？</p>
+<p><strong>Parthasarathy</strong>：文化不同。Athelas 很实干，面向中小机构。Commure 更着眼长期、覆盖大型公司。得把两种方式带到一起。</p>
+<p><strong>主持人</strong>：合并时双方各有多大？说的是收入还是人数？</p>
+<p><strong>Parthasarathy</strong>：大约一样。收入和人数等不同维度都差不多。Commure 可能大一点，约 20%，我没有精确数。许多方面可以说是规模接近的两家合并。</p>
+<p><strong>主持人</strong>：人员结构呢？Commure 是不是很多销售？</p>
+<p><strong>Parthasarathy</strong>：在企业级业务，不需要雇很多销售代表，一笔大交易可能就能改变整个公司。销售的队伍反而小些，但需要更多配套，比如法务和合规。因为面向大客户，运营方式像更大规模的公司。</p>
+<h4 id="chapter-23">01:06:00｜医院按采购周期买 AI，供应商很难自己创造一轮</h4>
+<p><strong>主持人</strong>：ChatGPT 2022 年出来，对合并有影响吗？</p>
+<p><strong>Parthasarathy</strong>：Athelas 更偏原生 AI，尤其环境式记录等产品。Commure 投资人这一边，你得问 Hemant，这有没有进入决策。不过他们也想做更多 AI 原生产品，那里出现了医疗领域最大的一轮采购。</p>
+<p><strong>主持人</strong>：大型医疗系统通常行动慢。如果不做 AI 产品，Commure 也还能谈新客户。为什么会决定做？想显示自己动作快？</p>
+<p><strong>Parthasarathy</strong>：大型医疗系统的决策跟着采购周期走，顾问等人会告诉他们某个产品类别起来了，需要买一套。AI 当时有很多这样的大额新需求。大概 2022 到 2024 年，每位 CIO 都被告知接下来几年要买环境式病历记录软件。所以你要能提供 AI 原生产品。现在大家被告知要买 AI 呼叫中心，要买 AI 原生的收费周期系统。要在这些波次出现时做好准备。很少有公司能靠自己创造一个采购周期，除非有特别大的影响力。通常市场先在动，你要理解它往哪里走。</p>
+<p><strong>主持人</strong>：回到合并，两套产品那么不同，怎么整合成一套？要把其中一家整个迁到另一边吗？</p>
+<p><strong>Parthasarathy</strong>：我们做了很多合并，也砍过产品线，还要组起一个统一的管理架构，都不容易。经验之一是，大事要早定。公司走哪条路、文化要什么样、什么产品留下什么关掉，这些问题很多。员工希望你决定下来，合并接着推进。拖下去，让所有人一直带着悬而未决的问题做事，会占据大家的精力。决定不可能百分之百正确，但要快定。</p>
+<p>第二，要在不熟悉的另一家机构里迅速建立信任。找能和你形成良好关系的人，让他们知道为什么能信任你，也让他们明确参与统一公司的领导。第三，尽快取得一次共同的成功，不要再说这是 Athelas 赢的、那是 Commure 赢的。要找到一件一起办成的事，让所有人从第一天就能有意识地讲清楚为什么合并是好事。最后，大家知道合并会有重复职位和人员调整。透明而迅速地处理，员工才能快些恢复正常工作。</p>
+<h4 id="chapter-24">01:09:46｜环境式病历之后的新采购波次</h4>
+<p><strong>主持人</strong>：你刚才说医院什么时候采购有自己的窗口，很多时候它推动你做。ChatGPT 出来后，除了病历记录和语音代理，还有哪些？</p>
+<p><strong>Parthasarathy</strong>：环境式病历最早形成大的采购周期。现在呼叫中心明显受到关注。</p>
+<p><strong>主持人</strong>：语音代理大概到一年半前才变得好用。医疗受监管，有哪些环节需要专门做？</p>
+<p><strong>Parthasarathy</strong>：要做很多。保险资格、对接档案系统、理解怎么做医疗对话、处理排班限制，都有很强的行业特征。但底层技术的能力已经有了。医疗采用总有滞后，呼叫中心在过去约六个月迎来了采购。另一项是 AI 原生收费。CEO 在问收费部门，AI 既然能提高生产率，你们怎么还没用上？这带来明确的采购需求，对我们很有吸引力。</p>
+<p>还有管理转诊。以前大家面对的都是传真，要怎样把它录进系统、变成可跟进的患者，再把预约安排好？它和呼叫中心产品相接，又是相对独立的需求。大致是当前几轮比较大的采购。</p>
+<p><strong>主持人</strong>：我看了一些 Tanay 的访谈。你们是想成为医疗行业的微软吗？</p>
+<p><strong>Parthasarathy</strong>：我会叫它医疗行业的苹果。</p>
+<p><strong>主持人</strong>：因为把这些过去单点买的产品组合起来，最终成为经营医疗机构的中枢平台。</p>
+<h4 id="chapter-25">01:12:00｜综合平台和 Summa Health 的合作</h4>
+<p><strong>Parthasarathy</strong>：我们的目标确实是中枢平台，一套统一的体验，大多数 AI 转型需求可以找一家可信赖的合作方。做这行有不同办法。有人选择追最热的一轮，呼叫中心热就做一家呼叫中心公司。但最后也要想清楚第二步、第三步是什么。我们想预先把那些工作做起来，成为不同产品能够落在上面的基础。</p>
+<p><strong>主持人</strong>：General Catalyst 在俄亥俄州收购了 Summa Health，你们有合作吗？</p>
+<p><strong>Parthasarathy</strong>：有，他们的环境式病历全部用我们，一部分编码应该也用我们，还有其他服务。</p>
+<p><strong>主持人</strong>：未来怎么合作？风险投资机构拥有医疗系统不太常见。你觉得还会一起做什么？</p>
+<p><strong>Parthasarathy</strong>：愿意承担风险的医疗系统很少。按它们承担的职责，自然喜欢晚一点买，或者买验证过的设备。Summa Health 愿意改变，希望走到技术前面。有心把新技术做好的公司和一家真实运营、愿意较快试用新工具的主流医院合作，是很好的组合。我们希望这段关系里还能出不少成果，把建产品、到实际环境使用、再迭代的周期缩短。</p>
+<p><strong>主持人</strong>：有哪些在 Summa 能做、其他客户那里做不了？</p>
+<p><strong>Parthasarathy</strong>：没有哪一项特别不同，他们只是愿意走快一些。还是跟很多医疗机构一样用 Epic，对接 Epic 有难度，内部组织又大，得逐层取得同意。不同之处是领导层有推动技术的明确使命，大家认同自己要做一个走在前面的医院。</p>
+<p><strong>主持人</strong>：买这家医疗系统的策略是什么？是想把它当实验室？</p>
+<p><strong>Parthasarathy</strong>：我不想用实验室这个词。实验室里有些试验会失败。在俄亥俄州当地承担关键医疗服务的系统，不能随便承担这种后果。对一家投资医疗的机构来说，问题是怎样用真金白银说明自己有切身利害，而不是每次都费力去说服别人先担风险。若你相信能运营得更好、更有效率，并对社会有好处，那就自己持有一套医院系统，做给业内看。</p>
+<p>打个直白的类比，Anthropic 内部大量用自家的编码模型，也发文章说开发者生产率上升。他们给的数字我记得是半年十倍。其他人才说，我们也应该这么做。得有人肯走一点前面，有限度地承担风险，让整个行业看到路径。标准的学术医疗中心不是生来就会承担这类风险。General Catalyst 想让这样一类机构出现。</p>
+<h4 id="chapter-26">01:15:52｜为什么不是所有创投资本都适合经营医疗</h4>
+<p><strong>主持人</strong>：会有别的风投机构仿效吗？医疗、金融这些受监管行业也许尤其适合？</p>
+<p><strong>Parthasarathy</strong>：我没有把握。首先得真正在医疗做长期投资，把它当核心业务，因为一家医疗系统在损益表上是一大项。大部分风投想要轻资产。</p>
+<p><strong>主持人</strong>：我也不想运营一家医疗系统。</p>
+<p><strong>Parthasarathy</strong>：光政治关系到资产负债表都很复杂，得长期看好医疗才会做。第二，要有相当多的专业能力，懂运营、收购医疗系统和管理变革。并不是每家风投现在都对医疗这么有兴趣。有很多机构想参与。如果人们看到技术给医疗带来的效果，或许会有更多人尝试类似模式。</p>
+<p><strong>主持人</strong>：收购以后换成了他们自己的人吗？</p>
+<p><strong>Parthasarathy</strong>：两种都有，引进了一些外部高管，今天 Summa 很多领导人仍来自已有团队。不只是因为要在本地生活。想象从外面派一群麦肯锡顾问进当地医院，告诉他们从今以后你们怎么做。大家会说，这些人自己没有利害关系，不在这里生活，也不了解我们服务谁。所以必须在一定程度上与现有领导团队合作。</p>
+<h4 id="chapter-27">01:17:33｜他预计下一轮采购会回到电子病历底座</h4>
+<p><strong>主持人</strong>：时间不多了。前几年医疗出现了几轮采购，你预计未来十八个月会买什么？对市场还有什么预测？</p>
+<p><strong>Parthasarathy</strong>：最大的采购周期会落到平台本身，也就是电子健康档案 EHR。采购会在单点工具之间轮动，最后回到平台。大家会发现买来这么多零散工具，根本管理不过来。得更好地掌控整个系统，才能拿到期望的 AI 价值。EHR 会有很大的机会。我们的电子病历产品需求已经在快增。</p>
+<p>第二，医疗收入周期也终于走到了关键时点，收费工具能做到足够复杂，可能让收费人员效率提高到十倍。已经看到很好的采购。第三，工具会从提高业务效率，进一步走向优化业务本身，也就是怎么增长。比如获客、留存这些我们原来当作理所当然的能力，都会进入业务档案系统。市场往那边走，会很有意思。</p>
+<p><strong>主持人</strong>：大家抢的最终奖杯，就是跟 Epic 竞争吗？</p>
+<p><strong>Parthasarathy</strong>：Epic 是市场上的一个 EHR，集中在学术医疗中心和大型医院，并未专门覆盖全国所有门诊。现在叠在 Epic 上做应用的一批企业，最后也要和 Epic 竞争。Epic 没有兴趣让它们一直呆在那里，会把它们视作直接威胁，并尽力守住。还有差不多一半市场不在 Epic，用的是原来的一些老系统。我希望接下来几年那里会逐步换成我们的电子病历。</p>
+<h4 id="chapter-28">01:19:41｜AI 写代码快了，选错方向的成本也变高</h4>
+<p><strong>主持人</strong>：这几年软件工程变化很大，你们团队怎么变，整个工程组织又怎么变？</p>
+<p><strong>Parthasarathy</strong>：写软件、做越来越复杂的软件明显更快。变化一，我们用更多时间先做产品和技术设计，再开始开发。因为不仅现在做起来容易，沿错误方向快跑也容易。Elon 有个管理的向量比喻，管理者要让向量指向同一个方向。问题没有变，但 AI 让向量变长了。即便你选的是完全错误的方向，也能飞快、猛烈地向前冲。坏决定的成本更高了。所以我们先把规划和设计做扎实，再在确认的方向上快跑。这方面的投入比过去大得多。</p>
+<p>第二是产品投资更有把握。原型质量更好，别人可以试用。过去是先做一个很简陋的最小可行产品看看结果，现在原型一天就能做出来，可以跳过不少原来的验证过程，做更有把握的投入。</p>
+<p>第三是人更多承担通才式的工作。前端工程师可以参与设计系统，也会碰后端。岗位边界有意做得模糊些，希望大家对多个领域有兴趣。只在一块做得很深、做点事就要找五个人协调的情况会减少。</p>
+<h4 id="chapter-29">01:22:01｜为什么派工程师到客户现场</h4>
+<p><strong>主持人</strong>：再谈驻场工程师。你们什么时候开始有客户侧部署团队？</p>
+<p><strong>Parthasarathy</strong>：至少三年了，可能比合并更早。</p>
+<p><strong>主持人</strong>：为什么需要？</p>
+<p><strong>Parthasarathy</strong>：美国大医疗系统的 CEO 都在跟内部员工讲，AI 已经来了，顾问和《华尔街日报》都说我们应该更有效率，想办法用 AI 把生产率提上去。下面的负责人是真不知道该做什么。原有平台没有带来巨大效率提升。可以看看 Apollo 那张图，据它的口径，花了很多钱，可标普 500 里非科技企业的实际改善尚不明显。很多人面临同一个问题。</p>
+<p>这样复杂的客户，你不能去说我有一件产品能给你 AI 生产率。要一起进入现场，弄清真实的问题，AI 用在哪儿合理、怎样扩大使用、让更多员工愿意采纳。驻场工程负责把客户「需要 AI、需要效率」的意愿，转成他暂时说不清的产品方向和实施方式。</p>
+<p><strong>主持人</strong>：这类人和团队其他工程师招聘时有什么不同？</p>
+<p><strong>Parthasarathy</strong>：更擅长接触客户，更像创业者，因为得走进一个没有标准答案的问题。要有通才能力，愿意协作。还希望他们像创始人一样能兼顾近期和中长期。如果只是给每家客户做个很酷的定制产品，我们就变成了一家咨询公司。需要有人考虑，如何把经验抽象出来，贡献回平台，让下一家客户实施时更有效率。</p>
+<h4 id="chapter-30">01:24:16｜定制项目如何返回可复用的产品</h4>
+<p><strong>主持人</strong>：Decagon 的 CEO Jesse 写过文章，说驻场工程师要从为客户特制的功能里提炼共同需求，放回平台，否则就是咨询业务，会偏离你想建的公司。</p>
+<p><strong>Parthasarathy</strong>：问 Palantir 的老员工，他们也有相似的看法。Palantir 后来做出了自己的数据仓库式系统，做了类似 Retool 的应用构建器，把以前反复开发应用的方法抽象成产品。现在他们也有 AI 应用构建器。我们略有不同，做的是专注医疗的软件，不是特别通用的工具。要想清楚哪些模块要做得深入，之后才能把模块连起来，做出适配真实医疗工作流的整合。</p>
+<p><strong>主持人</strong>：这是个过渡岗位吗，会不会只流行一阵？</p>
+<p><strong>Parthasarathy</strong>：我不这么看。每一次大的技术变革，都会出现客户想用新技术，又没有现成产品给他们用的领域。云时代也有，Palantir 解决的就是那类问题。大家以为大数据会改变企业，去订 Databricks、Snowflake 等数据仓库。后来发现数据堆在那里，只换来一张很大的账单，实际业务上什么也没得到。Palantir 聪明的地方，是把应用搭在数据之上，覆盖整个使用周期，才真正做成产品。AI 会有类似的事，代理会有，十年后出现别的东西也会有。把一轮技术浪潮转为真正的业务价值，这种需要短期内不会消失。</p>
+<p><strong>主持人</strong>：好，我的问题都问完了，谢谢。</p>
+<p><strong>Parthasarathy</strong>：不客气，谢谢你请我来。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
