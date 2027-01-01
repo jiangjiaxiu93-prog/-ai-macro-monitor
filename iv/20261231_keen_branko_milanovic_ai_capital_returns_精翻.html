@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Branko Milanovic 谈芯片、收入分配与 AI 投资回报</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=d37a5ba8e8bd"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=d37a5ba8e8bd" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2027-01-02<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>Branko Milanovic 谈芯片、收入分配与 AI 投资回报</h2>
+<div class="metaline">Keen On America · Andrew Keen 访谈 Branko Milanovic（全球收入分配与不平等研究者） · 2026-12-31 · <a href="https://www.youtube.com/watch?v=Po_RZGXFyBg" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Branko Milanovic、黄仁勋、人工智能、劳动力、收入分配、资本回报、铁路投资、重商主义</p>
+<h3>要点</h3>
+<ul><li>Milanovic认为，国内低税和放松监管的倾向，与对外贸易、技术和资本流动政策日益分化。他把后一项变化归因于富裕国家中产阶层对全球化收益的看法以及安全考量。</li><li>他用自己的收入分配研究解释，为什么高工资与高资本收入越来越集中到同一批人身上，并借James Burnham 的历史误判提醒读者慎看AI预测。</li><li>他区分技术对社会的影响与项目对投资人的回报。铁路改变了生活，但部分投资回报低于预期，AI也可能出现类似情形。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜回看世界经济秩序的变化</a></li><li><a href="#chapter-2">03:00｜国内市场政策与对外贸易政策的分化</a></li><li><a href="#chapter-3">06:01｜不同经济体与“历史终结”</a></li><li><a href="#chapter-4">09:00｜俄乌战争与解释框架的局限</a></li><li><a href="#chapter-5">12:00｜为什么芯片可以代表2026年</a></li><li><a href="#chapter-6">15:03｜经理阶层与历史预测</a></li><li><a href="#chapter-7">18:01｜同一批人同时拿到高工资和高资本收入</a></li><li><a href="#chapter-8">21:00｜努力工作的富豪与精英选拔</a></li><li><a href="#chapter-9">24:00｜AI触及人认为自己独有的智力活动</a></li><li><a href="#chapter-10">27:00｜人的角色与国家的角色</a></li><li><a href="#chapter-11">30:00｜紧要关头的强制力与直接民主</a></li><li><a href="#chapter-12">33:03｜技术怎样改变参与公共决策的成本</a></li><li><a href="#chapter-13">36:01｜铁路投资对AI回报有什么启发</a></li><li><a href="#chapter-14">39:01｜结语</a></li></ul></details>
+<h4 id="chapter-1">00:00｜回看世界经济秩序的变化</h4>
+<p><strong>Branko Milanovic：</strong> 我会把芯片选为2026年的年度故事，黄仁勋或许可以算年度人物。</p>
+<p><strong>Andrew Keen：</strong> 我是Andrew Keen。欢迎收听《Keen on America》，这是一档每天讨论美国的访谈节目。</p>
+<p><strong>Milanovic：</strong> 真到了紧要关头，国家还是很强。它拥有动用合法强制力的权力，至少那种强制力被视为合法。</p>
+<p><strong>Keen：</strong> 大家好。一年前的2025年12月，老朋友Branko Milanovic来过节目。他的新书《全球大转型：美国、中国与世界经济秩序的重构》那年面世。我们当时聊了他所说的“带有民族主义面孔的资本主义”，也谈到后新自由主义秩序可能是什么样。现在到了2026年12月，我想请他再来，用这本书的框架回看这一年。Branko，欢迎回来。从大的经济趋势看，2026年符合你在书中描述的世界经济秩序重构吗？</p>
+<p><strong>Milanovic：</strong> 谢谢你再次邀请我。我很喜欢与你聊。上次你问了不少很难的书中问题，我大体回答了，但也有答不上的。至于这一年，我确实觉得它符合我之前的判断，当然每个作者都会这样说。书稿其实在大约一年半前就完成了。</p>
+<p>我觉得主要有两个原因。第一，中国的经济增长、技术竞争力，以及在某些技术领域的领先，仍在持续，有些地方还进一步加强。第二，国内的新自由主义政策延续下来，但正如书的副标题所讨论的，对外经济政策没有沿用同样原则。国际层面的重商主义依然很强。中国继续崛起，对外经济政策变得更加重商主义，这两点都符合书里的判断。</p>
+<h4 id="chapter-2">03:00｜国内市场政策与对外贸易政策的分化</h4>
+<p><strong>Keen：</strong> 我们常提到Gary Gerstle的《新自由主义秩序的兴衰》，他也是节目的老朋友。新自由主义与你说的美中竞争和新的世界经济秩序相容吗？新的秩序是否代表了反向变化？两套体系应该怎么区分？</p>
+<p><strong>Milanovic：</strong> 这个问题确实难。Gary很好地梳理了美国国内新自由主义的兴衰。我的书在最后一章拆解了新自由主义的全球化。它有两个组成部分，在结构和理念上本来是统一的。国内政策包括低税、放松监管、给私营部门更多空间，以及主张减少政府支出。国际政策包括贸易自由化、资本自由流动、商品和服务可以跨境销售。它们原先相互配合。</p>
+<p>过去大概十年，至少从2016年起，两者开始脱钩。国内部分大体维持原状，对外部分却越来越重商主义。与其他国家贸易时，各方按零和方式看问题，尽量多争取自己的收益、压低对方的收益。手段包括提高关税、设置非关税限制，还要查芯片到底卖到了哪里。</p>
+<p>这背后有两个因素。富裕国家的中产阶层没有从全球化中感受到很多好处，因此出现反全球化的政治运动。与此同时，随着中国崛起，安全利益取得更重要的地位。这两股力量共同推动了重商主义。</p>
+<p><strong>Keen：</strong> 我不想再做一场只聊特朗普和MAGA的乏味访谈。</p>
+<p><strong>Milanovic：</strong> 好，别这么做。</p>
+<p><strong>Keen：</strong> 除了他们，还有哪些政治力量体现这一变化？欧洲右翼民粹政党如德国选择党？普京治下的俄罗斯？中国的习近平？应该怎样理解这些地方的政治变化？</p>
+<h4 id="chapter-3">06:01｜不同经济体与“历史终结”</h4>
+<p><strong>Milanovic：</strong> 你提到的三个例子多少都能反映这一变化。更根本的变化出现在欧洲。欧盟对华经济政策已经明显转向重商主义，中国较大的贸易顺差和德国汽车业受到的影响都是原因。欧洲已经往这个方向走了一段时间。就经济政策来看，我认为欧盟转变得甚至比特朗普政府更明显，因为美国政策反复过几次，欧盟这一轮属于根本变化。德国选择党取得了选举上的进展，但没有执政。俄罗斯也在战争和制裁压力下转向这类政策。某种意义上，中国过去二十年也采用过不少重商主义做法。</p>
+<p><strong>Keen：</strong> 你在Substack写了许多文章，也常给我的文章加链接，谢谢。你近来对Francis Fukuyama在塞尔维亚的一场演讲有批评，细节可以稍后聊。他的“历史终结”常被简化，他真正说的显然不是以后没有历史可写。这个命题本质上属于新自由主义吗？</p>
+<p><strong>Milanovic：</strong> 我很喜欢福山，特别是他写政治秩序起源的那两卷。最初的文章及由此扩充的书，后来像是一份自由主义宣言。所谓历史终结，是指人类终于认识到自由资本主义是最终的政治经济制度。这一思路当然受到黑格尔影响。</p>
+<p>今天回看，我觉得这个判断非常简单化。历史、人和世界都复杂得多。从阿拉伯世界、中国、印度到俄罗斯，背景差异很大，最终很难走到大致相同的政治和经济制度。当初的命题在经验上没有得到支持。</p>
+<h4 id="chapter-4">09:00｜俄乌战争与解释框架的局限</h4>
+<p><strong>Keen：</strong> 2026年的各种历史变化都能归到你所说的大转型吗？你思考过很多俄乌战争的问题。塞尔维亚历来同俄罗斯关系不错，贝尔格莱德也有不少俄罗斯人。你视这场战争为今年的重要事件，很多人也这么想。《经济学人》本月称，它已是近二十年甚至二战以后伤亡最重的战争之一。它能放进你对新世界经济秩序的分析框架吗？</p>
+<p><strong>Milanovic：</strong> 这个问题很难。我先说哪类框架解释不了。它和福山的故事不相符，也难以用“文明冲突”解释。按历史、宗教、族群等许多方面衡量，俄罗斯和乌克兰其实极为接近。现实中，冲突经常发生在相似的人群之间。我记得自己在20世纪90年代写过一篇论文，与Alberto Alesina一篇很有名的论文看法不同。我当时主张，不只是战争，各种冲突和不愿分享的情况也经常发生在客观上相似的人之间。地理和社会上相隔很远的人不太可能为了同一个空间发生战争，希腊不与巴西交战，塞尔维亚也不和日本打仗。相邻群体则会争夺空间，俄乌战争很大程度上就是这种情况。</p>
+<p>这怎样放进我的书？我也不完全确定。不过，在我看来，普京想重组世界秩序，让俄罗斯重新被当成大国。按这种设想，世界有多个势力范围，包括中国、可能还有印度、俄罗斯、美国和欧洲。战争一开始的目标未必完全是这样。他可能低估了战争的时长和成本。战争进行下去，目标也会变。第一次世界大战初期与第四年的战争目标就不同。</p>
+<h4 id="chapter-5">12:00｜为什么芯片可以代表2026年</h4>
+<p><strong>Keen：</strong> Gary那本书的封面是拆除柏林墙的照片，那是1989年的代表性画面。2026年会留下什么图像？一块英伟达芯片，虽然不一定好看；黄仁勋的照片；或者跟Megaspeed有关的画面？未来的经济史学者或政治史学者会把什么放在那一页？</p>
+<p><strong>Milanovic：</strong> 我会选芯片，黄仁勋可能是年度人物。我这么选并非着眼股价，也并非已经知道AI一定会怎样改变世界。2026年是我们开始认真想AI可能怎样改善或损害生活的第一年。以前这个问题很抽象，也有零星讨论。现在我们第一次面对现实的可能性，AI可能改善许多领域的生活，也可能让人长期失业，甚至在某些方面严重降低生活质量。我们开始问自己，AI会带来怎样的转变，这种转变是好是坏？</p>
+<p><strong>Keen：</strong> 你在《Noema》写过一篇很有意思的文章，谈到向上流动的终结，讨论人工智能怎样冲击精英选拔制度。文章开头提到James Burnham和经理主义理论。历史、Burnham和其他现代性理论，能教我们怎样理解接下来的变化？也请先介绍一下他是谁。</p>
+<h4 id="chapter-6">15:03｜经理阶层与历史预测</h4>
+<p><strong>Milanovic：</strong> 我在《全球大转型》里用了相当篇幅写Burnham。我和Nils Gilman合写的文章也基于那本书。James Burnham是美国政治学家、社会学家，早年是共产主义者，后来成为托洛茨基主义者。到1950年代，他向右翼转变，某种程度上为后来通向里根主义的右翼思潮奠定基础。他从极左走到极右。</p>
+<p>1941年出书时，他仍然在左翼。站在1941年来看，他的论证相当有道理。资本家已经变得多余，因为管理职能由一个新的管理阶层接管，就是后来所谓的管理和专业阶层。在他看来，社会主义的实现是一种乌托邦想象，真正掌权的是介于工人和资本家之间的经理阶层。他们管理企业，不在乎企业归政府还是私人所有，自己才是新的统治阶层。取代资本主义的将是经理主义。</p>
+<p>他在1941年列举了德国、意大利、维希法国、美国的新政和苏联，认为这些都是经理主义体系。在当时看上去说得通，后来结果却不符合他的判断。他还预测德国、日本和美国会瓜分世界，也没有发生。</p>
+<p>我觉得有意思的是，一套分析在写作时可以显得相当有理，从今天的角度看却很不现实。这件事提醒我，预测AI和多极化的未来时都要谦逊一些。今天的人容易得出两个判断，一是AI会大幅改变经济，二是世界走向多极。我自己也相信这两个方向，但不会过度确信。历史转弯时，身在其中的人通常很难预料。</p>
+<h4 id="chapter-7">18:01｜同一批人同时拿到高工资和高资本收入</h4>
+<p><strong>Keen：</strong> 历史有自己的逻辑。你研究不平等，上一本书是《不平等观念：从法国大革命到冷战结束》。你说全球层面的新自由主义已经终结，同时也提醒大家留意富豪政治。很多人，尤其左翼，认为它和新自由主义有密切联系。马斯克、彼得·蒂尔这类富豪的角色，是新自由主义自然延伸的结果，还是一个新阶段？</p>
+<p><strong>Milanovic：</strong> 两方面都有。Burnham在这里又有用处。我们在美国以及其他富裕国家看到一种新的富豪阶层。我用希腊语词根造了一个词，homoplutia。homo是“相同”，plutia是“财富”。收入分配研究表明，美国有越来越多的人同时拿到最高的一档工资和最高的一档资本收入。</p>
+<p>这在传统资本主义结构中不常见。最有钱的资本家通常不靠劳动收入。医生和律师里也有富人，但他们往往不属于最富有的资本家。如今同一个人可以既在劳动收入前10%，又在资本收入前10%。这和Burnham的管理阶层有关。现实中的管理者变成了资本所有者，有人通过股票薪酬积累资本，有人继承资产，也有人把储蓄拿去大量买股票。这个群体因此认同资本主义、捍卫私有财产。Burnham原以为经理不在乎财产归谁，因为公营和私营资产都能由他们管理。现在形成的是同时具有高资本收入和高劳动收入的精英，这就是重要变化。</p>
+<h4 id="chapter-8">21:00｜努力工作的富豪与精英选拔</h4>
+<p><strong>Keen：</strong> 这与20世纪初书里的“有闲阶级”完全不同。你的说法是不是在挑战Thomas Piketty关于财富复利的论证？我理解他在《资本论》里的意思是，一个人一旦拥有很多钱，不必每天工作也能让钱越来越多。你的新富豪阶层仍然努力工作，Max Weber的“新教伦理”在这里好像也适用。AI有时还给了他们更多工具，使他们能做更多，也做得更勤。</p>
+<p><strong>Milanovic：</strong> 我同意。我想自己是把Piketty的逻辑推进了一步。他缺少这方面的数据，对富豪阶层的看法比较传统，认为其中有一部分像有闲阶级。我们研究那群同时拥有高资本与高劳动收入的人，发现他们反而工作很长时间，数据里有每周六七十小时的。</p>
+<p>这也形成两种新的结合。一方面，他们是持有大量资产的人，有动力保护私有财产，也倾向于低税和少监管。另一方面，借用Daniel Markovits的《精英选拔的陷阱》，他们相信自己应得这一切。</p>
+<p><strong>Keen：</strong> Daniel几年前也来过节目，好一段时间没请他了。</p>
+<p><strong>Milanovic：</strong> 那本书很好，写出了这个群体的道德观。他们确实觉得自己最勤奋，也受了很好的教育。许多人来自富裕家庭，然后接受好教育，获得重要职位、赚钱并投入大量劳动。这两种特征历史上没有经常集中在一批人身上。资本家中当然一直有非常努力的人，但也有靠资产收入、跑到佛罗里达打高尔夫球的人。</p>
+<p>Daniel还强调了你提到的Weber和新教伦理。他们相信一种传统的美德观，认为成功反映个人内在的能力或价值，可能是智力、体力或别的东西。照这个逻辑，失败也归于个人，社会的作用被淡化了。</p>
+<h4 id="chapter-9">24:00｜AI触及人认为自己独有的智力活动</h4>
+<p><strong>Keen：</strong> 这很接近新自由主义的观念。黄仁勋可能就是这类勤奋精英的代表。在英伟达有60人直接向他汇报。在他个人生活的报道之外，为什么你会把他选作年度人物？他怎样放进你的论证？</p>
+<p><strong>Milanovic：</strong> 主要是因为，他代表人类面临的一种新变化。人工智能在广义上是机器，是一种新资本。它可能替代我们一直认为人独有的某些功能。在体力劳动方面，至少两百年、甚至可能两千年前，人就知道可以用机器代替部分劳动，罗马帝国都已经这么做。但在智力、直觉和知识方面，我们长期相信人有独特之处。</p>
+<p>AI出现以后，人第一次认真想，机器未必只是在一些智力任务上做得更好。我也用过AI来核对一些东西。未来可能有能适应环境的AI，在直觉这类被认为独属人类的能力上模仿人，甚至做得更好。今年的各种新闻，从芯片到对华销售，刚好把黄仁勋推到极受瞩目的位置。他也和这个更深的问题紧密相连，在我眼里这就是他能代表这一年的原因。</p>
+<p><strong>Keen：</strong> 英伟达在AI领域很有影响力。但照你这么说，公司越重要，黄仁勋这样的人越难被替代。按节目里谈到的情形，风波之后，硅谷一些知名人士、英伟达董事会和特朗普都支持他回来，担心失去他以后公司会受重创。新世界最顶尖的精英可能反而比过去更必要，这很有反差。</p>
+<h4 id="chapter-10">27:00｜人的角色与国家的角色</h4>
+<p><strong>Milanovic：</strong> 这也是我觉得黄仁勋可以算年度人物的原因。开个不那么严肃的玩笑，他和伴侣可能都不想拿AI替代彼此，某些人类功能还是很独特。</p>
+<p><strong>Keen：</strong> 媒体争议恰恰涉及不止一段关系，后面还有人出来说。</p>
+<p><strong>Milanovic：</strong> 我的意思只是，人的一些功能暂时不可替代。设想五十年后，也许有些情形真的不再需要一个人。至少对我和我读到的许多人来说，我们今年第一次认真想，人类究竟在哪些方面可以被替代。这就是我觉得2026年会被记作人工智能崛起的一年。</p>
+<p><strong>Keen：</strong> 那南斯拉夫过去说的“资产阶级道德”怎么办？黄仁勋的私生活报道激怒了很多人，舆论上的反应尤其大。有关婚姻忠诚和诚信的传统观念还能延续吗？</p>
+<p><strong>Milanovic：</strong> 我不对个人作裁决。回到勤奋的富豪阶层和Markovits所说的传统美德。历史上人们常在宣扬一套美德的同时违反它，虚伪一直存在。有人公开表达一种准则，现实做法可能不同。谈到黄仁勋、马斯克等人，我并不觉得这种道德现象同过去有本质区别。</p>
+<p><strong>Keen：</strong> 全球大转型里，让我一直困惑的是国家的未来。一方面，自给自足的诉求越来越多，特朗普、普京和习近平都在。另一方面，国家也遇到挑战。马斯克的政府效率计划失败，硅谷觉得自己可以无视国家、掌控世界，英伟达、Anthropic和谷歌等私企的财富和影响力一度给人比国家还强的观感。2026年国家的处境到底怎样？到2020年代末、2030年代，我们是会看到国家越来越强，还是会看到国家退场？</p>
+<h4 id="chapter-11">30:00｜紧要关头的强制力与直接民主</h4>
+<p><strong>Milanovic：</strong> 国家会不会比现在更强，我不知道。但国家并没有退场。20世纪70年代就有人说跨国公司掌管世界、国家完了。80年代以后，跨国公司更容易投资和雇用国外劳动力。可到了紧要关头，国家仍能动用合法或被视为合法的强制力。</p>
+<p>举几个例子。美国制裁俄罗斯寡头时，预期他们会因为担心失去资产，要求普京不要开战。结果他们没有左右他的决策，这显示国家对寡头具有实际权力。中国也有类似的情况，习近平叫停了马云原本打算进行的上市，我记得离上市大约只剩48小时。美国围绕华为的情况，同样说明军事和安全考虑的分量。芯片出口如果没有安全意义，政府本来不需要这样介入。地缘政治上的重要性使问题明确进入国家的职权范围。三个例子都表明，真正发生争执时，国家有权力作决定。</p>
+<p><strong>Keen：</strong> 我也想用你说的“紧要关头”玩一下芯片的双关。如果芯片发展顺利，国家能重造自己吗？美国和欧洲选民，无论左右，都对大科技和AI更不友好。有没有可能借这些芯片让国家更有效率、更可信？合法性危机早就有人讨论，国家恰好是这个危机特别集中的地方。</p>
+<h4 id="chapter-12">33:03｜技术怎样改变参与公共决策的成本</h4>
+<p><strong>Milanovic：</strong> 写书时我开始更认真想这个问题。我们在总结2026年，也看向未来。这里谈一种想象。大家都有手机，可以长时间在线。在美国，有些政府事务没有手机已很难办理，我亲自碰到过，甚至为了办这些事情换了手机。这会给更直接的民主参与打开空间。</p>
+<p>早期代议制度兴起的部分原因，是较大社会中个人无法直接参与决策。再往前看，古希腊城邦能实行直接民主，是因为城邦规模很小，多数人还是奴隶。大约三分之一的自由人可以亲自到场作决定。再往后十五个世纪来到代议制问题，技术上没法让所有人聚在一起，必须让代表参与。新英格兰小镇一直可以开小型论坛，对整个美国来说，线下做到同一件事很难。现在的技术可能让更多决策采取公决形式。看未来五十年，有些决定可能会从代议机构回到个人手中。你怎么看？</p>
+<p><strong>Keen：</strong> 有道理。我在这个节目和《How to Fix Democracy》里都想过公民议事会的新形式，技术确实让它们更容易运作。这个话题可以另做一期。你还有五六分钟，我们聊聊明年。Liaquat Ahamed的新书《1873》入围了《金融时报》年度图书评选。他也来过节目，是位在华盛顿的朋友。你们应该见一见。</p>
+<p><strong>Milanovic：</strong> 我知道他的名字，还没见过。</p>
+<h4 id="chapter-13">36:01｜铁路投资对AI回报有什么启发</h4>
+<p><strong>Keen：</strong> 他的书讲19世纪末的大萧条或大衰退如何塑造了后世，也把它和铁路的严重过度投资联系起来。你是很有经验的经济学家。2027年或2028年的AI热潮，在宏观上会不会变成又一个1873年？铁路当时是革命性技术，AI也许也是，可向英伟达、Anthropic、OpenAI和整个AI经济投入如此多的资本，会不会带来过度投资的灾难？</p>
+<p><strong>Milanovic：</strong> 先纠正一个小地方。你刚才称我做过首席经济学家。首席经济学家只有一人，我做过的是主任经济学家，有很多人担任过这种职位。</p>
+<p><strong>Keen：</strong> 对我来说，你就是首席经济学家。</p>
+<p><strong>Milanovic：</strong> 我妻子也这么说。回到AI投资，这个问题我没有答案。最近很多报道在讨论是否过度投资，我想《1873》也谈到类似的道理。投入的基数如此大，要得到可观的收益率，需要的回报金额也很大，规模有时很难相信。</p>
+<p>比如你投入1000亿美元，希望回报率达到5%，就需要拿到50亿美元回报。如果这一回报很难实现，实际收益率可能很低，为零，有些项目甚至可能为负，那就会出现过度投资的危机。市场有可能高估了人工智能能带来的利润。</p>
+<p>你刚才说到铁路，这个比喻很好。铁路是改变社会的技术，确实改变了生活，却没有让许多投资者赚到他们原来预期的钱。AI也可能是这样，投资者回报有限，而技术依然深刻改变生活。这两种情况可以同时发生。</p>
+<h4 id="chapter-14">39:01｜结语</h4>
+<p><strong>Keen：</strong> 每次都很高兴和你聊。你给这些容易被简化的大问题带来了自己的见解，也愿意仔细推敲。你和Jason Hickel明年有一本书，也许夏天可以请你们一起回来，再聊你的全球大转型在2027年有了什么新变化。祝你新年健康顺利。</p>
+<p><strong>Milanovic：</strong> 也祝你新年快乐。我和Jason的出发点不一样，在书中我们达成了某种折中。我觉得读者会愿意看到。</p>
+<p><strong>Keen：</strong> 我是Andrew，谢谢收听或收看。喜欢节目，欢迎在Substack、YouTube、Apple或Spotify订阅。也欢迎说说你的看法、节目可以怎样改进、以后想听哪些来宾。再次感谢。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
