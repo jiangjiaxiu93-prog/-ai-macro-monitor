@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Harley Bassman 谈被动资金、美债实际利率和跨资产配置</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=03119afb005e"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=03119afb005e" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl" href="../ai_macro.html" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl on" href="../market_podcasts.html" aria-current="page" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2027-01-02<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../market_podcasts.html">← 返回美股和科技相关</a>
+<div class="card"><article>
+<h2>Harley Bassman 谈被动资金、美债实际利率和跨资产配置</h2>
+<div class="metaline">Monetary Matters · Other People’s Money · Harley Bassman（Tier One Alpha 市场策略人士、前 PIMCO 投资组合经理） · 2026-12-31 · <a href="https://www.youtube.com/watch?v=yYDYEuHj1FI" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Harley Bassman、被动投资、401k、美债、实际利率、TIPS、市政债、黄金、石油、AI资本开支</p>
+<h3>要点</h3>
+<ul><li>Bassman用名义收益率与通胀保护国债实际收益率的同步上涨，说明他为何更关注财政和期限风险。他也指出TIPS市场较小，单一利差有局限。</li><li>他把自动缴费与被动指数买盘相连，认为失业率升至约5%或更高可能削弱这种支撑。这个阈值是个人判断，资金流可能在此之前逐渐减弱。</li><li>他比较TIPS、可赎回市政债、能源和黄金。市政债回报要看税档和赎回条款，黄金则要区分现价、远期定价和长期配置用途。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:00｜长期实际利率和财政压力</a></li><li><a href="#chapter-2">03:01｜储存资金的成本和实际利率的历史比较</a></li><li><a href="#chapter-3">06:00｜人口结构与借贷成本</a></li><li><a href="#chapter-4">09:01｜名义增长、SOFR和云厂商发债</a></li><li><a href="#chapter-5">12:00｜AI融资、油价和政策路径</a></li><li><a href="#chapter-6">18:02｜养老金需求放在哪里，财政问题又在哪里</a></li><li><a href="#chapter-7">21:00｜政客的激励与工资扣款形成的买盘</a></li><li><a href="#chapter-8">24:00｜被动产品有主动买入的一步</a></li><li><a href="#chapter-9">27:01｜失业率是资金流的条件</a></li><li><a href="#chapter-10">30:00｜劳动力分母、住房和利率锁定</a></li><li><a href="#chapter-11">33:02｜泡沫判断和指数买盘可以同时存在</a></li><li><a href="#chapter-12">36:01｜途中可能先转弱，五附近是他关注的区间</a></li><li><a href="#chapter-13">39:00｜统计口径和变化方向</a></li><li><a href="#chapter-14">42:01｜通胀保值债与市政债</a></li><li><a href="#chapter-15">45:01｜为什么他买的是二级市场可赎回债</a></li><li><a href="#chapter-16">48:00｜从报价透明度到能源股</a></li><li><a href="#chapter-17">51:01｜管道合伙企业、黄金与货币风险</a></li><li><a href="#chapter-18">54:00｜组合权重和对财政长期调整的判断</a></li><li><a href="#chapter-19">57:01｜AI与入门就业</a></li><li><a href="#chapter-20">01:00:02｜教育、照护劳动与黄金的回撤</a></li><li><a href="#chapter-21">01:03:02｜黄金现价、持有成本和远期价格</a></li></ul></details>
+<h4 id="chapter-1">00:00｜长期实际利率和财政压力</h4>
+<p><strong>Harley Bassman：</strong> 我认为现在影响金融体系的，是财政失衡和对制度的信任减弱。婴儿潮一代会投票维持、甚至提高社会保障。我看不到这个人口问题怎样轻易解决。和平时期、没有衰退，财政赤字率却超过6%，这非常罕见。</p>
+<p><strong>主持人：</strong> 欢迎收听《Other People’s Money》。今天的嘉宾是Harley Bassman。我们要聊他那份2027年《Stocking Stuffers》配置清单。Harley，你现在到了老朋友Mike Green的Tier One Alpha。照例先从清单开头的宏观判断聊起，你现在怎么看？</p>
+<p><strong>Bassman：</strong> 选举期间一直在讨论生活成本，但我更在意财政纪律和市场对体系的信任。两党都能花掉比收入更多的钱。过去一年左右利率涨了不少。我们会偿债，但可能是用购买力下降的钱还。</p>
+<p>一个线索是，过去一年十年期名义收益率涨了约150个基点，TIPS实际收益率也大致同步上升。隐含通胀率约2.3%，如果主要问题是通胀，名义和实际收益率的差理应明显扩大。TIPS是小市场，会受到交易结构等因素干扰，我不会把它当成全面的经济预测。不过市场有实际成交，如果参与者普遍不这么想，利差至少应该比现在宽一些。</p>
+<p>十年期实际收益率接近3%，长债的实际收益率约3.25%。这个水平在我看很高。十年、三十年以后有很大不确定性，但如果问隔夜实际利率应是多少，我甚至倾向于它应是负的。</p>
+<h4 id="chapter-2">03:01｜储存资金的成本和实际利率的历史比较</h4>
+<p><strong>Bassman：</strong> 你需要一个安全存放现金的地方。1万美元可以放家里，只要房子别着火。100万美元可以用保险箱，10亿美元就没法那么处理。想做几乎无风险、隔夜的安排，只能放进国库券等资产。安全储存资金本身应有成本。</p>
+<p>拿黄金举例，假设现价4000美元、一年期4200美元。持有实物黄金收不到利息，还要支付保管、安保和保险费用。拿期货头寸，现金可以继续赚利息，实物由别人保管，因此黄金期货曲线可能向上。隔夜国债资金也可以这样想。当然资金还有用途，所以隔夜实际利率可能是25到50个基点。大萧条时，市场觉得银行也不安全，国库券利率曾为负。全球金融危机也有过负值。当实际收益率到了3%多，我更愿意把它读成市场否定眼下的财政与金融状态。通胀也会持续一阵。未必很高，但要回到2%有一定难度。</p>
+<p><strong>主持人：</strong> 先说实际利率。按现在约2.5%的十年期实际收益率，得往回看到2006年前后。不过80年代、90年代和本世纪初也见过更高的实际利率。你说资金安全存放应有代价，这我理解，但这么高的实际收益率并非前所未见。</p>
+<p><strong>Bassman：</strong> 早年的实际利率，更多是拿名义收益率减事后公布的CPI估出来的。当时没有TIPS交易，很难和今天直接比。那个年代有段时间真的在经历10%至12%通胀，人们当然可能按很高的通胀来做判断。还有人口结构。70年代末、80年代初，婴儿潮一代正到28岁、30岁或35岁，生第一个孩子，买房、汽车、洗衣机。供应来自人数少得多的大萧条和二战一代，需求与供给错位。</p>
+<h4 id="chapter-3">06:00｜人口结构与借贷成本</h4>
+<p><strong>Bassman：</strong> 现在情况大致反过来。婴儿潮一代开始领取社会保障和医保，由规模比他们小的千禧一代工作缴税，税收赶不上需求。社会保障是现收现付。最初大概六七个工作者供一位退休者，现在是两三个。如果按当初的人口结构重新看65岁的起领年龄，我估计对应今天要工作到约83岁。最初目的主要是保护老人、遗属和孤儿，后来很多人把它看成自己的退休基金。这些支出加在一起，使得无衰退、和平时期仍有超过6%的赤字率。</p>
+<p><strong>主持人：</strong> TIPS市场1997年才出现，早期实际利率不能和当前TIPS收益率直接比较。高实际收益率会吸引钱进入储蓄，把资金从其他投资拉走，但为什么这不是我们现在想实现的结果？</p>
+<p><strong>Bassman：</strong> 我更希望人们投资提高生产能力的事情，不一定局限于股票。债券是固定回报，政府的投资决策也未必把资金投到高回报的地方。公司债可以支持用途明确的项目。大型云厂商建的设施如果对大家有用，那当然是好事。只是五家里面可能只有两家胜出，其他公司的股权投资者会吃亏。</p>
+<h4 id="chapter-4">09:01｜名义增长、SOFR和云厂商发债</h4>
+<p><strong>Bassman：</strong> 从公共政策角度，希望鼓励的是回报比借款成本高的投资。按这个思路，十年期国债收益率和名义GDP增速应该大致接近。现在名义增速约6%，十年期收益率约5%，用5%的成本融资、取得6%的增长，逻辑说得通。如果联储把利率带到7%，名义增速却只有6%，借来再投就不划算。</p>
+<p>名义增长能否十年保持6%？这个假设高了。它可以是实际3%加通胀3%，也可以是实际4%加通胀2%。我觉得长期4%的实际增速偏高，名义增长可能降下来。联储政策利率大体在适当区间，再加几次息到4.5%左右是有可能的，曲线会更平。</p>
+<p><strong>主持人：</strong> 曲线已经在变平。</p>
+<p><strong>Bassman：</strong> 按有担保隔夜融资利率，也就是SOFR的交易曲线，已经倒挂。我觉得这个口径可能比国债利率更值得关注。持有和交易国债有资产负债表成本，这也是互换利率低于国债收益率的一个原因。</p>
+<p><strong>主持人：</strong> 你给财政失衡的权重比通胀大。还有两种解释，经济增长本身强劲，以及大型云厂商的公司债供给挤占资金。你如何权衡？</p>
+<p><strong>Bassman：</strong> 大型云厂商发债会给利率带来上行压力。我认为你所说的增长和债券供给两项还会彼此关联。大型云公司以及英伟达很高的盈利、增长，有一部分在我看来自供应商融资。先以贷款、股权或其他方式给客户资金，客户转过来买它们的产品。销售在当期确认，买方的设备支出则在以后若干年折旧。如果把整个融资安排合起来看，真实增长是否有账面那么高？我怀疑没有。</p>
+<h4 id="chapter-5">12:00｜AI融资、油价和政策路径</h4>
+<p><strong>Bassman：</strong> 未来一两年，销售如果下去，折旧开始持续反映在利润里，大家可能会说折旧是非现金项，所以无所谓。整体来看，如果供应商把钱借给客户，再让客户拿来买自己的产品，这笔循环融资的经济收益没有那么大。</p>
+<p><strong>主持人：</strong> 你认为循环融资本身大致是零和的？</p>
+<p><strong>Bassman：</strong> 有一些收益，但不太像4%的真实回报。我的重点是两件事有关联。</p>
+<p><strong>主持人：</strong> 如果增长放慢，利率也可能下降。政策反应会多快？战争烈度减弱却未结束，能源价格也仍高。</p>
+<p><strong>Bassman：</strong> 很多人曾预计油价会到每桶300美元，至少150或200美元，中东现货喷气燃油一度到很高的水平。如今原油已从那些高位下来。有人把中国进口减少归因于动用库存或政治因素。我看到报道说，中国电动车销售已经超过汽油车。可能确实是一部分需求换到了电动车。美国不愿让这些便宜汽车大量进入市场，但高油价本身会迫使部分消费者寻求替代。这就是高价格最终会抑制高价格。</p>
+<p>中国还建了不少核电站，我们这里则放弃了不少项目。在我看来，核电清洁，大规模运行时比不少化石燃料或木材便宜。德国关停核电却要进口美国木材来烧，就体现了这个取舍。</p>
+<p><strong>主持人：</strong> 我读过估算，有约10%的战前石油需求可能不会回来，正是因为有替代渠道。听起来你觉得增长放缓最终会压过通胀。你预计2027年下半年降息吗？</p>
+<p><strong>Bassman：</strong> 如果政策利率回到5%或更高，我会觉得意外。我也不觉得会很早降。沃什想亲眼看到通胀回到2%，不会只根据模型的预测提前行动。我的判断还是高利率维持较久。长端收益率可能下降，国债曲线也许会真正倒挂，短端利率会在高位待一阵。</p>
+<h4 id="chapter-6">18:02｜养老金需求放在哪里，财政问题又在哪里</h4>
+<p><strong>主持人：</strong> 2026年三四季度交界时利率见过更高水平，后来回落。通胀没明显降，财政问题也没有解决，为什么收益率下降？</p>
+<p><strong>Bassman：</strong> 美债收益率有5%时，很难说它毫无吸引力。多数美国养老金现在接近完全筹资，十年前却缺口很大。养老金可以买30年期国债，也可以用五年期公司债加30年期收固定利率互换，构造类似的风险特征。在这个价位有自然的养老金需求。它未必足以把利率压得更低，但我也看不到非要到6%的理由。5%一带像是市场在扭曲消退后的一个平衡点。</p>
+<p>更大的问题还是人口。婴儿潮一代会投票维持或增加社会保障，年轻投票人相对少。即使医疗服务价格不变，老年人口变多也会带来更多医疗需求。</p>
+<p><strong>主持人：</strong> 大家也更长寿，领退休金可能是三十年，而不是十五年。</p>
+<p><strong>Bassman：</strong> 我不知道政府会选哪一条路。我写过一些建议，例如取消社保缴费上限、按收入和资产测试资格，或取消继承资产的计税成本上调。有不少办法都不讨喜，但问题需要处理。无法永久延续的事情最终会停下来，可它可能延续得比我预计的久得多，很难预报时间。法国是一个可观察的例子。</p>
+<p><strong>主持人：</strong> 法国左右两边大体都想降低退休年龄，财政问题似乎没赢过分配问题。美国文化不同，但是中期选举选民也投给了主打可负担性的候选人，很多承诺反而可能加重财政压力。行政和立法分由不同党派掌握，未来两年会怎样？</p>
+<h4 id="chapter-7">21:00｜政客的激励与工资扣款形成的买盘</h4>
+<p><strong>Bassman：</strong> 先看激励。政客可能希望服务公众，但也会理性地争取连任。会减少选票的政策很难主动推动。与其只谈Bowles–Simpson那类财政方案，我更愿先改激励，例如任期限制。看看那些原先许多年与特朗普站在一起、宣布将离任后才表达不同意见的人，未必是突然改变想法，而是不用再竞选了。管理者会把奖励放在想让大家去的地方。目前的奖品是再次当选。奖励变了，行为就会变。我更习惯用这种芝加哥学派式的理性激励来理解。</p>
+<p><strong>主持人：</strong> 回到市场价格，哪里有机会？</p>
+<p><strong>Bassman：</strong> 我认为增长会慢一些，可资金还在入市，因此不悲观。我和Mike Green在Tier One Alpha研究的就是被动资金。我有四个孩子在公司工作，都有401(k)，雇主缴费匹配有时很可观，甚至立即归属。作为在华尔街工作过这么长时间的父亲，我一般告诉他们，用大约80%买SPY、20%放五年期投资级债券基金，自动再投资，三十年以后再看。选股很难，承认这一点的人越多，被动产品越大。</p>
+<h4 id="chapter-8">24:00｜被动产品有主动买入的一步</h4>
+<p><strong>Bassman：</strong> 买市场等于按权重买所有股票，没在看估值。只要受雇，年轻人就继续把工资的一部分放进被动配置。很多人也觉得将来不一定能依赖社保，所以愿意自己积累。失业率还在4%出头，自动扣款和雇主配缴继续存在。</p>
+<p>Mike是这方面专家，我的网站上有链接。钱进被动基金时，有一个主动下单的动作，程序按市值权重去买500只股票。成交后大概可以称为被动，但起初确实有交易。问题是股票流动性与市值不成比例。前五只股票约占指数的四分之一，末尾几只权重很小。苹果的流动性并没有高到是Mosaic的500倍。于是单位钱进入SPY、IVV等指数产品，大公司价格可能比小公司被推得更多，下跌时这个效应也能反过来。</p>
+<p>Tier One Alpha想把这一流动效应转化成一只ETF策略。申请已经提交，我现在不能多说，按计划1月发行。过去十年的回测每年约137个基点，未来是否有同样结果，我不知道。我更想看实盘。但我相信流动性和市值不成比例，意味着被动确实会改变价格。我本人也支持这个产品，在给公司做事。</p>
+<h4 id="chapter-9">27:01｜失业率是资金流的条件</h4>
+<p><strong>Bassman：</strong> 要让这种支持消失，我会看失业率升破5%，也可能要到5.5%，是一个大概范围。失去工作，你就没有工资可给401(k)做扣款。只有就业市场弱到足以关小这股自动资金流，指数买盘才会出现较大变化。之前我对股市没有很悲观。</p>
+<p>移民政策也会影响这个过程。GDP可以拆成劳动人数、工时和生产率。人数少了，GDP会下降或至少增速减慢。可能有人愿意接受这一代价，那是他们的取舍。理论上AI有机会提高生产率，弥补人口下降。按我看的情形，美国会遇到历史上少见的人口收缩，除了1918年前后大流感这个特殊时期。过去相对欧洲、日本和俄罗斯表现好，部分来自人口持续增长，移民支撑了这个增长。</p>
+<p>移民规模可以有上限，可以有秩序地办理。小布什和奥巴马时代都有人提案，最近也有过两党妥协方案，但都没通过。这并非没有办法，政治上有人想把议题留到选举里。要保持美国增长，需要一个合理的合法入境渠道。</p>
+<p><strong>主持人：</strong> 也就是说，没有解决移民政策时，新增劳动力不足，报告的失业率反而可能保持低位？</p>
+<h4 id="chapter-10">30:00｜劳动力分母、住房和利率锁定</h4>
+<p><strong>Bassman：</strong> 失业率有分子，也有分母。有人丢了工作，同时还有人离开劳动力市场。政府称有四十多万人被遣返、大约三百万人自行离开。我姑且采用政府这一估计，取整算约三百五十万人，假设其中一半原来在工作。如果离开的是工作者，也会影响住房供给。我的看法是，住房可负担性的长期解法是增加住房。建筑工人离开，房子不容易建，成本也会上升。监管与人口问题彼此相连。</p>
+<p><strong>主持人：</strong> 住房也许要接受一个时期已经过去。房子作为资产会老化，三十年的房子和新建的房子不一样。按挂牌价卖不出去，也许价格就有问题。</p>
+<p><strong>Bassman：</strong> 房价还包括土地。土地是一种实物资产，实际利率在3%时，我倾向于认为优质地块有长期增值能力。</p>
+<p><strong>主持人：</strong> 但房子现在难成交。婴儿潮一代拥有住房，房屋净值在其总资产里占大头。房价下跌像社保变少一样，不在他们原来的财务计划里。现在的人口和需求不一样了。不限价格地谈需求，就像不谈价格说人人都想买法拉利一样。</p>
+<p><strong>Bassman：</strong> 东北部一些地方也有户型错位。婴儿潮一代在卖三四居室，较年轻的一代家庭小，更想买两居室。不过更大的问题是按揭锁定，已有3%的贷款，搬家就要换成6%。我两年前写过让按揭可以随借款人迁移的想法，这大概不会实行，但会缓解一部分。加州和纽约的建设规定也是大问题，德州和佛州规定宽松些，就建了更多房。加州进场施工前要花很多钱过审批。看Palisades，过了这么久，有多少重建许可？人们搬进去以后容易阻止后来人建房，在我看来这是典型的邻避行为。</p>
+<h4 id="chapter-11">33:02｜泡沫判断和指数买盘可以同时存在</h4>
+<p><strong>主持人：</strong> 你一方面因为资金流不悲观，另一方面一直说“这次不会不同”。你把AI建设类比2000年的建设热潮和泡沫。那时纳斯达克大幅下跌，现在科技权重还更大。如果重演泡沫出清，股市已经跌的这点可能只是开始。你怎样把两项判断合起来？</p>
+<p><strong>Bassman：</strong> 二十五年前没有今天规模的被动资金。401(k)可以设定每两周或每月，工资里多少买股票、多少买别的。系统按预设比例做，不看整体市盈率。被动占比已经很大，还继续扩大。</p>
+<p>除此以外，年长的婴儿潮一代有退休账户最低提取额，也就是RMD。政府迟迟推后开始强制提取的年龄，目的是最终对递延税退休资金征税。假设一个72岁的人必须提取1万美元，只需要花5000美元，另外5000美元不一定会离开市场。他可能卖出主动管理账户里的资产提取资金，然后把不用的部分买入指数基金。72岁开始自己选个股，要看五年、十年、十五年，许多人不会那么做。</p>
+<p>买盘可能来自年轻人开始交养老金，也可能来自拥有大量股票的老年人把部分资金从主动产品转向被动产品。确切规模我没法说，但主动管理份额在降，被动份额在升，这个过程一定在某处发生。</p>
+<h4 id="chapter-12">36:01｜途中可能先转弱，五附近是他关注的区间</h4>
+<p><strong>主持人：</strong> 有听众认同被动资金的问题，选择直接买指数或从这种效应中找收益。也有人等着它瓦解，再入场。他们说同一个机制会加快下跌，所以等价格跌了再买。你怎么回应？</p>
+<p><strong>Bassman：</strong> 我说的是眼下没有看空，并没有给所有股票一个看涨结论。第二，还是观察失业率超过5%。受雇的人把工资按比例买指数，因为这对他们合理。只有丢掉工作，钱不再按原速度流入，市场才会明显变化。我在谈资金流。失业率从4.6%、4.7%到4.8%时，当然可能先转弱。但我认为要见到剧烈下跌，仍要等失业率进一步到5%以上。</p>
+<p><strong>主持人：</strong> 等下跌的人中，很多会说失业率不真实。节目如果一开始说经济强、失业低、就业没有他们想的那么差，评论可能过半说数据受操控。你怎么看？</p>
+<h4 id="chapter-13">39:00｜统计口径和变化方向</h4>
+<p><strong>Bassman：</strong> 我不想跟每一种说法争论。你可以假定政府统计有误，只要每次用相同的定义、误差大致一致，数据变化就有价值。假设实际失业率其实是6%，官方说4%，你在看的是这个经济在当前就业压力下的表现。报告从4%到5%，实际从6%到7%，变化幅度一样。</p>
+<p>CPI有过方法变化。90年代Boskin委员会前后，开始采用对质量和替代的调整。我认为当时有降低报告通胀和减缓指数联动支出的政策动机，例如工资及社会保障与CPI挂钩。新的CPI口径沿用了三十年，我更关注它怎样变化，不纠结是否等于每个人体会到的真实物价。</p>
+<p><strong>主持人：</strong> 操控失业率不能像压低CPI那样减少政府开支。如果被认为失业率更高，联储说不定会降低利率，融资成本还会减轻。把失业率报低因此说不通。</p>
+<p><strong>Bassman：</strong> 政府没有在每个月改数据迎合选举。你可以不同意计算方法，认为方法需要改进，但临时压低CPI或者失业率这个说法我不信。政府有许多定期发布的数据，编数据的人在做专业工作。</p>
+<h4 id="chapter-14">42:01｜通胀保值债与市政债</h4>
+<p><strong>Bassman：</strong> 这些政府岗位吸引想做这类工作的人。他们不会靠这成为百万富翁，也有一份稳定工作和退休计划。军队也靠人自愿从事，我不愿做，但很感激有人做，也愿意为他们的工作付钱。政府的基本运转总体合理。过去几年压缩负责基础公共事务的机构、人员和职责，我认为是政策错误。</p>
+<p><strong>主持人：</strong> 换到债券。通常你先讲债券交易，这次先从股票说起。现在喜欢哪些生息资产？</p>
+<p><strong>Bassman：</strong> 两类。第一是TIPS。如果能拿3.25%的实际收益率，或者用五年期TIPS拿2.5%、承担更少久期风险，我都愿意考虑。债券到期按面值支付，靠它不会一夜致富。它的作用是让组合有一笔安全资金，不必全放进股票。收益率还可能更高、价格可能再跌，但2.5%至3.25%的实际收益率作为锚定资产，我接受。</p>
+<p>第二是市政债。最近几个月跌了很多，熟悉市场的朋友说有大量用于抵税的亏损卖出。按面值买、现在跌到85，卖出可确认15点亏损。债券折价回到面值的收益并不总是免税。</p>
+<p><strong>主持人：</strong> 本金的交易亏损仍可以确认。</p>
+<p><strong>Bassman：</strong> 政府少有允许你两头占便宜的安排。这个规则叫de minimis。以十年期为例，每年允许四分之一个点的小额折价，十年共2.5个点。以97买入面值100的债，三点增值可能需要缴税。债券跨过这个门槛时，有时会一下再跌几分，因为税务改变了总回报。</p>
+<h4 id="chapter-15">45:01｜为什么他买的是二级市场可赎回债</h4>
+<p><strong>Bassman：</strong> 我在买AA−或更好的加州市政债，剩余18至22年，两至四年后可赎回，收益率大约5.25%。按我的税档折算，相当于接近10%的应税收益率。能从AA附近的债拿到这种等效回报，我觉得不错。</p>
+<p><strong>主持人：</strong> 只是利息本身？没有算上向面值修复吗？</p>
+<p><strong>Bassman：</strong> 算上了。但我买的是价格在de minimis门槛之上的债，大约96至97，具体看期限和原始发行条件。</p>
+<p><strong>主持人：</strong> 所以你买新发的？</p>
+<p><strong>Bassman：</strong> 是发行了一段时间的旧债。市政债常是30年，前10年不能赎回，市场叫“30年、10年不可赎回”。我看的是类似还剩24年、4年后可赎回的品种。很多原来票息5%的债出在120乃至130，是因为一些养老金需要票息收入，按130这样的价格买，收益率约2.5%。</p>
+<p>你持有长到期债，相当于也把两三年后可行权的赎回权给发行人。两三年的期权时间价值损耗比十年期快，gamma和theta这些风险也更突出。我愿意卖这种较短的赎回期权。若债券上涨，发行人可能在两到四年后把我赎出去；若下跌，价格下行可能像18年、20年的长债。面对这种不对称，我要5.25%至5.35%左右的收益率作补偿。</p>
+<h4 id="chapter-16">48:00｜从报价透明度到能源股</h4>
+<p><strong>Bassman：</strong> 我买的是二级市场品种，2044到2048年之间到期，首个可赎回日期大致在2029到2032年。可以用Fidelity筛评级和条款，其他大券商也有。金融危机后，市政债成交一般需要在短时间内披露。我会看每笔成交。比如交易员96买进，向另一个零售客户报99，屏幕上有时能在96.5或97买到。小额持仓对一些交易员来说也希望尽快卖掉，不一定非要按百万美元起买。愿意查看评级、赎回条款和交易记录，会遇到有吸引力的AA级债。我的做法也和年龄有关，不会把所有钱投在那里。</p>
+<p>再说油。我不认为化石燃料很快会退出。即便中国的情况不同，美国人开车的距离长，是一个依赖汽车的经济体。去年我在死亡谷见到三辆电量耗尽、没能开到充电站的车被拖走，我个人想避免这种情形。</p>
+<p>另外还需要基载电力。太阳落山，风也会停。在核电规模足够以前，石油和天然气仍有用途。能源在股市里只占很小一块，估值低，分派不错。所以我喜欢能源股，也看好规模靠前的几家MLP。</p>
+<h4 id="chapter-17">51:01｜管道合伙企业、黄金与货币风险</h4>
+<p><strong>Bassman：</strong> 一些MLP分派收益率为6%、7%或8%，对我来说大部分可递延税负，报税要处理K-1，麻烦一点。</p>
+<p><strong>主持人：</strong> 是把折旧传递给持有人吗？</p>
+<p><strong>Bassman：</strong> 举例说，20买入一只MLP，收到1块分派，很多情况下不会当期按普通分红缴税，而使计税成本降到19。第二年再分1块，成本降为18。以后按20卖才产生税，具体税率取决于收益性质。用在遗产安排中，继承时还有成本基准上调。我从公共政策角度不赞成这个上调规则，但现行规则存在。也希望自己活得足够久，能有机会出售并缴税。我的投资理由是，这些MLP主要运输油气，不需要靠自己开采取得回报。</p>
+<p>我也喜欢黄金。Warren Buffett说它只是一块石头，我不赞同。我把它看作一种货币，可以和日元、美元、欧元放在一起想。家里放1万美元现金不会生利息，黄金也不会，二者都要好好保管，价格会波动。我愿意分散出法定货币体系。美国发钞多，欧洲在我看来情况还要严重。土地也可以做到这一点，但流动性低，地段很重要。</p>
+<p>二十年这样的持有期，普通股也可以视为实物经济中的权益。魏玛德国如果持有主要公司或德国股票指数，哪怕外面用一车纸币买东西，能同步涨价的公司利润也可以随CPI增加。市盈率变化还是会让价格下跌，不过在很长的时期里，有定价能力的公司股权也是一种非现金资产。</p>
+<h4 id="chapter-18">54:00｜组合权重和对财政长期调整的判断</h4>
+<p><strong>主持人：</strong> 把股票、债券、黄金都放在一起，你自己的配置比例是什么样？</p>
+<p><strong>Bassman：</strong> 我拿了不少市政债，和年龄有关。老规则说，债券比重对照年龄。我67岁，债券大概40%至50%。还有不少黄金。股票主要是石油相关，也持有一些Alphabet和Illumina，因为孩子在相关公司工作。除此之外我偏好实物资产，因为我看不到政府近期能拿出解决财政问题的办法。</p>
+<p>社会保障据说快没钱了，我不认为它会破产。容易走的路是先借钱，2032年前后发行更多债。Bowles–Simpson十年前就讨论过更根本的办法，最后某个时候会解决。有人把一句话归给Churchill，说美国人把别的办法用尽之后会做正确的事。我想会有人站出来处理。当年Ross Perot就用赤字问题竞选，拿到两成左右的选票。我相信美国制度最终能找到办法，中间会有很大波折。</p>
+<p>我也不相信AI会接管一切。我的儿子在公司是很会用AI的人，他觉得情况比我想的严重，可能他说得对。美国相较许多地方的优势，在于比较愿意奖励创造性和原创性。结果是财富差距可能拉得很开。我认为现在过宽，应通过税收等办法收窄。但美国也有找到对策的能力。</p>
+<h4 id="chapter-19">57:01｜AI与入门就业</h4>
+<p><strong>Bassman：</strong> 汽车出现时，做马鞭和马鞍的人也遇到过转型。现在发生得更快，我还是希望人会找到新办法。</p>
+<p><strong>主持人：</strong> 我担心的是入门就业。你说的创造性常靠经验养成。目前可见影响主要在经验少的一端，对中间层专业人士反而有帮助。可是年轻人上不了第一阶，几年后谁来接中间岗位？我已毕业十年，比今天找工作的许多年轻人幸运。第一份工作中听到你报十年期TIPS收益率，我要去Bloomberg找数据，再做成节目格式的图，一天可以花在这些事情上。现在AI十秒就能做完。这对初入行的人意味着什么？</p>
+<p><strong>Bassman：</strong> 我带孙女去纽约博物馆看恐龙时想，人类存在几十万年的量级，恐龙存在几亿年，却没造火箭。开个玩笑，也许它们缺少能和其他手指相对的拇指。我不认为人人都非上大学才能成功。上大学有帮助，但有人为此承担债务，实际上管道、焊接、电工、建筑这些要有动手本事和判断力的岗位也可以拿很好的收入。让大家认为这条路低人一等，是个错误。许多事情AI还无法替人完成。</p>
+<h4 id="chapter-20">01:00:02｜教育、照护劳动与黄金的回撤</h4>
+<p><strong>主持人：</strong> 我也觉得有个阶层因素。美国常说社会没有阶层，但大学过去有相当一部分作用是提供出身或阶层的信号，并不一定是教你怎样经营企业。曾经也能像Lincoln那样，通过自学法律和通过考试开始做律师。我们后来把上大学说成纯粹为了掌握就业技能，实际不同学历在社会信号和技能两个方面都不一样。</p>
+<p><strong>Bassman：</strong> 同意。把全职照护子女看低也是类似错误。如果家庭能承担，这种工作有很高的价值。社会给一些工作加上了并不能完全用货币衡量的评价。</p>
+<p><strong>主持人：</strong> 托育成本跟其他岗位的薪酬有关。有人选择在外工作，托育就得和这份工资竞争。工资升了，托育成本也可能升。</p>
+<p><strong>Bassman：</strong> 移民也是影响因素，先放在一边。</p>
+<p><strong>主持人：</strong> 最后问黄金。年内曾突破5000美元，随后回落。年初市场定价降息，后来没有发生，我把相当一部分跌幅归于政策预期反转。如今市场计入加息，增长还可能放慢。黄金见底了，还是会去3000美元？</p>
+<h4 id="chapter-21">01:03:02｜黄金现价、持有成本和远期价格</h4>
+<p><strong>Bassman：</strong> 我不知道短期底在哪里。我想长期持有黄金，期限五到十年。想做短期投机也行，但别找我问点位。黄金可能很长时间不动，然后跳一段，恢复到某种历史购买力。一盎司以前大致能买一套体面的衣服，也曾买得起一套像样的盔甲或长袍。</p>
+<p>假如现价差不多3600美元，可以换一个问法，五年、十年后它可能在哪里？如果五年后是5000美元，同时资金能赚5%，实物还有保管和保险成本，反推现价需要折回约25%至30%。今天的现价，加利息、储存和保险能够得到那个远期数。我们一直交易现价，却可能是在根据远期的预期调整今天的价格。同样，利率远期也不是直接预测，它是由现价、不同日期的价格和中间利率共同决定的无套利关系。</p>
+<p><strong>主持人：</strong> 听起来年初金价提前走了一步。</p>
+<p><strong>Bassman：</strong> 有这个因素，但还要看利率。年初市场计入降息，如果把持有资金的利率降到2%出头，现货和远期之间的差就缩小，现货可以走向较高的远期价。后来逆转了这套过程，人们想着五六千美元这样的远期水平，现货则随更高的资金利率被压下来。</p>
+<p><strong>主持人：</strong> 就先到这里。你的年度配置清单和途中发布的评论可以在The Convexity Maven读到，历年清单已经有不止十年了吧？</p>
+<p><strong>Bassman：</strong> 二十多年。</p>
+<p><strong>主持人：</strong> 也可以在Tier One Alpha找到你和Mike的工作。Harley，谢谢。</p>
+<p><strong>Bassman：</strong> 谢谢你，祝你今天愉快。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
