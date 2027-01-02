@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Yahoo Finance 年末圆桌｜油铜通胀、AI 资本开支与美股配置</title><style>
+:root{--bg:#f4f4f4;--card:#fff;--card2:#f5f5f5;--ink:#333333;--sub:#838383;
+--blue:#044e7e;--brand:#e60000;--line:#e8e8e8;--red:#e00000;--green:#0a8a4a;
+--barbg:#ececec;--banner:#eef4f8;--bannerink:#367198;
+--navbg:rgba(255,255,255,.96);}
+@media (prefers-color-scheme: dark){:root{--bg:#101418;--card:#1a2027;
+--card2:#232b34;--ink:#e7ebee;--sub:#93a0aa;--blue:#7fb0d8;--brand:#ff6b6b;
+--line:#2b343d;--red:#ff8080;--green:#4cc38a;--barbg:#2b343d;
+--banner:#1c2b36;--bannerink:#9cc0da;--navbg:rgba(18,24,30,.96);}}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",
+"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+a{color:inherit;text-decoration:none}
+h1.site{font-size:20px;font-weight:700}
+.sub{color:var(--sub);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:700;color:#fff;
+border-radius:5px;padding:1px 6px;margin-right:7px;vertical-align:1px}
+.item{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:550;font-size:14.5px}
+.item .m{color:var(--sub);font-size:12px;margin-top:3px}
+.item .m a{color:var(--blue)}
+.sec-title{font-size:16px;font-weight:700;margin:4px 0 8px}
+.sec-note{color:var(--sub);font-size:12px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.modcard{display:flex;align-items:center;justify-content:space-between}
+.modcard .big{font-size:16.5px;font-weight:700}
+.modcard .desc{color:var(--sub);font-size:12.5px;margin-top:2px}
+.modcard .arrow{color:#b6c0cf;font-size:22px;flex:none;margin-left:10px}
+.stat-row{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;background:var(--card2);border-radius:12px;padding:10px 6px;text-align:center}
+.stat .n{font-size:19px;font-weight:800;color:var(--blue)}
+.stat .l{font-size:11px;color:var(--sub);margin-top:1px}
+.headline{display:block;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.headline:last-child{border-bottom:none}
+.headline .d{color:var(--sub);font-size:11.5px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap;
+font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-weight:600;text-align:left;padding:6px 8px;
+border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl{overflow-x:auto;margin:0 -16px;padding:0 16px}
+.pos{color:var(--red);font-weight:600}.neg{color:var(--green);font-weight:600}
+.side{position:fixed;top:0;left:0;bottom:0;width:260px;background:var(--card);
+border-right:1px solid var(--line);padding:18px 12px 20px;overflow-y:auto;z-index:50;
+display:flex;flex-direction:column}
+.side .brand{margin:2px 8px 10px}
+.side .grp{font-size:11px;font-weight:800;letter-spacing:.2px;color:var(--brand);
+line-height:1.6;margin:16px 10px 5px}.side .grp .gs{display:none}
+.side a.nl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+color:var(--sub);font-size:14px;font-weight:600;line-height:1.3}
+.side a.nl svg{width:19px;height:19px;flex:none}
+.side a.nl .sh{display:none}.side a.nl .lb{min-width:0}.side a.nl .lb small{display:block;font-size:10.5px;font-weight:400;line-height:1.6;margin-top:3px}.side a.nl:hover{background:var(--card2)}.side a.nl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.side a.nl.on{background:var(--banner);color:var(--blue)}
+.side a.nl:active{opacity:.7}
+.side .foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:var(--sub);line-height:1.5}
+.main{margin-left:260px}
+.wrap.wide{max-width:1180px}
+.fedframe{display:block;width:100%;height:calc(100vh - 28px);border:0;border-radius:16px;
+background:var(--card);box-shadow:0 1px 3px rgba(20,40,80,.06)}
+@media (max-width:899px){
+.side{width:76px;padding:10px 5px 16px}
+.side .brand{margin:0 0 4px;justify-content:center}
+.side .brand .en,.side .brand .cn,.side .foot{display:none}
+.side .grp{font-size:9px;letter-spacing:0;margin:11px 0 3px;text-align:center}.side .grp .gl{display:none}.side .grp .gs{display:block}
+.side a.nl{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;
+line-height:1.2;text-align:center;border-radius:9px}
+.side a.nl svg{width:20px;height:20px}
+.side a.nl .lb{display:none}.side a.nl .sh{display:block}
+.main{margin-left:76px}
+.wrap{padding:10px 8px}
+.card{padding:13px 12px;border-radius:13px}
+.fedframe{height:calc(100vh - 20px);border-radius:12px}
+}
+article h2{font-size:19px;line-height:1.4;margin-bottom:10px}
+article h3{font-size:16px;margin:18px 0 8px}
+article h4{font-size:14.5px;margin:14px 0 6px}
+article p{margin-bottom:12px}
+article blockquote{border-left:3px solid var(--blue);padding:4px 12px;
+color:var(--sub);margin-bottom:12px;background:var(--card2);border-radius:0 8px 8px 0}
+article ul{margin:0 0 12px 20px}
+.back{display:inline-block;color:var(--blue);font-size:13px;margin-bottom:10px;font-weight:600}
+.metaline{color:var(--sub);font-size:12.5px;margin-bottom:14px;
+padding-bottom:12px;border-bottom:1px solid var(--line)}
+.kw{color:var(--sub);font-size:13.5px}
+.morelink{display:block;text-align:center;color:var(--blue);font-weight:600;
+font-size:13.5px;padding:10px 0 2px}
+.month-h{font-size:14px;font-weight:700;color:var(--sub);margin:14px 0 4px}
+details.iv{border-bottom:1px solid var(--line);padding:4px 0}
+details.iv:last-child{border-bottom:none}
+details.iv summary{list-style:none;cursor:pointer;padding:8px 0}
+details.iv summary::-webkit-details-marker{display:none}
+details.iv summary .t{font-weight:550;font-size:14.5px}
+details.iv summary .t::after{content:" ▾";color:#b6c0cf;font-size:12px}
+details.iv[open] summary .t::after{content:" ▴"}
+details.iv summary .m{color:var(--sub);font-size:12px;margin-top:2px}
+details.iv ul{margin:2px 0 10px 18px;font-size:13.5px}
+details.iv li{margin-bottom:4px}
+details.iv .m a{color:var(--blue);font-size:12.5px}
+.sec-hd{margin:2px 0 10px}
+.sec-hd .en{font-size:10.5px;font-weight:800;letter-spacing:1.8px;color:var(--brand);
+text-transform:uppercase}
+.sec-hd .cn{font-size:17px;font-weight:750;margin-top:1px}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.brand .dot{width:26px;height:26px;border-radius:8px;flex:none;
+background:linear-gradient(135deg,#ff5252,#d90000);display:flex;align-items:center;
+justify-content:center;color:#fff;font-weight:800;font-size:13px}
+.brand .en{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--sub)}
+.brand .cn{font-size:17px;font-weight:800;line-height:1.2}
+.gauge-row{display:flex;align-items:center;gap:16px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;position:relative;
+display:flex;align-items:center;justify-content:center}
+.ring .in{width:72px;height:72px;border-radius:50%;background:var(--card);
+display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .n{font-size:23px;font-weight:800;line-height:1}
+.ring .u{font-size:10px;color:var(--sub);margin-top:2px}
+.gauge-side .l1{font-size:12px;color:var(--sub)}
+.gauge-side .l2{font-size:17px;font-weight:750;margin:1px 0}
+.gauge-side .l3{font-size:11.5px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}
+.meter .lb{flex:none;width:96px;color:var(--ink)}
+.meter .bar{flex:1;height:7px;border-radius:4px;background:var(--barbg);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px;
+background:linear-gradient(90deg,#81a6be,#044e7e)}
+.meter .v{flex:none;width:44px;text-align:right;font-weight:700;color:var(--blue)}
+.banner{display:flex;gap:8px;background:var(--banner);border-radius:12px;
+padding:10px 12px;font-size:12px;color:var(--bannerink);line-height:1.6;margin-bottom:12px}
+.banner .ic{flex:none;width:16px;height:16px;border-radius:50%;background:#2158d0;
+color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;
+justify-content:center;margin-top:2px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.qcard{flex:none;min-width:104px;background:var(--card2);border-radius:12px;padding:9px 11px}
+.qcard .s{font-size:11.5px;color:var(--sub);font-weight:600}
+.qcard .c{font-size:15px;font-weight:750;margin-top:1px}
+.qcard .g{font-size:12px;font-weight:700;margin-top:1px}
+.qcard .spark{display:block;margin-top:4px;opacity:.85}
+.day-h{font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.5px;
+padding:10px 0 2px;border-bottom:1px solid var(--line)}
+.catchip{font-weight:700;margin-right:4px}
+.pickchip{color:#d90000;font-weight:800}
+a.card:active,.item:active{opacity:.65}
+.week-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.week-strip span{background:var(--card2);border-radius:8px;padding:3px 9px;
+font-size:12px;font-weight:600}
+.seg{display:flex;gap:4px;background:var(--card2);border-radius:11px;
+padding:3px;margin-top:12px}
+.seg button{flex:1;border:none;background:transparent;color:var(--sub);
+border-radius:9px;padding:7px 4px;font-size:13px;font-weight:650;
+font-family:inherit;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--blue);
+box-shadow:0 1px 2px rgba(20,40,80,.10)}
+</style></head>
+<body>
+<aside class="side" id="side"><a class="brand" href="../frontier.html?v=dd96232e0476"><div class="dot">M</div><div><div class="en">MACRORADAR</div><div class="cn">宏观雷达</div></div></a><div class="grp"><span class="gl">监测</span><span class="gs">监测</span></div><a class="nl" href="../frontier.html?v=dd96232e0476" aria-label="前沿"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-1.8 4.2L9 15l1.8-4.2z"/></svg><span class="lb">前沿</span><span class="sh">前沿</span></a><a class="nl" href="../funding.html" aria-label="融资"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2v9.6M14.6 9.3H10.9a1.9 1.9 0 000 3.8h2.2a1.9 1.9 0 010 3.8H9.4"/></svg><span class="lb">融资</span><span class="sh">融资</span></a><a class="nl" href="../news.html" aria-label="资讯"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9"/></svg><span class="lb">资讯</span><span class="sh">资讯</span></a><div class="grp"><span class="gl">播客-AI投资能否获得回报</span><span class="gs">AI回报</span></div><a class="nl" href="../roi.html" aria-label="云厂商的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M6.5 16l4-4.5 3 2.5 4.5-6"/><circle cx="18" cy="8" r="1.4"/></svg><span class="lb">云厂商的回报</span><span class="sh">云厂商</span></a><a class="nl" href="../model_returns.html" aria-label="大模型公司的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 5v8l-8 5-8-5V8zM4 8l8 5 8-5M12 13v8"/></svg><span class="lb">大模型公司的回报<small>能否有先发者优势</small></span><span class="sh">大模型</span></a><a class="nl" href="../topics.html" aria-label="应用层的回报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">应用层的回报<small>企业价值捕获还是消费者剩余</small></span><span class="sh">应用层</span></a><div class="grp"><span class="gl">播客-AI的宏观影响</span><span class="gs">AI宏观</span></div><a class="nl on" href="../ai_macro.html" aria-current="page" aria-label="经济影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18M5 6.5h14M5 17.5h14"/></svg><span class="lb">经济影响<small>经济结构、生产率与K型</small></span><span class="sh">经济影响</span></a><a class="nl" href="../ai_policy.html" aria-label="政治与政策影响"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">政治与政策影响<small>中选、财政等</small></span><span class="sh">政治政策</span></a><div class="grp"><span class="gl">播客-市场热点探讨</span><span class="gs">市场热点</span></div><a class="nl" href="../market_podcasts.html" aria-label="美股和科技相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l4-5 4 3 6-9M4 20h16M5 8V5h4"/></svg><span class="lb">美股和科技相关</span><span class="sh">美股科技</span></a><a class="nl" href="../market_bonds.html" aria-label="美债相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 16h3M14 16h2"/></svg><span class="lb">美债相关</span><span class="sh">美债</span></a><a class="nl" href="../market_fx.html" aria-label="大宗商品和外汇相关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span class="lb">大宗商品和外汇相关</span><span class="sh">商品外汇</span></a><div class="grp"><span class="gl">跟踪</span><span class="gs">跟踪</span></div><a class="nl" href="../daily.html" aria-label="日度复盘"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M7.5 16.5l3-3 2.5 2 3.5-3.5"/></svg><span class="lb">日度复盘</span><span class="sh">日度复盘</span></a><a class="nl" href="../fed.html" aria-label="美联储"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10M10 20V10M14 20V10M18 20V10M3.5 10h17L12 4.5z"/></svg><span class="lb">美联储</span><span class="sh">美联储</span></a><a class="nl" href="../mideast.html" aria-label="美伊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.2 4.3-6.2 7.5-6.2 10.8a6.2 6.2 0 0012.4 0c0-3.3-3-6.5-6.2-10.8z"/><path d="M9.2 14.2a2.8 2.8 0 002.8 2.8"/></svg><span class="lb">美伊</span><span class="sh">美伊</span></a><a class="nl" href="../earnings.html" aria-label="财报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5v-7M12 19.5v-13M18.5 19.5v-4.5M3.5 19.5h17"/></svg><span class="lb">财报</span><span class="sh">财报</span></a><div class="grp"><span class="gl">历史存档</span><span class="gs">历史存档</span></div><a class="nl" href="../podcast_archive.html" aria-label="全部播客历史精读存档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v3.5H4zM5.5 10v9h13v-9M10 13.5h4"/></svg><span class="lb">全部播客历史精读存档</span><span class="sh">播客存档</span></a><div class="foot">数据日期 2027-01-02<br>关键信息版 · 付费源仅放中文要点与原文外链</div></aside>
+<main class="main"><div class="wrap">
+<a class="back" href="../ai_macro.html">← 返回经济影响</a>
+<div class="card"><article>
+<h2>Yahoo Finance 年末圆桌｜油铜通胀、AI 资本开支与美股配置</h2>
+<div class="metaline">Yahoo Finance · Market Hang · Julie Hyman 主持，Callie Cox、Corey Johnson、Laura Rippy · 2026-12-31 · <a href="https://www.youtube.com/watch?v=7IdxpL7iXSc" target="_blank" rel="noopener noreferrer">原始来源 ↗</a> · 中文精翻</div>
+<p class="kw">关键词：Callie Cox、Corey Johnson、Laura Rippy、美股、AI资本开支、私人信贷、网络安全、生产率、收益率</p>
+<h3>要点</h3>
+<ul><li>Cox认为，油价、铜关税和AI建设带来的成本上涨很难靠加息直接解决。企业提价有利于股东收益，却可能压低实际工资和部分家庭的购买力。</li><li>Johnson从服务器、芯片、光通信、电力供应商的订单出发，认为暂未看到基建需求放缓。Cox则关注增速是否开始回落。两人还讨论了融资收紧会压缩独立算力云份额，还是会削减行业总投入。</li><li>圆桌最后给出不同的配置思路。Cox在增长走弱情景下关注利率敏感与防御板块，Rippy看好私募投资机会，Johnson披露自己持有Comfort Systems超过十年，并说明他看好的机房施工和光连接需求。</li></ul>
+<h3>精翻正文</h3><details style="margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:8px"><summary>章节目录</summary><ul><li><a href="#chapter-1">00:01｜年末抛售与 3% 通胀</a></li><li><a href="#chapter-2">05:08｜私募资金、上市退出与更长的持有期</a></li><li><a href="#chapter-3">09:01｜代理增加用量，安全需求怎样形成</a></li><li><a href="#chapter-4">12:00｜安全开支会不会挤占 AI 开支</a></li><li><a href="#chapter-5">16:10｜药物和材料案例能外推多远</a></li><li><a href="#chapter-6">21:00｜消费者为什么愿意交出更多信息</a></li><li><a href="#chapter-7">26:00｜责任保险、法规和增长预期</a></li><li><a href="#chapter-8">29:40｜加息会让需求消失，还是让订单换家</a></li><li><a href="#chapter-9">32:00｜货币政策可能打到经济最弱的地方</a></li><li><a href="#chapter-10">36:02｜K 型经济与白领就业</a></li><li><a href="#chapter-11">39:40｜怎样衡量生产率和人均创收</a></li><li><a href="#chapter-12">43:40｜防御板块、私募准入与上市市场</a></li><li><a href="#chapter-13">49:45｜Comfort Systems、光纤和非科技公司的收益</a></li></ul></details>
+<h4 id="chapter-1">00:01｜年末抛售与 3% 通胀</h4>
+<p><strong>Julie Hyman：</strong> 今天有跨年气氛。我很愿意把2026年留在身后。这一年当然也有好事，但已经有足够多的坏事。欢迎收看《Market Hang》。今天请到Ally财富管理投资策略主管Callie Cox。我和她在她任职不同公司的时候就一直聊市场，也很喜欢她面向投资者解释复杂问题的方式。</p>
+<p>Corey Johnson是我认识最久的。我们原来在彭博是同事，他现在是市场策略师。不久前他创办了研究IPO的《The Quiet Period》，今年给了我们很多关于SpaceX和Anthropic的资料。还有Alumni Ventures的管理合伙人Laura Rippy，她从风投看科技行业。</p>
+<p>今天的抛售像是把2026年压缩到一天。进一步打击伊朗的可能性推高了油价，还有新的关税，以及一天到晚都在来的AI消息。Callie，先从大盘说起。按我午间看的数字，今年的最后一个交易日可能是1928年以来表现第二差的一次。到了2027年，这些都可以翻篇吗？</p>
+<p><strong>Callie Cox：</strong> 这个开场可不乐观。今年确实很不寻常。今天大宗商品涨价、带动通胀预期的主题，看来正在影响交易。到2027年它也会很重要。如果工资增速跟不上，3%的通胀就会成为问题。油价、铜关税、AI投资和供应链都在影响成本。这与过去比较常见的需求过热不同，提高政策利率未必容易解决成本问题。</p>
+<p><strong>Hyman：</strong> 需求因素也有吧？居民支出仍有韧性，企业觉得自己还能提价。通胀来自好几个地方。</p>
+<p><strong>Corey Johnson：</strong> 这对利润和明年盈利增长有帮助。财富效应在不同人群间分布很不均匀，今年尤其明显，对企业利润的推动却没有明显减慢。</p>
+<p><strong>Hyman：</strong> 这也许是策略师对明年仍有两位数盈利增速预期的原因。企业通常会超过预期，所以一些人相信明年还能增长。</p>
+<p><strong>Johnson：</strong> 10月以来跌得最明显的是科技股。盈利还在上升，股价却下去了。我开玩笑说，10月喜欢的价格，12月应该更喜欢。股价下跌是在担心盈利不增。可每次看财报，听我们接触的管理层说，报出的数字仍然不错。</p>
+<p><strong>Cox：</strong> 企业有定价权，股东能从中受益，这是投资股市的一个理由。但明年盈利共识有很多条件。约一半的预期与科技相关，行业之间的盈利增速差异很大。走进增长放缓阶段，盈利预期往往会下修，我认为明年增长可能慢下来。</p>
+<h4 id="chapter-2">05:08｜私募资金、上市退出与更长的持有期</h4>
+<p><strong>Laura Rippy：</strong> 我从风投角度提出另一个看法。风投和公开市场并不时时同步。公开市场很难的时候，有时反倒能找到好的风险投资机会。今年两宗大型IPO也是例子。Anthropic和SpaceX早期投资人能够成规模地出售股票后，有资本会释放出来，重新进入基金和新投资。</p>
+<p><strong>Hyman：</strong> 这几个月股市下跌，你们募资反而更容易了吗？</p>
+<p><strong>Rippy：</strong> 我们的资金来自个人合格投资者。我们募集的18亿美元来自大约1.2万名个人投资者。他们看到可以兑现的收益后，会更想早点参与下一家Anduril、SpaceX或Anthropic。今年，我们为个人投资单家公司的交易开了一条渠道，参与需求增加了13倍。按我引用的SEC调查，个人合格投资者希望配置的私募资产规模，大概是他们实际敞口的3.3倍。公司在私有状态停留更久，也给这批投资人提供了从较早阶段参与的机会。</p>
+<p><strong>Hyman：</strong> 最近几个月的下跌还算不上我们见过最坏的情况。公开市场再差下去，往常风险投资会收缩。投资人不愿意签支票，有些公司最后拿不到最初承诺的资金。我也听说过这样的融资失败。</p>
+<p><strong>Rippy：</strong> 过去一年约83%的风投资金跟AI有某种关联。重大创新会进大企业，但很多创新先发生在风险投资支持的公司，包括自动驾驶等物理应用。</p>
+<p><strong>Hyman：</strong> 今天投风投，需要比过去多等很久才能退出吧？股票至少可以较快卖掉。</p>
+<p><strong>Rippy：</strong> 是的，要有耐心，像Buffett说的那样慢慢积累。结果也有幂律分布。我们一只基金大约配20家公司，少数几家就能贡献相当部分的回报，分散配置也能平衡一部分风险。我们的产品是针对原本没有风投敞口的个人投资人设计的。</p>
+<h4 id="chapter-3">09:01｜代理增加用量，安全需求怎样形成</h4>
+<p><strong>Johnson：</strong> 湾区的另一层变化是，围绕AI用途的公司越来越多，我自己也投了做机器人的创业公司。机会开始扩展到基础设施之外。</p>
+<p><strong>Rippy：</strong> 代理也是大方向。按我们看到的口径，代理消耗的token已经是个人用量的八倍，2026年这两条线交叉后，差距还在拉大。</p>
+<p><strong>Johnson：</strong> 许多创业公司的潜在市场规模幻灯片很夸张，IPO也会遇到这种说法，SpaceX就是一例。不过代理的数量可以超过地球上的人口。对某些业务，要为这个上限建立合理的增长估算并不容易。</p>
+<p><strong>Rippy：</strong> 比如网络安全，企业能找到很多地方花钱，创新也很快。因为攻守双方都在用代理。我们投资的TRM与执法机构合作，处理这一类安全问题。</p>
+<p><strong>Cox：</strong> 我们主要做公开市场组合，也有一些私募产品。最近确实有很多客户问网络安全。过去一两个月一直有安全事件，客户开始想怎么处理这些问题。市场主题经常就是这样开始的。现在问直接投哪笔安全交易、哪家公司的人不多，但对这个行业的关心已经显现。</p>
+<h4 id="chapter-4">12:00｜安全开支会不会挤占 AI 开支</h4>
+<p><strong>Hyman：</strong> 安全事件多了，上市安全公司股价也涨得很快。安全什么时候会挤占AI开支？</p>
+<p><strong>Rippy：</strong> 这两种需求都已经启动，很难叫停。就像医疗支出，改革过后仍会增加。恶意行为不会消失，企业持续需要安全方案。同时模型变好，客户也希望多用AI。我能想象二者一起加速。</p>
+<p><strong>Hyman：</strong> 可企业总预算有限。应付一连串安全事件要付出注意力和钱，之后能留给其他项目的资金也许就少了。</p>
+<p><strong>Johnson：</strong> 我接触的管理层都说，网络安全排在开支优先级第一，超过AI。但是基础设施方面，我仍没看到总量放慢。单个机房延误或遇到资金问题，任何时候都可能发生。我们接触的服务器、芯片、光通信、光纤和电力设备卖家，谈的还是怎样增加产能。</p>
+<p>我们在研究Anthropic上市时看了云服务里的安全问题。按我们引用的研究，过去几年每月发现的重大问题大约20到30个，2026年下半年有些月份变成60、70、80或90个。即使修复速度变快，发现的问题数仍然上升。我判断，短期这对Palo Alto Networks等安全供应商的需求有利。</p>
+<p><strong>Cox：</strong> AI增长快我同意。更值得看的，是增速是否在下降。资本开支端已有一些这样的信号。市场开始讨论监管，还有最大支出方会不会下调预算。你有没有看到增速变化？</p>
+<p><strong>Johnson：</strong> 你说的是增长的二阶变化。至少在基础设施公司报出的数字和指引里，我还没有看到。当然终有一天会慢下来，三位数增速不可能永远维持。现在我还没遇到哪个人或哪家公司告诉我，下个月或明年准备比现在更少用AI。</p>
+<p><strong>Hyman：</strong> 人们就算用得更多，也会掏更多钱吗？抵触情绪确实存在。它在选票上出现过，也可能进到国会的讨论里。以我自己为例，明年大概会用得更多，我却不预计付得更多。</p>
+<h4 id="chapter-5">16:10｜药物和材料案例能外推多远</h4>
+<p><strong>Rippy：</strong> 单价可能降低，付费档位也会有区分。许多行业还没看到全部影响。举个医药投资的例子，按我引用的统计，有117个AI设计的药物进入人体试验，其中八个达到了二期。我援引的对比是，AI参与设计的候选药物在所看阶段的通过率约90%，传统设计的约45%到60%。</p>
+<p><strong>Hyman：</strong> AI组的样本有多大？数量应该很小吧？</p>
+<p><strong>Rippy：</strong> 是，进入二期的才八个。假如后面的样本仍能看到接近两倍的通过概率，就会改变药企需要投入多少资金。药企也会更早收购，按我看到的报告，31%的相关并购在二期。我们今天看到的是几个月或几年前的模型参与做出的产品。若初步效果能保持，药企很难不继续在这里花钱。</p>
+<p><strong>Johnson：</strong> 公开市场未必已经体现。例如Moderna有些有希望的癌症疫苗还没有上市，那里已经有使用机器学习的案例，甚至还没轮到生成式AI。</p>
+<p><strong>Rippy：</strong> 我们的投资组合还有做新材料的Radical AI。从前新型航空零件材料从研究到实物验证要花几年。这类公司尝试用AI缩短设计和后续的实物验证周期。除知识工作外，医药、材料和机器人也许还有较大的效率空间。</p>
+<p><strong>Johnson：</strong> 我还是对部分AI生物科技公司持空仓，因为它们的财务数据很差。</p>
+<p><strong>Hyman：</strong> 医疗或许会比市场想得慢。药物必须逐项测量，临床程序绕不开。除非FDA改变审批方式，做动物和人体试验本来就有时间要求。</p>
+<p><strong>Rippy：</strong> 一些基金所投企业把早期工作移到中国，在那里进展较快。</p>
+<p><strong>Hyman：</strong> 规则并不一样，速度快本身还要结合质量和审查要求判断。</p>
+<h4 id="chapter-6">21:00｜消费者为什么愿意交出更多信息</h4>
+<p><strong>Johnson：</strong> 我前几周见到一家尚未上市的医疗相关公司负责人，营收大约2亿美元。他说公司遭到勒索，不确定到底有多少数据外流，考虑到保险等因素仍付了钱。他交流过的另一位负责人告诉他，对方甚至说忙不过来，要等48小时后再处理。这个故事让我看到事件之多。</p>
+<p><strong>Hyman：</strong> Anthropic的披露出来了，也有人在问ChatGPT是否有类似的信息收集。一些技术用户很在意，普通消费者好像没有同样反应。很多人已经在用社交媒体，对隐私的预期较低。</p>
+<p><strong>Rippy：</strong> 看Meta Muse的采用就知道。有那么多人愿意让Meta获取更多信息，即使大家还记得它过去的数据记录。</p>
+<p><strong>Johnson：</strong> 对部分用户，声誉非常重要。如果要把短信、邮件、文件、日历都交给私人助手，用户会想，自己信任Zuckerberg、Dario Amodei、Sam Altman还是Elon Musk。Claude Duet、Meta Muse和Grok的助手都在争取这类授权。领导者鲜明的公众形象也会影响部分人的产品选择。</p>
+<p><strong>Hyman：</strong> Grok在X聊天窗口不停问能不能帮我，我并不需要。Callie，你们客户会问某家科技公司到底用了自己什么数据吗？</p>
+<p><strong>Cox：</strong> 我们听到更多的是网络安全投资，这类个人数据问题问得不多，也和客户通常来讨论的话题有关。不过Corey说的信任问题值得留意。有一位以前当记者的朋友，说她厌倦了随时被追踪，准备扔掉智能手表、退出社交平台。那只是单个例子。但我在想，抵触会不会真的积成一个反向趋势，影响人们对这些公司的增长预期和潜在市场规模。</p>
+<p><strong>Hyman：</strong> 前两年一度有很多人谈功能简单的手机，也有一批人试过，也许现在就下结论还早。</p>
+<h4 id="chapter-7">26:00｜责任保险、法规和增长预期</h4>
+<p><strong>Hyman：</strong> 《华盛顿邮报》有几位学者写了一篇文章，建议用责任和保险来约束AI。IBM副董事长Gary Cohn几个月前说过，既然有责任法，就未必还需要额外监管。那篇文章提出，现有规则还不适用，要明确哪些情况下由谁负责，并让公司为可能的责任投保。这可能是市场机制和立法相结合的办法。</p>
+<p><strong>Johnson：</strong> 想知道Elizabeth Warren明年1月会怎样接这个议题。</p>
+<p><strong>Hyman：</strong> 她会推动保险框架，还是要求所有模型都通过审批，现在还不知道。</p>
+<p><strong>Johnson：</strong> 我对增长真的会因此放缓持保留意见，主要是监管离成为实际约束还远，减速和具体规则都还没说清。</p>
+<p><strong>Rippy：</strong> 这是全球市场。比如我们投资的Cohere在加拿大，买了一家德国的重要玩家，在美国受到的关注可能少一些。美国定了规则，加拿大公司一定按同样办法做吗？中国一定停止创新吗？责任保险可能是一种办法，但各方要一起找到办法很难。</p>
+<p><strong>Cox：</strong> 我跟Corey可能像看一张图，有人看到鸭子，有人看到兔子。监管是一个难以量化的风险。越不知道它会让增速慢多少，就越应该注意估值和支出都高度集中在AI上的程度。预期已经很高，继续上升保持原有热情会更难。</p>
+<p><strong>Johnson：</strong> 至少目前，财报里是公司不仅超预期，还提高指引。你可能说对了，增长速度的变化会转弱。但我在电话会里拿到的数字还是非常强，有些公司自己都对结果感到惊讶。</p>
+<h4 id="chapter-8">29:40｜加息会让需求消失，还是让订单换家</h4>
+<p><strong>Hyman：</strong> 联储可能是造成减速的因素吗？Interactive Brokers的Steve Sosnick今天早上说，以前我们谈过的私人信贷问题仍在，甚至有些利差更差。继续加息时，有些企业借不到那么多钱，有些借得到但付不起。投资会不会因此下降，或者至少把弱的参与者挤出市场？</p>
+<p><strong>Johnson：</strong> CoreWeave这类公司筹钱完成承诺会更难。我预计订单会转给融资能力更强的其他市场参与者。需求还在，只是弱的一方丢掉份额。</p>
+<p><strong>Hyman：</strong> 如果订单进一步集中到最大的几家，集中风险不是更高了吗？</p>
+<p><strong>Rippy：</strong> 英伟达类似只有一家有那么大的影响力，台积电也如此。这些地方我会担心。相比之下，云厂商和做模型的公司有好几家。过去ChatGPT领先，后来Claude领先。如果有一家融资失败，例如甲骨文没有完成计划，其他厂商有能力接手。</p>
+<p><strong>Cox：</strong> 在大型云厂商里，有好几家资产负债表仍有实力。也许不及几年前，但借款利率只比美国政府高有限的幅度。公开市场谈融资压力很多，债市上的压力主要在小公司里，大公司还不明显。</p>
+<h4 id="chapter-9">32:00｜货币政策可能打到经济最弱的地方</h4>
+<p><strong>Hyman：</strong> 听起来你们并不都认为联储会把某一块经济压垮。Callie，你觉得最脆弱的是哪里？</p>
+<p><strong>Cox：</strong> 我担心。现在需要的是雕塑家手中的凿子，能对具体环节动手，因为很多通胀来自贸易政策、地缘事件和AI。但联储手里的工具像锤子，只有提高利率这一类广泛手段。住房市场已经很弱，政府支出也有压力。经济内部这么不均衡，联储有可能压到错误的地方。我不知道它会不会发生，但投资者得留意。</p>
+<p><strong>Johnson：</strong> 即便利率上升，云厂商仍会建机房，芯片、铜线、玻璃光纤等价格仍有上行压力。我持有Corning。相关供应商可能保持高利润，而不明显受到利率影响。联储为了压住它能够影响的消费，就可能需要更强的紧缩。超调是风险。这也不能全怪联储，伊朗局势和海峡运输给了它一个难处理的外部条件。</p>
+<p><strong>Hyman：</strong> 反过来，如果紧缩时就业就已经变弱，之后AI带来招聘放缓或裁员，联储再降息，又能在多大程度上帮助就业？</p>
+<p><strong>Johnson：</strong> 就业总体还有韧性，AI基建投资也仍在创造不少行业的工作。</p>
+<p><strong>Cox：</strong> 目前是这样。劳动力供给基本不增长，让人很难判断就业的强度。消费在GDP里占很大份额，所以我尤其想看就业，但眼下很难拆清楚韧性来自哪里。</p>
+<h4 id="chapter-10">36:02｜K 型经济与白领就业</h4>
+<p><strong>Rippy：</strong> 如果财富越来越集中到少数人，工资收入较低的人消费能力可能受到影响。你怎样把这种K型分化放进分析？</p>
+<p><strong>Cox：</strong> 很难给出确切答案。这个问题已经存在多年，还没有让经济出大问题。但分化扩大，某处出问题的概率也会上升。没法断言明年就会发生，可以把它计入风险。</p>
+<p><strong>Hyman：</strong> 如果专说AI就业冲击，会不会是K型上半部分的白领受到更大影响？较低收入岗位就业目前也没有明显受威胁。</p>
+<p><strong>Rippy：</strong> 管道工不容易被AI替代。知识工作者究竟被替代，还是可以借AI增加产出，这个问题我也在想。</p>
+<p><strong>Johnson：</strong> 我儿子5月从大学毕业。有天我在做早饭，他跑上楼面试。前一天晚上，他的代理找到了职位、递了申请、帮他进到第一轮，还约好面试。此前他甚至不知道那家公司。</p>
+<p><strong>Hyman：</strong> 他很幸运。很多时候招聘方和求职方都用AI，结果双方都更难获得有用信息。他可能是少数例子。管理层看招聘，经常看的是支出和岗位人群，未必看到个体。另外也有不少人不知道怎么用AI来做好手上的工作。</p>
+<p><strong>Rippy：</strong> 优秀的知识工作者会把它当成一种新能力。</p>
+<p><strong>Hyman：</strong> 那其他人怎么办？</p>
+<p><strong>Johnson：</strong> 理论上，刚毕业的人思维灵活，在学校也接触AI，可能成为最会用的人。不过他们确实需要学会使用它。我大女儿在Lehigh读大四，以前坚决不用，过去一学期明显变了，开始相当灵活地用ChatGPT和Claude。各行各业的工作者也会从可用可不用，走到必须学会使用。</p>
+<h4 id="chapter-11">39:40｜怎样衡量生产率和人均创收</h4>
+<p><strong>Rippy：</strong> 消费者第一步用ChatGPT替代搜索，只是让界面更像对话，变化有限。下一步是让代理替自己执行任务，并信任它、提供必要的个人数据。后者才打开更多用途。</p>
+<p><strong>Cox：</strong> 我关注怎样量化生产率。全经济的官方数据可能几年以后才看得出来，一个行业里比较容易观察。我目前看每位员工对应的收入，科技行业已经出现了变化。要验证AI怎样传到更大的经济范围，需要把样本扩到标普500以外的公司。</p>
+<p><strong>Rippy：</strong> 我们有1800家投资组合公司。对比2022年和2026年，每位员工对应的公司估值接近翻三倍。当然有一部分可能来自估值整体上升。它至少反映了投资人认为，同样人数的团队有机会创出更多价值。</p>
+<p><strong>Hyman：</strong> 可不同行业商业模式也不同。Meta和Exxon的人均收入如何直接比较？</p>
+<p><strong>Johnson：</strong> Anthropic是变化很快的一个例子。不久之前还没有这家公司，如今业务规模已经很大。每位员工对应的收入很高，也因为不少工作可以由代理承担。</p>
+<p><strong>Rippy：</strong> 有一家初创的CEO说，他的技术负责人原来在大公司下面管一千人。到了初创，感觉带几个人和一组代理也能达到类似的产出。</p>
+<p><strong>Hyman：</strong> 这并没有让我更乐观。能当创业创始人的人有限。如果更多是单人公司，寻找普通岗位的人怎么办？</p>
+<p><strong>Johnson：</strong> 也可能出现更多公司，更多雇主，想法和解决问题的办法更多。我担心过高收入、低员工数的公司会怎样改变劳动市场，但更多公司出现是一种可能的出路。</p>
+<h4 id="chapter-12">43:40｜防御板块、私募准入与上市市场</h4>
+<p><strong>Hyman：</strong> 说到2027年，三位各自最关注什么？Callie先来。</p>
+<p><strong>Cox：</strong> 我每年都说长期持有股票，因为投资期限拉到数十年，股票反复证明能增长扣除通胀后的财富。具体说板块，这几年利率敏感行业表现低迷，我也不是第一次关注它们。如果2027年增长放慢、联储紧缩的影响逐步显现，一些利率敏感股和分红股可能意外跑赢，防御股与它们也有一定重叠。</p>
+<p><strong>Rippy：</strong> 我从私募的角度会建议有资格的人考虑风投。</p>
+<p><strong>Hyman：</strong> 目前很多人不符合资格。</p>
+<p><strong>Rippy：</strong> 9月30日前后有一个监管倡议。FINRA等机构在探索能否让通过考试的人获得投资私募市场的资格，最后是否通过还要看。目前证明资格的常见方式，是不含自住房的资产达到100万美元，或者个人年收入20万美元、夫妻合计30万美元。职业投资者还有其他路径，我估计约有2000万美国人符合条件。考试可以成为额外一条路径。</p>
+<p><strong>Johnson：</strong> 我以前做过调查和做空。过去有过让大量人进入更高风险市场的尝试，结果有时并不好。</p>
+<p><strong>Rippy：</strong> 确实要小心。从很长期看，我认为风投历史回报有吸引力，过去很多合格个人也进不去。今天市值前列的公司许多都有风险资本背景。公开上市公司的数量比二十年前少得多。Amazon以约4亿美元估值上市，后来大部分增长留给公开股东。Anthropic、SpaceX上市时估值已经接近两万亿美元。若要从很小的规模开始参与增长，有些机会现在更多在私募市场。</p>
+<p><strong>Cox：</strong> 但普通人能进什么项目、获得什么条款，很依赖管理人。不能从Anthropic和SpaceX的成功推断所有合格投资者都能得到同等机会。</p>
+<p><strong>Rippy：</strong> 在我们这里，合格投资者的最低金额是1万美元，可以投包含约20家企业的组合，基金也做管理人分散。</p>
+<p><strong>Johnson：</strong> 我认为明年会有更多IPO。Databricks可能上市，虽然已经连续几年被说成“明年上市”。</p>
+<p><strong>Rippy：</strong> 按我看的口径，过去一年IPO只有98宗，三宗占八成规模。2027年大企业也许会多做并购，包括收购很小的团队。对投资者，退出能让资本再投出去。我也希望IPO重新活跃，尤其考虑到公开公司数量已经少很多。</p>
+<h4 id="chapter-13">49:45｜Comfort Systems、光纤和非科技公司的收益</h4>
+<p><strong>Hyman：</strong> Corey，最后给一个最看好的机会。不是甲骨文吧？</p>
+<p><strong>Johnson：</strong> 不是。无论股票还是私募，投资能赚钱，关键是发现资产价格和企业实际表现的差。科技股现在像是在交易利润或利润增速即将下降；可有些公司反复说，工作排得更满，订单还在积压，需求继续增加。需要一家公司一家公司判断，哪些能兑现，哪些会在利率更高时遇到问题。</p>
+<p>我的最大持仓是Comfort Systems，股票代码FIX。我持有超过十年，有持仓偏向。这是一家做暖通空调和电气安装维护的公司，过去十年表现很好，按我比较的区间，甚至跑赢英伟达。疫情时替写字楼改善通风，现在做数据中心。电工紧缺，它还擅长收购同行，让并入来的员工愿意留下。二十年后未必还是现在这门生意，但这个积累可以延续。</p>
+<p>受益者也包括芯片公司、网络设备商。AMD和亚马逊等可能逐步向别的数据中心供货。Marvell收购Lumentum是规模很大的科技并购，市场给的关注不多。Lumentum、Coherent、还有供光纤的Corning都值得看。机房内部和机房之间的网络连接需求刚开始起来。相关股票价格下去了，供应商反馈却没有显示需求同步放慢。</p>
+<p><strong>Hyman：</strong> 你这就回到了10月喜欢、12月更喜欢。我自己最想看的是，科技公司之外的行业，何时开始从AI获得实际回报。今年UnitedHealth等已露出一些迹象。2027年能不能扩展到金融和其他行业，是我想看的。谢谢三位来到节目。祝大家新年快乐。</p>
+</article></div>
+</div></main>
+<img src="https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.detail" alt=""
+ style="position:absolute;width:0;height:0;overflow:hidden;opacity:0">
+<script>if(location.hostname.indexOf('macroradar')>=0)new Image().src='https://visitor-badge.laobi.icu/badge?page_id=jiangjiaxiu93-prog.ai-macro-monitor.macroradar.detail'</script>
+</body></html>
